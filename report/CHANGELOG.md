@@ -21,6 +21,72 @@
 
 ---
 
+## V0.81Beta (2026-07-03)
+
+> 上周 V0.8 暴露的 8 个问题全部修复，版本号正式升级 V0.9。
+
+**Bug 修复**
+- #8 菜单运行错误提示：`f_menu` 透传真实错误信息替代硬编码 "File not found."；`errset.errset` 紧挨 `errset` 立即捕获防止 `writeLog` 污染
+- #7 Log View 偶现"文件不存在"：`b_log` 轮转顺序改为先 rotate 再 append，消除窗口期空档
+- #6 `debug(nil)` 括号格式不一致：`debug` 重命名为 `GLT_debug` 全局唯一标识符，避免 SKILL `%L` (print) 对内置函数名使用 I/O notation
+- #5 `maxLogLines` 整数输入被碾成空字符串：`collectConfigData` 中 `atoi` 转换 + `valConfigField` 类型归一 (stringp/integerp)
+- #3 Run 按钮空内容不校验：`cmdRunButtonCB` 入口加空校验
+- #4 相对路径未转绝对路径：`u_path.il` 新增 `GLTi_pathToAbsolute`，所有消费路径入口统一绝对化
+
+**重构**
+- `debug` → `GLT_debug`：4 处 src + 12 处 tb 全文同步
+- `debug` 默认关闭；Menu rebuilt 日志级别 INFO → DEBUG
+- `hiEnqueueCmd` 延迟注册菜单，修复 `.cdsinit` 自动加载时菜单不出现
+
+**TB 增强**：dialog 内容检查 + `caddr(r)` 验证 + syntaxError 场景 + nonString err 覆盖
+
+---
+
+## V0.8Beta (2026-07-02)
+
+> 日志系统全面落地 + 3 个用户 Bug 修复。首次实现 123/123 日志插入点全部完成。
+
+**日志插入 (123个点位)**：覆盖 22 个源文件，4 个等级 (ERROR/WARN/INFO/DEBUG)，含 2 个 nanotest 专项验证。仅 4 处 printf 因 UI 动态刷新刻意保留。
+
+**Bug 修复**
+- #4 相对路径未转绝对路径：12 处调用点全面绝对化
+- #5 version 被磁盘配置覆盖：剥离为 `GLTv_version` 全局常量，不落盘
+- #3 日志系统零调用：日志插入计划定稿后逐一实现
+
+**重构**
+- `errset` 全量合规 (53/0)：TB 中去除 errset 包装，让错误暴露而非静默吞掉
+- `return-in-let` 全部消除：8 处 `let` → `prog` + `return(t)`
+- `b_persistence` 括号修复 + 回归清零：`loadConfig` read 循环恢复手动 `while(t)` 模式
+- `b_file_io` 修复：`if-then-nil` 补 else、`createDirs` 字符串比较修复
+- `unless` → `if` 语法修复 (SKILL 的 `unless` 不支持 `else`)
+- `f_window_lifecycle` mock 对齐 `Refresh` 填充
+
+**TB**：首次 20/20 全绿，新增权限边界 5 项场景 + 详细 TB 测试汇报
+
+---
+
+## V0.7Beta (2026-07-01)
+
+> 里程碑：20/20 TB 全绿 + errset 合归 + return-in-let 清零。
+
+- `b_file_io`/`b_persistence` 修复：`createDirs` 递归创建失败、`read` 循环体中 `expr` 空格读取失败
+- `b_script` V0.61 引入的 `unless` 语法错误修复
+- `Issue#3`：Scan 后显示跳过详情
+- `f_bootstrap` TB 加强：空配/坏配 3 场景 + 日志双重验证
+- 首次 0 FAIL、2 Error (预期)，后续版本持续清零
+
+---
+
+## V0.6Beta (2026-06-28)
+
+> 8 处 `return-in-let` 全部消除，首次 20/20 TB 全绿。
+
+- `b_log`、`b_persistence`、`f_ext_interface` 等 8 处 `let` → `prog` + 末尾补 `return(t)`
+- `f_ext_interface` 全部 `return-in-let` 已修复 (`GLT_addMenuItem`、`GLT_removeMenuItem`)
+- `release.py` 装配脚本新增，`release/GL_Tools.il` 首次自动生成
+
+---
+
 ## V0.56Beta
 
 #### 604e44b @ V0.56Beta: 修复GLT_removeMenuItem return-in-let + 版本号升级
