@@ -59,13 +59,14 @@
 
 ---
 
-## 五、聚合 TB
+## 五、聚合 TB (4 tb)
 
-| TB | 子 TB |
+| TB | 子 TB / 说明 |
 |:---|------|
 | `utils_all_tb` | u_string, u_path, u_list_assoc, u_validation, u_persistence_codec, u_cmd_support |
 | `backend_all_tb` | b_file_io, b_log, b_script, b_persistence, b_cmd |
 | `frontend_all_tb` | f_basic_config, f_skill_management, f_cmd_management, f_window_lifecycle, f_bootstrap, f_ext_interface, f_menu |
+| `run_all_tb` | 加载 `tb_util.il`，打印全部前端 TB 的 `loadi(...)` 提示（辅助串跑入口，非聚合执行） |
 
 ---
 
@@ -73,27 +74,27 @@
 
 | 源码 | 被依赖次数 | 依赖的 TB |
 |------|:--:|------|
-| `u_string` | 16 | 几乎所有 |
-| `u_list_assoc` | 14 | |
+| `u_string` | 22 | 几乎所有 |
+| `u_list_assoc` | 16 | |
+| `f_widget_wrappers` | 13 | 所有前端 tb + 4 special |
 | `u_path` | 11 | |
-| `f_widget_wrappers` | 9 | 所有前端 tb |
 | `tb_util` | 9 | 所有前端 tb |
-| `f_globals` | 6 | f_skill_management, f_menu, f_special_promoted + 4 special |
+| `f_globals` | 7 | f_skill_management, f_menu, f_special_promoted + 4 special |
 | `b_file_io` | 6 | |
 | `f_basic_config` | 5 | |
 | `f_window_lifecycle` | 5 | |
-| `f_skill_management` | 4 | |
+| `f_skill_management` | 5 | |
+| `f_menu` | 5 | |
+| `u_validation` | 5 | |
 | `f_cmd_management` | 4 | |
-| `f_menu` | 4 | |
-| `u_validation` | 4 | |
 | `b_persistence` | 4 | |
-| `b_script` | 3 | |
+| `b_script` | 4 | |
 | `f_bootstrap` | 3 | |
+| `u_cmd_support` | 3 | |
 | `b_cmd` | 2 | b_cmd, f_cmd_management |
-| `u_cmd_support` | 2 | |
 | `f_ext_interface` | 2 | f_ext_interface, f_special_promoted |
 | `u_persistence_codec` | 2 | |
 | `b_log` | 1 | b_log |
 | `special_mock` | 1 | f_special_promoted |
 
-> **结论**：修改 `u_string` 或 `u_list_assoc` 影响几乎所有 TB（16/14 个）。修改单个后端模块（如 `b_log`）仅影响对应 TB（1 个）。前端 TB 全部依赖 `tb_util`（mock 桩层）。
+> **结论**：修改 `u_string` 或 `u_list_assoc` 影响几乎所有 TB（22/16 个）。修改单个后端模块（如 `b_log`）仅影响对应 TB（1 个）。前端 TB 全部依赖 `tb_util`（mock 桩层）。

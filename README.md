@@ -88,7 +88,7 @@ GL_Tools/
 ├── report/                     # 报告与手册
 │   ├── GL_Tools_用户手册_V0.9Beta.md
 │   ├── CHANGELOG.md
-│   └── ...
+│   └── V0.9Beta用户测试问题记录.md
 ├── tools/                      # 辅助脚本
 │   ├── release.py             # 装配发布脚本
 │   └── ftp/

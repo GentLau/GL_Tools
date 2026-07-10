@@ -1,6 +1,23 @@
 # GL_Tools 全版本 CHANGELOG
 
-> V0.1~V0.56，103 次提交汇总。提交信息直接取自 git log。
+> V0.1 ~ V0.9，累计 100+ 次提交。
+> 提交信息整理自 git log，按版本归类。
+
+---
+
+## V0.9Beta (2026-07-10)
+
+#### 正式入驻 GitHub
+- 私有仓库 `GentLau/GL_Tools` 建立，完整源码 + 测试 + 文档推送
+- 新增 `README.md`：项目概述、环境要求、快速开始、目录结构、文档索引
+- 新增 `.gitignore`：排除 `__pycache__`、`temp/`、`.cxt`、日志
+
+#### report 目录整理
+- 保留：用户手册 `GL_Tools_用户手册_V0.9Beta.md`、`CHANGELOG.md`
+- 新增：`V0.9Beta用户测试问题记录.md`（仅保留 2 个未解决问题）
+- 归档至 spec/：`SKILL内置函数Signal行为实测报告.md`、`内部辅助函数记录.md`
+- 移至 tb/：`tb_dependency_matrix.md`
+- 移除：V0.8 测试汇报、历史测试记录、日志插入方案/审计文件、`detail/` 测试日志
 
 ---
 
