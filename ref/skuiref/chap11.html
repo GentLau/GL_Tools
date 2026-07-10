@@ -1,0 +1,2271 @@
+
+<html><head><title>Bindkey Functions</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="TopicTags" content="TRUE" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900866" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Bindkey Functions" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900866" />
+<meta name="NextFile" content="chap12.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="chap10.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Bindkey Functions" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="chap10.html" title="Window Banner Functions">Window Banner Functions</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap12.html" title="User Entry Functions">User Entry Functions</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>11
+<a name="pgfId-387502"></a></h1>
+<h1>
+<a name="pgfId-387503"></a><hr />
+<a name="81787"></a>Bindkey Functions<hr />
+</h1>
+
+<p>
+<a name="pgfId-405985"></a><a name="marker-405984"></a>This topic provides a list of Cadence<sup>&#174; </sup>SKILL functions associated with Bindkeys.</p>
+<p>
+<a name="pgfId-406035"></a>You can use SKILL functions to automate repetitive tasks by tying commands to short key strokes or key stroke combinations<a name="marker-406036"></a>.</p>
+<p>
+<a name="pgfId-406037"></a>You can tie commands to single keys, key combinations, or mouse sequences. After you have defined a key or key combination to execute a certain command or a list of commands, you can use this bindkey to speed up your work. Binding keys to a task or a whole series of tasks also reduces typing mistakes.</p>
+<p>
+<a name="pgfId-406038"></a>The application name is used as the bindkey prefix and should be registered with the Design Editor via the <code>deRegApp</code> function. If you need to define the bindkeys for a non-Design Editor application (one that is not registered through <code>deRegApp</code>), register the application name with the <code>hiRegisterBindKeyPrefix</code> function. </p>
+<p>
+<a name="pgfId-406040"></a>For performance reasons, a group of application names can share the same set of bindkeys through bindkey inheritance. One application name can be an alias and inherit bindkeys using the <code>hiInheritBindKey</code> call from another application that has bindkeys defined. </p>
+<p>
+<a name="pgfId-406031"></a>Bindkeys may be defined for alias applications, also know as sub-applications or sub-apps that will override those bindkeys inherited from the root application. Only one level of inheritance is permitted however, and an alias application cannot inherit from another alias application. In addition, bindkeys can also be defined for plugins, which will override the bindkeys for the root application and/or alias application. If multiple plugins are installed on the same window, the bindkeys for the most recently added plugin will override the bindkeys of the previously added plugin.</p>
+<p>
+<a name="pgfId-405980"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-387504"></a><a href="chap11.html#15994">hiSetBindKey</a></li><li>
+<a name="pgfId-387509"></a><a href="chap11.html#14238">hiSetBindKeys</a></li><li>
+<a name="pgfId-388835"></a><a href="chap11.html#72027">hiRegSetBindKeyProc</a></li><li>
+<a name="pgfId-387514"></a><a href="chap11.html#37071">hiGetBindKey</a></li><li>
+<a name="pgfId-388840"></a><a href="chap11.html#86323">hiGetBindKeys</a></li><li>
+<a name="pgfId-387519"></a><a href="chap11.html#18564">hiShowBindKeys</a></li><li>
+<a name="pgfId-387524"></a><a href="chap11.html#39833">hiShowBindKeysByAppType</a></li><li>
+<a name="pgfId-387529"></a><a href="chap11.html#26331">hiShowBindKeysByWindow</a></li><li>
+<a name="pgfId-387534"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></li><li>
+<a name="pgfId-387539"></a><a href="chap11.html#10067">hiInheritBindKey</a></li><li>
+<a name="pgfId-387544"></a><a href="chap11.html#40514">hiGetBindKeyInheritRoot</a></li><li>
+<a name="pgfId-387549"></a><a href="chap11.html#22823">hiGetBindKeyInheritAlias</a></li><li>
+<a name="pgfId-387554"></a><a href="chap11.html#11766">hiGetBindKeyPrefixList</a></li><li>
+<a name="pgfId-391375"></a><a href="chap11.html#17265">hiConfigureBindKeys</a></li><li>
+<a name="pgfId-395577"></a><a href="chap11.html#50371">hiEnableAsstBindKeyPrefix</a></li><li>
+<a name="pgfId-395587"></a><a href="chap11.html#73597">hiDisableAsstBindKeyPrefix</a></li><li>
+<a name="pgfId-395597"></a><a href="chap11.html#67736">hiGetDisabledAsstBindKeyPrefixes</a></li><li>
+<a name="pgfId-405785"></a><a href="chap11.html#96864">hiPrintBindKeyUsage</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiBindKeyModifiers
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-389036"></a><a name="61208"></a>hiBindKeyMo<a name="hiBindKeyModifiers"></a>difiers</h3>
+<a name="pgfId-389041"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiBindKeyModifiers(
+[<code><em> s_type </em></code>]
+)
+=&gt; <code><em>l_modifiers</em></code></pre>
+<h4>
+<a name="pgfId-389042"></a>Description</h4>
+<p>
+<a name="pgfId-389043"></a>Returns the list of modifiers that can be used with bindkeys in the current session. You can specify the type of keys for which you want the list of legal modifiers: printable, mouse, or function. </p>
+
+<p>
+<a name="pgfId-389083"></a>By default <code>Alt</code> cannot be used as a modifier with any printable characters (alphanumeric and special characters) because it is used as a modifier for menu access keys. <code>Alt</code> can be used with function keys and for mouse bindings. However, if menu access keys are disabled, <code>Alt</code> is a legal modifier for all keys, including printable characters. </p>
+<p>
+<a name="pgfId-389192"></a>To enable <code>Alt</code> for printable characters in bindkeys, you need to disable menu access keys.</p>
+<p>
+<a name="pgfId-389091"></a>If a window manager or desktop, such as CDE, predefines an <code>Alt+</code><span class="webflare-courier-new" style="white-space:pre"><em>key</em></span> or <code>Alt+</code><span class="webflare-courier-new" style="white-space:pre"><em>mouseButton</em></span> binding, then that combination will not work as a menu access key or bindkey on that system.</p>
+
+<h4>
+<a name="pgfId-389089"></a>Argument</h4>
+<table class="webflareTable" id="#id397585">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-397587"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_type</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-397589"></a>The type of keys for which to return legal modifiers. One of the following symbols:</p>
+
+<ul><li>
+<a name="pgfId-406138"></a><code>&#8217;printable: </code>For printable ASCII characters: alphanumeric and special characters</li><li>
+<a name="pgfId-406093"></a><code>&#8217;mouse: </code>For mouse buttons (click, drag, double-click)</li><li>
+<a name="pgfId-406183"></a><code>&#8217;function: </code>For function keys. The following keys are considered function keys: <br />
+<a name="pgfId-406184"></a>Any key whose name begins with <code>F#</code> or <code>KP_</code> (for keypad keys) or <code>osf</code> (for OSF virtual key binding names)<br />
+<a name="pgfId-406185"></a>Support of Xt/Motif will be removed from a future Virtuoso release. Resultantly, the use of OSF virtual key names will no longer be possible, as that facility is specific to Xt/Motif. They should therefore be avoided.<br />
+<a name="pgfId-406169"></a>Any of the following keys: <code>Activate, AddMode, Again, Back, BackSpace, BackTab, Begin, BeginLine, Break, Cancel, Clear, Copy, Cut, Del, Delete, Down, End, EndLine, Enter, Esc, Escape, Find, Forward, Front, Help, Home, Ins, Insert, Left, Menu, MenuBar, Next, Open, PageDown, PageLeft, PageRight, PageUp, Paste, Pause, PgDn, PgUp, PrimaryPaste, Print, PrintScreen, Prior, Props, QuickPaste, Redo, Refresh, Return, Right, ScrollDown, ScrollUp, Select, Space, Stop, SysReq, Tab, Undo, Up</code></li></ul>
+
+
+
+
+
+
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-389046"></a>Values Returned</h4>
+<table class="webflareTable" id="#id397596">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-397598"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_modifiers</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-397600"></a>List of modifiers that can be used with the type of keys specified.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-389048"></a>Examples</h4>
+
+<p>
+<a name="pgfId-406219"></a>Returns the list of modifiers for the <code>&#8217;printable</code> keys.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-389049"></a>hiBindKeyModifiers(&#8217;printable)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-389084"></a>=&gt; (&quot;Shift&quot; &quot;Ctrl&quot; &quot;Meta&quot;)</pre>
+
+<p>
+<a name="pgfId-406300"></a>Returns the list of modifiers for the <code>&#8217;function</code> keys.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-389160"></a>hiBindKeyModifiers(&#8217;function)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-389161"></a>=&gt; (&quot;Shift&quot; &quot;Ctrl&quot; &quot;Alt&quot; &quot;Meta&quot;)</pre>
+<h4><em>
+<a name="pgfId-409448"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409452"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetBindKey
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36975"></a><a name="15994"></a>hiSetBindKey<a name="hiSetBindKey"></a></h3>
+<a name="pgfId-36976"></a><a name="marker-409495"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetBindKey(
+[ <code><em>t_applicationType</em></code> ] 
+[ <code><em>t_key</em></code> ] 
+[<code><em> t_skill_cmd</em></code> ] 
+) 
+=&gt; <code>t / nil </code></pre>
+<h4>
+<a name="pgfId-40762"></a>Description</h4>
+<p>
+<a name="pgfId-36979"></a>Binds a SKILL command <a name="marker-72353"></a>string to a keyboard key or a mouse sequence for an application. </p>
+
+<p>
+<a name="pgfId-36972"></a>Before setting bindkeys, the application should be registered either through <code>deRegApp</code> or <code>hiRegisterBindKeyPrefix</code>. Cadence applications are already registered. You can get a list of registered bindkey prefixes for applications that you are running with the <code>hiGetBindKeyPrefixList</code> function or the Key or Mouse Binding form (choose <em>Options &#8211; Bindkeys</em> in the CIW to get the form).</p>
+<p>
+<a name="pgfId-388912"></a>If the <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> arguments are not specified, a bindkey form is displayed.</p>
+
+<h4>
+<a name="pgfId-398110"></a>Arguments</h4>
+<table class="webflareTable" id="#id398048">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398050"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398052"></a>Any user-definable string that has been registered through <code>hiRegisterBindKeyPrefix</code> or a Cadence application type. You can get a list of registered bindkey prefixes for applications that you are running with the <code>hiGetBindKeyPrefixList</code> function or the Key or Mouse Binding form.</p>
+<p>
+<a name="pgfId-398057"></a>If this argument is not specified, a bindkey form is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398059"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398061"></a>String specifying the key sequence, the operator, detail, and occurrences. If not specified, a bindkey form is displayed. Items in this list are:</p>
+
+<ul><li>
+<a name="pgfId-398062"></a><span class="webflare-courier-new" style="white-space:pre"><em>modifier_list</em></span> (optional)</li><li>
+<a name="pgfId-398063"></a><span class="webflare-courier-new" style="white-space:pre"><em>operator</em></span></li><li>
+<a name="pgfId-398064"></a><span class="webflare-courier-new" style="white-space:pre"><em>detail</em></span> (optional)</li><li>
+<a name="pgfId-398065"></a><span class="webflare-courier-new" style="white-space:pre"><em>occurrences</em></span> (optional) </li></ul>
+
+
+
+
+<p>
+<a name="pgfId-398066"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> ends with EF, the SKILL command is used in <code>enterfunction</code> mode. Otherwise, it is a non-<code>enterfunction</code> mode command. If there is no <code>enterfunction</code> mode command defined when a key or mouse event happens in <code>enterfunction</code> mode, the non-<code>enterfunction</code> mode command for this key is used.</p>
+<p>
+<a name="pgfId-398067"></a>Defining an empty string for a command is the equivalent to not defining the command in the first place. A bindkey defined for an alias application that has an empty string for the command, will inherit from the root application. If an enterfunction command is defined as an empty string, then the non-enterfunction command will be used.</p>
+<p>
+<a name="pgfId-398068"></a>When using an enterfunction in an alias application, the enterfunction binding for the alias application will be checked first, then, if that is not defined, the enterfunction binding for the root application will be checked. If that is not defined, then the non-enterfunction binding for the alias application is checked, finally followed by the non-enterfunction binding for the root application.</p>
+<p>
+<a name="pgfId-407359"></a>For more information, see Additional Information.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-408028"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-408030"></a>SKILL function to be executed with the translation in <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span>. If you wish to specify more than one function, separate each one with a space. If a function is not specified, a bindkey form is displayed.</p>
+<p>
+<a name="pgfId-408039"></a>The maximum string length for the SKILL command is 511 characters. If multiple commands are to be executed, it is recommended to define a SKILL procedure and call the SKILL procedure rather than coding the entire procedure into the bindkey command string.</p>
+<p>
+<a name="pgfId-408035"></a>To unset a previously set bindkey, you can set the <span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span> to <code>&quot;&quot;</code>. This is the equivalent to not defining a command in the first place. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-406905"></a>Examples</h4>
+
+<p>
+<a name="pgfId-406914"></a>The following are examples of various key bindings:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406915"></a>&quot;Shift&lt;Key&gt;F2&quot;&#160;&#160;(Shift key + F2 key)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406916"></a>&quot;Ctrl Shift&lt;Key&gt;Escape&quot; (Control key + Shift key + Esc key)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406917"></a>&quot;&lt;Key&gt;3&quot;&#160;&#160; (3 key)</pre>
+
+<p>
+<a name="pgfId-406918"></a>When setting a bindkey to the comma key, spell out the word comma rather than using the comma character (,). </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406901"></a>&quot;&lt;Key&gt;comma&quot;<br />&quot;Shift&lt;Key&gt;comma&quot;Value Returned&quot;</pre>
+
+<p>
+<a name="pgfId-408257"></a>Binds the Command Interpreter application with <code>hiQuit</code> using the bindkey <code>None&lt;Key&gt;F6</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-37018"></a>hiSetBindKey(&quot;Command Interpreter&quot; &quot;None&lt;Key&gt;F6&quot; <br />&quot;hiQuit( )&quot;)<br />=&gt; t</pre>
+
+<p>
+<a name="pgfId-408485"></a>Binds the Schematics application with <code>hiZoomIn</code> using the bindkey <code>Shift&lt;Key&gt;z</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-37019"></a>hiSetBindKey(&quot;Schematics&quot; &quot;Shift&lt;Key&gt;z&quot; <br />   &quot;hiZoomIn(hiGetCurrentWindow( ))&quot;)<br />=&gt; t</pre>
+
+<p>
+<a name="pgfId-408542"></a>Binds the Schematics application with <code>hiEditPropList</code> using the bindkey <code>Shift&lt;Key&gt;s</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-72283"></a>hiSetBindKey(&quot;Schematics&quot; &quot;Shift Ctrl&lt;Key&gt;s&quot; <br />   &quot;{println(\&quot;Editing selected object \&quot;) <br />   hiEditPropList(car(geGetSelectedSet( )))}&quot;)<br />=&gt; t</pre>
+
+<p>
+<a name="pgfId-408582"></a>Binds the Schematics application with <code>mouseAddPt</code> using the bindkey <code>None&lt;Btn1Down&gt;EF</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-37021"></a>hiSetBindKey(&quot;Schematics&quot; &quot;None &lt;Btn1Down&gt; EF&quot;<br />   &quot;mouseAddPt( )&quot;)<br />=&gt; t</pre>
+
+<p>
+<a name="pgfId-408638"></a>Binds the Schematics application with <code>hiZoomIn</code> using the bindkey <code>&lt;DrawThru3&gt;</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-37016"></a>hiSetBindKey(&quot;Schematics&quot; &quot;&lt;DrawThru3&gt;&quot; &quot;hiZoomIn( )&quot;)<br />=&gt; t</pre>
+
+<p>
+<a name="pgfId-408675"></a>Binds the Schematics application with <code>hiUnselectTextAll</code> using the bindkey <code>&lt;Key&gt;F8</code>:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-71626"></a>hiSetBindKey(&quot;Show File&quot; &quot;&lt;Key&gt;F8&quot; <br />   &quot;hiUnselectTextAll(hiGetCurrentWindow())&quot;)<br />=&gt; t</pre>
+<h4>
+<a name="pgfId-407420"></a>Additional Information</h4>
+<p>
+<a name="pgfId-407448"></a>To define no action for a binding and stop inheritance, specify the string <code>nil</code> for <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span>.</p>
+<p>
+<a name="pgfId-407449"></a>Use <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> in the following syntax:</p>
+<p>
+<a name="pgfId-407450"></a><code>&#8220;modifier_list&lt;operator&gt;detail(occurrences)&#8221;</code></p>
+<p>
+<a name="pgfId-407454"></a>Use the <code>hiBindKeyModifiers</code> functions to get a list of legal modifiers for your session. The following modifiers could be in that list:</p>
+
+<ul><li>
+<a name="pgfId-407521"></a><code>Ctrl</code>: Control modifier bit</li><li>
+<a name="pgfId-407525"></a><code>Shift</code>: Shift modifier bit</li><li>
+<a name="pgfId-407529"></a><code>Meta</code>: Meta key modifier</li><li>
+<a name="pgfId-407533"></a><code>Hyper</code>: Hyper key modifier</li><li>
+<a name="pgfId-407537"></a><code>Super</code>: Super key modifier</li><li>
+<a name="pgfId-407541"></a><code>Alt</code>: Alt key modifier (legal only for mouse bindings and function keys, not for printable characters)</li><li>
+<a name="pgfId-407545"></a><code>None</code>: No modifiers</li></ul>
+
+
+
+
+
+
+
+<p>
+<a name="pgfId-407627"></a>All modifiers except <code>Ctrl</code> and <code>Shift</code> will be checked to ensure they are assigned to keys on the current keyboard. A warning message will be issued, and the bindkey will not be defined for any modifier that is not assigned to a keyboard key. The <code>Ctrl</code> and <code>Shift</code> modifiers are guaranteed to be assigned. The Caps Lock key cannot be specified as a modifier. <code>Alt</code> can be specified only with function keys and mouse bindings, not with printable characters (unless menu access keys are disabled.)</p>
+<p>
+<a name="pgfId-407628"></a>An exclamation point or a tilde is illegal in a bindkey string.</p>
+<p>
+<a name="pgfId-407629"></a>If <code>None</code> is specified, it means no modifiers can be asserted. This is also the equivalent of having no modifiers.</p>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-407630"></a>None &lt;event&gt; detail</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-407631"></a>&lt;event&gt; detail</pre>
+
+<p>
+<a name="pgfId-407717"></a>These following operators are supported by <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span>:</p>
+<ul><li>
+<a name="pgfId-407721"></a><code>Btn1Down</code>: Button 1 Press</li><li>
+<a name="pgfId-407725"></a><code>Btn2Down</code>: Button 2 Press</li><li>
+<a name="pgfId-407729"></a><code>Btn3Down</code>: Button 3 Press</li><li>
+<a name="pgfId-407733"></a><code>Btn4Down</code>: Mouse scroll wheel up</li><li>
+<a name="pgfId-407737"></a><code>Btn5Down</code>: Mouse scroll wheel down<br />
+<a name="pgfId-407741"></a><code>Btn4Down(2)</code> and <code>Btn5Down(2)</code> is ignored.</li><li>
+<a name="pgfId-407745"></a><code>Key</code>: Key Press</li><li>
+<a name="pgfId-407749"></a><code>DrawThru</code>: Button 1 Press and Motion</li><li>
+<a name="pgfId-407753"></a><code>DrawThru2</code>: Button 2 Press and Motion</li><li>
+<a name="pgfId-407757"></a><code>DrawThru3</code>: Button 3 Press and Motion<br />
+<a name="pgfId-407760"></a>When performing a DrawThru operation, keyboard keys will be ignored except for the following keys which are hardcoded to the listed commands during DrawThru operations:</li><li>
+<a name="pgfId-407761"></a><code>Esc</code> - which cancels the command.</li><li>
+<a name="pgfId-407762"></a><code>Arrow Keys</code> - which pan by 20% in the appropriate direction.</li><li>
+<a name="pgfId-407763"></a><code>Z</code> - which zooms in at the mouse.</li><li>
+<a name="pgfId-407764"></a><code>Shift+Z</code> - which zooms out at the mouse.</li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h4><em>
+<a name="pgfId-407958"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409505"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-407971"></a><a href="chap11.html#61208">hiBindKeyModifiers</a></p>
+<p>
+<a name="pgfId-408083"></a><a href="chap11.html#11766"><h-hot>hiGetBindKeyPrefixList</h-hot><code></code></a></p>
+<p>
+<a name="pgfId-408055"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetBindKeys
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-385069"></a><a name="14238"></a>hiSetBindKeys<a name="hiSetBindKeys"></a></h3>
+<a name="pgfId-385073"></a><a name="marker-385070"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetBindKeys(
+<code><em>t_applicationType 
+l_bindKeyList 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-385074"></a>Description</h4>
+<p>
+<a name="pgfId-385076"></a><a name="marker-385075"></a>Sets multiple bindkeys for an application at one time. For memory and performance efficiency, use this function instead of <code>hiSetBindKey</code> if you are setting multiple bindkeys. For information about restrictions, see <code>hiSetBindKey</code>.</p>
+<h4>
+<a name="pgfId-385572"></a>Arguments</h4>
+<table class="webflareTable" id="#id398303">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398305"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-408237"></a>Any user-definable string that has been registered through <code>hiRegisterBindKeyPrefix</code> or a Cadence application type. You can get a list of registered bindkey prefixes for applications that you are running with the <code>hiGetBindKeyPrefixList</code> function or the Key or Mouse Binding form.</p>
+<p>
+<a name="pgfId-408238"></a>If this argument is not specified, a bindkey form is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398313"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_bindKeyList</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398315"></a>The list of bindkey lists. Each list is a bindkey setting with the following format:</p>
+<a name="pgfId-398399"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+list( 
+t_key
+t_skill_cmd
+[ t_EFskill_cmd ]
+)</pre>
+<p>
+<a name="pgfId-398474"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_EFskill_cmd</em></span> is the same as <span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span> when the <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> argument ends with <code>enterfunction</code> mode. Do not add EF to the end of the <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> argument.</p>
+<p>
+<a name="pgfId-398490"></a>The only way to invalidate a command is to replace it with another command or with an empty string. If you set the <span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span> argument to <code>nil</code> when a non-<code>enterfunction</code> command is already defined for the key, it will not be changed. This rule also applies to <span class="webflare-courier-new" style="white-space:pre"><em>t_EFskill_cmd</em></span> and <code>enterfunction</code> commands if they are <code>nil</code> or if they are not passed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-388473"></a>Values Returned</h4>
+<table class="webflareTable" id="#id398548">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398550"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398552"></a>The bindkeys are set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398554"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398556"></a>There was an error.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-407069"></a>Additional Information</h4>
+
+<p>
+<a name="pgfId-407071"></a>To set multiple bindkeys, use the <code>hiSetBindKeys</code>() function, which is much more efficient than multiple calls to <code>hiSetBindKey()</code>.</p>
+<p>
+<a name="pgfId-407072"></a>The following restrictions apply to setting bindkeys:</p>
+<ul><li>
+<a name="pgfId-407073"></a>When specifying a bindkey, you must ensure that it is spelt correctly and in the correct case.<br />
+<a name="pgfId-407074"></a>Normally, the keyname should be spelt as it appears on the keyboard. One method to ensure that you are using the correct name is to look at the file: <code>/usr/include/X11/keysymdef.h</code><br />
+<a name="pgfId-407075"></a>Warnings due to incorrectly spelt keynames will appear in the <code>CDS.log</code> file.</li><li>
+<a name="pgfId-407076"></a>Do not assign the following printable keys to the CIW or to an encapsulation window:<ul><li>
+<a name="pgfId-407077"></a>a through z, A through Z, or 0 through 9</li><li>
+<a name="pgfId-407078"></a>! @ # $ % ^ &amp; * ( ) _ - + = | \ ~ &#8216; { [ } ] : ; &quot; &#8217; &lt; , &gt; . ? / </li></ul><br />
+<a name="pgfId-407079"></a>If you assigned any of the above keys accidentally, the key can be restored by specifying an empty string for <span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span>. If the key was modified in the CIW, use the bindkey form to restore the behavior, since you will not be able to type the key you are trying to restore in the CIW anymore.</li><li>
+<a name="pgfId-407080"></a>Do not use the left or middle mouse buttons for setting bindings in the CIW and encapsulation windows. Setting bindings for these buttons conflicts with their normal actions.</li><li>
+<a name="pgfId-407081"></a>Do not assign anything to F3 or F4 function keys. Cadence software uses the F3 key to display options forms and the F4 key for partial selection in graphics windows.</li><li>
+<a name="pgfId-407082"></a>Do not assign anything to the following keys, depending on your window manager:<br />
+<a name="pgfId-407083"></a>Motif and OpenLook window managers use the F1 key for help and the F10 key for highlighting menus. F1 key is usually only used for Help if no explicit Help key exists on the keyboard. </li><li>
+<a name="pgfId-407084"></a>Sun Solaris reserves the F11 and F12 function keys, and they cannot be overridden. This restriction might apply to other platforms as well.</li><li>
+<a name="pgfId-407085"></a>The unmodified F10 function key is used for <code>osfMenuBar</code> and cannot be overridden on Sun Solaris. This restriction might apply to other platforms as well.<br />
+<a name="pgfId-407086"></a>In future releases, those keys with names that begin with &quot;osf&quot; may no longer be used. Therefore, their use should be avoided.</li><li>
+<a name="pgfId-407087"></a>By default, <code>Alt</code> cannot be used as a modifier with any printable characters (alphanumeric and special characters) because it is used as a modifier for menu access keys. <code>Alt</code> can be used with function keys and for mouse bindings. However, if menu access keys are disabled, <code>Alt</code> is a legal modifier for all keys, including printable characters. </li><li>
+<a name="pgfId-407092"></a>If a window manager or desktop, such as CDE, predefines an <code>Alt+</code><span class="webflare-courier-new" style="white-space:pre"><em>key</em></span> or <code>Alt+</code><span class="webflare-courier-new" style="white-space:pre"><em>mouseButton</em></span> binding, then that combination will not work as a menu access key or bindkey on that system.</li><li>
+<a name="pgfId-407093"></a>Bindkeys are not supported in form windows.</li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p>
+<a name="pgfId-407094"></a>Bindkey customizations cannot be used in Layout Viewer. Any updates to the existing bindkeys or user-defined bindkeys are available only in Layout XL and Layout EXL . If you try to customize a bindkey for Layout Viewer, a one-time warning is displayed to inform you that these bindkeys are not available in Layout Viewer when Layout Viewer is opened. You can set <code>noWarnOnLVBindKeyCustomization</code> to <code>t</code> to disable this warning message.</p>
+
+<h4><em>
+<a name="pgfId-408139"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409557"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-408143"></a><h-hot><a href="chap11.html#61208">hiBindKeyModifiers</a></h-hot></p>
+<p>
+<a name="pgfId-408147"></a><h-hot><a href="chap11.html#11766">hiGetBindKeyPrefixList</a></h-hot></p>
+<p>
+<a name="pgfId-408151"></a><h-hot><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></h-hot></p>
+<p>
+<a name="pgfId-408247"></a><h-hot><a href="chap11.html#15994">hiSetBindKey</a></h-hot></p>
+<p>
+<a name="pgfId-408205"></a><h-hot>noWarnOnLVBindKeyCustomization</h-hot></p>
+<p>
+<a name="pgfId-408135"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiRegSetBindKeyProc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-388684"></a><a name="72027"></a>hiRegSetBindKeyP<a name="hiRegSetBindKeyProc"></a>roc</h3>
+<a name="pgfId-388685"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiRegSetBindKeyProc(
+<code><em>t_application
+S_function
+[ g_notInherited ]
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-388686"></a>Description</h4>
+<p>
+<a name="pgfId-388687"></a>Registers a SKILL function that will be called after a bindkey is set for the specified application with the <code>hiSetBindKey</code> function or the CIW Key or Mouse Binding form, or after a set of bindkeys is defined with the <code>hiSetBindKeys</code> function.</p>
+
+<p>
+<a name="pgfId-388817"></a>If there are any errors while setting a bindkey with <code>hiSetBindKey</code>, the function will not be called. If an error prevents <code>hiSetBindKeys</code> from setting any bindkeys, the function will not be called; however, errors during the setting of individual keys will not prevent the function from being called. The function will be called even if no change occurred as a result of calling <code>hiSetBindKey</code> or <code>hiSetBindKeys</code>. </p>
+<p>
+<a name="pgfId-388824"></a>If you are registering an application that inherits bindkeys from another application, you should also register the function with the root application that it inherits them from. This will allow you to view all changes made to the bindkeys that apply to the alias application. </p>
+<p>
+<a name="pgfId-393220"></a>You can use the <code>hiGetBindKeyInheritRoot</code> function to get the base application.</p>
+
+<h4>
+<a name="pgfId-388688"></a>Arguments</h4>
+<table class="webflareTable" id="#id398561">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398563"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_application</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398565"></a>Application prefix registered with <code>hiRegisterBindkeyPrefix.</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398567"></a><span class="webflare-courier-new" style="white-space:pre"><em>S_function</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398569"></a>Name or symbol of the SKILL function to be called whenever a bindkey is set for the application. </p>
+<p>
+<a name="pgfId-398605"></a>The function will be passed two arguments. The first argument is a string specifying the bindkey prefix. The second argument is a list of the bindkeys that were updated (each item in the list is a list containing the bindkey and the command it was set to, in the same format as the <span class="webflare-courier-new" style="white-space:pre"><em>l_bindkeyList</em></span> argument of <code>hiSetBindKeys</code>). The return value of the function will be ignored.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398575"></a><code>g_notInherited</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398577"></a>If this argument is specified, and it not set as <code>nil</code> and the <code>applicationType</code> specified is an alias, then inherited commands will not be returned.</p>
+<p>
+<a name="pgfId-398627"></a>If the argument is not specified, or it is <code>nil</code>, then the command returned may be inherited from the root application.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-388690"></a>Values Returned</h4>
+<table class="webflareTable" id="#id398640">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398642"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398644"></a>The function was registered.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398646"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398648"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_application</em></span> is not registered, <span class="webflare-courier-new" style="white-space:pre"><em>t_application</em></span> inherits from another application prefix, or <span class="webflare-courier-new" style="white-space:pre"><em>S_function</em></span> is not a valid name or symbol. A warning is also displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-408967"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409579"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-408979"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+<p>
+<a name="pgfId-408963"></a><a href="chap11.html#40514"><h-hot>hiGetBindKeyInheritRoot</h-hot><code></code></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetBindKey
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37022"></a><a name="37071"></a>hiGetBi<a name="hiGetBindKey"></a>ndKey</h3>
+<a name="pgfId-37023"></a><a name="marker-35975"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetBindKey(
+[ <code><em>t_applicationType</em></code> ] 
+[<code><em> t_key</em></code> ] 
+) 
+=&gt; <code><em>t_skill_cmd</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-44131"></a>Description</h4>
+<p>
+<a name="pgfId-37026"></a>Returns the SKILL command string bound to a <a name="marker-72358"></a>key or mouse button for an application. </p>
+
+<p>
+<a name="pgfId-37131"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> is not specified, a bindkey form is displayed.</p>
+
+<h4>
+<a name="pgfId-44146"></a>Arguments</h4>
+<table class="webflareTable" id="#id408751">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398656"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398658"></a>Any user-type string that has been registered using <code>deRegApp</code> or <code>hiRegisterBindKeyPrefix</code>. If not specified, a bindkey form is displayed. The application type can be on eof the following strings:</p>
+
+<ul><li>
+<a name="pgfId-408840"></a><code>Command Interpreter: </code>Command Interpreter Window (CIW)</li><li>
+<a name="pgfId-408856"></a><code>Schematics: </code>Schematics Window</li><li>
+<a name="pgfId-408872"></a><code>Show File: </code>Show File Window</li><li>
+<a name="pgfId-408888"></a><code>wa: </code>Waveform Window</li></ul>
+
+
+
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-408912"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-408914"></a>String specifying the key sequence, the operator, detail, and occurrences. If not specified, a bindkey form is displayed. Items in this list are:</p>
+
+<ul><li>
+<a name="pgfId-408915"></a><code>modifier_list</code> (optional)</li><li>
+<a name="pgfId-408916"></a><code>operator</code></li><li>
+<a name="pgfId-408917"></a><code>detail</code> (optional)</li><li>
+<a name="pgfId-408918"></a><code>occurrences</code> (optional) </li></ul>
+
+
+
+
+<p>
+<a name="pgfId-408919"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> ends with &#8220;EF&#8221;, the SKILL function is used in <code>enterfunction</code> mode. If not, it is a non-<code>enterfunction</code> mode command.</p>
+</td>
+</tr>
+</tbody></table>
+
+<p>
+<a name="pgfId-408797"></a></p>
+
+<h4>
+<a name="pgfId-44769"></a>Values Returned</h4>
+<table class="webflareTable" id="#id408785">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398810"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_skill_cmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398812"></a>The associated SKILL function string if one is associated with the specified application type and key sequence.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398814"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398816"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>s_key</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-402141"></a>Examples</h4>
+
+<p>
+<a name="pgfId-402189"></a>Display the Bindkey Editor form.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998398"></a>hiGetBindkey(&#8220;Layout&#8221;) </pre>
+
+<p>
+<a name="pgfId-402434"></a>The following examples retrieve information about different bindkeys in layout. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998422"></a>hiGetBindKey(&quot;Layout&quot; &quot;&lt;Key&gt;z&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998431"></a>=&gt; &quot;hiZoomIn()&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998440"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998449"></a>hiGetBindKey(&quot;Layout&quot; &quot;&lt;Key&gt;Up&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998458"></a>=&gt; &quot;geScroll(nil \&quot;n\&quot;&#160;&#160;  nil)&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998467"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998476"></a>hiGetBindKey(&quot;Layout&quot; &quot;Ctrl&lt;Key&gt;J&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998485"></a>=&gt; &quot;leHiFlip()&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998494"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998503"></a>hiGetBindKey(&quot;Layout&quot; &quot;Ctrl Shift &lt;Key&gt;J&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998512"></a>=&gt; &quot;drdCompactSelSet(&#39;right)&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998521"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998530"></a>hiGetBindKey(&quot;Layout&quot; &quot;Ctrl Shift &lt;Btn1Down&gt;&quot;)&#160;&#160;; Btn1Down &#8211; button of mouse</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-998541"></a>=&gt; &quot;hiZoomInMagnifier(hiGetCurrentWindow())&quot;</pre>
+<h4><em>
+<a name="pgfId-409000"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409601"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-409012"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetBindKeys
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-388592"></a><a name="86323"></a>hiGetBi<a name="hiGetBindKeys"></a>ndKeys</h3>
+<a name="pgfId-388597"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetBindKeys(
+<code><em>t_applicationType
+[ g_alsoInherited ]
+</em></code>)
+=&gt; <code><em>l_bindkeyList</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-388598"></a>Description</h4>
+<p>
+<a name="pgfId-388603"></a>Returns the list of bindkeys that are set for an application. </p>
+<h4>
+<a name="pgfId-388604"></a>Arguments</h4>
+<table class="webflareTable" id="#id398826">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398828"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398830"></a>Application types that have been registered using either <code>hiRegisterBindKeyPrefix</code> or <code>deRegApp</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398832"></a><code>g_alsoInherited</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398834"></a>If this argument is specified, and it is not <code>nil</code> nor is the <code>applicationType</code> specified an alias, then the returned list will also include bindkeys that have been defined for the root application.</p>
+<p>
+<a name="pgfId-398863"></a>The inherited keys are listed first. Therefore, if a key appears twice in the list, then the second listed will be the one that is defined for the alias application. Otherwise, there is no way to distinguish one from the other if <code>g_alsoInherited</code> is not <code>nil</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-388606"></a>Value Returned</h4>
+<table class="webflareTable" id="#id398876">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398878"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_bindkeyList</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398880"></a>A list, each element of which is a list of the following form:</p>
+<p>
+<a name="pgfId-398929"></a>list(<span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> <span class="webflare-courier-new" style="white-space:pre"><em>t_function</em></span>/nil [<span class="webflare-courier-new" style="white-space:pre"><em>t_EFfunction</em></span>])</p>
+<p>
+<a name="pgfId-398921"></a>where:</p>
+
+<ul><li>
+<a name="pgfId-398967"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_key</em></span> is a string specifying the key sequence, such as <code>&quot;Ctrl&lt;Key&gt;w&quot;</code>.</li><li>
+<a name="pgfId-398982"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_function</em></span> is a string specifying the SKILL function to which the key is bound. If the key is not bound to any function but does have an enterfunction binding, <span class="webflare-courier-new" style="white-space:pre"><em>t_function</em></span> is <code>nil</code>. </li><li>
+<a name="pgfId-398997"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_EFfunction</em></span> is an optional string specifying the enterfunction binding for the key. </li></ul>
+
+
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398906"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-398908"></a>There are no bindkeys set for <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span>, or <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> is not registered.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-402494"></a>Examples</h4>
+
+<p>
+<a name="pgfId-402067"></a>(ICADVM20.1 only) The following example retrieves all bindkeys related to VLS-EXL. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401681"></a>hiGetBindKeys(&quot;VLS-EXL&quot;)</pre>
+
+<p>
+<a name="pgfId-401683"></a>The following example retrieves all bindkeys related to the CIW. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402707"></a>hiGetBindKeys(&quot;Command Interpreter&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402708"></a>((&quot;&lt;Key&gt;F3&quot; &quot;hiToggleEnterForm()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402709"></a>    (&quot;&lt;Key&gt;Help&quot; &quot;hiHelp(&#39;window &#39;ciw window(1))&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402710"></a>    (&quot;&lt;Key&gt;F1&quot; &quot;hiHelp(&#39;window &#39;ciw window(1))&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402711"></a>)</pre>
+
+<p>
+<a name="pgfId-402757"></a>The following example retrieves all bindkeys related to the Graphics Browser. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402714"></a>hiGetBindKeys(&quot;Graphics Browser&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402715"></a>((&quot;Shift&lt;Btn1Down&gt;&quot; &quot;mouseAddSelectPt()&quot; &quot;mouseAddSelectPt()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402716"></a>    (&quot;&lt;Key&gt;F3&quot; nil &quot;hiToggleEnterForm()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402717"></a>    (&quot;Shift&lt;Key&gt;F4&quot; &quot;geToggleAreaSelectOption()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402718"></a>    (&quot;None&lt;Btn5Down&gt;&quot; &quot;geScroll(nil \&quot;s\&quot; nil)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402719"></a>    (&quot;None&lt;Btn1Down&gt;(2)&quot; nil &quot;mouseFinishPt()&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402720"></a>    (&quot;&lt;DrawThru3&gt;&quot; &quot;hiZoomIn()&quot; &quot;hiZoomIn()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402721"></a>    (&quot;Ctrl&lt;Btn5Down&gt;&quot; &quot;hiZoomOutAtMouse()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402722"></a>    (&quot;None&lt;Btn3Down&gt;(2)&quot; nil &quot;hiToggleEnterForm()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402723"></a>    (&quot;None&lt;Btn2Down&gt;&quot; &quot;hiRepeat()&quot; &quot;&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402724"></a>    (&quot;&lt;DrawThru1&gt;&quot; &quot;geSingleSelectBox()&quot; &quot;geSingleSelectBox()&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402725"></a>    (&quot;Shift&lt;Btn2Down&gt;&quot; &quot;&quot; &quot;&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402726"></a>    (&quot;Shift&lt;DrawThru3&gt;&quot; &quot;hiZoomOut()&quot; &quot;hiZoomOut()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402727"></a>    (&quot;Ctrl&lt;DrawThru1&gt;&quot; &quot;geSubSelectBox()&quot; &quot;geSubSelectBox()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402728"></a>    (&quot;&lt;Key&gt;BackSpace&quot; nil &quot;deletePoint()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402729"></a>    (&quot;None&lt;Btn4Down&gt;&quot; &quot;geScroll(nil \&quot;n\&quot; nil)&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402730"></a>    (&quot;Shift&lt;Btn5Down&gt;&quot; &quot;geScroll(nil \&quot;e\&quot; nil)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402731"></a>    (&quot;Shift&lt;Btn4Down&gt;&quot; &quot;geScroll(nil \&quot;w\&quot; nil)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402732"></a>    (&quot;&lt;Key&gt;F4&quot; &quot;geTogglePartialSelect()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402733"></a>    (&quot;Ctrl&lt;Btn4Down&gt;&quot; &quot;hiZoomInAtMouse()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402734"></a>    (&quot;Ctrl&lt;Key&gt;Tab&quot; &quot;hiLowerWindow(hiGetCurrentWindow())&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402735"></a>    (&quot;None&lt;Btn3Down&gt;&quot; &quot;mousePopUp()&quot; &quot;mousePopUp()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402736"></a>    (&quot;&lt;Key&gt;Escape&quot; nil &quot;cancelEnterFun()&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402737"></a>    (&quot;None&lt;Btn1Down&gt;&quot; &quot;mouseSingleSelectPt()&quot; &quot;mouseAddPt(t)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402738"></a>    (&quot;&lt;Key&gt;F1&quot; &quot;hiHelp(&#39;window deGetAppInfo(deGetEditViewType(hiGetCurrentWindow()))-&gt;appName)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402739"></a>    (&quot;Shift&lt;DrawThru1&gt;&quot; &quot;geAddSelectBox()&quot; &quot;geAddSelectBox()&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402740"></a>    (&quot;Ctrl&lt;Btn1Down&gt;&quot; &quot;mouseSubSelectPt()&quot; &quot;mouseSubSelectPt()&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-402741"></a>)</pre>
+
+<p>
+<a name="pgfId-401699"></a>The following example uses <code>hiSetBindKey</code> for user-defined applications:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401700"></a>hiRegisterBindKeyPrefix(&quot;RootApp&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401701"></a>hiRegisterBindKeyPrefix(&quot;SubApp&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401702"></a>hiInheritBindKey(&quot;SubApp&quot; &quot;RootApp&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401703"></a>hiSetBindKey(&quot;RootApp&quot; &quot;&lt;Key&gt;T&quot; &quot;printf(\&quot;test message RootApp\&quot;)&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401704"></a>hiSetBindKey(&quot;RootApp&quot; &quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;RootApp - Key Q\&quot;)&quot;)</pre>
+
+<p>
+<a name="pgfId-401707"></a>The following example retrieves all bindkeys for applications at one level:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401708"></a>hiGetBindKeys(&quot;SubApp&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401709"></a>(&quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;SubApp - Key Q\&quot;)&quot;))</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401710"></a>hiGetBindKeys(&quot;RootApp&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401711"></a>((&quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;RootApp - Key Q\&quot;)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401712"></a>    (&quot;&lt;Key&gt;T&quot; &quot;printf(\&quot;test message RootApp\&quot;)&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401713"></a>)</pre>
+
+<p>
+<a name="pgfId-401715"></a>The following example retrieves all bindkeys from all levels from sub application to root application:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401716"></a>hiGetBindKeys(&quot;SubApp&quot; t)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401717"></a>((&quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;RootApp - Key Q\&quot;)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401718"></a>    (&quot;&lt;Key&gt;T&quot; &quot;printf(\&quot;test message RootApp\&quot;)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401719"></a>    (&quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;SubApp - Key Q\&quot;)&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401720"></a>)</pre>
+
+<p>
+<a name="pgfId-401722"></a>In case the application does not have a root application, bindkeys for only one level are returned:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401723"></a>hiGetBindKeys(&quot;RootApp&quot; t)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401724"></a>    ((&quot;&lt;Key&gt;Q&quot; &quot;printf(\&quot;RootApp - Key Q\&quot;)&quot;) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-401725"></a>    (&quot;&lt;Key&gt;T&quot; &quot;printf(\&quot;test message RootApp\&quot;)&quot;)</pre>
+
+<p>
+<a name="pgfId-402508"></a>)</p>
+
+<h4><em>
+<a name="pgfId-409062"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409623"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-409066"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+<p>
+<a name="pgfId-409089"></a><a href="chap11.html#15994">hiSetBindKey</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiShowBindKeys
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-388510"></a><a name="18564"></a>hiShowBin<a name="hiShowBindKeys"></a>dKeys</h3>
+<a name="pgfId-36179"></a><a name="marker-35952"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiShowBindKeys(
+[ <code><em>g_appTypeOrWindow</em></code> ]
+[ g_showInheritBindings ]
+)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-44818"></a>Description</h4>
+<p>
+<a name="pgfId-36312"></a>Displays the <a name="marker-72365"></a>bindkeys for an application type or window in a Viewfile window. </p>
+
+<p>
+<a name="pgfId-37133"></a>You can save the window contents to a file by selecting <em>Save</em> or <em>Save As</em> from the <em>File</em> pulldown menu or using the <code>hiSaveViewfile</code>() or <code>hiSaveAsViewfile</code>() functions. After saving the file, you can load it into another Opus session using the <code>load()</code> or <code>loadi()</code> SKILL functions.</p>
+<p>
+<a name="pgfId-384775"></a>If there is any bindkey inheritance for this bindkey table, the application aliases are displayed at the top of the window. If <span class="webflare-courier-new" style="white-space:pre"><em>g_appTypeOrWindow</em></span> is missing, a bindkey form is displayed. </p>
+<p>
+<a name="pgfId-37132"></a>This is a wrapper function. Depending on the type of the argument, it calls <code>hiShowBindKeysByAppType</code> or <code>hiShowBindKeysByWindow</code>.</p>
+
+<h4>
+<a name="pgfId-44833"></a>Arguments</h4>
+<table class="webflareTable" id="#id399030">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399032"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_appTypeOrWindow</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399034"></a>String or window ID. If it is a string, the argument is interpreted as an application type and the bindkeys are displayed using the <code>hiShowBindKeysByAppType</code> function. If it is a window ID, the bindkeys are displayed using the <code>hiShowBindKeysByWindow</code> function. </p>
+<p>
+<a name="pgfId-399074"></a>If <code>g_appTypeOrWindow</code> is not specified, or is an empty string, then the Bindkey Editor is displayed.</p>
+<p>
+<a name="pgfId-399090"></a>If the application type is specified, it must have been previously registered either through <code>deRegApp</code> or <code>hiRegisterBindKeyPrefix</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-400830"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_showInheritBindings</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399044"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;   </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399108"></a>If the <code>g_appTypeOrWindow</code> argument is an application type, then this argument is passed to <code>hiShowBindKeysAppType</code>. Otherwise, it is ignored.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-388877"></a>Values Returned</h4>
+<table class="webflareTable" id="#id399123">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399125"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399127"></a>The bindkey is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399129"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399131"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_appTypeOrWindow</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409116"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409645"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-409120"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+<p>
+<a name="pgfId-409112"></a><a href="chap11.html#hiShowBindKeysByAppType"></a><h-hot>hiShowBindKeysByAppType</h-hot></p>
+<p>
+<a name="pgfId-409144"></a><h-hot><a href="chap11.html#hiShowBindKeysByWindow">hiShowBindKeysByWindow</a></h-hot></p>
+<p>
+<a name="pgfId-409390"></a><h-hot><a actuate="user" class="URL" href="../wincfg/appBindkeys_tk_Configuring_Application_Bindkeys.html" show="replace" xml:link="simple">Bindkey Editor</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiShowBindKeysByAppType
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37051"></a><a name="39833"></a>hiShowBindKeysByAppType<a name="hiShowBindKeysByAppType"></a></h3>
+<a name="pgfId-37052"></a><a name="marker-35957"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiShowBindKeysByAppType(
+<code><em>w_window1
+t_applicationType
+[ g_showInheritBindings ]
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-44881"></a>Description</h4>
+<p>
+<a name="pgfId-37053"></a>Displays the bindkeys for an application in a Viewfile window. </p>
+
+<p>
+<a name="pgfId-384935"></a>You can save the window contents to a file by selecting <em>Save</em> or <em>Save As</em> from the <em>File</em> pulldown menu or using the <code>hiSaveViewfile</code> or <code>hiSaveAsViewfile</code> functions. After saving the file, you can load it into another Opus session using the <code>load</code>() or <code>loadi</code>() SKILL functions.</p>
+<p>
+<a name="pgfId-384927"></a>If there is any bindkey inheritance for this bindkey table, the application aliases are displayed at the top of the window.</p>
+<p>
+<a name="pgfId-393487"></a>If <code>t_applicationType</code> is an alias application, then only the bindkeys specifically defined for the alias application (which will override any bindkeys inherited from the root application) will be displayed.</p>
+
+<h4>
+<a name="pgfId-44914"></a>Arguments</h4>
+<table class="webflareTable" id="#id399136">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399138"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window1</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399140"></a>The window in which you want to display the bindkeys.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399142"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399144"></a>Any application type previously registered with <code>deRegApp</code> or <code>hiRegisterBindKeyPrefix</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399184"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_showInheritBindings</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399146"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399171"></a>If <code>g_showInheritBindings</code> is specified, and it is not set as <code>nil</code>, nor is <code>t_applicationType</code> set as a root application, then the window contents will also include any bindings that have been defined for any alias application that has bindkeys defined.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-44953"></a>Value Returned</h4>
+<table class="webflareTable" id="#id399190">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399192"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399194"></a>The bindkey is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399196"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399198"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409220"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409667"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-409224"></a><a href="chap11.html#38227">hiRegisterBindKeyPrefix</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiShowBindKeysByWindow
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37063"></a><a name="26331"></a>hiShowBindKeysByWindow<a name="hiShowBindKeysByWindow"></a></h3>
+<a name="pgfId-60602"></a><a name="marker-60599"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiShowBindKeysByWindow(
+[ <code><em>w_window1 </em></code>]
+[ <code><em>w_window2</em></code> ]
+)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-44992"></a>Description</h4>
+<p>
+<a name="pgfId-37066"></a>Displays the bindkeys for a window in a Viewfile window. </p>
+
+<p>
+<a name="pgfId-384969"></a>You can save the window contents to a file by selecting <em>Save</em> or <em>Save As</em> from the <em>File</em> pulldown menu or using the <code>hiSaveViewfile()</code> or <code>hiSaveAsViewfile()</code> functions. After saving the file, you can load it into another Opus session using the <code>load()</code> or <code>loadi()</code> SKILL functions.</p>
+<p>
+<a name="pgfId-384955"></a>If there is any bindkey inheritance for this bindkey table, the application aliases are displayed at the top of the window.</p>
+<p>
+<a name="pgfId-393508"></a>If the application type for <code>w_window2</code> is set to an alias application, then the bindkey text window will display bindkeys defined both for the root application that the alias application inherits from, as well as any bindkeys defined specifically for the alias application (which will override root application bindkeys).</p>
+
+<h4>
+<a name="pgfId-45025"></a>Arguments</h4>
+<table class="webflareTable" id="#id399203">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399205"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window1</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399207"></a>Text window in which you want to display the bindkeys.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399209"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window2</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399211"></a>Window associated with the application for which you want to see the bindkeys.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-63442"></a>Values Returned</h4>
+<table class="webflareTable" id="#id399220">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399222"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399224"></a>The bindkey is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399226"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399228"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409686"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409690"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiRegisterBindKeyPrefix
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-60659"></a><a name="38227"></a>hiRegisterBindKeyPrefix<a name="hiRegisterBindKeyPrefix"></a></h3>
+<a name="pgfId-37072"></a><a name="marker-35999"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiRegisterBindKeyPrefix(
+<code><em>t_applicationType
+</em></code>[ <code><em>t_ignored </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-45106"></a>Description</h4>
+<p>
+<a name="pgfId-37075"></a>Registers an <a name="marker-72372"></a>application bindkey prefix. Use this function to register prefixes that you do not want to register with the Design Editor application. Cadence applications are already registered.</p>
+
+<p>
+<a name="pgfId-37140"></a>This function should be called only when you want to have bindkeys for the application. The Design Editor application should be registered via the <code>deRegApp</code> call that calls this routine. </p>
+
+<h4>
+<a name="pgfId-45139"></a>Arguments</h4>
+<table class="webflareTable" id="#id399234">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399236"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-400849"></a>The name of the application set as the <span class="webflare-courier-new" style="white-space:pre"><em>appType</em></span> of the window or the name of the plugin for which bindkeys are to be defined. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399240"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_ignored</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399271"></a>The specified argument is ignored.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-45178"></a>Values Returned</h4>
+<table class="webflareTable" id="#id399282">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399284"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399286"></a>The bindkey prefix is registered.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399288"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399290"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> has already been registered. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409709"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409713"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiInheritBindKey
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37085"></a><a name="10067"></a>hiInheritBindKey<a name="hiInheritBindKey"></a></h3>
+<a name="pgfId-37086"></a><a name="marker-36006"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiInheritBindKey(
+<code><em>t_applicationType 
+t_from_app_type 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-45217"></a>Description</h4>
+<p>
+<a name="pgfId-37089"></a>Causes a registered application to <a name="marker-72385"></a>inherit bindkeys from another application. </p>
+
+<p>
+<a name="pgfId-37142"></a>Nested inheritance is not allowed, that is, <span class="webflare-courier-new" style="white-space:pre"><em>t_from_app_type</em></span> cannot inherit bindkeys from another application. </p>
+<p>
+<a name="pgfId-68503"></a>Bindkeys defined for an application that inherits bindkeys will override those that are inherited from the root application. Also, an application can only inherit from one application and multiple inheritance is not allowed. However, any number of applications can inherit from any particular application.</p>
+
+<h4>
+<a name="pgfId-45250"></a>Arguments</h4>
+<table class="webflareTable" id="#id399296">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399298"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399300"></a>Application type to inherit the bindkeys.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399302"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_from_app_type</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399304"></a>Application type where bindkeys are defined.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-45289"></a>Value Returned</h4>
+<table class="webflareTable" id="#id399314">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399316"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399318"></a>The bindkeys are inherited.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399320"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399322"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>t_from_app_type</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> already has bindkeys defined, or <span class="webflare-courier-new" style="white-space:pre"><em>t_from_app_type</em></span> inherited its bindkeys from another application. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409732"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409736"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetBindKeyInheritRoot
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37098"></a><a name="40514"></a>hiGetBindKeyInh<a name="hiGetBindKeyInheritRoot"></a>eritRoot</h3>
+<a name="pgfId-37099"></a><a name="marker-36013"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetBindKeyInheritRoot(
+<code><em>t_applicationType</em></code> 
+) 
+=&gt; <code><em>t_application</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-45331"></a>Description</h4>
+<p>
+<a name="pgfId-37102"></a>Returns the application <a name="marker-72398"></a>name from which <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> inherits its bindkeys. </p>
+
+<p>
+<a name="pgfId-37090"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> does not inherit bindkeys from another application, returns <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span>. </p>
+
+<h4>
+<a name="pgfId-399337"></a>Argument</h4>
+<table class="webflareTable" id="#id399342">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399371"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399373"></a>Application type that does not define bindkeys but inherits them from another application.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-399339"></a>Values Returned</h4>
+<table class="webflareTable" id="#id406715">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399379"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_application</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399381"></a>The name of the application from which the bindkeys were inherited.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399383"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399385"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409755"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409759"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetBindKeyInheritAlias
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-37107"></a><a name="hiGetBindKeyInheritAlias"></a><a name="22823"></a>hiGetBindKeyInheritAlias</h3>
+<a name="pgfId-37108"></a><a name="marker-406729"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetBindKeyInheritAlias(
+<code><em>t_applicationType</em></code> 
+) 
+=&gt; <code><em>l_application</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-45442"></a>Description</h4>
+<p>
+<a name="pgfId-37111"></a>Returns a list of application names that inherit the bindkeys from <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span>. </p>
+<h4>
+<a name="pgfId-45475"></a>Argument</h4>
+<table class="webflareTable" id="#id399390">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399392"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399394"></a>Application type that defines bindkeys to be inherited by another application.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-45514"></a>Values Returned</h4>
+<table class="webflareTable" id="#id399399">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399401"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_application</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399403"></a>A list of applications that inherit bindkeys from this application type.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399405"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399407"></a>There are no applications that inherit bindkeys from the specified application type, or <span class="webflare-courier-new" style="white-space:pre"><em>t_applicationType</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409782"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409786"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetBindKeyPrefixList
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-382262"></a><a name="11766"></a>hiGetBind<a name="hiGetBindKeyPrefixList"></a>KeyPrefixList</h3>
+<a name="pgfId-382266"></a><a name="marker-382263"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetBindKeyPrefixList() 
+=&gt; <code><em>l_application</em></code></pre>
+<h4>
+<a name="pgfId-381837"></a>Description</h4>
+<p>
+<a name="pgfId-381838"></a>Returns a list of registered applications. This list is used to build the menu for the Cyclic button on the Bind Keys form. </p>
+<h4>
+<a name="pgfId-409831"></a>Argument</h4>
+
+<p>
+<a name="pgfId-409844"></a>None</p>
+
+<h4>
+<a name="pgfId-381983"></a>Value Returned</h4>
+<table class="webflareTable" id="#id399412">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399414"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_application</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399416"></a>The list that is used to build the menu for the Cyclic button on the Bind Keys form. Root applications are listed with no leading spaces. Sub-applications (applications that inherit from a root application) are listed following the root application from which they inherit and have three leading spaces in the string.</p>
+<p>
+<a name="pgfId-399444"></a>Root applications are registered using <code>hiRegisterBindKeyPrefix</code>, and sub-applications are registered using <code>hiInheritBindKey</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-409805"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409809"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiConfigureBindKeys
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-391590"></a><a name="17265"></a>hiConfigureBind<a name="hiConfigureBindKeys"></a>Keys</h3>
+<a name="pgfId-397545"></a><a name="marker-397543"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiConfigureBindKeys(
+<code>?showOnlyApps</code> <code><em>l_apps
+</em></code><code>?showAllChildren</code> <code><em>g_showAllChildren
+</em></code><code>?selectApp</code> <code><em>t_appname
+</em></code><code>?selectKeyBinding</code> <code><em>t_keyBinding
+</em></code><code>?showEmptyApps</code> <code><em>g_showEmptyApps
+</em></code><code>?showInheritedBindings</code> <code><em>g_showInheritedBindings
+</em></code>) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-392524"></a>Description</h4>
+<p>
+<a name="pgfId-392526"></a>Resets and displays the Bindkey Configuration form according to the supplied arguments. If the form is currently open, and contains unsaved changes, it will prompt before resetting the data.</p>
+
+<p>
+<a name="pgfId-392890"></a>See also <h-hot><a actuate="user" class="URL" href="../wincfg/appBindkeys_tk_Configuring_Application_Bindkeys.html" show="replace" xml:link="simple">Configuring Application Bindkeys</a></h-hot>.</p>
+
+<h4>
+<a name="pgfId-392633"></a>Arguments</h4>
+<table class="webflareTable" id="#id406609">
+<tbody><tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399665"></a><code>?showOnlyApps </code><span class="webflare-courier-new" style="white-space:pre"><em>l_apps</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399530"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399532"></a>Accepts a string, or list of strings, where each string specifies the name of an application which will appear in the application tree in the Bindkey Configuration form. The default is <code>&quot;&quot;</code>, which means that all applications with bindkeys defined will be shown. Wildcards can also be used, for example, <code>?showOnlyApps &quot;Schematics*&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399658"></a><code>?showAllChildren </code><span class="webflare-courier-new" style="white-space:pre"><em>g_showAllChildren</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399534"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399536"></a>Boolean argument, where, by default, if a root application is matched, then all children of that application will be shown, rather than only those children which also match one of the supplied application names. Defaults to &#39;<code>t</code>&#39;, but set to &#39;<code>nil</code>&#39; to show only children of root applications that match the strings passed to <code>?showOnlyApps</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399651"></a><code>?selectApp </code><span class="webflare-courier-new" style="white-space:pre"><em>t_appname</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399538"></a><code>&#160;&#160; </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399540"></a>The name of the application to select in the application tree when the Bindkey Configuration form is displayed. Wildcards are accepted and the first match will be selected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399644"></a><code>?selectKeyBinding </code><span class="webflare-courier-new" style="white-space:pre"><em>t_keyBinding</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399542"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399544"></a>The keybinding string to be selected in the key table. The string need not be an exact string match for the keybinding. That is, it enough for the representation of the keybinding to be the same. For example, passing &quot;<code>CtrlShift&lt;Key&gt;a</code>&quot; will select &quot;<code>ShiftCtrl&lt;Key&gt;A</code>&quot;, if found in the tree.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399637"></a><code>?showEmptyApps </code><span class="webflare-courier-new" style="white-space:pre"><em>g_showEmptyApps</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399546"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399548"></a>Boolean argument that is the equivalent to the <em>Show applications with no bindkeys defined</em> checkbox option in the Bindkey Configuration form. The default value is &#39;<code>Default</code>, which indicates that the Bindkey Editor form will be opened with the same settings that were made the last time when the form was closed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-399550"></a><code>?showInheritedBindings </code><span class="webflare-courier-new" style="white-space:pre"><em>g_showInheritedBindings</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399554"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399556"></a>Boolean argument that is the equivalent to the <em>Show inherited bindings</em> checkbox option in the Bindkey Configuration form. This will determine whether bindings that are inherited from a root app are shown when a child app is selected. The default value is &#39;<code>Default</code>, which indicates that the Bindkey Editor form will be opened with the same settings that were made the last time when the form was closed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-392647"></a>Values Returned</h4>
+<table class="webflareTable" id="#id399686">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399688"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399690"></a>Bindkey configuration form successfully reset and displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399692"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-399694"></a>Command failed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-391602"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-391700"></a>hiConfigureBindKeys() </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406673"></a>=&gt; t</pre>
+<h4><em>
+<a name="pgfId-409857"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409861"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiEnableAsstBindKeyPrefix
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-395448"></a><a name="50371"></a>hiEnableAsstBindKeyPrefix<a name="hiEnableAsstBindKeyPrefix"></a></h3>
+<a name="pgfId-395450"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiEnableAsstBindKeyPrefix(
+<code><em>t_prefix 
+</em></code>)
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-395451"></a>Description</h4>
+<p>
+<a name="pgfId-395453"></a>Removes the specified bindkey prefix (also known as an appType), which is associated with a dock window (assistant), from the list of disabled bindkey prefixes.</p>
+<h4>
+<a name="pgfId-395457"></a>Argument</h4>
+<table class="webflareTable" id="#id409975">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395460"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_prefix </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395462"></a>The bindkey prefix.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-395464"></a>Return Values</h4>
+<table class="webflareTable" id="#id395465">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395467"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395469"></a>The bindkey prefix was removed from the list.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395471"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395473"></a>The bindkey prefix does not exist in the list.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-395475"></a>Examples</h4>
+<p>
+<a name="pgfId-406485"></a>Removes <code>Palette</code> from the list of disabled bindkey prefixes. </p>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395476"></a>hiEnableAsstBindKeyPrefix(&quot;Palette&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395477"></a>&gt; t</pre>
+<p>
+<a name="pgfId-395482"></a><code>Palette1</code> does not exist in the list of disabled bindkey prefixes.</p>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395480"></a>hiEnableAsstBindKeyPrefix(&quot;Palette1&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395481"></a>&gt; nil</pre>
+<p>
+<a name="pgfId-395486"></a>To view the list of disabled bindkey prefixes, use <code>hiGetDisabledAsstBindKeyPrefixes</code>.</p>
+<h4><em>
+<a name="pgfId-409880"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409884"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+<p>
+<a name="pgfId-406563"></a><a href="chap11.html#67736"><h-hot>hiGetDisabledAsstBindKeyPrefixes</h-hot><code></code></a></p>
+<p>
+<a name="pgfId-409987"></a><a href="chap11.html#73597"><h-hot>hiDisableAsstBindKeyPrefix</h-hot><code></code></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisableAsstBindKeyPrefix
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-395489"></a><a name="73597"></a>hiDisableAsstBindKeyPrefix<a name="hiDisableAsstBindKeyPrefix"></a></h3>
+<a name="pgfId-395491"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisableAsstBindKeyPrefix(
+<code><em>t_prefix 
+</em></code>)
+=&gt; <code>t</code></pre>
+<h4>
+<a name="pgfId-395492"></a>Description</h4>
+<p>
+<a name="pgfId-395494"></a>Adds the specified bindkey prefix also known as an appType, which is associated with a dock window (assistant), to the list of disabled bindkey prefixes. As a result, the bindkeys defined using that prefix are disabled.</p>
+
+<p>
+<a name="pgfId-395495"></a>If the prefix for a dock window exists in the list, the bindkeys associated with that prefix are not used for the dock window; instead it uses the bindkey definition of the main window.</p>
+
+<h4>
+<a name="pgfId-395496"></a>Argument</h4>
+<table class="webflareTable" id="#id395497">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395499"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_prefix </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395501"></a>The bindkey prefix.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-395503"></a>Value Returned</h4>
+<table class="webflareTable" id="#id395504">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395506"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395508"></a>The bindkey prefix was added to the list. Always returns <code>t</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-395510"></a>Examples</h4>
+
+<p>
+<a name="pgfId-395511"></a>The Palette assistant defines its own bindkeys with the prefix <code>Palette</code>. For example, when the input focus is in the main window, the <code>F11</code> key toggles <code>on</code> and <code>off</code> the assistants that are open, however, when the focus is in the Palette, the <code>F11</code> key toggles <code>on</code> and <code>off</code> the Palette toolbars.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395512"></a>hiDisableBindKeyPrefix(&quot;Palette&quot;)</pre>
+
+<p>
+<a name="pgfId-395513"></a>This function call adds the bindkey prefix <code>Palette</code> to the list of disabled prefixes. If you now press <code>F11</code> with the focus in the Palette, it will toggle <code>on</code> and <code>off</code> the assistants that are open, that is, the bindkeys defined using the Palette bindkey prefix are no longer in effect.</p>
+
+<h4><em>
+<a name="pgfId-409905"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409909"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetDisabledAsstBindKeyPrefixes
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-395516"></a><a name="67736"></a>hiGetDisabledAsstBindKeyPrefixes<a name="hiGetDisabledAsstBindKeyPrefixes"></a></h3>
+<a name="pgfId-395518"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetDisabledAsstBindKeyPrefixes(
+)
+=&gt; <code><em>l_list</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-395519"></a>Description</h4>
+<p>
+<a name="pgfId-395524"></a>Returns the list of bindkey prefixes disabled using <code>hiDisableAsstBindKeyPrefix</code>.</p>
+<h4>
+<a name="pgfId-395525"></a>Argument</h4>
+<p>
+<a name="pgfId-395526"></a>None</p>
+<h4>
+<a name="pgfId-395527"></a>Return Values</h4>
+<table class="webflareTable" id="#id406415">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395530"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_list</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395532"></a>The list of disabled bindkey prefixes.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395534"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-395536"></a>No bindkey prefix is disabled.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-395538"></a>Examples</h4>
+
+<p>
+<a name="pgfId-406451"></a>Returns the list of bindkey prefixes, <code>&quot;App1&quot;</code>, <code>&quot;App2&quot;</code>, and <code>&quot;App3&quot;</code>, that have been disabled using <code>hiDisableAsstBindKeyPrefix</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395539"></a>hiDisableBindKeyPrefix(&quot;App1&quot;)<br />&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395540"></a>hiDisableBindKeyPrefix(&quot;App2&quot;)<br />&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395541"></a>hiDisableBindKeyPrefix(&quot;App3&quot;)<br />&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-395542"></a>hiGetDisabledBindKeyPrefixes()<br />&gt;(&quot;App1&quot; &quot;App2&quot; &quot;App3&quot;)</pre>
+<h4><em>
+<a name="pgfId-409928"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409932"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-406520"></a><a href="chap11.html#73597"><h-hot>hiDisableAsstBindKeyPrefix</h-hot><code></code></a></pre>
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiPrintBindKeyUsage
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-403505"></a><a name="96864"></a>hiPrintBindKeyUs<a name="hiPrintBindKeyUsage"></a>age</h3>
+<a name="pgfId-403557"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiPrintBindKeyUsage(
+[?appNames <code><em>l_appNames</em></code>]
+[?getData <code><em>t_val</em></code>]
+) 
+=&gt; t / <code><em>list</em></code></pre>
+<h4>
+<a name="pgfId-403651"></a>Description</h4>
+
+<p>
+<a name="pgfId-403669"></a>Returns bindkey usage data for the specified applications.</p>
+
+<h4>
+<a name="pgfId-403725"></a>Arguments</h4>
+<table class="webflareTable" id="#id403720">
+<tbody><tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-403782"></a><code>?appNames </code><span class="webflare-courier-new" style="white-space:pre"><em>l_appNames</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403737"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403739"></a>Specifies the applications for which statistics are to be printed. The default value is <code>nil</code>, which means information for all applications is printed. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403722"></a><code>?getData</code> <span class="webflare-courier-new" style="white-space:pre"><em>t_val</em></span> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403724"></a>Specifies whether to return the statistics data. When set to <code>t</code>, a list structure that contains the requested data is returned. The default value is <code>nil</code>, which means no statistic data is returned.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-403653"></a>Value Returned</h4>
+<table class="webflareTable" id="#id403982">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403984"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403986"></a>No statistic data is returned.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403988"></a><span class="webflare-courier-new" style="white-space:pre"><em>list</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-403990"></a>A list structure is returned. The list structure contains all the specified applications with their respective statistic data. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-403654"></a>Examples</h4>
+
+<p>
+<a name="pgfId-403551"></a>Prints data for all applications:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-404314"></a>&gt;hiPrintBindKeyUsage()</pre>
+
+<p>
+<a name="pgfId-404332"></a>Prints data for <code>Layout</code> applications and returns the data:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-404366"></a>&gt;hiPrintBindKeyUsage(?appNames list(&quot;Layout&quot;) ?getData t)</pre>
+<!-- [TOPIC_END] -->
+<h4><em>
+<a name="pgfId-409950"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-409954"></a><a href="chap11.html#81787">Bindkey Functions</a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="chap10.html" id="prev" title="Window Banner Functions">Window Banner Functions</a></em></b><b><em><a href="chap12.html" id="nex" title="User Entry Functions">User Entry Functions</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

@@ -1,0 +1,287 @@
+;; ===================================================================
+;; f_bootstrap_tb.il — Bootstrap 测试
+;; 覆盖：GLTf_bootstrapBuildDefaults / GLT_init(正常/空配/坏配) + 日志验证
+;; ===================================================================
+
+GLT_tb_envRoot = "/share/jtliu/GLT_env"
+
+unless(boundp('TB_reset)
+  loadi(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+)
+unless(boundp('GLTi_strEqual)
+  loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+)
+unless(boundp('GLTi_assocGet)
+  loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+)
+unless(boundp('GLTi_pathToAbsolute)
+  loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+)
+unless(boundp('GLTf_bootstrapBuildDefaults)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_bootstrap.il"))
+)
+unless(boundp('GLTi_writeLog)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+)
+unless(boundp('GLTi_readFileContent)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
+)
+unless(boundp('GLTv_registry)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+)
+unless(boundp('GLTi_decodeSkillScriptDiskEntry)
+  loadi(strcat(GLT_tb_envRoot "/src/utils/u_persistence_codec.il"))
+)
+unless(boundp('GLTi_loadConfig)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
+)
+unless(boundp('GLTi_loadScripts)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_script.il"))
+)
+unless(boundp('GLTf_registerLoadedPaths)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_skill_management.il"))
+)
+unless(boundp('GLTf_registerBuiltinMenuItems)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
+)
+
+GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_boot_log.txt")
+GLT_tb_cfgPath = strcat(GLT_tb_envRoot "/temp/tb_boot_cfg.cfg")
+GLT_tb_badCfg  = strcat(GLT_tb_envRoot "/temp/tb_boot_bad.cfg")
+GLTv_config = nil
+
+;; ── 日志环境公共设置 ──
+
+procedure(TB_boot_setup_log_env()
+  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+  when(isFile("./GLT.log") deleteFile("./GLT.log"))
+  when(isFile(strcat(GLT_tb_envRoot "/temp/GLT.log"))
+    deleteFile(strcat(GLT_tb_envRoot "/temp/GLT.log")))
+  GLTv_logLineCount = nil
+  GLTv_config = list(
+    list('logConfig list(
+      list('GLT_debug t)
+      list('logFilePath GLT_tb_logPath)
+      list('logToFile t)
+      list('logToCIW nil)
+      list('maxLogLines 0)
+    ))
+    list('skillSourceDirs nil)
+    list('skillScripts nil)
+    list('cmdPresets nil)
+  )
+)
+
+procedure(TB_boot_setup_bootstrap()
+  GLTv_bootstrap = list(
+    list('configFilePath GLT_tb_cfgPath)
+    list('loaderFilePath strcat(GLT_tb_envRoot "/src/loader.il"))
+    list('defaults GLTf_bootstrapBuildDefaults())
+  )
+)
+procedure(TB_boot_verify_log(expectLoaded expectWarn expectEmpty)
+  let((logResult logContent hasLoaded hasWarn hasEmpty hasMenu hasInit)
+    logResult = GLTi_readFileContent(GLT_tb_logPath)
+    logContent = caddr(logResult)
+    hasLoaded = index(logContent "Config loaded:")
+    hasWarn   = index(logContent "Config load failed:")
+    hasEmpty  = index(logContent "Config empty, using defaults")
+    hasMenu   = index(logContent "Menu rebuild enqueued")
+    hasInit   = index(logContent "GL_Tools initialized")
+    if(expectLoaded then TB_assert(hasLoaded "log: Config loaded")
+      else TB_assert(not(hasLoaded) "log: no Config loaded"))
+    if(expectWarn then TB_assert(hasWarn "log: Config load failed")
+      else TB_assert(not(hasWarn) "log: no Config load failed"))
+    if(expectEmpty then TB_assert(hasEmpty "log: Config empty")
+      else TB_assert(not(hasEmpty) "log: no Config empty"))
+    TB_assert(hasMenu "log: Menu rebuild enqueued")
+    TB_assert(hasInit "log: GL_Tools initialized")
+  )
+)
+
+procedure(TB_boot_cleanup()
+  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+  when(isFile("./GLT.log") deleteFile("./GLT.log"))
+  when(isFile(strcat(GLT_tb_envRoot "/temp/GLT.log"))
+    deleteFile(strcat(GLT_tb_envRoot "/temp/GLT.log")))
+  when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
+  when(isFile(GLT_tb_badCfg) deleteFile(GLT_tb_badCfg))
+  GLTv_logLineCount = nil
+)
+
+;; ── 运行入口 ──
+
+procedure(TB_run_bootstrap()
+  printf("\n########## f_bootstrap 测试 ##########\n")
+  printf("TB_BUILD 2026-06-21 00:00:00\n")
+  TB_test_bootstrapBuildDefaults()
+  TB_test_GLT_init_normal()
+  TB_test_GLT_init_empty()
+  TB_test_GLT_init_bad()
+  TB_boot_cleanup()
+  printf("\n")
+)
+
+;; ── 默认值 ──
+
+procedure(TB_test_bootstrapBuildDefaults()
+  TB_reset()
+  let((r ls)
+    r = GLTf_bootstrapBuildDefaults()
+    TB_assert(neq(r nil) "返回非nil")
+    TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "GLTv_version正确")
+    TB_assert(GLTi_strEqual(cadr(assoc('cacheDir r)) "./cache/") "cacheDir")
+    TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath r)) "./cmd/") "cmdSavePath")
+    TB_assert(neq(assoc('logConfig r) nil) "has logConfig")
+    ls = cadr(assoc('logConfig r))
+    TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "./GLT.log") "logFilePath")
+    TB_assert(cadr(assoc('logToFile ls)) "logToFile=t")
+    TB_assert(cadr(assoc('logToCIW ls)) "logToCIW=t")
+    TB_assert(eq(cadr(assoc('maxLogLines ls)) 500) "maxLogLines=500")
+    TB_assert(cadr(assoc('GLT_debug ls)) "debug=t")
+    TB_assert(eq(length(GLTi_assocGet('skillSourceDirs r)) 0) "sourceDirs初始空")
+    TB_assert(eq(length(GLTi_assocGet('skillScripts r)) 0) "scripts初始空")
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets r)) 0) "cmdPresets初始空"))
+  TB_report("GLTf_bootstrapBuildDefaults")
+)
+
+;; ── 正常配置：配置文件内含 logConfig debug=t ──
+
+;; ── 诊断：打印 registry/config 关键状态 ──
+
+procedure(TB_boot_debug_state(label)
+  printf("DEBUG [%s] GLTv_registry = %L\n" label GLTv_registry)
+  printf("DEBUG [%s] menuItems = %L\n" label GLTi_assocGet('menuItems GLTv_registry))
+  printf("DEBUG [%s] loadedPaths = %L\n" label GLTi_assocGet('loadedPaths GLTv_registry))
+  printf("DEBUG [%s] registerBuiltinMenuItems bound? %L\n" label boundp('GLTf_registerBuiltinMenuItems))
+  printf("DEBUG [%s] cmdPresets = %L\n" label GLTi_assocGet('cmdPresets GLTv_config))
+  let((lc)
+    lc = GLTi_assocGet('logConfig GLTv_config)
+    printf("DEBUG [%s] logConfig = %L\n" label lc)
+    when(lc
+      printf("DEBUG [%s]   maxLogLines = %L type=%L\n" label GLTi_assocGet('maxLogLines lc) type(GLTi_assocGet('maxLogLines lc)))
+      printf("DEBUG [%s]   debug = %L\n" label GLTi_assocGet('GLT_debug lc))
+    )
+  )
+)
+
+procedure(TB_test_GLT_init_normal()
+  printf("--- GLT_init 正常配置 ---\n")
+  TB_reset()
+  TB_boot_setup_log_env()
+  TB_boot_setup_bootstrap()
+
+  ;; 配置文件带完整字段：cacheDir/cmdSavePath/logConfig
+  let((p normLogPath)
+    normLogPath = strcat(GLT_tb_envRoot "/temp/tb_boot_norm_log.txt")
+    when(isFile(normLogPath) deleteFile(normLogPath))
+    p = outfile(GLT_tb_cfgPath "w")
+    when(p
+      fprintf(p "(cacheDir \"/test/cache\")\n")
+      fprintf(p "(cmdSavePath \"/test/cmd\")\n")
+      fprintf(p "(logConfig ((logFilePath \"%s\") (logToFile t) (logToCIW nil) (maxLogLines 0) (GLT_debug t)))\n" normLogPath)
+      close(p)
+    )
+
+    TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
+    TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "config version loaded")
+
+    ;; 补1: GLTv_bootstrap 检查
+    TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
+    TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+
+    ;; 补2: GLTv_config 更多字段
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/test/cache") "cacheDir=/test/cache")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath GLTv_config) "/test/cmd") "cmdSavePath=/test/cmd")
+    let((lc)
+      lc = GLTi_assocGet('logConfig GLTv_config)
+      TB_assert(neq(lc nil) "logConfig非空")
+      TB_assert(GLTi_strEqual(GLTi_assocGet('logFilePath lc) normLogPath) "logFilePath")
+    )
+    TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 0) "skillSourceDirs=0")
+    TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 0) "skillScripts=0")
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 0) "cmdPresets=0")
+
+    ;; 补4: registry 检查
+    unless(neq(GLTi_assocGet('menuItems GLTv_registry) nil)
+      TB_boot_debug_state("FAIL: menuItems=empty")
+    )
+    TB_assert(neq(GLTi_assocGet('menuItems GLTv_registry) nil) "registry: menuItems非空")
+
+    ;; 日志验证
+    let((logResult logContent)
+      logResult = GLTi_readFileContent(normLogPath)
+      logContent = caddr(logResult)
+      TB_assert(index(logContent "Config loaded:") "log: Config loaded")
+      TB_assert(index(logContent "Menu rebuild enqueued") "log: Menu rebuild")
+      TB_assert(index(logContent "GL_Tools initialized") "log: initialized")
+    )
+    when(isFile(normLogPath) deleteFile(normLogPath))
+  )
+  TB_report("GLT_init(normal)")
+)
+
+;; ── 配置缺失：默认值 debug=t → 日志写到 ./GLT.log ──
+
+procedure(TB_test_GLT_init_empty()
+  printf("--- GLT_init 配置缺失 ---\n")
+  TB_reset()
+  TB_boot_setup_log_env()
+  TB_boot_setup_bootstrap()
+
+  when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
+  TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
+  TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "fallback to default version")
+
+  ;; 默认值 logFilePath=./GLT.log，debug=t（DEBUG 不写），验证 INFO/WARN
+  let((logResult logContent)
+    logResult = GLTi_readFileContent("./GLT.log")
+    logContent = caddr(logResult)
+    TB_assert(index(logContent "Config empty, using defaults") "log: Config empty")
+    TB_assert(index(logContent "GL_Tools initialized") "log: GL_Tools initialized")
+    ;; 补3: 负向日志检查
+    TB_assert(not(index(logContent "Config loaded:")) "log: no Config loaded")
+    TB_assert(not(index(logContent "Config load failed:")) "log: no Config load failed")
+  )
+  ;; 补1: GLTv_bootstrap 检查
+  TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
+  TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+  ;; 补4: registry 检查
+  TB_assert(neq(GLTi_assocGet('menuItems GLTv_registry) nil) "registry: menuItems非空")
+  TB_report("GLT_init(empty)")
+)
+
+;; ── 配置损坏：同缺配，默认值 debug=t ──
+
+procedure(TB_test_GLT_init_bad()
+  printf("--- GLT_init 配置损坏 ---\n")
+  TB_reset()
+  TB_boot_setup_log_env()
+  TB_boot_setup_bootstrap()
+
+  let((p)
+    p = outfile(GLT_tb_cfgPath "w")
+    when(p fprintf(p "(cacheDir \"/bad\"\n" ) close(p))  ;; 缺闭括号
+  )
+  TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
+  TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "bad cfg -> default version")
+
+  ;; 默认值 logFilePath=./GLT.log，验证 WARN + INFO
+  let((logResult logContent)
+    logResult = GLTi_readFileContent("./GLT.log")
+    logContent = caddr(logResult)
+    TB_assert(index(logContent "Config load failed:") "log: Config load failed")
+    TB_assert(index(logContent "GL_Tools initialized") "log: GL_Tools initialized")
+    ;; 补3: 负向日志检查
+    TB_assert(not(index(logContent "Config loaded:")) "log: no Config loaded")
+    TB_assert(not(index(logContent "Config empty, using defaults")) "log: no Config empty")
+  )
+  ;; 补1: GLTv_bootstrap 检查
+  TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
+  TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+  ;; 补4: registry 检查
+  TB_assert(neq(GLTi_assocGet('menuItems GLTv_registry) nil) "registry: menuItems非空")
+  TB_report("GLT_init(bad)")
+)
+
+TB_run_bootstrap()

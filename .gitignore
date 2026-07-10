@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Temp files
+temp/
+*.tmp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# SKILL compiled
+*.cxt
+
+# Logs
+*.log
+
+# Local test environment
+GLT_env/

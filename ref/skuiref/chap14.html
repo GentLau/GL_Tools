@@ -1,0 +1,5500 @@
+
+<html><head><title>Functions of Viewfile Window</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="TopicTags" content="TRUE" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900871" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Functions of Viewfile Window" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900871" />
+<meta name="NextFile" content="chap15.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="chap13.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Functions of Viewfile Window" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="chap13.html" title="Encapsulation Window">Encapsulation Window</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap15.html" title="Online Help Mechanism">Online Help Mechanism</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>14
+<a name="pgfId-895228"></a></h1>
+<h1>
+<a name="pgfId-895229"></a><hr />
+<a name="98577"></a>Functions of Viewfile Window<hr />
+</h1>
+
+<p>
+<a name="pgfId-895234"></a>This topic provides a list of Cadence<sup>&#174; </sup>SKILL functions associated with viewfile window functions that are used to manipulate text, hypertext, and HTML view file windows.<a name="marker-944050"></a></p>
+<p>
+<a name="pgfId-944072"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-947346"></a><a href="chap14.html#59274">hiClearClipboard</a></li><li>
+<a name="pgfId-947466"></a><a href="chap14.html#94692">hiClearCurrentTextSelection</a></li><li>
+<a name="pgfId-947473"></a><a href="chap14.html#49354">hiDisableTailViewfile</a></li><li>
+<a name="pgfId-947480"></a><a href="chap14.html#96364">hiEnableTailViewfile</a></li><li>
+<a name="pgfId-947487"></a><a href="chap14.html#88626">hiGenTextIndex</a></li><li>
+<a name="pgfId-947494"></a><a href="chap14.html#62059">hiViewfile</a></li><li>
+<a name="pgfId-947500"></a><a href="chap14.html#66761">hiViewTextFile</a></li><li>
+<a name="pgfId-947507"></a><a href="chap14.html#10891">hiSetViewfile</a></li><li>
+<a name="pgfId-947513"></a><a href="chap14.html#13786">hiSaveViewfile</a></li><li>
+<a name="pgfId-947520"></a><a href="chap14.html#81122">hiSaveAsViewfile</a></li><li>
+<a name="pgfId-947527"></a><a href="chap14.html#21670">hiStartGenTextIndex</a></li><li>
+<a name="pgfId-947534"></a><a href="chap14.html#60126">hiGetTextSelection</a></li><li>
+<a name="pgfId-947541"></a><a href="chap14.html#38243">hiGetTextSelByLoc</a></li><li>
+<a name="pgfId-947548"></a><a href="chap14.html#45185">hiSetTextSelection</a></li><li>
+<a name="pgfId-947555"></a><a href="chap14.html#66261">hiSelectTextByLoc</a></li><li>
+<a name="pgfId-947562"></a><a href="chap14.html#10959">hiGetCurrentTextSelection</a></li><li>
+<a name="pgfId-947568"></a><a href="chap14.html#93262">hiGetCurrentTextSelectionLoc</a></li><li>
+<a name="pgfId-947574"></a><a href="chap14.html#93262">hiGetCurrentTextSelectionLoc</a></li><li>
+<a name="pgfId-947580"></a><a href="chap14.html#35350">hiSetCurrentTextSelectionLoc</a></li><li>
+<a name="pgfId-947588"></a><a href="chap14.html#91256">view</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Viewfile Management
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h2>
+<a name="pgfId-853230"></a><a name="15922"></a>V<a name="marker-944202"></a>iewfile Mana<a name="viewfileManagement"></a>gement</h2>
+
+<p>
+<a name="pgfId-845545"></a>A text viewfile window also known as a showFile window is a window that lets you view the text output. Viewfiles allow you to choose a file to work with, save a file under a different name, find a particular text string, and maneuver within the viewfile window using various criteria. You can also work with a selected class and enable or disable updating from a changing file. </p>
+<p>
+<a name="pgfId-893424"></a>The windows must have a widget type of <code>text</code>, <code>hypertext</code>, or <code>html </code>and should have been created either from a call to <code>view</code> or by a call to <code>hiCreateWindow</code> with the widget type set to <code>text</code>,<code> hypertext</code>, or <code>html</code>.</p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=HTML Viewfile Window
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944133"></a><a name="77091"></a>HTML Viewfile Window</h3>
+
+<p>
+<a name="pgfId-944134"></a>Use HTML viewfile windows instead of hypertext viewfile windows.</p>
+<p>
+<a name="pgfId-944135"></a>An HTML viewfile window displays HTML files. It has a widget type of <code>html</code>. Links to Web pages will be opened in the browser specified in the <em>Web Browser</em> field in the User Preferences form in CIW or the corresponding <code>ui webBrowser</code> environment variable in your <code>.cdsenv</code> file. The default browser is FireFox. </p>
+<p>
+<a name="pgfId-944137"></a>The HTML window links cannot be used for external links (<code>&quot;http&quot;</code> or <code>&quot;https&quot;</code>) or email (<code>&quot;mailto&quot;</code>). They can only be used to view internal files.</p>
+<p>
+<a name="pgfId-944138"></a>Support for external links can be added using a hypertext field that can be added using the <code>hiCreateHypertextField</code> SKILL function in an HI form or form window.</p>
+<p>
+<a name="pgfId-944142"></a>You can use the following Opus resources to control the hyperlink colors in the HTML viewfile window:</p>
+<table class="webflareTable" id="#id944743">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944145"></a><code>Opus.hypertextColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944147"></a>Text color of unvisited hyperlink</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944149"></a><code>Opus.hypertextSelectedColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944151"></a>Text color of visited hyperlink</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944153"></a><code>Opus.hypertextFocusedColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944155"></a>Text color of hyperlink when the cursor is over it</p>
+</td>
+</tr>
+</tbody></table>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Text Device Mode
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944163"></a><a name="71305"></a>Text Device Mode</h3>
+<p>
+<a name="pgfId-944164"></a>As with most text editors, when a text file is opened in the viewfile window, the entire file is loaded from disk and retained in memory. This is referred to as <code>LoadAll</code> mode. In this mode, the viewfile window continues to display the file content even if the file is deleted from the disk. However, as the file size increases, the initial read-in time and memory requirements also increase, leading to reduced performance. In such cases, you can use <code>Sparse</code> mode, as follows:</p>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944165"></a>(hiSetViewfile win &quot;./largeFile.txt&quot; &#39;Sparse)</pre>
+
+<p>
+<a name="pgfId-944166"></a>When a file is opened in <code>Sparse</code> mode, only minimal data is read from disk initially. More data is paged from disk and the old data is discarded from memory as required. For example, during a search operation or when scrolling. As a result, the viewfile window opens instantly, and exhibits better performance and reduced memory usage. However, unlike <code>LoadAll</code> mode, the file must remain on disk when using <code>Sparse</code> mode. If the file is removed, a warning message is displayed and the viewfile window is closed when attempting to page more data.</p>
+<p>
+<a name="pgfId-944167"></a>Because <code>Sparse</code> mode retains minimal data in memory, only a limited amount of data can be copied to the clipboard. Without this limit, the <em>Select All</em>&#8212;<em>Copy </em>operation would page the entire file contents in order to populate the copy buffer, resulting in an unexpected delay for large files. Therefore, the <code>Copy</code> operation is automatically disabled as soon as the data selection exceeds the default size limit of <code>100000</code> characters. However, you can modify the limit by using the <code>maximumCopySize</code> environment variable in the <code>.cdsenv</code> file.</p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Hypertext Viewfile Window
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-896395"></a>Hypertext Viewfile Win<a name="hypertextViewfile"></a>dow</h3>
+
+<p>
+<a name="pgfId-936255"></a>Hypertext Viewfile windows are no longer supported. Instead, you should use HTML Viewfile windows. </p>
+<p>
+<a name="pgfId-897084"></a>A hypertext viewfile window is similar to a text viewfile window except that it can display text with hyperlinks in it. It has a widget type of <code>hypertext</code>.</p>
+<p>
+<a name="pgfId-896397"></a>In the text file to be displayed in a hypertext window, specify hyperlinks in the same format as an HTML anchor tag. You can specify three attributes in the anchor tag:</p>
+<table class="webflareTable" id="#id896398">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896400"></a><code>HREF</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896402"></a>Specifies the URL</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896404"></a><code>NAME</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896406"></a>Specifies a name that identifies the link; you can jump to this from another link in the document or with the <code>hiScrollWindowToName()</code> function</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896408"></a><code>TARGET</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896410"></a>Specifies the window in which to load the page; for example, <code>TARGET=&quot;_blank&quot;</code> will load the page in a new browser window while <code>TARGET=&quot;_self&quot;</code> will load the page in the same window</p>
+</td>
+</tr>
+</tbody></table>
+<p>
+<a name="pgfId-896412"></a>For example:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-896413"></a>&quot;&lt;A HREF=http://www.cadence.com&gt; Cadence Design Systems&lt;/A&gt;&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-896414"></a>&quot;&lt;A NAME=cadence href=http://www.cadence.com&gt; Cadence Design Systems&lt;/A&gt;&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-896415"></a>&quot;&lt;A HREF=http://www.cadence.com&gt; Cadence Design Systems TARGET=&quot;_blank&quot; &lt;/A&gt;&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-896416"></a>&quot;&lt;A HREF=&quot;#cadence&quot;&gt; Jump to the Cadence link &lt;/A&gt;</pre>
+
+<p>
+<a name="pgfId-896417"></a>All the standard formats for the <code>HREF</code> attribute are supported. For example:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-896966"></a><code>HREF=http://www.myWebsite.com<br />HREF=mailto://xyz@mycompany.com<br />HREF=&quot;#</code><code><em>linkName</em></code><code>&quot;<br />HREF=file:/</code><code><em>localfile</em></code></pre>
+
+<p class="webflare-indent1">
+<a name="pgfId-896974"></a>where <span class="webflare-courier-new" style="white-space:pre"><em>localFile</em></span> is the name of the local file to load. If <span class="webflare-courier-new" style="white-space:pre"><em>localFile</em></span> is a plain text file, it is loaded into the hypertext field when the link is clicked. If <span class="webflare-courier-new" style="white-space:pre"><em>localFile</em></span> is in PDF, GIF, or JPEG format, it is sent to the Web browser which either displays the file or prompts the user to save it, based on the browser settings. If <span class="webflare-courier-new" style="white-space:pre"><em>localFile</em></span> is in any other format, the browser asks the user whether to open or save the file. In general, however, the hypertext window is intended for plain text, it is not designed to handle all kinds of file formats.)</p>
+<p>
+<a name="pgfId-896967"></a>Web pages will be displayed in the browser specified in the <em>Web Browser</em> field in the User Preferences form or the corresponding <code>ui webBrowser</code> environment variable in your <code>.cdsenv</code> file. The default browser is Netscape. </p>
+<p>
+<a name="pgfId-896431"></a>You can use the following Opus resources to control the hyperlink colors in a hypertext viewfile window:</p>
+<table class="webflareTable" id="#id896992">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896994"></a><code>Opus.hypertextColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896996"></a>Text color of unvisited hyperlink</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-896998"></a><code>Opus.hypertextSelectedColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-897000"></a>Text color of visited hyperlink</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-897002"></a><code>Opus.hypertextFocusedColor</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-897004"></a>Text color of hyperlink when the cursor is over it</p>
+</td>
+</tr>
+</tbody></table>
+<p>
+<a name="pgfId-896435"></a>You can use <code>hiScrollWindowToName</code> to scroll a hypertext window to a link.</p>
+<p>
+<a name="pgfId-896475"></a>All the functions in this section also apply to hypertext viewfile windows, except for the following selection functions:</p>
+<p>
+<a name="pgfId-896462"></a><code>hiGetTextSelection</code>, <code>hiGetTextSelByLoc</code>, <code>hiSetTextSelection</code>, <code>hiSelectTextByLoc</code>, <code>hiSetTextSelectAll</code>, <code>hiUnselectText</code>, <code>hiUnselectTextByLoc</code>, <code>hiUnselectTextClass</code>, <code>hiUnselectTextAll</code>, <code>hiGetTextClass</code>, <code>hiSetTextClass</code>.</p>
+
+<h4><em>
+<a name="pgfId-944727"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-944723"></a><a href="chap8.html#61412">hiCreateHypertextField</a></p>
+<p>
+<a name="pgfId-944775"></a><code><a href="chap14.html#64637"></a><h-hot>hiScrollWindowToName</h-hot><code></code></code></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiClearClipboard
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944290"></a><a name="59274"></a>hiClearCli<a name="hiClearClipboard"></a>pboard</h3>
+<a name="pgfId-944293"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiClearClipboard(
+[<code><em> s_mode</em></code> ]
+) 
+=&gt; <code>t</code> / nil</pre>
+<h4>
+<a name="pgfId-944294"></a>Description</h4>
+<p>
+<a name="pgfId-944296"></a>Clears the text stored in the system clipboard.</p>
+<h4>
+<a name="pgfId-944303"></a>Argument</h4>
+<table class="webflareTable" id="#id944297">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944299"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_mode</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944301"></a>The clipboard buffer to inspect. Possible values are:</p>
+
+<ul><li>
+<a name="pgfId-944813"></a> <code>&#39;selection</code>: the UNIX middle-mouse-paste selection.</li><li>
+<a name="pgfId-944821"></a> <code>&#39;clipboard</code>: copy buffer, typically used when performing the Copy operation in a GUI. </li></ul>
+
+
+<p>
+<a name="pgfId-944302"></a>Default value is <code>&#39;selection</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944317"></a>Values Returned</h4>
+<table class="webflareTable" id="#id944308">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944310"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944312"></a>The clipboard is cleared.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944314"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944316"></a>An invalid argument is specified.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944318"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944319"></a>hiGetClipboard()<br />=&gt; &quot;&quot;&#160;&#160; </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944320"></a>hiSetClipboard( &quot;text to copy&quot; )<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944321"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944322"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;&quot;&#160;&#160;; defaults to &#39;selection, so &#39;clipboard is not set</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944323"></a>hiSetClipboard( &quot;some stuff for the clipboard&quot; &#39;clipboard)<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944324"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944325"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;some stuff for the clipboard&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944326"></a>hiGetClipboard( &#39;selection )<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944327"></a>hiClearClipboard()<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944328"></a>hiGetClipboard()<br />=&gt; &quot;&quot;</pre>
+<h4><em>
+<a name="pgfId-953355"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953351"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiClearCurrentTextSelection
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944365"></a><a name="94692"></a>hiClearCurre<a name="hiClearCurrentTextSelection"></a>ntTextSelection</h3>
+<a name="pgfId-944366"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiClearCurrentTextSelection(
+<code><em>w_windowId
+</em></code>)
+=&gt; <code>t</code> / nil</pre>
+<h4>
+<a name="pgfId-944368"></a>Description</h4>
+<p>
+<a name="pgfId-944369"></a>Clears current selection, if any, in the specified text window. This is equivalent to clicking anywhere in the text window when text is selected.</p>
+<h4>
+<a name="pgfId-944376"></a>Argument</h4>
+<table class="webflareTable" id="#id947674">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944373"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944375"></a>ID of the text window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944386"></a>Values Returned</h4>
+<table class="webflareTable" id="#id944377">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944379"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944381"></a>The existing selection was cleared.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944383"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944385"></a>No text was selected, therefore, nothing was cleared.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944387"></a>Examples</h4>
+<p>
+<a name="pgfId-944839"></a>The <code>hiSetCurrentTextSelectionLoc</code> function selects text with indexes <code>10:20</code>, which is equivalent to selecting the text in that range using the mouse. The <code>hiClearCurrentTextSelection</code> function clears the selection. </p>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944388"></a>win=(view &quot;memoirs.txt&quot;)<br />(hiSetCurrentTextSelectionLoc win 10 20) <br />selection=(hiGetClipboard) <br />&gt; &quot;confidentia&quot;<br />(hiClearCurrentTextSelection win) </pre>
+<h4><em>
+<a name="pgfId-944906"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953381"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-944882"></a><a href="chap14.html#35350"><h-hot>hiSetCurrentTextSelectionLoc</h-hot><code></code></a></pre>
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisableTailViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944440"></a><a name="marker-944875"></a><a name="49354"></a>h<a name="hiDisableTailViewfile"></a>iDisableTailViewfile</h3>
+<a name="pgfId-944443"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisableTailViewfile(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-944444"></a>Description</h4>
+<p>
+<a name="pgfId-944446"></a>Turns off the ability to repeatedly read from the end of a file. </p>
+<h4>
+<a name="pgfId-944452"></a>Argument</h4>
+<table class="webflareTable" id="#id944447">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944449"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944451"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944462"></a>Values Returned</h4>
+<table class="webflareTable" id="#id944453">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944455"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944457"></a>The capability is turned off.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944459"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944461"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953405"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953409"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiEnableTailViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944471"></a><a name="96364"></a>hiEnableTailViewfile<a name="hiEnableTailViewfile"></a></h3>
+<a name="pgfId-944475"></a><a name="marker-944472"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiEnableTailViewfile(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-944476"></a>Description</h4>
+<p>
+<a name="pgfId-944477"></a>Turns on the ability to repeatedly read from the end of a file and update the viewfile window. This continually updates the viewfile window with text that is appended to the end of the file being viewed. This only works when appending to a file. If the file is modified in another way, such as edited using an editor, the results are unpredictable. This function is equivalent to the UNIX command <code>tail_f</code> and works the same way.</p>
+<h4>
+<a name="pgfId-944484"></a>Argument</h4>
+<table class="webflareTable" id="#id944479">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944481"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944483"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944494"></a>Value Returned</h4>
+<table class="webflareTable" id="#id944544">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944487"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944489"></a>The capability is turned on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944491"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944493"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953428"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953432"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGenTextIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944569"></a><a name="88626"></a>hiGenTextIn<a name="hiGenTextIndex"></a>dex</h3>
+<a name="pgfId-944572"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGenTextIndex(
+<code><em>w_windowId</em></code> 
+<code><em>t_text</em></code> 
+<code><em>x_fromIndex</em></code> 
+) 
+=&gt; <code><em>x_index</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-944573"></a>Description</h4>
+<p>
+<a name="pgfId-944574"></a>Returns the character position that is the next occurrence of the text string relative to a specified position in the file.</p>
+<h4>
+<a name="pgfId-944589"></a>Arguments</h4>
+<table class="webflareTable" id="#id944576">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944578"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944580"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944582"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944584"></a>Text string to search for.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944586"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_fromIndex</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944588"></a>Character position to start the search from.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944599"></a>Value Returned</h4>
+<table class="webflareTable" id="#id944590">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944592"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944594"></a>The character position of the matching text.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944596"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944598"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is not found or null, or no more occurrences of <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> are found.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953451"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953455"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-936547"></a><a name="62059"></a>hiV<a name="hiViewfile"></a>iewfile</h3>
+<a name="pgfId-936549"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiViewfile( 
+)
+=&gt; <code><em>l_filePath</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-936550"></a>Description</h4>
+<p>
+<a name="pgfId-936552"></a>Brings up the Choose a File to View form in which you can specify a file to view and then calls the <code>view</code> function on the file. </p>
+<h4>
+<a name="pgfId-936553"></a>Arguments</h4>
+
+<p>
+<a name="pgfId-936554"></a>None</p>
+
+<h4>
+<a name="pgfId-936566"></a>Value Returned</h4>
+<table class="webflareTable" id="#id936555">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936557"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_filePath</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936559"></a>Returns <span class="webflare-courier-new" style="white-space:pre"><em>l_filePath</em></span> after the form is closed if you clicked <em>Open</em> on the form and successfully opened a file. <span class="webflare-courier-new" style="white-space:pre"><em>l_filePath</em></span> is a list of two strings:</p>
+<p>
+<a name="pgfId-936560"></a><code>list(&#8220;</code><span class="webflare-courier-new" style="white-space:pre"><em>directoryPath</em></span><code>&#8221; &#8220;</code><span class="webflare-courier-new" style="white-space:pre"><em>fileName</em></span><code>&#8221;)</code></p>
+<p>
+<a name="pgfId-936561"></a>The first element of the list is the path to the file that has been opened and the second element is the name of the file. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936563"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936565"></a>The form is closed after clicking <code>Cancel</code> on the form.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953474"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953478"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiViewTextFile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-936567"></a><a name="66761"></a>hiViewT<a name="hiViewTextFile"></a>extFile</h3>
+<a name="pgfId-936568"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiViewTextFile(
+<code><em>t_file
+</em></code>?winSpec <code><em>g_winspec
+</em></code>?title <code><em>g_title
+</em></code>?appName <code><em>g_appName
+</em></code>?help <code><em>g_help
+</em></code>?iconPosition <code><em>l_iconPosition
+</em></code>?deviceMode <code><em>g_deviceMode
+</em></code>?pluginFactory <code><em>g_pluginFactory
+</em></code>?fixedFont <code><em>g_fixedFont
+</em></code>) 
+=&gt; <code><em>w_windowId</em></code> / nil </pre>
+
+<p>
+<a name="pgfId-936569"></a>Description</p>
+<p>
+<a name="pgfId-936570"></a>Creates a viewfile window, inserts the menu bar, sets the window and icon names, specifies how to load the file in the window, and displays the file in the window. </p>
+<p>
+<a name="pgfId-936574"></a>This function is similar to the <code>view</code> function. However, it uses keywords other than mandatory options to specify the arguments.</p>
+
+<h4>
+<a name="pgfId-936648"></a>Arguments</h4>
+<table class="webflareTable" id="#id936575">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936577"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_file</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936579"></a>File name to view. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936581"></a><code>?winSpec </code><span class="webflare-courier-new" style="white-space:pre"><em>g_winspec</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936585"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936587"></a>Screen coordinates of the lower-left and upper-right corners of the window, assuming <code>0:0</code> to be the lower-left corner of the window. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936589"></a><code>?title </code><span class="webflare-courier-new" style="white-space:pre"><em>g_title</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936591"></a>Title for the window. This title appears in the window manager banner of the viewfile window. If not specified, the file name is used.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936593"></a><code>?appName </code><span class="webflare-courier-new" style="white-space:pre"><em>g_appName</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936597"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936599"></a>String representing the window application type or name. </p>
+<p>
+<a name="pgfId-940091"></a>The default is <code>&quot;Show File&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936601"></a><code>?help </code><span class="webflare-courier-new" style="white-space:pre"><em>g_help</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936603"></a>Help string for the window used to reference a <code>.tgf</code> help file. If you do not specify this argument or specify an empty string, <code>&quot;&quot;</code>, the help argument is set to <span class="webflare-courier-new" style="white-space:pre"><em>appName</em></span>, which is the value of the <span class="webflare-courier-new" style="white-space:pre"><em>g_appName</em></span> argument.</p>
+<p>
+<a name="pgfId-936604"></a>The default is <code>&quot;&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936606"></a><code>?iconPosition </code><span class="webflare-courier-new" style="white-space:pre"><em>l_iconPosition</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936610"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936612"></a>Icon location (in X Window System screen coordinates) for the window. This causes the window to be iconified initially. If <span class="webflare-courier-new" style="white-space:pre"><em>l_iconPosition</em></span> is <code>nil</code> or not specified, the window is not iconified initially. </p>
+<p>
+<a name="pgfId-936616"></a>This argument is passed to <code>hiCreateWindow</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936618"></a><code>?deviceMode </code><span class="webflare-courier-new" style="white-space:pre"><em>g_deviceMode</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936622"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936624"></a>Method to be used to load the text file. </p>
+<p>
+<a name="pgfId-940105"></a>Valid values: <code>LoadAll</code>, <code>Sparse</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936626"></a><code>?pluginFactory </code><span class="webflare-courier-new" style="white-space:pre"><em>g_pluginFactory</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936630"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-940139"></a>This argument is passed to <code>hiSetViewfile</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-936641"></a><code>?fixedFont </code><span class="webflare-courier-new" style="white-space:pre"><em>g_fixedFont</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936645"></a><code>&#160;&#160;               </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936647"></a>Allows only fixed-width fonts for display. If the current application uses or changes to a non-fixed width font for text display, it either uses the current fixed-width font or <code>&quot;Noto Mono&quot;</code> as the default font. </p>
+<p>
+<a name="pgfId-939906"></a>The default is <code>nil</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-936658"></a>Value Returned</h4>
+<table class="webflareTable" id="#id936649">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936651"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936653"></a>ID of the viewfile window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936655"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-936657"></a>The viewfile window could not be created.</p>
+</td>
+</tr>
+</tbody></table>
+
+<p>
+<a name="pgfId-936659"></a>Examples</p>
+<p>
+<a name="pgfId-945045"></a>Creates a viewfile window to open the text file <code>log.txt</code> with fixed width fonts. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-936543"></a>hiViewTextFile(&quot;log.txt&quot; ?fixedFont t)</pre>
+<h4><em>
+<a name="pgfId-946897"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953501"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-946893"></a><h-hot><a href="chap14.html#62059">hiViewfile</a></h-hot></p>
+<p>
+<a name="pgfId-946941"></a><h-hot><a href="chap14.html#10891">hiSetViewfile</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845563"></a><a name="hiSetViewfile"></a><a name="10891"></a>hiSetViewfile</h3>
+<a name="pgfId-845564"></a><a name="marker-844547"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetViewfile(
+<code><em>w_windowId</em></code> 
+<code><em>t_fileName
+</em></code>[ <code><em>g_deviceMode </em></code>]
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-853349"></a>Description</h4>
+<p>
+<a name="pgfId-845568"></a>Reads a file and displays its contents in a viewfile window that has already been created. </p>
+<h4>
+<a name="pgfId-853382"></a>Arguments</h4>
+<table class="webflareTable" id="#id930699">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930701"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930703"></a>Window in which you want to display the file</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930705"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930707"></a>Name of the file to be read and displayed</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930709"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_deviceMode</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930711"></a>Specifies the method that is to be used to load the text file. You can choose from the following methods: <code>LoadAll</code> or <code>Sparse</code>. For more information, refer to <a href="chap14.html#71305">Text Device Mode</a>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-853421"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930719">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930721"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930723"></a>The file is read and displayed. </p>
+<p>
+<a name="pgfId-930749"></a><code>hiSetViewFile</code> returns <code>t</code> if <code>t_fileName</code> is null/not found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930729"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930731"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953530"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953534"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSaveViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845577"></a><a name="hiSaveViewfile"></a><a name="13786"></a>hiSaveViewfile</h3>
+<a name="pgfId-845578"></a><a name="marker-844555"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSaveViewfile(
+[ <code><em>w_windowId</em></code> ] 
+[ <code><em>t_fileName</em></code> ] 
+[<code><em> g_donotOverwrite ]
+</em></code>) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-853460"></a>Description</h4>
+<p>
+<a name="pgfId-845582"></a>Saves the contents of the viewfile window to a file on disk. If you do not specify any arguments, a Save As form appears that lets you select the file.</p>
+<h4>
+<a name="pgfId-853493"></a>Arguments</h4>
+<table class="webflareTable" id="#id930762">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930764"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930766"></a>Window you want the function to act on. The default is the current window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930768"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930770"></a>Name of the saved file.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930772"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_donotOverwrite</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930774"></a>Restricts the file from getting saved if the file name already exists. If set to <code>nil</code>, it will overwrite the file.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-853532"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930779">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930781"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930783"></a>The file is saved.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930785"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930787"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is not found, or <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953553"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953557"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSaveAsViewfile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845591"></a><a name="hiSaveAsViewfile"></a><a name="81122"></a>hiSaveAsViewfile</h3>
+<a name="pgfId-845592"></a><a name="marker-844563"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSaveAsViewfile(
+[ <code><em>w_windowId</em></code> ] 
+[<code><em> t_fileName</em></code> ] 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-853571"></a>Description</h4>
+<p>
+<a name="pgfId-845596"></a>Saves the contents of the current window to the specified name. </p>
+
+<p>
+<a name="pgfId-845597"></a>This function does not save the file if the file name already exists. You must specify a unique file name before the file is saved. </p>
+<p>
+<a name="pgfId-897036"></a>If you do not specify any arguments, a Save As form appears that lets you select the file.</p>
+
+<h4>
+<a name="pgfId-853604"></a>Arguments</h4>
+<table class="webflareTable" id="#id930792">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930794"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930796"></a>Window you want the function to act on. The default is the current window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930798"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930800"></a>Unique name for the saved file.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-853643"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930805">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930807"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930809"></a>The file is saved.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930811"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930813"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> already exists, or <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953582"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953586"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiStartGenTextIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845606"></a><a name="hiStartGenTextIndex"></a><a name="21670"></a>hiStartGenTextIndex</h3>
+<a name="pgfId-845607"></a><a name="marker-844571"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiStartGenTextIndex(
+<code><em>w_windowId</em></code> 
+<code><em>t_text</em></code> 
+) 
+=&gt; <code><em>x_index</em></code><courital>
+ 
+/ <code>nil</code></courital></pre>
+<h4>
+<a name="pgfId-853682"></a>Description</h4>
+<p>
+<a name="pgfId-845611"></a>Searches the specified text string from the beginning of the file and returns the first character position of the matching text. </p>
+<h4>
+<a name="pgfId-853715"></a>Arguments</h4>
+<table class="webflareTable" id="#id930818">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930820"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930822"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930824"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930826"></a>Text string to search for.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-853754"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930831">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930833"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930835"></a>The first character position of the matching text if the text is found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930837"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930839"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is not found, or <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953605"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953609"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextSelection
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845635"></a><a name="marker-844584"></a><a name="hiGetTextSelection"></a><a name="60126"></a>hiGetTextSelection</h3>
+<a name="pgfId-845636"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextSelection(
+<code><em>w_windowId
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code><em>l_text</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-866198"></a>Description</h4>
+<p>
+<a name="pgfId-866199"></a>Retrieves the currently selected text strings from within a specified class. </p>
+<h4>
+<a name="pgfId-866200"></a>Arguments</h4>
+<table class="webflareTable" id="#id930874">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930876"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930878"></a>Text window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930880"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930882"></a>The group class that the selections should belong to. Possible values range from <code>0</code> to <code>MAX_INT</code>. The default is <code>0</code>. </p>
+<p>
+<a name="pgfId-945149"></a>The class <code>0</code> corresponds to the <em>Edit</em> <em>&#8211;</em> <em>Find</em> command and returns the coordinates of the text found using this command. If you select the <em>Scan the whole file</em> check box in the Search dialog box, it returns a list of multiple coordinates based on the text highlighted using the search operation.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-853976"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930887">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930889"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930891"></a>A list of all the selected text strings of the class specified.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930893"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930895"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or no text is currently selected for the specified class.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-945106"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953632"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945102"></a><a href="chap14.html#10959">hiGetCurrentTextSelection</a></p>
+<p>
+<a name="pgfId-945127"></a><a href="chap14.html#93262">hiGetCurrentTextSelectionLoc</a></p>
+<p>
+<a name="pgfId-945134"></a><a href="chap14.html#35350">hiSetCurrentTextSelectionLoc</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextSelByLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845649"></a><a name="marker-952941"></a><a name="hiGetTextSelByLoc"></a><a name="38243"></a>hiGetTextSelByLoc</h3>
+<a name="pgfId-845650"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextSelByLoc(
+<code><em>w_windowId
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code><em>l_locationPair</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-854016"></a>Description</h4>
+<p>
+<a name="pgfId-845654"></a>Returns a list of starting and ending location pairs of all selected text strings in the specified class. </p>
+<h4>
+<a name="pgfId-854049"></a>Arguments</h4>
+<table class="webflareTable" id="#id930900">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930902"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930904"></a>Text window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930906"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930908"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default is <code>0</code>.</p>
+<p>
+<a name="pgfId-945268"></a>The class <code>0</code> corresponds to the <em>Edit</em> <em>&#8211;</em> <em>Find</em> command and returns the coordinates of the text found using this command. If you select the <em>Scan the whole file</em> check box in the Search dialog box, it returns a list of multiple coordinates based on the text highlighted using the search operation.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854088"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930913">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930915"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_locationPair</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930917"></a>A list of the beginning and ending locations of all selected text strings of the class specified.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930919"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930921"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or no text is currently selected.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-945178"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953665"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945182"></a><a href="chap14.html#10959">hiGetCurrentTextSelection</a></p>
+<p>
+<a name="pgfId-945190"></a><a href="chap14.html#93262">hiGetCurrentTextSelectionLoc</a></p>
+<p>
+<a name="pgfId-945194"></a><a href="chap14.html#35350">hiSetCurrentTextSelectionLoc</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetTextSelection
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845663"></a><a name="marker-844600"></a><a name="hiSetTextSelection"></a><a name="45185"></a>hiSetTextSelection</h3>
+<a name="pgfId-845664"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetTextSelection(
+<code><em>w_windowId</em></code> 
+<code><em>t_text
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854127"></a>Description</h4>
+<p>
+<a name="pgfId-845668"></a>Highlights the next occurrence of a specified string relative to the current cursor position. If no matching string is found between the current cursor position and the end of the file, it wraps around to the beginning of the file and continues the search.</p>
+<h4>
+<a name="pgfId-854160"></a>Arguments</h4>
+<table class="webflareTable" id="#id930926">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930928"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930930"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930932"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930934"></a>Specifies the text string that needs to be searched.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930936"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930938"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854199"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930943">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930945"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930947"></a>A match is found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930949"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930951"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is not found, or <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953694"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953698"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSelectTextByLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845678"></a><a name="marker-844608"></a><a name="hiSelectTextByLoc"></a><a name="66261"></a>hiSelectTextByLoc</h3>
+<a name="pgfId-845679"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSelectTextByLoc(
+<code><em>w_windowId</em></code> 
+<code><em>l_locationPair
+</em></code>[ <code><em>x_class</em></code> ]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854238"></a>Description</h4>
+<p>
+<a name="pgfId-845683"></a>Highlights a list of strings specified as a list of starting and ending location pairs.</p>
+<h4>
+<a name="pgfId-854271"></a>Arguments</h4>
+<table class="webflareTable" id="#id930956">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930958"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930960"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930962"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_locationPair</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930964"></a>List of starting and ending location pairs for the selection.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930966"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930968"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854300"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930973">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930975"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930977"></a>A match is found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930979"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930981"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or <span class="webflare-courier-new" style="white-space:pre"><em>l_locationPair</em></span> is out of range.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-904710"></a>Examples</h4>
+
+<p>
+<a name="pgfId-904711"></a>Adds the selected text to text class 6, so it will persist when deselected, and will be highlighted in the style assigned to text class 6</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904712"></a>hiSelectTextByLoc(window(3) list(1597:1602) 6)</pre>
+<h4><em>
+<a name="pgfId-953717"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953721"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetCurrentTextSelection
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-904721"></a><a name="10959"></a>hiGetCurre<a name="hiGetCurrentTextSelection"></a>ntTextSelection</h3>
+<a name="pgfId-904722"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetCurrentTextSelection(
+<code><em>w_windowId
+</em></code>)
+=&gt;<code><em>t_selectedText</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-904724"></a>Description</h4>
+<p>
+<a name="pgfId-904725"></a>Returns the text selected in the specified viewfile window. This is the text which has been selected by using a mouse button action, such as by double-clicking or drag-selecting. If no text appears selected, the function returns <code>nil</code>.</p>
+
+<p>
+<a name="pgfId-904732"></a>Argument</p>
+<table class="webflareTable" id="#id904727">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904729"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904731"></a>Specifies the ID of the viewfile window for which the current text selection should be returned</p>
+</td>
+</tr>
+</tbody></table>
+
+<h4>
+<a name="pgfId-904742"></a>Values Returned</h4>
+<table class="webflareTable" id="#id904733">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904735"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_selectedText</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904737"></a>Returns a string if text is selected in the specified viewfile window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904739"></a>nil</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904741"></a>Returns <code>nil</code> if no text appears to be selected in the specified viewfile window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-904743"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904744"></a>hiGetCurrentTextSelection( window(3) )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904745"></a>=&gt; &quot;some text&quot; ;; The string &quot;some text&quot; has been selected in window(3)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904746"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904747"></a>hiGetCurrentTextSelection( window(3) )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904748"></a>=&gt; nil&#160;&#160;;; No text is selected</pre>
+<h4><em>
+<a name="pgfId-953740"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953744"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetCurrentTextSelectionLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-904756"></a><a name="93262"></a>hiGetCurrentTextS<a name="hiGetCurrentTextSelectionLoc"></a>electionLoc</h3>
+<a name="pgfId-904757"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetCurrentTextSelectionLoc(
+<code><em>w_windowId
+</em></code>)
+=&gt; <code><em>l_listofCoords</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-904758"></a>Description</h4>
+<p>
+<a name="pgfId-904759"></a>Returns the text coordinates of the text selected in the specified viewfile window. This is the text which has been selected using a mouse action, such as by double-clicking or drag-selecting. If no text is selected in the specified window, the function returns <code>nil</code>.</p>
+<h4>
+<a name="pgfId-904765"></a>Argument</h4>
+<table class="webflareTable" id="#id904760">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904762"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904764"></a>Specifies the ID of the viewfile window for which the location of the current text selection should be returned</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-904775"></a>Values Returned</h4>
+<table class="webflareTable" id="#id904766">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904768"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_listofCoords</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904770"></a>Returns a list of two numbers, comprising of the first and last selected character indexes</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904772"></a>nil</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-904774"></a>Returns <code>nil</code> if no text appears to be selected in the specified viewfile window</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-904776"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904777"></a>hiGetCurrentTextSelectionLoc( window(3) )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904778"></a>=&gt; (1597 1602) ;; Text between 1597 and 1602 is selected in window(3)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904779"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-904780"></a>hiGetCurrentTextSelection( window(3) )</pre>
+
+<p>
+<a name="pgfId-904700"></a>=&gt; nil&#160;&#160;;; No text is selected</p>
+
+<h4><em>
+<a name="pgfId-953763"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953767"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetCurrentTextSelectionLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-914374"></a><a name="35350"></a>hiSetCurrentTextS<a name="hiSetCurrentTextSelectionLoc"></a>electionLoc</h3>
+<a name="pgfId-914375"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetCurrentTextSelectionLoc(
+<code><em>w_windowId 
+x_startIndex 
+x_endIndex 
+</em></code>)
+=&gt; t | nil</pre>
+<h4>
+<a name="pgfId-914377"></a>Description</h4>
+<p>
+<a name="pgfId-914378"></a>Selects the range of text specified by the start and end indexes in the given text window. This is equivalent to selecting the text with the mouse. </p>
+<h4>
+<a name="pgfId-914393"></a>Arguments</h4>
+<table class="webflareTable" id="#id914380">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914382"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914384"></a>ID of the text window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914386"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_startIndex</em></span> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914388"></a>The index of the first character to be selected, starting from <code>0.</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914390"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_endIndex</em></span> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914392"></a>The index of the last character to be selected.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-914403"></a>Values Returned</h4>
+<table class="webflareTable" id="#id914394">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914396"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914398"></a>The requested range was selected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914400"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-914402"></a>The requested range was not selected.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-914404"></a>Examples</h4>
+
+<p>
+<a name="pgfId-945402"></a>The <code>hiSetCurrentTextSelectionLoc</code> function selects the first <code>7</code> characters. The <code>hiGetClipboard</code> function returns the selected text, <code>Private</code>, which is stored in the clipboard.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-914405"></a>win=(view &quot;memoirs.txt&quot;)<br />(hiSetCurrentTextSelectionLoc win 0:6) <br />(hiGetClipboard) <br />&gt; &quot;Private&quot;</pre>
+<h4><em>
+<a name="pgfId-953786"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953790"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945441"></a><a href="chap14.html#24482"><h-hot>hiGetClipboard</h-hot><code></code></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetTextSelectAll
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845693"></a><a name="marker-844616"></a>hiSetTextSe<a name="hiSetTextSelectAll"></a>lectAll</h3>
+<a name="pgfId-845694"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetTextSelectAll(
+<code><em>w_windowId</em></code> 
+<code><em>t_text
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854339"></a>Description</h4>
+<p>
+<a name="pgfId-845698"></a>Highlights all occurrences of a specified string and resets the cursor to the top of the file. </p>
+<h4>
+<a name="pgfId-854372"></a>Arguments</h4>
+<table class="webflareTable" id="#id930447">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930449"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930451"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930453"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930455"></a>Text string to search for.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930457"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930459"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default value is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854411"></a>Value Returned</h4>
+<table class="webflareTable" id="#id930464">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930466"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930468"></a>A match is found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930470"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930472"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is not found, or <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953816"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953820"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiUnselectText
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845708"></a><a name="marker-844624"></a><a name="hiUnselectText"></a>hiUnselectText</h3>
+<a name="pgfId-845709"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiUnselectText(
+<code><em>w_windowId
+t_text
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854450"></a>Description</h4>
+<p>
+<a name="pgfId-845713"></a>Unhighlights the next occurrence of selected text in the viewfile relative to the cursor position. </p>
+<h4>
+<a name="pgfId-854483"></a>Arguments</h4>
+<table class="webflareTable" id="#id930986">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930988"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930990"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930992"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930994"></a>Text string to be unselected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930996"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-945491"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default value is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854522"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931003">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931005"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931007"></a>A match is found.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931009"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931011"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953840"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953844"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiUnselectTextByLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-896657"></a><a name="marker-896655"></a><a name="hiUnselectTextByLoc"></a>hiUnselectTextByLoc</h3>
+<a name="pgfId-845724"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiUnselectTextByLoc(
+<code><em>w_windowId
+l_locationPair
+</em></code>[ <code><em>x_class </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854561"></a>Description</h4>
+<p>
+<a name="pgfId-845728"></a>Unhighlights selected text specified as a list of starting and ending location pairs in the given window.</p>
+<h4>
+<a name="pgfId-854594"></a> Arguments</h4>
+<table class="webflareTable" id="#id931016">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931018"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931020"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931022"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_locationPair</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931024"></a>List of starting and ending location pairs.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931026"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-945520"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default value is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854623"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931033">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931035"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931037"></a>The text is unselected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931039"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931041"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953863"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953867"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiUnselectTextClass
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845738"></a><a name="marker-844640"></a><a name="hiUnselectTextClass"></a>hiUnselectTextClass </h3>
+<a name="pgfId-845739"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiUnselectTextClass(
+<code><em>w_windowId
+x_class
+</em></code>)
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854662"></a>Description</h4>
+<p>
+<a name="pgfId-845743"></a>Unhighlights all occurrences of selected text belonging to the specified class.</p>
+<h4>
+<a name="pgfId-854695"></a>Arguments</h4>
+<table class="webflareTable" id="#id931046">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931048"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931050"></a>Window you want the function to act on. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931052"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-945536"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default value is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854734"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931059">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931061"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931063"></a>The text is no longer highlighted.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931065"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931067"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or no selected text matches with the class. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953886"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953890"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiUnselectTextAll
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845752"></a><a name="marker-844648"></a><a name="hiUnselectTextAll"></a>hiUnselectTextAll</h3>
+<a name="pgfId-845753"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiUnselectTextAll
+<code><em>w_windowId
+</em></code>[ <code><em>t_text </em></code>]
+[ <code><em>x_class </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854773"></a>Description</h4>
+<p>
+<a name="pgfId-845757"></a>Unselects all occurrences of the selected text that match with the specified pattern <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> and class <span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span> in the viewfile. If the search pattern <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is not specified, unselects all occurrences of the selected text of all classes. If the class <span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span> is not specified, unselects all occurrences of the selected text that match with the specified pattern <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span>. Afterwards, the cursor position is reset to the top of the file. If an empty string is passed for <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span>, and <span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span> is specified, unselects all strings selected in that class</p>
+<h4>
+<a name="pgfId-854806"></a>Arguments</h4>
+<table class="webflareTable" id="#id931072">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931074"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931076"></a>Window you want the function to act on.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931078"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931080"></a>Text to be unselected. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931082"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-945552"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. The default value is <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854835"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931089">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931091"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931093"></a>The text is unselected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931095"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931097"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid, no selected text matches with the specified text and class, or nothing is selected. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953909"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953913"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGoToLine
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-907758"></a>hiGoT<a name="hiGoToLine"></a>oLine</h3>
+<a name="pgfId-907759"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGoToLine(
+<code><em>w_windowId
+x_lineNo
+</em></code><code>?highlight</code> <code><em>g_highlight
+</em></code><code>?align</code> <code><em>g_align
+</em></code><code>?forceAlign</code> <code><em>g_forceAlign
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-907761"></a>Description</h4>
+<p>
+<a name="pgfId-907763"></a>Positions the specified line number onscreen for a given text window</p>
+<h4>
+<a name="pgfId-907790"></a>Arguments</h4>
+<table class="webflareTable" id="#id907764">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907766"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907768"></a>Specifies the ID of the text editor window</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907770"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_lineNo</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907772"></a>Specifies the desired line number that you want to highlight. The line numbers start at 1.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-931152"></a><code>?highlight</code><span class="webflare-courier-new" style="white-space:pre"><em> g_highlight</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907774"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907776"></a>Highlights the line with a green background to help you locate the desired line number.</p>
+
+<p>
+<a name="pgfId-907777"></a>Like any selection, the highlight will disappear when the left mouse is clicked in the text window. </p>
+
+<p>
+<a name="pgfId-907778"></a>The default value is <code>t</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907780"></a><code>?align</code><span class="webflare-courier-new" style="white-space:pre"><em> g_align</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907782"></a>Indicates where the highlighted line should be positioned with respect to the window of the text editor, that is at the top, in the middle, or at the bottom of the window. </p>
+
+<p>
+<a name="pgfId-907783"></a>If the line is already in the visible area of the window, the viewport does not adjusted unless <code>?forceAlign</code> is set to <code>t</code>.</p>
+
+<p>
+<a name="pgfId-907784"></a>Valid values are &#39;<code>top</code>, &#39;<code>center</code> or &#39;<code>bottom</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-931139"></a><code>?forceAlign</code><span class="webflare-courier-new" style="white-space:pre"><em> g_forceAlign</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907786"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160; </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907788"></a>Adjusts the visible region to respect the value for <code>?align</code>, even if the requested line was already visible.</p>
+
+<p>
+<a name="pgfId-907789"></a>The <code>?forceAlign</code> parameter is most likely to be useful while working on code, especially, where you want to alter what is displayed in the viewport. For example, positioning the required line at the top of a verilog block, rather than just ensuring that the line is somewhere on the page.</p>
+
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-907800"></a>Values Returned</h4>
+<table class="webflareTable" id="#id907791">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907793"></a>t</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907795"></a>The line number is valid and can be shown.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907797"></a>nil</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907799"></a>The line number cannot be shown.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-907801"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907802"></a>win=view( &quot;myFile.txt&quot;);; Opens a text file</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907803"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907804"></a>hiGoToLine(win 100 ?highlight t ?align &#39;center ?forceAlign t) ;; Highlights line 100 in the center of the window</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907805"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907806"></a>hiGoToLine(win 110 ?highlight t ?align &#39;center ?forceAlign nil);; Highlights line 110, but if it&#39;s already visible, don&#39;t force it to be centered</pre>
+<h4><em>
+<a name="pgfId-953938"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953942"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGoToIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-907815"></a>hiGo<a name="hiGoToIndex"></a>ToIndex</h3>
+<a name="pgfId-907816"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGoToIndex(
+<code><em>w_windowId
+x_indexNo
+</em></code><code>?highlight</code> <code><em>g_highlight
+</em></code><code>?align</code> <code><em>g_align
+</em></code><code>?forceAlign</code> <code><em>g_forceAlign
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-907818"></a>Description</h4>
+<p>
+<a name="pgfId-907820"></a>Positions the specified character index within the viewport for a given text window</p>
+<h4>
+<a name="pgfId-907847"></a>Arguments</h4>
+<table class="webflareTable" id="#id907821">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907823"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907825"></a>Specifies the ID of the text window</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907827"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_indexNo</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907829"></a>Specifies the desired index of the character that you want to highlight. The index number starts at 0.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-931243"></a><code>?highlight</code><span class="webflare-courier-new" style="white-space:pre"><em> g_highlight</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907831"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907833"></a>Highlights the index with a green background to help you locate the desired index number. </p>
+
+<p>
+<a name="pgfId-907834"></a>In any selection, the highlight gets disappear when the left mouse is clicked in the text window. </p>
+
+<p>
+<a name="pgfId-907835"></a>The default value is <code>t</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907837"></a><code>?align</code><span class="webflare-courier-new" style="white-space:pre"><em> g_align</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907839"></a>Indicates where the highlighted text / character should be positioned with respect to the window of the text editor, that is at the top, in the middle, or at the bottom of the window. </p>
+
+<p>
+<a name="pgfId-907840"></a>If the desired index already in the visible area of the window, the viewport does not get adjusted unless <code>?forceAlign</code> is set to <code>t</code>.</p>
+
+<p>
+<a name="pgfId-907841"></a>Valid values are &#39;<code>top</code>, &#39;<code>center</code> or &#39;<code>bottom</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-931230"></a><code>?forceAlign</code><span class="webflare-courier-new" style="white-space:pre"><em> g_forceAlign</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907843"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160; </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907845"></a>Adjusts the visible region to respect the value for <code>?align</code>, even if the requested index was already visible.</p>
+
+<p>
+<a name="pgfId-907846"></a>The <code>?forceAlign</code> parameter is most likely to be useful while working on code, especially, where you want to alter what is displayed in the viewport. For example, positioning the required line at the top of a verilog block, rather than just ensuring that the line is somewhere on the page.</p>
+
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-907857"></a>Values Returned</h4>
+<table class="webflareTable" id="#id907848">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907850"></a>t</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907852"></a>The line number is valid and gets displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907854"></a>nil</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-907856"></a>The line number is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-907858"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907859"></a>win=(view &quot;myFile.txt&quot;);; Opens a text window</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907860"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907861"></a>hiGoToIndex(win 0 ?highlight t);; Highlights first character</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907862"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-907863"></a>hiGoToIndex(win 1000 ?highlight t ?align &#39;center ?forceAlign t);; Highlights character 1000, and position it centrally in text window</pre>
+<h4><em>
+<a name="pgfId-953963"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953967"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowLeft
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845767"></a><a name="marker-844656"></a><a name="hiScrollWindowLeft"></a>hiScrollWindowLeft</h3>
+<a name="pgfId-845768"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowLeft(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854874"></a>Description</h4>
+<p>
+<a name="pgfId-845772"></a>Scrolls the window left one screenful of text at a time. </p>
+<h4>
+<a name="pgfId-854907"></a>Argument</h4>
+<table class="webflareTable" id="#id931264">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931266"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931268"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-854946"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931273">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931275"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931277"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931279"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931281"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953986"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953990"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowRight
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845780"></a><a name="marker-844664"></a><a name="hiScrollWindowRight"></a>hiScrollWindowRight</h3>
+<a name="pgfId-845781"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowRight(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-854985"></a>Description</h4>
+<p>
+<a name="pgfId-845785"></a>Scrolls the window right one screenful of text at a time. </p>
+<h4>
+<a name="pgfId-855018"></a>Argument</h4>
+<table class="webflareTable" id="#id931286">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931288"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-947091"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855057"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931295">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931297"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931299"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931301"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931303"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954009"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954013"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowUp
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845793"></a><a name="marker-844672"></a><a name="hiScrollWindowUp"></a>hiScrollWindowUp</h3>
+<a name="pgfId-926752"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowUp(
+<code><em>w_windowId</em></code><courital>
+ 
+
+) 
+=&gt; <code>t / nil</code> </courital></pre>
+<h4>
+<a name="pgfId-926753"></a>Description</h4>
+<p>
+<a name="pgfId-845798"></a>Scrolls the window up one screenful of text at a time.</p>
+<h4>
+<a name="pgfId-855129"></a>Argument</h4>
+<table class="webflareTable" id="#id931308">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931310"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931312"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855168"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931317">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931319"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931321"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931323"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931325"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954032"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954036"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowDown
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845806"></a><a name="marker-844681"></a><a name="hiScrollWindowDown"></a>hiScrollWindowDown</h3>
+<a name="pgfId-845807"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowDown(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-855214"></a>Description</h4>
+<p>
+<a name="pgfId-845811"></a>Scrolls the window down one screenful of text at a time. </p>
+<h4>
+<a name="pgfId-855247"></a>Argument</h4>
+<table class="webflareTable" id="#id931330">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931332"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931334"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855286"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931339">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931341"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931343"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931345"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931347"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954055"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954059"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowTop
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845819"></a><a name="marker-844692"></a>hiScrollWin<a name="hiScrollWindowTop"></a>dowTop</h3>
+<a name="pgfId-845820"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowTop(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-855325"></a>Description</h4>
+<p>
+<a name="pgfId-845824"></a>Scrolls the window to the top position of the viewable window. </p>
+<h4>
+<a name="pgfId-855358"></a>Argument</h4>
+<table class="webflareTable" id="#id931352">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931354"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931356"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855397"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931361">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931363"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931365"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931367"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931369"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954078"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954082"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowBottom
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845832"></a><a name="marker-844700"></a><a name="hiScrollWindowBottom"></a>hiScrollWindowBottom</h3>
+<a name="pgfId-845833"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowBottom(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-855480"></a>Description</h4>
+<p>
+<a name="pgfId-855462"></a>Scrolls the window to the bottom position of the viewable window. </p>
+<h4>
+<a name="pgfId-855502"></a>Argument</h4>
+<table class="webflareTable" id="#id931374">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931376"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931378"></a>Specify the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855541"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931383">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931385"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931387"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931389"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931391"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954101"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954105"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowToCurrentIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845845"></a><a name="hiScrollWindowToCurrentIndex"></a>hiScrollWindowToCurrentIndex</h3>
+<a name="pgfId-845846"></a><a name="marker-844711"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowToCurrentIndex(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-855580"></a>Description</h4>
+<p>
+<a name="pgfId-845850"></a>Scrolls the window to the current cursor index position in the viewable window. </p>
+<h4>
+<a name="pgfId-855613"></a>Argument</h4>
+<table class="webflareTable" id="#id931396">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931398"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931400"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855652"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931405">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931407"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931409"></a>The window is scrolled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931411"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931413"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954124"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954128"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowToIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845858"></a><a name="marker-844716"></a><a name="hiScrollWindowToIndex"></a>hiScrollWindowToIndex</h3>
+<a name="pgfId-845859"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowToIndex(
+<code><em>w_windowId 
+x_index 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-855691"></a>Description</h4>
+<p>
+<a name="pgfId-845863"></a>Scrolls the window to the index position in the specified window and forces the text at the given position to be displayed.</p>
+<h4>
+<a name="pgfId-855724"></a>Arguments</h4>
+<table class="webflareTable" id="#id931418">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931420"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931422"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931424"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931426"></a>Zero-relative character position to be displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855763"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931431">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931433"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931435"></a>The text is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931437"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931439"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954147"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954151"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiScrollWindowToName
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-896343"></a><a name="64637"></a>hiScrollWind<a name="hiScrollWindowToName"></a>owToName</h3>
+<a name="pgfId-896346"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiScrollWindowToName(
+<code><em>w_hypertextWindow
+t_linkName
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-896347"></a>Description</h4>
+<p>
+<a name="pgfId-896349"></a>Scrolls a hypertext window to a link and displays the text associated with the link. A hypertext window is a text window that can display text with hyperlinks in it. </p>
+<h4>
+<a name="pgfId-896350"></a>Arguments</h4>
+<table class="webflareTable" id="#id930483">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930485"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_hypertextWindow</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930487"></a>The hypertext window that you want to scroll. </p>
+<p>
+<a name="pgfId-930604"></a>You can create a hypertext window with <code>hiCreateWindow</code> or <code>hiOpenWindow</code> by specifying <code>&quot;hypertext&quot;</code> for the <span class="webflare-courier-new" style="white-space:pre"><em>t_widgetType</em></span> argument.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930493"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_linkName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-930495"></a>The link to which you want to scroll, specified as a string. For example: <code>&quot;myLink&quot;</code>.</p>
+<p>
+<a name="pgfId-930584"></a>The link name is defined in the text file that you view in the hypertext window. It is defined with the <code>NAME</code> attribute of the HTML anchor tag. For example:</p>
+<p>
+<a name="pgfId-930585"></a>&quot;&lt;A name=myLink href=http://www.cadence.com&gt; Cadence Design Systems&lt;/A&gt;&quot;</p>
+<p>
+<a name="pgfId-930589"></a>For more information on how to specify hyperlinks in a text file, see <a href="chap14.html#15922">Viewfile Management</a>.&#160;&#160;</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-896362"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931444">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931446"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931448"></a>The window is scrolled to the link.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931450"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931452"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_hypertextWindow</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>t_linkName</em></span> is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-945663"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954174"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945680"></a><a href="chap9.html#29940">hiOpenWindow</a></p>
+<p>
+<a name="pgfId-945683"></a><a href="chap14.html#10891">hiSetViewfile</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetCurrentIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845872"></a><a name="marker-844724"></a>h<a name="hiGetCurrentIndex"></a>iGetCurrentIndex</h3>
+<a name="pgfId-845873"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetCurrentIndex(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>x_index</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-855809"></a>Description</h4>
+<p>
+<a name="pgfId-845877"></a>Returns the current cursor index position relative to all the text in the window. </p>
+
+<p>
+<a name="pgfId-899649"></a>The related <code>hiSetCurrentIndex</code> SKILL command will respect document sizes, and also output a warning if the current index is set beyond the document limits.</p>
+
+<h4>
+<a name="pgfId-855842"></a>Argument</h4>
+<table class="webflareTable" id="#id931461">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931463"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931465"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855881"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931470">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931472"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931474"></a>The current cursor position.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931476"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931478"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-945765"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954246"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945761"></a><a href="chap14.html#17596">hiSetCurrentIndex</a></p>
+<p>
+<a name="pgfId-954191"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetCurrentIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845885"></a><a name="marker-954229"></a><a name="17596"></a>hiSetCurr<a name="hiSetCurrentIndex"></a>entIndex</h3>
+<a name="pgfId-845886"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetCurrentIndex(
+<code><em>w_windowId 
+x_index 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-855920"></a>Description</h4>
+<p>
+<a name="pgfId-845890"></a>Sets the current cursor index position relative to all the text in a window and scrolls the window, if needed. </p>
+
+<p>
+<a name="pgfId-845891"></a>The current index position is modified by <code>hiTextDisplayString</code>.</p>
+<p>
+<a name="pgfId-899622"></a>The <code>hiSetCurrentIndex</code> SKILL command will respect document sizes, and displays a warning if the current index is set beyond the document limits.</p>
+
+<h4>
+<a name="pgfId-855953"></a>Arguments</h4>
+<table class="webflareTable" id="#id931483">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931485"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931487"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931489"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931491"></a>Specifies the zero-relative character position of the cursor. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-855992"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931496">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931498"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931500"></a>The cursor position is set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931502"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931504"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> or <span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-945794"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954271"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-945798"></a><a href="chap14.html#17596">hiSetCurrentIndex</a></p>
+<p>
+<a name="pgfId-945790"></a><a href="chap14.html#80614">hiTextDisplayString</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetClipboard
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-920769"></a><a name="24482"></a>hiGetCli<a name="hiGetClipboard"></a>pboard</h3>
+<a name="pgfId-920772"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetClipboard(
+<code><em>s_mode</em></code> 
+) 
+=&gt; <code><em>t_value</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-914442"></a>Description</h4>
+<p>
+<a name="pgfId-914444"></a>Returns the text stored in the system clipboard.</p>
+<h4>
+<a name="pgfId-926413"></a>Argument</h4>
+<table class="webflareTable" id="#id926407">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926409"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_mode</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926411"></a>The clipboard buffer to inspect. Possible values are:</p>
+
+<ul><li>
+<a name="pgfId-943812"></a><code>&#39;selection</code>: The UNIX middle-mouse-paste selection.</li><li>
+<a name="pgfId-943823"></a><code>&#39;clipboard</code>: Copies buffer and used during the copy operation in a GUI. </li></ul>
+
+
+<p>
+<a name="pgfId-926412"></a>Default value is <code>&#39;selection</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-926448"></a>Value Returned</h4>
+<table class="webflareTable" id="#id926439">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926441"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_value</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926443"></a>The text is stored in the system clipboard.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926445"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926447"></a>An invalid argument is specified.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-914450"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926351"></a>hiGetClipboard()<br />=&gt; &quot;&quot;&#160;&#160; </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926352"></a>hiSetClipboard( &quot;text to copy&quot; )<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926353"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926354"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;&quot;&#160;&#160;; defaults to &#39;selection, so &#39;clipboard is not set</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926355"></a>hiSetClipboard( &quot;some stuff for the clipboard&quot; &#39;clipboard)<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926356"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926357"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;some stuff for the clipboard&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-914516"></a>hiGetClipboard( &#39;selection )<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-927007"></a>hiClearClipboard()<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-927111"></a>hiGetClipboard()<br />=&gt; &quot;&quot;</pre>
+<h4>
+<a name="pgfId-943871"></a>Additional Information</h4>
+
+<p>
+<a name="pgfId-953015"></a>To configure the clipboard/selection behavior:</p>
+<ol><li>
+<a name="pgfId-953019"></a>Click <em>Klipper &#8211; Clipboard tool</em> <img src="images/clipboard1.gif" />
+ icon from the right side of the bottom panel. </li><li>
+<a name="pgfId-953020"></a>Choose <em>Configure Klipper</em> from the context menu.</li></ol>
+
+<p>
+<a name="pgfId-943915"></a>In the General tab, you can choose one of the following options:</p>
+<table class="webflareTable" id="#id943899">
+<tbody><tr>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id943901">
+<a name="pgfId-943901"></a>Option</span>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id943903">
+<a name="pgfId-943903"></a>Description</span>
+</th>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-943905"></a><em>Synchronize contents of the clipboard and the selection</em></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+
+<p>
+<a name="pgfId-943907"></a>Synchronizes the content of clipboard and selection buffers.</p>
+
+<p>
+<a name="pgfId-943908"></a>If this option is selected, the return value of <code>hiGetClipboard( &#39;clipboard )</code> and <code>hiGetClipboard( &#39;selection )</code>  remains the same.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-943910"></a><em>Separate clipboard and selection</em></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+
+<p>
+<a name="pgfId-943912"></a>Keeps the clipboard and selection buffers separate. </p>
+<p>
+<a name="pgfId-943913"></a>If this option is selected, the <code>hiGetClipboard( &#39;clibpoard )</code> returns the text saved using the Copy (<code>Ctrl+v</code>) operation. However, the <code>hiGetClipboard( &#39;selection )</code>returns the selected text.</p>
+
+<p>
+<a name="pgfId-943914"></a>This option is selected by default in KDE 3.x.</p>
+</td>
+</tr>
+</tbody></table>
+
+<h4><em>
+<a name="pgfId-954292"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954296"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetClipboard
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-926062"></a>hiSetCli<a name="hiSetClipboard"></a>pboard</h3>
+<a name="pgfId-926065"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetClipboard(
+<code><em>t_text
+</em></code>[<code><em> s_mode</em></code> ]
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-926066"></a>Description</h4>
+<p>
+<a name="pgfId-926068"></a>Sets the text to be pushed to the system clipboard.</p>
+<h4>
+<a name="pgfId-926075"></a>Arguments</h4>
+<table class="webflareTable" id="#id926069">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926120"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926123"></a>The text that needs to be pushed to the clipboard.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926071"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_mode</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926073"></a>The clipboard buffer to inspect. Possible values are:</p>
+
+<ul><li>
+<a name="pgfId-945863"></a><code>&#39;selection</code>: The UNIX middle-mouse-paste selection.</li><li>
+<a name="pgfId-945864"></a><code>&#39;clipboard</code>: Copies buffer and used during the copy operation in a GUI. </li></ul>
+
+
+<p>
+<a name="pgfId-926074"></a>Default value is <code>&#39;selection</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-926085"></a>Values Returned</h4>
+<table class="webflareTable" id="#id926076">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926174"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926176"></a>The text is pushed to the system clipboard.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926178"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-926180"></a>No text is specified as an argument.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-926086"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926209"></a>hiGetClipboard()<br />=&gt; &quot;&quot;&#160;&#160; </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926210"></a>hiSetClipboard( &quot;text to copy&quot; )<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926211"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926212"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;&quot;&#160;&#160;; defaults to &#39;selection, so &#39;clipboard is not set</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926213"></a>hiSetClipboard( &quot;some stuff for the clipboard&quot; &#39;clipboard)<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926214"></a>hiGetClipboard()<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926215"></a>hiGetClipboard( &#39;clipboard )<br />=&gt; &quot;some stuff for the clipboard&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-926201"></a>hiGetClipboard( &#39;selection )<br />=&gt; &quot;text to copy&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-927033"></a>hiClearClipboard()<br />=&gt; t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-927130"></a>hiGetClipboard()<br />=&gt; &quot;&quot;</pre>
+<h4><em>
+<a name="pgfId-954315"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954319"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextClass
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845926"></a>hiGetTextClas<a name="hiGetTextClass"></a>s</h3>
+<a name="pgfId-845927"></a><a name="marker-844759"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextClass(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>x_class</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-856253"></a>Description</h4>
+
+<p>
+<a name="pgfId-845931"></a>Returns the value of the current active text class. If <code>hiSetTextClass</code>() has not been set, the current active text class will be 0. Also, a few other functions may reset the active text class back to 0 or possibly another value. Otherwise the currently active text class will be the one set by the last call to <code>hiSetTextClass</code>().</p>
+<p>
+<a name="pgfId-899587"></a>This SKILL API is included for compatibility reasons and may be removed in a future release.</p>
+
+<h4>
+<a name="pgfId-856286"></a>Argument</h4>
+<table class="webflareTable" id="#id947141">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931556"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931558"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-856325"></a>Values Returned</h4>
+<table class="webflareTable" id="#id947147">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931565"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931567"></a>The current active text class.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931569"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931571"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-947169"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954342"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-947165"></a><a href="chap14.html#90255">hiSetTextClass</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetTextClass
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845939"></a><a name="90255"></a>hiSetTextClass<a name="hiSetTextClass"></a></h3>
+<a name="pgfId-845940"></a><a name="marker-844767"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetTextClass(
+<code><em>w_windowId 
+x_class
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-856367"></a>Description</h4>
+<p>
+<a name="pgfId-845944"></a>Sets the active selection (highlight) text class in a window. </p>
+
+<p>
+<a name="pgfId-899599"></a>This SKILL API is included for compatibility reasons and may be removed in a future release.</p>
+
+<h4>
+<a name="pgfId-856400"></a>Arguments</h4>
+<table class="webflareTable" id="#id931576">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931578"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931580"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931582"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931584"></a>Group of selections. Values range from <code>0</code> to <code>MAX_INT</code>. </p>
+<p>
+<a name="pgfId-946216"></a>Zero is the default value and uses the window inverse color for highlighting selected text. The highlight selection color for class values of 1 through 25 can be set using the function <code>hiSetTextHighlightColor</code>(). Class values greater than <code>25</code> use the same highlight colors as class <code>0</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-856439"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931594">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931596"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931598"></a>The class is set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931600"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931602"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-947206"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954367"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-947202"></a><a href="chap14.html#92766">hiSetTextHighlightColor</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=view
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-944654"></a><a name="91256"></a>view<a name="view"></a></h3>
+<a name="pgfId-944657"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+view(
+<code><em>t_file
+</em></code>[ <code><em>g_boxSpec </em></code>]
+[<code><em> g_title</em></code> ]
+[<code><em> g_autoUpdate</em></code> ]
+[<code><em> l_iconPosition </em></code>]
+[<code><em> g_deviceMode</em></code> ]
+) 
+=&gt; <code><em>w_windowId</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-944658"></a>Description</h4>
+<p>
+<a name="pgfId-944659"></a>Creates a viewfile window, inserts the menu bar, sets the window and icon names, specifies how to load the file in the window, and displays the file in the window. <code>view</code> is a wrapper function.</p>
+<h4>
+<a name="pgfId-944697"></a>Arguments</h4>
+<table class="webflareTable" id="#id944665">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944667"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_file</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944669"></a>File name to view. This is the only required argument for this function.<edit />
+</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944671"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_boxSpec</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944673"></a>Screen coordinates of the lower left and upper right corners of the window (assuming 0:0 to be the lower left corner of the screen). If <span class="webflare-courier-new" style="white-space:pre"><em>g_boxSpec</em></span> is <code>nil</code>, either you are prompted with a rubberbanding box to enter a window size, or a default size is used, depending on the value of the global variable <code>hivWinStyle</code>. The &#8217;<code>default</code> and <code>&#8217;interactive</code> symbols are also acceptable values for the <span class="webflare-courier-new" style="white-space:pre"><em>g_boxSpec</em></span> argument. If <span class="webflare-courier-new" style="white-space:pre"><em>g_boxSpec</em></span> is a window ID, the widget type of the window is changed to <code>text</code>, if it isn&#8217;t already. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944675"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_title</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944677"></a>Title for the window. This title appears in the window manager banner of the viewfile window. If not specified, the file name is used.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944679"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_autoUpdate</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944681"></a>Determines whether continuous updating of the display from the file is desired. If not specified or <code>nil</code>, the display does not reflect changes made by appending to the end of the file. If <code>t</code>, the display is updated when text is appended to the end of the file. Changes to the file other than appending to the end are not displayed. Setting <span class="webflare-courier-new" style="white-space:pre"><em>g_autoUpdate</em></span> to <code>t</code> is equivalent to calling <code>hiEnableTailViewfile</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944684"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_iconPosition</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944689"></a>This argument is passed to <code>hiCreateWindow</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944691"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_deviceMode</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944693"></a>Specifies the method that is to be used to load the text file. You can choose from the following methods: <code>LoadAll</code> or <code>Sparse</code>. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-944707"></a>Value Returned</h4>
+<table class="webflareTable" id="#id944698">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944700"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944702"></a>The window ID of the created viewfile window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944704"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-944706"></a>The viewfile window could not be created. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-946244"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954392"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-944648"></a><h-hot><a href="chap14.html#hiEnableTailViewfile">hiEnableTailViewfile</a></h-hot></p>
+<p>
+<a name="pgfId-947600"></a><a href="chap14.html#71305">Text Device Mode</a></p>
+<p>
+<a name="pgfId-947636"></a><a href="chap14.html#15922">Viewfile Management</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Text Customization Functions
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h2>
+<a name="pgfId-856486"></a><a name="marker-856484"></a><a name="15925"></a>Text Customization Functions</h2>
+
+<p>
+<a name="pgfId-845954"></a>This topic provides a list of Cadence<sup>&#174; </sup>SKILL functions associated with the highlight color settings. These functions let you set the highlight color, update the text selection colors, refresh the viewfile window, and display text in a particular way.</p>
+<p>
+<a name="pgfId-946314"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-946405"></a><a href="chap14.html#73460">hiRefreshTextWindow</a></li><li>
+<a name="pgfId-947360"></a><a href="chap14.html#92766">hiSetTextHighlightColor</a></li><li>
+<a name="pgfId-947366"></a><a href="chap14.html#80614">hiTextDisplayString</a></li><li>
+<a name="pgfId-947372"></a><a href="chap14.html#17428">hiUpdateTextSelectionColors</a><a href="chap14.html#23862">Word Delimiters</a></li></ul>
+
+
+
+<p>
+<a name="pgfId-950021"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetTextHighlightColor
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845955"></a><a name="marker-844776"></a><a name="92766"></a>hiSetTextHighlightColor<a name="hiSetTextHighlightColor"></a></h3>
+<a name="pgfId-845956"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetTextHighlightColor(
+<code><em>x_class
+l_foreground
+l_background 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-856548"></a>Description</h4>
+<p>
+<a name="pgfId-845960"></a>Sets the foreground and background highlight colors of a class to the specified RGB value. </p>
+
+<p>
+<a name="pgfId-845961"></a>The range of the class is from 1 through 25. Only classes 1 through 10 are initialized at startup. Whenever a class number is used from 11 through 25 that has not had its color initialized with this function, the highlight color will be the same as for class 0. Since 25 is the highest class number that can have a unique color combination assigned, any class above 25 will always use the same highlight color as for class 0.</p>
+<p>
+<a name="pgfId-884918"></a>The colors can be specified either as RGB values with ranges from 0 to 1000 or as the return value of nameToColor, which translates the predefined color (as contained in the server&#8217;s rgb.txt file) into its corresponding RGB values. For example, the following command highlights class 5 with white as the foreground color and navy as the background color.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845962"></a>hiSetTextHighlightColor(5 nameToColor(&quot;white&quot;) nameToColor(&quot;navy&quot;))</pre>
+
+<p>
+<a name="pgfId-895791"></a>Following are the default settings for classes 1 through 10. Class 0 uses the background color as the foreground (text) color and the text (foreground) color as the background color for selections:</p>
+<table class="webflareTable" id="#id895792">
+<tbody><tr>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id895794">
+<a name="pgfId-895794"></a>Class</span>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id895796">
+<a name="pgfId-895796"></a>Foreground</span>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id895798">
+<a name="pgfId-895798"></a>Background</span>
+</th>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895800"></a><strong>Number</strong></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895802"></a><strong>Color</strong></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895804"></a><strong>Color</strong></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895806"></a>1</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895808"></a>white</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895810"></a>green</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895812"></a>2</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895814"></a>white</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895816"></a>red</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895818"></a>3</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895820"></a>yellow</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895822"></a>navy</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895824"></a>4</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895826"></a>red</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895828"></a>yellow</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895830"></a>5</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895832"></a>white</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895834"></a>blue</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895836"></a>6</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895838"></a>white</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895840"></a>violet</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895842"></a>7</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895844"></a>black</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895846"></a>turquoise</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895848"></a>8</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895850"></a>yellow</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895852"></a>orange</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895854"></a>9</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895856"></a>yellow</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895858"></a>magenta</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895860"></a>10</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895862"></a>white</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-895864"></a>black</p>
+</td>
+</tr>
+</tbody></table>
+
+<h4>
+<a name="pgfId-895866"></a>Arguments</h4>
+<table class="webflareTable" id="#id931608">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931610"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931612"></a>Class number for selection. Valid range is 1 through 25. Zero is the default value and uses the window inverse color.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931614"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_foreground</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931616"></a>Color for foreground.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931618"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_background</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931620"></a>Color for background.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-856824"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931625">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931627"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931629"></a>The classes have been set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931631"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931633"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_class</em></span> is smaller than one or greater than 25, or the RGB value of the foreground and background color is not within the range of 0 to 1000. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953041"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954421"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-953037"></a><a href="chap14.html#15925">Text Customization Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiTextDisplayString
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845976"></a><a name="marker-844787"></a><a name="80614"></a>hiTextDisplayString<a name="hiTextDisplayString"></a></h3>
+<a name="pgfId-845977"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiTextDisplayString(
+<code><em>w_windowId 
+t_text
+g_erase
+</em></code>[ <code><em>g_dontScrollTop </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-856847"></a>Description</h4>
+<p>
+<a name="pgfId-845981"></a>Displays a text string in a window.</p>
+
+<p>
+<a name="pgfId-845982"></a>The current cursor index and the corresponding cursor position are modified by this function.</p>
+
+<h4>
+<a name="pgfId-856868"></a>Arguments</h4>
+<table class="webflareTable" id="#id931638">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931640"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931642"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931644"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931646"></a>Text string to display.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931648"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_erase</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931650"></a>Determines how the string should be displayed. If <span class="webflare-courier-new" style="white-space:pre"><em>g_erase</em></span> is <code>t</code>, the content of the window is erased and the text string is displayed beginning at the first character position in the window. If <span class="webflare-courier-new" style="white-space:pre"><em>g_erase</em></span> is <code>nil</code>, the text string is displayed following the last character position of the current text.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931652"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_dontScrollTop</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931654"></a>Determines whether the window should be scrolled. If <span class="webflare-courier-new" style="white-space:pre"><em>g_dontScrollTop</em></span> is not specified or is <code>nil</code>, the window is scrolled back to display the first character position of the window, and the current cursor index position is set to zero. If <span class="webflare-courier-new" style="white-space:pre"><em>g_dontScrollTop</em></span> is <code>t</code>, the window is scrolled to display the last character position of the window, and the current cursor index position is set to the last character position of the window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-856895"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931667">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931669"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931671"></a>The string is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931673"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931675"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is null.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-954447"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954451"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-953063"></a><a href="chap14.html#15925">Text Customization Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiRefreshTextWindow
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845993"></a><a name="marker-844795"></a><a name="hiRefreshTextWindow"></a><a name="73460"></a>hiRefreshTextWindow</h3>
+<a name="pgfId-845994"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiRefreshTextWindow(
+<code><em>w_window
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-856970"></a>Description</h4>
+<p>
+<a name="pgfId-856952"></a>Redraws all the selections and refreshes the viewfile window. </p>
+<h4>
+<a name="pgfId-856992"></a>Argument</h4>
+<table class="webflareTable" id="#id931682">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931684"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931686"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857031"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931691">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931693"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931695"></a>The window is refreshed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931697"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931699"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span> is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953082"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954476"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-953086"></a><a href="chap14.html#15925">Text Customization Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiUpdateTextSelectionColors
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846005"></a><a name="hiUpdateTextSelectionColors"></a><a name="17428"></a>hiUpdateTextSelectionColors</h3>
+<a name="pgfId-846006"></a><a name="marker-844806"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiUpdateTextSelectionColors(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-857070"></a>Description</h4>
+<p>
+<a name="pgfId-846010"></a>Redraws all selections visible in the window and updates any colors previously reset with <code>hiSetTextHighlightColor</code>. </p>
+
+<p>
+<a name="pgfId-846011"></a>After resetting the highlight color using <code>hiSetTextHighlightColor</code>, this function visually updates the colors of the selections. </p>
+
+<h4>
+<a name="pgfId-857103"></a>Argument</h4>
+<table class="webflareTable" id="#id931704">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931706"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931708"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857142"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931713">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931715"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931717"></a>The selections are redrawn.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931719"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931721"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-946521"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-954500"></a><a href="chap14.html#98577">Functions of Viewfile Window</a></p>
+<p>
+<a name="pgfId-946517"></a><a href="chap14.html#92766">hiSetTextHighlightColor</a></p>
+<p>
+<a name="pgfId-953109"></a><a href="chap14.html#15925">Text Customization Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Word Delimiters
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h2>
+<a name="pgfId-857190"></a><a name="marker-857187"></a><a name="23862"></a>Word Delimiters</h2>
+
+<p>
+<a name="pgfId-946573"></a>This topic provides a list of Cadence&#174; SKILL functions associated with word delimiters customization.</p>
+<p>
+<a name="pgfId-946574"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-947395"></a><a href="chap14.html#62034">hiAddTextWordDelimiter</a></li><li>
+<a name="pgfId-947382"></a><a href="chap14.html#31306">hiGetTextWordDelimiter</a></li><li>
+<a name="pgfId-947392"></a><a href="chap14.html#39624">hiRemoveTextWordDelimiter</a></li><li>
+<a name="pgfId-947409"></a><a href="chap14.html#65022">hiReplaceTextWordDelimiter</a></li></ul>
+
+
+
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextWordDelimiter
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846021"></a><a name="marker-946642"></a><a name="hiGetTextWordDelimiter"></a><a name="31306"></a>hiGetTextWordDelimiter</h3>
+<a name="pgfId-846022"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextWordDelimiter(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>l_delimiters</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-857279"></a>Description</h4>
+<p>
+<a name="pgfId-846026"></a>Returns the current settings of the word delimiter list for the window. </p>
+
+<p>
+<a name="pgfId-846027"></a>The default word delimiters are defined as any character not alphanumeric.</p>
+
+<h4>
+<a name="pgfId-857327"></a>Argument</h4>
+<table class="webflareTable" id="#id931726">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931728"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931730"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857381"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931735">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931737"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_delimiters</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931739"></a>A list of characters currently set as word delimiters. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931741"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931743"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953130"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953134"></a><a href="chap14.html#23862">Word Delimiters</a></p>
+<p>
+<a name="pgfId-953126"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiAddTextWordDelimiter
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846035"></a><a name="marker-844823"></a><a name="hiAddTextWordDelimiter"></a><a name="62034"></a>hiAddTextWordDelimiter</h3>
+<a name="pgfId-846036"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiAddTextWordDelimiter(
+<code><em>w_windowId
+t_delimiters 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-857430"></a>Description</h4>
+<p>
+<a name="pgfId-846040"></a>Adds characters to the word delimiter list for the window.</p>
+<h4>
+<a name="pgfId-857463"></a>Arguments</h4>
+<table class="webflareTable" id="#id931748">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931750"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931752"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931754"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931756"></a>Characters to be added to the word delimiter list<code>.</code></p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857502"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931761">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931763"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931765"></a>The characters are added.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931767"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931769"></a>One of the characters is already defined as a word delimiter, <span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span> is <code>NULL</code> or an empty string, or <span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953149"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953153"></a><a href="chap14.html#23862">Word Delimiters</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiRemoveTextWordDelimiter
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846049"></a><a name="marker-844831"></a><a name="hiRemoveTextWordDelimiter"></a><a name="39624"></a>hiRemoveTextWordDelimiter</h3>
+<a name="pgfId-846050"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiRemoveTextWordDelimiter(
+<code><em>w_windowId
+t_delimiters 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-857541"></a>Description</h4>
+<p>
+<a name="pgfId-846054"></a>Removes characters from the word delimiter list for the window. </p>
+<h4>
+<a name="pgfId-857574"></a>Arguments</h4>
+<table class="webflareTable" id="#id931774">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931776"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931778"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931780"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931782"></a>Characters to be removed from the word delimiter list<code>.</code></p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857613"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931787">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931789"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931791"></a>The characters are removed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931793"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931795"></a>The character in <span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span> is not found in the word delimiter list, <span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span> is <code>NULL</code> or an empty string, or <span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953172"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953176"></a><a href="chap14.html#23862">Word Delimiters</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiReplaceTextWordDelimiter
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846063"></a><a name="marker-844839"></a><a name="hiReplaceTextWordDelimiter"></a><a name="65022"></a>hiReplaceTextWordDelimiter</h3>
+<a name="pgfId-846064"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiReplaceTextWordDelimiter(
+<code><em>w_windowId
+t_delimiters 
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-857652"></a>Description</h4>
+<p>
+<a name="pgfId-846068"></a>Replaces the original word delimiters for the window with a new set of characters. </p>
+<h4>
+<a name="pgfId-857685"></a>Arguments</h4>
+<table class="webflareTable" id="#id931800">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931802"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931804"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931806"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931808"></a>New set of characters to be used as word delimiters.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857724"></a>Values Returned</h4>
+<table class="webflareTable" id="#id943783">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931815"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931817"></a>The set is replaced.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931819"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931821"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_delimiters</em></span> is <code>NULL</code> or an empty string, or <span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953195"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953199"></a><a href="chap14.html#23862">Word Delimiters</a></p>
+<p>
+<a name="pgfId-953191"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=Miscellaneous
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h2>
+<a name="pgfId-857771"></a><a name="16912"></a>Miscellaneous Viewfile Functions</h2>
+
+<p>
+<a name="pgfId-846078"></a>The functions described in this section let you retrieve text at a specific location, get text source length, retrieve a line and column number, a text index, or a display location, and disable the text selection default.</p>
+<p>
+<a name="pgfId-947291"></a>This topic provides a list of Cadence<sup>&#174; </sup>SKILL functions associated with miscellaneous actions.</p>
+<p>
+<a name="pgfId-947310"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-947306"></a><a href="chap14.html#31747">hiGetTextCharAtLoc</a></li><li>
+<a name="pgfId-947429"></a><a href="chap14.html#61370">hiGetTextSourceLength</a></li><li>
+<a name="pgfId-947436"></a><a href="chap14.html#50485">hiGetTextLineColumn</a></li><li>
+<a name="pgfId-947443"></a><a href="chap14.html#55551">hiGetTextIndexLoc</a></li><li>
+<a name="pgfId-947450"></a><a href="chap14.html#58083">hiGetTextDispLoc</a></li></ul>
+
+
+
+
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextCharAtLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846079"></a><a name="marker-943778"></a><a name="hiGetTextCharAtLoc"></a><a name="31747"></a>hiGetTextCharAtLoc</h3>
+<a name="pgfId-846080"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextCharAtLoc(
+<code><em>w_windowId
+x_location 
+</em></code>) 
+=&gt; <code><em>c_text</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-857828"></a>Description</h4>
+<p>
+<a name="pgfId-846084"></a>Returns the character of the specified character index location for a window. </p>
+<h4>
+<a name="pgfId-857873"></a>Arguments</h4>
+<table class="webflareTable" id="#id931826">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931828"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931830"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931832"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_location</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931834"></a>Character index location. If not specified, the current cursor index location is the default<code>.</code></p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-857924"></a>Value Returned</h4>
+<table class="webflareTable" id="#id931839">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931841"></a><span class="webflare-courier-new" style="white-space:pre"><em>c_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931843"></a>The character at the specified location.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931845"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931847"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or the specified location is out of range. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953217"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953221"></a><a href="chap14.html#16912">Miscellaneous Viewfile Functions</a></p>
+<p>
+<a name="pgfId-953213"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextSourceLength
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846093"></a><a name="marker-844858"></a><a name="hiGetTextSourceLength"></a><a name="61370"></a>hiGetTextSourceLength</h3>
+<a name="pgfId-846094"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextSourceLength(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>x_length</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-857971"></a>Description</h4>
+<p>
+<a name="pgfId-846098"></a>Returns the length of the source in a window.</p>
+<h4>
+<a name="pgfId-858004"></a>Argument</h4>
+<table class="webflareTable" id="#id931852">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931854"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931856"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-858043"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931861">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931863"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_length</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931865"></a>The length of the text.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931867"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931869"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953238"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953242"></a><a href="chap14.html#16912">Miscellaneous Viewfile Functions</a></p>
+<p>
+<a name="pgfId-953234"></a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextLineColumn
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846106"></a><a name="marker-954551"></a><a name="hiGetTextLineColumn"></a><a name="50485"></a>hiGetTextLineColumn</h3>
+<a name="pgfId-846107"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextLineColumn(
+<code><em>w_windowId
+x_location 
+</em></code>) 
+=&gt; <code><em>l_lineColumn</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-858082"></a>Description</h4>
+<p>
+<a name="pgfId-846111"></a>Returns the line and column number for an index location in a window.</p>
+<h4>
+<a name="pgfId-858115"></a>Arguments</h4>
+<table class="webflareTable" id="#id931874">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931876"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931878"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931880"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_location</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931882"></a>Character index location in which you are interested<code>.</code></p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-858154"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931887">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931889"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_lineColumn</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931891"></a>A list of the line and column numbers.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931893"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931895"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or the character location is out of range. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953261"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953265"></a><a href="chap14.html#16912">Miscellaneous Viewfile Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextIndexLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846120"></a><a name="marker-844874"></a><a name="hiGetTextIndexLoc"></a><a name="55551"></a>hiGetTextIndexLoc</h3>
+<a name="pgfId-846121"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextIndexLoc(
+<code><em>w_windowId
+x_line
+x_column 
+</em></code>) 
+=&gt; <code><em>x_location</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-858193"></a>Description</h4>
+<p>
+<a name="pgfId-846125"></a>Returns the character index location of a line and column number in a window.</p>
+<h4>
+<a name="pgfId-858226"></a>Arguments</h4>
+<table class="webflareTable" id="#id931900">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931902"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931904"></a>Specifies the window ID.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931906"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_line</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931908"></a>Specifies the line number.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931910"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_column</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931912"></a>Specifies the column number.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-858265"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931917">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931919"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_location</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931921"></a>The character location.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931923"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931925"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid or the line number or column number is out of range. A warning is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953285"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953289"></a><a href="chap14.html#16912">Miscellaneous Viewfile Functions</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetTextDispLoc
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-846135"></a><a name="marker-844882"></a><a name="hiGetTextDispLoc"></a><a name="58083"></a>hiGetTextDispLoc</h3>
+<a name="pgfId-846136"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetTextDispLoc(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>l_topBottom</em></code> / <code>nil</code> </pre>
+<h4>
+<a name="pgfId-926964"></a>Description</h4>
+<p>
+<a name="pgfId-926966"></a>Returns the top and bottom character locations of the current visible region of a window.</p>
+<h4>
+<a name="pgfId-926967"></a>Argument</h4>
+<table class="webflareTable" id="#id931930">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931932"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931934"></a>Specifies the window ID.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-858376"></a>Values Returned</h4>
+<table class="webflareTable" id="#id931939">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931941"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_topBottom</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931943"></a>A list that contains the top and bottom character locations.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931945"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-931947"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span> is invalid. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-953307"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-953311"></a><a href="chap14.html#16912">Miscellaneous Viewfile Functions</a></p>
+
+<!-- [TOPIC_END] -->
+
+<p>
+<a name="pgfId-934020"></a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="chap13.html" id="prev" title="Encapsulation Window">Encapsulation Window</a></em></b><b><em><a href="chap15.html" id="nex" title="Online Help Mechanism">Online Help Mechanism</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

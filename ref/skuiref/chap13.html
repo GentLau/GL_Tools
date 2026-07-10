@@ -1,0 +1,771 @@
+
+<html><head><title>Encapsulation Window</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="TopicTags" content="TRUE" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900869" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Encapsulation Window" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900869" />
+<meta name="NextFile" content="chap14.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="chap12.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Encapsulation Window" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="chap12.html" title="User Entry Functions">User Entry Functions</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap14.html" title="Functions of Viewfile Window">Functions of Viewfile Window</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>13
+<a name="pgfId-876677"></a></h1>
+<h1>
+<a name="pgfId-876678"></a><hr />
+<a name="48542"></a>Encapsulation Window<hr />
+</h1>
+
+<p>
+<a name="pgfId-883161"></a><a name="marker-883160"></a>This topic provides a list of Cadence<sup>&#174; </sup>SKILL functions associated with Encapsulation window. An Encapsulation window is similar to the CIW except that it does not have a mouse binding display.<a name="marker-844467"></a></p>
+<p>
+<a name="pgfId-878829"></a>The optional window manager border contains the title Encapsulation. You can replace this name using the SKILL functions <code><a href="chap9.html#46982">hiSetWindowName</a></code> or <code>hiEncap</code>. The banner contains pulldown menus providing the default system menu that contains the SKILL <code>hiRegCloseProc</code> function.</p>
+<p>
+<a name="pgfId-878833"></a>Each command line is copied into the output area from the input line as it is accepted for execution. The input command line is then placed with the user-specifiable SKILL command wrapper through the <code>hiSetEncapSkillCmd</code> command. The SKILL command and any error messages or output produced by that command are displayed in the CIW output area. Only the input history of the encapsulation session is copied into the Encapsulation output window.</p>
+<p>
+<a name="pgfId-845395"></a>The input window behaves like the input window of the CIW.</p>
+<p>
+<a name="pgfId-845396"></a>You control the size and location of the Encapsulation window. The display manager defaults to a certain minimum window size.</p>
+<p>
+<a name="pgfId-845397"></a>The following properties can be set on an encapsulation window:</p>
+<ul><li>
+<a name="pgfId-845398"></a><code>sendAllInput</code></li><li>
+<a name="pgfId-845399"></a><code>noAutoNewline</code></li><li>
+<a name="pgfId-845400"></a><code>obeySpecialChars</code></li></ul>
+
+
+<p>
+<a name="pgfId-883195"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-883912"></a><a href="chap13.html#96645">hiAppendInputCmd</a></li><li>
+<a name="pgfId-883213"></a><a href="chap13.html#27867">hiEncap</a></li><li>
+<a name="pgfId-885233"></a><a href="chap13.html#89256">hiFocusToEncap</a></li><li>
+<a name="pgfId-885240"></a><a href="chap13.html#89192">hiGetEncapSkillCmd</a></li><li>
+<a name="pgfId-885247"></a><a href="chap13.html#38280">hiSetEncapHistory</a></li><li>
+<a name="pgfId-885254"></a><a href="chap13.html#53237">hiSetEncapPrompt</a></li><li>
+<a name="pgfId-883229"></a><a href="chap13.html#33848">hiSetEncapSkillCmd</a></li></ul>
+
+
+
+
+
+
+
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiAppendInputCmd
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-883846"></a><a name="96645"></a>hiAppendInputCmd<a name="hiAppendInputCmd"></a></h3>
+<a name="pgfId-883850"></a><a name="marker-883847"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiAppendInputCmd(
+<code><em>w_window</em></code> 
+<code><em>t_cmd</em></code> 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-883851"></a>Description</h4>
+<p>
+<a name="pgfId-883853"></a>Appends a command to the input area of an encapsulation window. </p>
+
+<p>
+<a name="pgfId-883854"></a>If the encapsulation window has the property <code>obeySpecialChars</code> set to <code>t</code>, this function treats the character &#8217;<code>\n&#8217; </code>in <span class="webflare-courier-new" style="white-space:pre"><em>t_cmd</em></span> as a newline (equivalent to pressing the carriage return key in the encapsulation window). If this property is not set, the <code>&#8217;\n&#8217; </code>and any characters following this in <span class="webflare-courier-new" style="white-space:pre"><em>t_cmd</em></span> are ignored.</p>
+
+<h4>
+<a name="pgfId-883864"></a>Arguments</h4>
+<table class="webflareTable" id="#id883855">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883857"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883859"></a>Encapsulation window ID returned from <code>hiEncap</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883861"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_cmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883863"></a>SKILL function string to append to the input area.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-883874"></a>Values Returned</h4>
+<table class="webflareTable" id="#id883865">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883867"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883869"></a>The string is appended to the input area.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883871"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883873"></a>The window specified by <span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span> is invalid or if the function <span class="webflare-courier-new" style="white-space:pre"><em>t_cmd</em></span> is null. A warning message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-883875"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-883876"></a>w = hiEncap(list(100:100 500:500) &quot;&quot; &quot;encap&quot;)<br />w-&gt;obeySpecialChars = t<br />hiAppendInputCmd(w &quot;ab&quot;)   ; input has &#8217;ab&#8217;<br />hiAppendInputCmd(w &quot;cd&quot;)    ; input has &#8217;abcd&#8217;<br />hiAppendInputCmd(w &quot;\n&quot;)   ; sends &#8217;abcd&#8217; to output<br />hiAppendInputCmd(w &quot;ab\ncd\nef&quot;)      <br />   ; sends &#8217;ab&#8217; to output<br />   ; sends &#8217;cd&#8217; to output<br />   ; input has &#8217;ef&#8217;<br />hiAppendInputCmd(w &quot;gh\n&quot;)&#160;&#160; ; sends &#8217;efgh&#8217; to output</pre>
+<h4><em>
+<a name="pgfId-883877"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885707"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-883881"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiEncap
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845402"></a><a name="27867"></a>hiEncap<a name="hiEncap"></a></h3>
+<a name="pgfId-845403"></a><a name="marker-844471"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiEncap(
+[ <code><em>g_boxSpec</em></code> ]
+[<code><em> t_cmd</em></code> ]
+[<code><em> t_title</em></code> ]
+) 
+=&gt; <code><em>w_window</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-852117"></a>Description</h4>
+<p>
+<a name="pgfId-845407"></a>Invokes an encapsulation session by creating and displaying an encapsulation window. </p>
+
+<p>
+<a name="pgfId-845408"></a>The window created has a widget type of encap and an application type of encap.</p>
+<p>
+<a name="pgfId-874729"></a>If you get the warning message related to allocation of colormap entry, you can ignore it. This message is displayed if you have set <code>CDS_USE_PRIVATE_CMAP</code> to <code>true</code> or have used a private colormap. It does not affect the encapsulation window.</p>
+
+<h4>
+<a name="pgfId-852132"></a>Arguments</h4>
+<table class="webflareTable" id="#id881488">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881490"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_boxSpec</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881492"></a>Screen coordinates specifying the lower left and upper right corners of the window, assuming 0:0 to be the lower left corner of the screen. If <span class="webflare-courier-new" style="white-space:pre"><em>boxSpec</em></span> is <code>nil</code>, either you are prompted with a rubberbanding box to enter a window size or a default size is used depending on the value of the global variable <code>hivWinStyle</code>. The <code>&#8217;default</code> and <code>&#8217;interactive</code> symbols are also acceptable values for the <span class="webflare-courier-new" style="white-space:pre"><em>boxSpec</em></span> argument.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881494"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_cmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881496"></a>SKILL function to which all input sent to the Encapsulation window is redirected. This function acts as a wrapper function to the input command line entered during the current encapsulation session.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881498"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_title</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881500"></a>String that appears in the window manager banner of the encapsulation window. If not specified, the string <code>Encapsulation</code> appears.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-852153"></a>Values Returned</h4>
+<table class="webflareTable" id="#id881510">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881512"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881514"></a>Opens an encapsulation window and returns the ID of the window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881516"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881518"></a>Cannot open a window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-852180"></a>Examples</h4>
+
+<p>
+<a name="pgfId-883388"></a>Opens an encapsulation window and returns its <span class="webflare-courier-new" style="white-space:pre"><em>windowId</em></span>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845421"></a>hiEncap( ) <br />=&gt; window:2 </pre>
+<h4><em>
+<a name="pgfId-883407"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885721"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-883433"></a><h-hot><a href="chap13.html#hiSetEncapSkillCmd">hiSetEncapSkillCmd</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiFocusToEncap
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-883929"></a><a name="89256"></a>hiFocusToEn<a name="hiFocusToEncap"></a>cap</h3>
+<a name="pgfId-883933"></a><a name="marker-883930"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiFocusToEncap(
+<code><em>w_encap</em></code> 
+[ <code><em>w_window </em></code>] 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-883934"></a>Description</h4>
+<p>
+<a name="pgfId-883936"></a>Temporarily focuses the keyboard input to an encapsulation window. </p>
+
+<p>
+<a name="pgfId-883937"></a>The keyboard focus to the encapsulation window is maintained until a carriage return is entered or until the pointer focus is moved from one window into another.</p>
+
+<h4>
+<a name="pgfId-883947"></a>Arguments</h4>
+<table class="webflareTable" id="#id883938">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883940"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_encap</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883942"></a>Encapsulation window ID returned from <code>hiEncap</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883944"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883946"></a>Window from which the keyboard focus is being transferred. If not specified, the current window is used.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-883957"></a>Values Returned</h4>
+<table class="webflareTable" id="#id883948">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883950"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883952"></a>The focus is transferred to the encapsulation window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883954"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883956"></a>The focus is not transferred. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-883958"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885736"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-883962"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetEncapSkillCmd
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-883983"></a><a name="89192"></a>hiGetEncapS<a name="hiGetEncapSkillCmd"></a>killCmd</h3>
+<a name="pgfId-883987"></a><a name="marker-885684"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetEncapSkillCmd(
+<code><em>w_window</em></code> 
+) 
+=&gt; <code><em>t_skillCmd</em></code></pre>
+<h4>
+<a name="pgfId-883988"></a>Description</h4>
+<p>
+<a name="pgfId-883990"></a>Returns the SKILL function associated with a window. </p>
+<h4>
+<a name="pgfId-883996"></a>Argument</h4>
+<table class="webflareTable" id="#id883991">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883993"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883995"></a>Encapsulation window ID returned from <code>hiEncap</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-884002"></a>Value Returned</h4>
+<table class="webflareTable" id="#id883997">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-883999"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_skillCmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884001"></a>The SKILL wrapper function string associated with the encapsulation window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-884003"></a>Examples</h4>
+
+<p>
+<a name="pgfId-884004"></a>Returns the SKILL function <code>procressString</code> for <code>w</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-884005"></a>hiGetEncapSkillCmd(w)<br />=&gt; &quot;processString&quot;</pre>
+<h4><em>
+<a name="pgfId-884006"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885744"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-884010"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetEncapHistory
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-884608"></a><a name="38280"></a>hiSetEncapHistory<a name="hiSetEncapHistory"></a></h3>
+<a name="pgfId-884612"></a><a name="marker-884609"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetEncapHistory(
+<code><em>w_window</em></code> 
+<code><em>t_msg
+</em></code>[ <code><em>g_redraw </em></code>] 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-884613"></a>Description</h4>
+<p>
+<a name="pgfId-884614"></a>Copies a message into the next available insertion position in an encapsulation output window.</p>
+<h4>
+<a name="pgfId-884630"></a>Arguments</h4>
+<table class="webflareTable" id="#id884616">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884618"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884620"></a>Encapsulation window ID returned from <code>hiEncap</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884622"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_msg</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884624"></a>String that you want appended (inserted) to the last line of the output portion of the encapsulation window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884626"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_redraw</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884628"></a>Determines whether a message sent to the encapsulation output window is displayed or saved. If set to <code>nil</code>, messages sent to the encapsulation window are buffered (saved) and are not displayed until a newline character is explicitly specified in <span class="webflare-courier-new" style="white-space:pre"><em>t_msg</em></span>. For performance reasons, this flag should be set when sending long strings to the window. If set to <code>t</code> (the default), all messages sent to the encapsulation window are immediately displayed with a newline automatically appended.</p>
+<p>
+<a name="pgfId-884629"></a>If the property <code>noAutoNewline</code> on the encapsulation window is set to <code>t</code>, the newline is not automatically appended to the <span class="webflare-courier-new" style="white-space:pre"><em>t_msg</em></span> string, and a <code>&#8217;\n&#8217; </code>character must be explicitly specified in the string before the string is sent and displayed to the window output.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-884640"></a>Values Returned</h4>
+<table class="webflareTable" id="#id884631">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884633"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884635"></a>The string is copied to the encapsulation output window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884637"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884639"></a>The string is not copied to the encapsulation output window. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-884641"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885752"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-884645"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetEncapPrompt
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-884666"></a><a name="53237"></a>hiSetEncapProm<a name="hiSetEncapPrompt"></a>pt</h3>
+<a name="pgfId-884670"></a><a name="marker-884667"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetEncapPrompt(
+<code><em>w_window 
+t_prompt</em></code> 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-884671"></a>Description</h4>
+<p>
+<a name="pgfId-884673"></a>Sets the prompt for an encapsulation window.</p>
+<h4>
+<a name="pgfId-884683"></a>Arguments</h4>
+<table class="webflareTable" id="#id884674">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884676"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_window</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884678"></a>Encapsulation window ID returned by <code>hiEncap</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884680"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_prompt</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884682"></a>String to be used as the prompt. The default prompt is the greater than character (&gt;).</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-884693"></a>Value Returned</h4>
+<table class="webflareTable" id="#id884684">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884686"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884688"></a>The prompt is set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884690"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-884692"></a>The prompt is not set. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-884694"></a>Examples</h4>
+
+<p>
+<a name="pgfId-884695"></a>Returns <code>t</code> and displays the prompt <code>&#8220;What_now?&#8221;</code> directly above the input line in the encapsulation window.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-884696"></a>hiSetEncapPrompt(w &quot;What_now?&quot;)</pre>
+<h4><em>
+<a name="pgfId-884697"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885765"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-884701"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetEncapSkillCmd
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-845424"></a><a name="33848"></a>hiSetEncapSkillCmd<a name="hiSetEncapSkillCmd"></a></h3>
+<a name="pgfId-845425"></a><a name="marker-844480"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetEncapSkillCmd(
+<code><em>w_windowId
+t_skillCmd</em></code> 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-852205"></a>Description</h4>
+<p>
+<a name="pgfId-845429"></a>Registers the SKILL function that wraps or embraces the input command line entered during the current encapsulation session. </p>
+
+<p>
+<a name="pgfId-845430"></a>Any input entered in the input window of the encapsulation window is redirected to the SKILL function <span class="webflare-courier-new" style="white-space:pre"><em>t_skillCmd</em></span>. This function should accept only one argument&#8212;the string that is the line of input to the encapsulation window.</p>
+<p>
+<a name="pgfId-845431"></a>If the property <code>sendAllInput</code> is set to <code>t</code> on the encapsulation window, an empty string is passed to the <span class="webflare-courier-new" style="white-space:pre"><em>t_skillCmd</em></span> function. If the property is not set, the default action is that single carriage returns are ignored.</p>
+
+<h4>
+<a name="pgfId-852244"></a>Arguments</h4>
+<table class="webflareTable" id="#id881524">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881526"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881528"></a>Encapsulation window ID returned by <code>hiEncap</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881530"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_skillCmd</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881532"></a>SKILL function to use as the wrapper function.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-852289"></a>Values Returned</h4>
+<table class="webflareTable" id="#id881538">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881540"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881542"></a>The function is registered.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881544"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-881546"></a>The function is not registered. A warning is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-852340"></a>Examples</h4>
+
+<p>
+<a name="pgfId-845441"></a>Create the procedure to be used as the wrapper:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845442"></a>procedure(processString(input &quot;t&quot;)<br />;process the input string typed to the encapsulation <br />;window<br />...<br />)</pre>
+
+<p>
+<a name="pgfId-845443"></a>Create an encapsulation window:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845444"></a><code>w = hiEncap(list(100:100 500:500))</code></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845445"></a><code>hiSetEncapSkillCmd(w &quot;processString&quot;)</code></pre>
+
+<p>
+<a name="pgfId-845446"></a>When input is typed in the encapsulation window:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-845447"></a><code>countAll</code></pre>
+
+<p>
+<a name="pgfId-845448"></a>the wrapper function is set up, using the encapsulation window input as its argument:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-878166"></a><code>processString(&quot;countAll&quot;)</code></pre>
+
+<p>
+<a name="pgfId-845450"></a>The <code>processString</code> function then processes the input string and either redirects it to another process or calls the appropriate function.</p>
+
+<h4><em>
+<a name="pgfId-883488"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-885787"></a><a href="chap13.html#48542">Encapsulation Window</a></p>
+<p>
+<a name="pgfId-883484"></a><a href="chap13.html#27867">hiEncap</a></p>
+
+<!-- [TOPIC_END] -->
+
+<p>
+<a name="pgfId-885512"></a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="chap12.html" id="prev" title="User Entry Functions">User Entry Functions</a></em></b><b><em><a href="chap14.html" id="nex" title="Functions of Viewfile Window">Functions of Viewfile Window</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

@@ -1,0 +1,1531 @@
+
+<html><head><title>Icon Functions</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="TopicTags" content="TRUE" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900880" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Icon Functions" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900880" />
+<meta name="NextFile" content="chap8.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="chap6.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Icon Functions" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="chap6.html" title="List Box Functions">List Box Functions</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap8.html" title="Form Functions">Form Functions</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>7
+<a name="pgfId-67511"></a></h1>
+<h1>
+<a name="pgfId-353433"></a><hr />
+<a name="30534"></a>Icon Functions<hr />
+</h1>
+
+<p>
+<a name="pgfId-371326"></a>This topic provides a list of Cadence<sup>&#174;</sup> SKILL functions associated with icons creation that are used in user interface (hi) functions.</p>
+<p>
+<a name="pgfId-371296"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-374928"></a><a href="chap7.html#84135">colorIndex</a></li><li>
+<a name="pgfId-374974"></a><a href="chap7.html#30292">hiAddIconOverrides</a></li><li>
+<a name="pgfId-374987"></a><a href="chap7.html#13863">hiCreateColorArray</a></li><li>
+<a name="pgfId-374993"></a><a href="chap7.html#46947">hiGetIconOverrides</a></li><li>
+<a name="pgfId-375021"></a><a href="chap7.html#47326">hiLoadIconFile</a></li><li>
+<a name="pgfId-375025"></a><a href="chap7.html#49247">hiLoadImageFile</a></li><li>
+<a name="pgfId-375029"></a><a href="chap7.html#18921">hiLoadIconData</a></li><li>
+<a name="pgfId-374999"></a><a href="chap7.html#73185">hiMatchColor</a></li><li>
+<a name="pgfId-375006"></a><a href="chap7.html#13314">hiMatchColorByName</a></li><li>
+<a name="pgfId-373044"></a><a href="chap7.html#13314">hiMatchColorByName</a></li><li>
+<a name="pgfId-375055"></a><a href="chap7.html#37523">hiRemoveIconOverrides</a></li><li>
+<a name="pgfId-375079"></a><a href="chap7.html#17895">hiSaveIconData</a></li><li>
+<a name="pgfId-375083"></a><a href="chap7.html#26695">hiStringToIcon</a></li><li>
+<a name="pgfId-373056"></a><a href="chap7.html#44674">hiSetDisabledIcon</a></li><li>
+<a name="pgfId-374950"></a><a href="chap7.html#75276">nameToColor</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=colorIndex
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374101"></a><a name="84135"></a>colorI<a name="colorIndex"></a>ndex</h3>
+<a name="pgfId-374103"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+colorIndex( 
+<code><em>l_rgb</em></code> 
+) 
+=&gt; <code><em>x_index</em></code> </pre>
+<h4>
+<a name="pgfId-374104"></a>Description</h4>
+
+<p>
+<a name="pgfId-374106"></a>Returns the pixel value for the colormap index of the specified RGB value. This function is an alias for <code>hiMatchColor</code>. </p>
+
+<h4>
+<a name="pgfId-375953"></a>Arguments</h4>
+<table class="webflareTable" id="#id375948">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-375950"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_rgb</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-375952"></a>Specifies the RGB value.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-375963"></a>Value Returned</h4>
+<table class="webflareTable" id="#id375954">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-375956"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_index</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-375958"></a>The pixel value for the colormap index.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-374107"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376182"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374111"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiAddIconOverrides
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374131"></a><a name="30292"></a>hiAddIc<a name="hiAddIconOverrides"></a>onOverrides</h3>
+<a name="pgfId-374133"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiAddIconOverrides
+<code><em>l_list
+</em></code>)
+=&gt; t / nil</pre>
+<h4>
+<a name="pgfId-374134"></a>Description</h4>
+
+<p>
+<a name="pgfId-374135"></a>Adds names to the list of icons that are loaded using CSF search results directly, bypassing the hierarchy files. If the CSF search fails, the files in the hierarchy are loaded.</p>
+<p>
+<a name="pgfId-374137"></a>Icons not loaded using full file paths are loaded from the files located in the hierarchy at /<code>share/cdssetup/icons/{16x16,24x24,32x32,...}</code>. Any icons not found here are searched using CSF. </p>
+
+<h4>
+<a name="pgfId-374143"></a>Arguments</h4>
+<table class="webflareTable" id="#id374138">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374140"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_list</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374142"></a>List of icon names. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374153"></a>Values Returned</h4>
+<table class="webflareTable" id="#id374144">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374146"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374148"></a>The listed icon names are added.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374150"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374152"></a>No icon names were added because the input list contains an element that is not a string.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374154"></a>Example</h4>
+
+<p>
+<a name="pgfId-374155"></a>Adds <code>&quot;point.png&quot;</code> and <code>&quot;rotate.png&quot;</code> to the list of HI icons that gets loaded later by calls to <code>hiCreateAction</code>, <code>hiLoadImageFile</code>, and so on by the CSF search to bypass the files in <code>share/cdssetup/icon</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374156"></a>hiAddIconOverrideShareNames( &#39;(&quot;point.png&quot; &quot;rotate.png&quot;) )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374157"></a>t</pre>
+<h4><em>
+<a name="pgfId-374158"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376198"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374162"></a><a href="chap7.html#37523">hiRemoveIconOverrides</a></p>
+<p>
+<a name="pgfId-374166"></a><a href="chap7.html#46947">hiGetIconOverrides</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateColorArray
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374200"></a><a name="13863"></a>hiCreateColorArray<a name="hiCreateColorArray"></a></h3>
+<a name="pgfId-374204"></a><a name="marker-374201"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateColorArray( 
+) 
+=&gt; <code><em>a_iconColorArray</em></code> </pre>
+<h4>
+<a name="pgfId-374205"></a>Description</h4>
+
+<p>
+<a name="pgfId-374206"></a>Returns a 27-element color array that can be used in a call to <code>hiStringToIcon</code>. The first 26 items correspond to the letters in the alphabet; the 27th item corresponds to a period (<code>.</code>).</p>
+<p>
+<a name="pgfId-374207"></a>Example: <code>colorArray[0]</code> is represented by<code> a</code> or<code> A</code>; <code>colorArray[12]</code> is represented by <code>m</code> or <code>M</code>; <code>colorArray[26]</code> is represented by a period (<code>.</code>).</p>
+<p>
+<a name="pgfId-374209"></a>To set these array elements, use <code>hiMatchColorByName</code> or <code>hiMatchColor</code>. </p>
+
+<h4>
+<a name="pgfId-374210"></a>Arguments</h4>
+
+<p>
+<a name="pgfId-374211"></a>None</p>
+
+<h4>
+<a name="pgfId-374217"></a>Value Returned</h4>
+<table class="webflareTable" id="#id374212">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374214"></a><span class="webflare-courier-new" style="white-space:pre"><em>a_iconColorArray</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374216"></a>A 27-element SKILL array. </p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-374218"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376211"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374222"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-374226"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+<p>
+<a name="pgfId-374230"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-374234"></a><a href="chap7.html#44674">hiSetDisabledIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetIconOverrides
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374259"></a><a name="46947"></a>hiGetIconOverrid<a name="hiGetIconOverrides"></a>es</h3>
+<a name="pgfId-374260"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetIconOverrides(
+)
+=&gt; <code><em>l_list</em></code></pre>
+<h4>
+<a name="pgfId-374262"></a>Description </h4>
+
+<p>
+<a name="pgfId-374263"></a>Returns the list of icon names that are loaded by the CSF search results directly, bypassing the hierarchy files. If the CSF search fails, the files in the hierarchy are loaded. </p>
+<p>
+<a name="pgfId-374265"></a>Icons not loaded using full file paths are loaded from the files located in the hierarchy at /<code>share/cdssetup/icons/{16x16,24x24,32x32,...}</code>. Any icons not found here are searched using CSF. </p>
+
+<h4>
+<a name="pgfId-374266"></a>Arguments</h4>
+
+<p>
+<a name="pgfId-374267"></a>None</p>
+
+<h4>
+<a name="pgfId-374273"></a>Value Returned</h4>
+<table class="webflareTable" id="#id374268">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374270"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_list</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374272"></a>List of icon names from previous calls to <code>hiAddIconOverrides</code> and <code>hiRemoveIconOverrides</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374274"></a>Examples</h4>
+
+<p>
+<a name="pgfId-374275"></a>Returns a list of HI icon names for loading icons by using the CSF search and bypassing the <code>share/cdssetup/icons </code>files.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374276"></a>hiAddIconOverrides( &#39;(&quot;point.png&quot; &quot;rotate.png&quot;) ) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374277"></a>t </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374278"></a>hiRemoveIconOverrides( &#39;(&quot;point.png&quot; ) ) </pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374279"></a>t</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374280"></a>hiGetIconOverrides()</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374281"></a>(&quot;rotate.png&quot;)</pre>
+<h4><em>
+<a name="pgfId-374282"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376217"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374286"></a><a href="chap7.html#30292">hiAddIconOverrides</a></p>
+<p>
+<a name="pgfId-374290"></a><a href="chap7.html#37523">hiRemoveIconOverrides</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiLoadIconFile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-355448"></a><a name="47326"></a>hiLoadIco<a name="hiLoadIconFile"></a>nFile</h3>
+<a name="pgfId-355453"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiLoadIconFile(
+<code><em>t_fileName
+x_width
+x_height
+</em></code>)
+=&gt; <code><em>l_hiIcon</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-355454"></a>Description</h4>
+
+<p>
+<a name="pgfId-355455"></a>Loads an icon file of any format, such as <code>PNG</code>, and returns the icon in a format that can be used with <code>hi</code> functions that accept icons. If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is a relative path, the Cadence Search File mechanism (CSF) is used to search for the file. </p>
+<p>
+<a name="pgfId-355537"></a>Multiple resolutions of the icon are loaded, if found. The appropriate resolution is used when the icon is used.</p>
+<p>
+<a name="pgfId-355820"></a>This function provides you the ability to add your own icons for custom toolbars, menus, and forms. You can place these icons in a subdirectory of your home directory. Similarly, central groups can provide icons for your entire site in a different location. Any icons you provide must be placed in an <code>icons/16x16</code>, <code>icons/24x24</code>, <code>icons/32x32</code>, or <code>icons/48x48</code> subdirectory of a directory found by CSF. These directories should represent the resolution of the image files in them. </p>
+<p>
+<a name="pgfId-355818"></a>Follow these guidelines when you create icons:</p>
+<ul><li>
+<a name="pgfId-355819"></a>While any format supported by Qt is supported, PNG is preferred.</li><li>
+<a name="pgfId-355825"></a>Limit icons to 256 color.</li><li>
+<a name="pgfId-355826"></a>Use a consistent icon palette.</li></ul>
+
+
+
+<h4>
+<a name="pgfId-355456"></a>Arguments</h4>
+<table class="webflareTable" id="#id363785">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363787"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363789"></a>The name of the icon file to load. </p>
+<p>
+<a name="pgfId-363860"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is an absolute path (starting with <code>/</code>), then the file is loaded directly. Only a single resolution is available in this case.</p>
+<p>
+<a name="pgfId-363875"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is a relative path, then CSF rules are used to search for all resolutions of the file. For each location in your <code>setup.loc</code> file, the following subdirectories are searched. The names of these subdirectories represent the resolution of the image files in them.</p>
+<p>
+<a name="pgfId-363890"></a><code>icons/16x16</code></p>
+<p>
+<a name="pgfId-363905"></a><code>icons/24x24</code></p>
+<p>
+<a name="pgfId-363920"></a><code>icons/32x32</code></p>
+<p>
+<a name="pgfId-363935"></a><code>icons/48x48</code></p>
+<p>
+<a name="pgfId-363950"></a>Whichever resolutions are found are loaded into the icon. When the icon is used, the appropriate resolution is used.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363823"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363825"></a>The desired width of the icon. </p>
+<p>
+<a name="pgfId-363990"></a>The icon that is returned is not sized to the width and height specified; these values are added to the return value of this function and applied when the icon is used. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363831"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_height</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-363833"></a>The desired height of the icon.</p>
+<p>
+<a name="pgfId-364012"></a>The icon that is returned is not sized to the width and height specified; these values are added to the return value of this function and applied when the icon is used. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355458"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364028">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364030"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364032"></a>The icon handle, which can be used with any user interface&#160;&#160;function that accepts icons. <span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span> is of the following form:</p>
+<p>
+<a name="pgfId-364058"></a><code>list(</code><span class="webflare-courier-new" style="white-space:pre"><em>handle</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>width</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>height</em></span><code>)</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364038"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364040"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is not found or there was an error in loading it. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-359212"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-359213"></a>?itemIcon hiLoadIconFile( &quot;wire.png&quot; 16 16 )</pre>
+<h4><em>
+<a name="pgfId-371356"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376230"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-359233"></a><a href="chap7.html#47326">hiLoadIconFile</a></p>
+<p>
+<a name="pgfId-371377"></a><a href="chap7.html#49247">hiLoadImageFile</a></p>
+<p>
+<a name="pgfId-371381"></a><a href="chap7.html#18921">hiLoadIconData</a></p>
+<p>
+<a name="pgfId-371385"></a><a href="chap7.html#17895">hiSaveIconData</a></p>
+<p>
+<a name="pgfId-371393"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-371399"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiLoadImageFile
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-357552"></a><a name="49247"></a>hiLoad<a name="hiLoadImageFile"></a>ImageFile</h3>
+<a name="pgfId-357554"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiLoadImageFile(
+<code><em>t_fileName
+x_width
+x_height
+</em></code>)
+=&gt; <code><em>l_hiImage</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-357555"></a>Description</h4>
+
+<p>
+<a name="pgfId-357557"></a>Loads an image file of any format, such as <code>PNG</code>, and returns the image in a format that can be used with <code>hi</code> functions that accept icons. If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is a relative path, the Cadence Search File mechanism (CSF) is used to search for the file.</p>
+<p>
+<a name="pgfId-357558"></a>Multiple resolutions of the icon are loaded, if found. The appropriate resolution is used when the icon is used.</p>
+<p>
+<a name="pgfId-357559"></a>This function provides you the ability to add your own images (icons) for custom toolbars, menus, and forms. You can place these icons in a subdirectory of your home directory. Similarly, central groups can provide icons for your entire site in a different location. Any icons you provide must be placed in an <code>icons/16x16</code>, <code>icons/24x24</code>, <code>icons/32x32</code>, or <code>icons/48x48</code> subdirectory of a directory found by CSF. These directories should represent the resolution of the image files in them.</p>
+<p>
+<a name="pgfId-357560"></a>Follow these guidelines when you create icons:</p>
+<ul><li>
+<a name="pgfId-357561"></a>While any format supported by Qt is supported, PNG is preferred.</li><li>
+<a name="pgfId-357562"></a>Limit icons to 256 color.</li><li>
+<a name="pgfId-357563"></a>Use a consistent icon palette.</li></ul>
+
+
+<p>
+<a name="pgfId-357649"></a>To this point, the above use description is identical to that of <code>hiLoadIconFile</code>. However if the file being referred to has changed on disk, a new image referring to the updated image is returned, rather than the cached image that is returned by <code>hiLoadIconFile</code>.</p>
+<p>
+<a name="pgfId-357690"></a>The <code>hiLoadIconFile</code> command returns the most recently cached version of a file, although multiple calls to <code>hiLoadIconFile</code> returns the same value, even if the file has changed on disk, if <code>hiLoadImageFile</code> is called for this same icon, and it has changed on disk, then the next call to <code>hiLoadIconFile</code> returns the newly-cached version, not the original version.</p>
+<p>
+<a name="pgfId-357733"></a>The <code>hiLoadIconFile</code> command always return the cached version of an icon for performance reasons (the filesystem search for an icon should only occur once during the initial call to <code>hiLoadIconFile</code>). Alternatively, <code>hiLoadImageFile</code> searches for an updated version of the icon upon each invocation. It should therefore only be used in cases where the image file may change during the lifetime of the program, and it is desirable to always have the most recent version.</p>
+<p>
+<a name="pgfId-357665"></a>The most common use then of <code>hiLoadImageFile</code> is to load thumbnail images for cellviews, as these are typically updated when a view is saved, and therefore changes during the lifetime of the program. Displaying an incorrect thumbnail image may be misleading, hence it is desirable to call <code>hiLoadImageFile</code> to check for updates, rather than always using the original image returned by <code>hiLoadIconFile</code>.</p>
+<p>
+<a name="pgfId-357778"></a>Unless there is a good reason to perform such filesystem checks, you should use <code>hiLoadIconFile</code> in order to avoid repeated checks.</p>
+
+<h4>
+<a name="pgfId-357564"></a>Arguments</h4>
+<table class="webflareTable" id="#id364069">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364071"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364073"></a>The name of the image file to load. </p>
+<p>
+<a name="pgfId-364148"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is an absolute path (starting with <code>/</code>), then the file is loaded directly. Only a single resolution is available in this case.</p>
+<p>
+<a name="pgfId-364163"></a>If <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is a relative path, then CSF rules are used to search for all resolutions of the file. For each location in your <code>setup.loc</code> file, the following subdirectories are searched. The names of these subdirectories represent the resolution of the image files in them.</p>
+<p>
+<a name="pgfId-364195"></a><code>icons/16x16</code></p>
+<p>
+<a name="pgfId-364210"></a><code>icons/24x24</code></p>
+<p>
+<a name="pgfId-364225"></a><code>icons/32x32</code></p>
+<p>
+<a name="pgfId-364240"></a><code>icons/48x48</code></p>
+<p>
+<a name="pgfId-364255"></a>Whichever resolutions are found are loaded into the image. When the image is used, the appropriate resolution is used.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364111"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364113"></a>The desired width of the image. </p>
+<p>
+<a name="pgfId-364295"></a>The image that is returned is not sized to the width and height specified; these values are added to the return value of this function and applied when the icon is used. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364119"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_height</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364121"></a>The desired height of the image.</p>
+<p>
+<a name="pgfId-364319"></a>The image that is returned is not sized to the width and height specified; these values are added to the return value of this function and applied when the image is used. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-357612"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364330">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364332"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_hiImage</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364334"></a>The image handle, which can be used with any user interface&#160;&#160;function that accepts icons. <span class="webflare-courier-new" style="white-space:pre"><em>l_hiImage</em></span> is of the following form:</p>
+<p>
+<a name="pgfId-364360"></a><code>list(</code><span class="webflare-courier-new" style="white-space:pre"><em>handle</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>width</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>height</em></span><code>)</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364340"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364342"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span> is not found or there was an error in loading it. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-357810"></a>Examples</h4>
+
+<p>
+<a name="pgfId-357831"></a>Loads the thumbnail for <code>myLib/myCell/myView</code> into an icon:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-357870"></a>myView = ddGetObj( myLib myCell myView)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-357821"></a>hiLoadImageFile( sprintf(nil &quot;%s/%s&quot; ddGetObjReadPath(myView) hiGetThumbnailFilename())) 64 64)</pre>
+<h4><em>
+<a name="pgfId-371414"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376245"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-357588"></a><a href="chap7.html#47326">hiLoadIconFile</a></p>
+<p>
+<a name="pgfId-371428"></a><a href="chap7.html#49247">hiLoadImageFile</a></p>
+<p>
+<a name="pgfId-371432"></a><a href="chap7.html#18921">hiLoadIconData</a></p>
+<p>
+<a name="pgfId-371436"></a><a href="chap7.html#17895">hiSaveIconData</a></p>
+<p>
+<a name="pgfId-371444"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-371448"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiLoadIconData
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-355185"></a><a name="18921"></a>hiLoadIc<a name="hiLoadIconData"></a>onData</h3>
+<a name="pgfId-355186"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiLoadIconData(
+<code><em>t_fileName
+</em></code><code>[ </code><code><em>t_formatName </em></code><code>]
+</code>)
+=&gt; <code><em>l_hiIcon</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-362901"></a>Description</h4>
+
+<p>
+<a name="pgfId-362903"></a>Loads a pixmap and returns it in a format that can be used with any <code>hi</code> function that accepts icons, such as <code>hiCreateMenuItem</code> or <code>hiCreateButton</code>. This function can load files that are in any of the image formats supported by Qt; currently these are:  BMP, JPG, PNG, PPM, XBM, and XPM. PNG is the recommended format.</p>
+
+<h4>
+<a name="pgfId-362904"></a>Arguments</h4>
+<table class="webflareTable" id="#id364371">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364373"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364375"></a>The pixmap file, in one of the following formats:&#160;&#160;BMP, JPG, PNG, PPM, XBM, and XPM.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364377"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_formatName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364379"></a>The image format name. </p>
+<p>
+<a name="pgfId-364401"></a>The default value of this argument is <code>&quot;PNG&quot;</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355192"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364412">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364414"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364416"></a>The icon handle, which can be used with any user interface function that accepts icons. <span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span> is of the following form:</p>
+<p>
+<a name="pgfId-364442"></a><code>list(</code><span class="webflare-courier-new" style="white-space:pre"><em>handle</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>width</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>height</em></span><code>)</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364422"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364424"></a>There was an error in loading <span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355195"></a>Examples</h4>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-355196"></a>zoomPixmap = hiLoadIconData( &quot;zoom.png&quot; &quot;png&quot; )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-355197"></a>hiCreateMenuItem ( ?name &#8217;zoom ?itemIcon zoomPixmap )</pre>
+<h4><em>
+<a name="pgfId-371457"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376253"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-355202"></a><a href="chap7.html#47326">hiLoadIconFile</a></p>
+<p>
+<a name="pgfId-371471"></a><a href="chap7.html#49247">hiLoadImageFile</a></p>
+<p>
+<a name="pgfId-371475"></a><a href="chap7.html#18921">hiLoadIconData</a></p>
+<p>
+<a name="pgfId-371479"></a><a href="chap7.html#17895">hiSaveIconData</a></p>
+<p>
+<a name="pgfId-371487"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-371491"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiMatchColor
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374324"></a><a name="73185"></a>hiMatchColor<a name="hiMatchColor"></a></h3>
+<a name="pgfId-374328"></a><a name="marker-374325"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiMatchColor( 
+<code><em>l_RGBcolor</em></code> 
+) 
+=&gt; <code><em>x_colormapIndex</em></code> </pre>
+<h4>
+<a name="pgfId-374329"></a>Description</h4>
+
+<p>
+<a name="pgfId-374331"></a>Returns a layer color index corresponding to the specified RGB color. It creates a new color index if the color specified does not have any corresponding index.</p>
+
+<h4>
+<a name="pgfId-374337"></a>Argument</h4>
+<table class="webflareTable" id="#id374332">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374334"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_RGBcolor</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374336"></a>List of red, green, and blue integer coordinates in the range <code>0-1000</code> representing a color, such that it can be returned by the <code>nameToColor</code> function.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374343"></a>Value Returned</h4>
+<table class="webflareTable" id="#id374338">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374340"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_colormapIndex</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374342"></a>A color index representing the layer color that matches the color specification. Returns the new color index, if the color specified does not have any corresponding index.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374344"></a>Examples</h4>
+
+<p>
+<a name="pgfId-374823"></a>Returns a color index corresponding to a list of specified integer coordinates.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374345"></a>hiMatchColor(&#39;(1000 0 0))</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374346"></a>=&gt;6 20</pre>
+
+<p>
+<a name="pgfId-374842"></a>Returns a color index corresponding to the color, <code>red</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374348"></a>hiMatchColor(nameToColor(&quot;red&quot;))</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374349"></a>=&gt;8 20</pre>
+
+<p>
+<a name="pgfId-374861"></a>Returns a color index corresponding to the RGB string, <code>#FF0000</code>. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374351"></a>hiMatchColor(nameToColor(&quot;#FF0000))</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374352"></a>=&gt;10 20</pre>
+<h4><em>
+<a name="pgfId-374354"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376261"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374358"></a><h-hot><a href="chap7.html#75276">nameToColor</a></h-hot></p>
+<p>
+<a name="pgfId-374362"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiMatchColorByName
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374372"></a><a name="13314"></a>hiMatchColorByName<a name="hiMatchColorByName"></a></h3>
+<a name="pgfId-374376"></a><a name="marker-374373"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiMatchColorByName(  
+<code><em>t_colorName</em></code> 
+) 
+=&gt; <code><em>x_colormapIndex</em></code> </pre>
+<h4>
+<a name="pgfId-374377"></a>Description</h4>
+
+<p>
+<a name="pgfId-374379"></a>Returns a layer color index corresponding to the specified color name. </p>
+
+<h4>
+<a name="pgfId-374385"></a>Argument</h4>
+<table class="webflareTable" id="#id374380">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374382"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_colorname</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374384"></a>Specify the color name, such as <code>red</code> or <code>green</code> or an RGB string, such as <code>#ff0000</code> (red) or <code>#00ff00</code> (green).</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374391"></a>Value Returned</h4>
+<table class="webflareTable" id="#id374386">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374388"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_colormapIndex</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374390"></a>Returns a layer color index if the color name is valid. Otherwise, a warning a message is displayed and the index of the editor background color is returned.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374392"></a>Examples</h4>
+
+<p>
+<a name="pgfId-374764"></a>Returns the layer color index for the color, <code>red</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374393"></a>hiMatchColorByName(&quot;red&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374394"></a>=&gt; 6 20</pre>
+
+<p>
+<a name="pgfId-374783"></a>Returns the layer color index for the RGB string, <code>#ff0000</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374396"></a>hiMatchColorByName(&quot;#ff0000&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374397"></a>=&gt; 8 20</pre>
+
+<p>
+<a name="pgfId-374802"></a>Returns the warning message because the color name is not valid.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374399"></a>hiMatchColorByName(&quot;bad name&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374400"></a>=&gt; 10 *WARNING* nameToColor: could not parse color string &quot;bad name&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374401"></a>=&gt; 11 *WARNING* hiMatchColorByName: defaulting to editor background color for color name &quot;bad name&quot;</pre>
+<h4><em>
+<a name="pgfId-374403"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376269"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374411"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-374415"></a><a href="chap7.html#44674">hiSetDisabledIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiRemoveIconOverrides
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374459"></a><a name="37523"></a>hiRemoveIco<a name="hiRemoveIconOverrides"></a>nOverrides</h3>
+<a name="pgfId-374460"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiRemoveIconOverrides
+<code><em>l_list
+</em></code>)
+=&gt; t / nil</pre>
+<h4>
+<a name="pgfId-374462"></a>Description</h4>
+
+<p>
+<a name="pgfId-374463"></a>Removes names from the list of icons that are loaded using the CSF search results directly, bypassing the hierarchy files. If the CSF search fails, the files in the hierarchy are loaded.</p>
+<div class="webflare-information-macro webflare-macro-note">
+<a name="pgfId-374465"></a>Icons not loaded using full file paths are loaded from the files located in the hierarchy at /<code>share/cdssetup/icons/{16x16,24x24,32x32,...}</code>. Any icons not found here are searched using CSF. </div>
+
+<h4>
+<a name="pgfId-374471"></a>Arguments</h4>
+<table class="webflareTable" id="#id374466">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374468"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_list</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374470"></a>List of icon names to be removed. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374481"></a>Value Returned</h4>
+<table class="webflareTable" id="#id374472">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374474"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374476"></a>Specified icon names were removed. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374478"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374480"></a>No icon names were removed because the input list contains an element that is not a string.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374482"></a>Examples</h4>
+
+<p>
+<a name="pgfId-374483"></a>Removes <code>&quot;point.png&quot;</code> and <code>&quot;rotate.png&quot;</code> from the list of HI icons previously added by <code>hiAddIconOverrides</code>. They use the <code>share/cdssetup/icons</code> files instead of the CSF search results. </p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374484"></a>hiRemoveIconOverrides( &#39;(&quot;point.png&quot; &quot;rotate.png&quot;) )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374485"></a>=&gt;t</pre>
+<h4><em>
+<a name="pgfId-374486"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376275"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374490"></a><a href="chap7.html#30292">hiAddIconOverrides</a></p>
+<p>
+<a name="pgfId-374494"></a><a href="chap7.html#46947">hiGetIconOverrides</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSaveIconData
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-355204"></a><a name="17895"></a>hiSaveIco<a name="hiSaveIconData"></a>nData</h3>
+<a name="pgfId-355205"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSaveIconData(
+<code><em>l_hiIcon
+t_fileName
+</em></code><code>[ </code><code><em>t_formatName </em></code><code>]
+</code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-355206"></a>Description</h4>
+
+<p>
+<a name="pgfId-355207"></a>Saves a loaded pixmap to a file in the specified format. This function accepts an <code>hi</code> pixmap description and converts it to any of the image formats supported by Qt; currently, these are: BMP, JPG, PNG, PPM, XBM, and XPM. However, PNG is the recommended format.</p>
+
+<h4>
+<a name="pgfId-355208"></a>Arguments</h4>
+<table class="webflareTable" id="#id364453">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364455"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+
+<p>
+<a name="pgfId-364457"></a>The pixmap handle, which is the return value of <code>hiStringToIcon</code> or <code>hiLoadIconData</code>.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364459"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_fileName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364461"></a>The name of the file to which you want to save the pixmap.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364463"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_formatName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364465"></a>The format in which you want to save the pixmap.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355218"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364476">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364478"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364480"></a>The pixmap was saved in the format you specified.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364482"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364484"></a>There was an error.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355221"></a>Examples</h4>
+
+<p>
+<a name="pgfId-374669"></a>Saves a loaded pixmap by the name <code>legacy.png</code> in the <code>png</code> format.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-355222"></a>hiSaveIconData ( legacyPixmap &quot;legacy.png&quot; &quot;png&quot; )</pre>
+<h4><em>
+<a name="pgfId-371499"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376281"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-371545"></a><a href="chap7.html#26695"><h-hot>hiStringToIcon</h-hot><code></code></a></p>
+<p>
+<a name="pgfId-371503"></a><a href="chap7.html#47326">hiLoadIconFile</a></p>
+<p>
+<a name="pgfId-371507"></a><a href="chap7.html#49247">hiLoadImageFile</a></p>
+<p>
+<a name="pgfId-371511"></a><a href="chap7.html#18921">hiLoadIconData</a></p>
+<p>
+<a name="pgfId-371515"></a><a href="chap7.html#17895">hiSaveIconData</a></p>
+<p>
+<a name="pgfId-371523"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-371527"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiStringToIcon
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36143"></a><a name="26695"></a>hiStri<a name="hiStringToIcon"></a>ngToIcon</h3>
+<a name="pgfId-36144"></a><a name="marker-35605"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiStringToIcon(  
+<code><em>a_colorArray 
+t_iconString 
+x_width 
+x_height</em></code> 
+) 
+=&gt; <code><em>l_hiIcon</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-45838"></a>Description</h4>
+
+<p>
+<a name="pgfId-36147"></a>Returns an icon description that can be used in hi functions that accept icons, such as  <code>hiCreatePulldownMenu</code>, <code>hiCreateMenuItem</code>, <code>hiCreateSliderMenuItem</code>, <code>hiCreateButton</code>, <code>hiCreateCyclicField</code>, <code>hiCreateLabel</code>, and <code>hiAddCyclicChoice</code>.</p>
+
+<h4>
+<a name="pgfId-45871"></a>Arguments</h4>
+<table class="webflareTable" id="#id364573">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364575"></a><span class="webflare-courier-new" style="white-space:pre"><em>a_colorArray</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364577"></a>Array created by <code>hiCreateColorArray</code>. Each element of this array describes a pixel color to use within the icon.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364579"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_iconString</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364581"></a>ASCII description of the icon. The maximum string length for <span class="webflare-courier-new" style="white-space:pre"><em>t_iconString</em></span> is 8K (8192) characters.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364583"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364585"></a>Width of the icon.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364587"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_height</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364589"></a>Height of the icon.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-45910"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364595">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364597"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364599"></a>The icon handle, which can be used with any hi function that accepts icons. <span class="webflare-courier-new" style="white-space:pre"><em>l_hiIcon</em></span> is of the following form:</p>
+<p>
+<a name="pgfId-364625"></a><code>list(</code><span class="webflare-courier-new" style="white-space:pre"><em>handle</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>width</em></span><code> </code><span class="webflare-courier-new" style="white-space:pre"><em>height</em></span><code>)</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364605"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364607"></a>An error occurred. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-45958"></a>Examples</h4>
+
+<p>
+<a name="pgfId-36161"></a>For convenience, the character &#8216;0&#8217; represents white; the character &#8216;1&#8217; represents black. Example: to describe an 8x8 pixel icon of a red square surrounded by blue, then thistle on a black background, execute the following (here, spaces are ignored):</p>
+<pre class="webflare-courier-new webflare-indent1 codeContent">
+<a name="pgfId-36162"></a>myColorArray = hiCreateColorArray( )<br />myColorArray[0] = hiMatchColorByName( &quot;thistle&quot;) <br />   ; &#8216;a&#8217; denotes thistle</pre>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-36164"></a>myColorArray[12] = hiMatchColor( list( 1000 0 0 )) <br />   ; &#8216;m&#8217; denotes red</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-36165"></a>myColorArray[4] = hiMatchColor( list( 0 0 1000)) <br />   ; &#8216;e&#8217; denotes blue</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-36166"></a>iconString = &quot;   1   1   1   1   1   1   1   1\<br />   1   a   a   a   a   a   a   1\<br />   1   a   e   e   e   e   a   1\<br />   1   a   e   m   m   e   a   1\<br />   1   a   e   m   m   e   a   1\<br />   1   a   e   e   e   e   a   1\<br />   1   a   a   a   a   a   a   1\<br />   1   1   1   1   1   1   1   1&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-36168"></a>myIcon = hiStringToIcon (myColorArray iconString 8 8)</pre>
+<h4><em>
+<a name="pgfId-371870"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376287"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374630"></a><a href="chap7.html#13863">hiCreateColorArray</a></p>
+<p>
+<a name="pgfId-371878"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+<p>
+<a name="pgfId-371882"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+<p>
+<a name="pgfId-371886"></a><a href="chap7.html#44674">hiSetDisabledIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetDisabledIcon
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-355348"></a><a name="44674"></a>hiSetDisabledIc<a name="hiSetDisabledIcon"></a>on</h3>
+<a name="pgfId-362469"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetDisabledIcon(
+<code><em>g_icon
+g_disabledIcon
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-362470"></a>Description</h4>
+
+<p>
+<a name="pgfId-355351"></a>Specifies a disabled icon for an icon, which is displayed whenever the icon is disabled. This function only applies to icons used in menus, not to icons used in form fields or buttons.</p>
+<p>
+<a name="pgfId-355381"></a>This function must be called before the menu is instantiated for the disabled icon to be used.</p>
+
+<h4>
+<a name="pgfId-355358"></a>Arguments</h4>
+<table class="webflareTable" id="#id364636">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364638"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_icon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364640"></a>Specifies the icon. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364642"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_disabledIcon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364644"></a>Specifies the disabled icon.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-355369"></a>Values Returned</h4>
+<table class="webflareTable" id="#id364655">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364657"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364659"></a>The function was successful.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364661"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-364663"></a>There was an error.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-371955"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376302"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-371963"></a><a href="chap7.html#13314">hiMatchColorByName</a></p>
+<p>
+<a name="pgfId-371967"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=nameToColor
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-374539"></a><a name="75276"></a>nameToColor<a name="nameToColor"></a></h3>
+<a name="pgfId-374541"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+nameToColor( 
+<code><em>S_colorName</em></code> 
+) 
+=&gt; <code><em>l_RGBColor / </em></code><code>nil</code></pre>
+<h4>
+<a name="pgfId-374542"></a>Description</h4>
+
+<p>
+<a name="pgfId-374544"></a>Specifies the color name as string or symbol.</p>
+<p>
+<a name="pgfId-374545"></a>This function returns a list of three integers representing the red, green, and blue (RGB) components of the color in Virtuoso color coordinates (ranging from 0 to 1000, as opposed to the standard RGB coordinates that range from 0 to 255).</p>
+
+<h4>
+<a name="pgfId-374551"></a>Argument</h4>
+<table class="webflareTable" id="#id374546">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374548"></a><span class="webflare-courier-new" style="white-space:pre"><em>S_colorName</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374550"></a>A color name string or symbol.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374561"></a>Values Returned</h4>
+<table class="webflareTable" id="#id374552">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374554"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_RGBColor</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374556"></a>A list of the RGB values in Virtuoso color coordinates, which can be passed to the <code>hiMatchColor</code> function or the other Virtuoso color functions that take an RGB list.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374558"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-374560"></a>The color name is not recognized and the warning message is displayed.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-374562"></a>Examples</h4>
+
+<p>
+<a name="pgfId-376069"></a>Returns the list of RGB values for the color, <code>red</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374563"></a>nameToColor(&quot;red&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374564"></a>=&gt; (1000 0 0)</pre>
+
+<p>
+<a name="pgfId-376088"></a>Returns the list of RGB values for the color, <code>blue</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374566"></a>nameToColor(&quot;blue&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374567"></a>=&gt; (0 0 1000)</pre>
+
+<p>
+<a name="pgfId-376109"></a>Returns the list of RGB values for the color symbol, <code>#ff0000</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374569"></a>nameToColor(&quot;#ff0000&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374570"></a>=&gt; (1000 0 0)</pre>
+
+<p>
+<a name="pgfId-376130"></a>Returns <code>nil</code> and displays the warning message because the color name is not valid.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374572"></a>nameToColor(&quot;seafoam&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374573"></a>=&gt; *WARNING* nameToColor: could not parse color string &quot;seafoam&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374574"></a>=&gt; nil</pre>
+
+<p>
+<a name="pgfId-376151"></a>Returns the list of RGB values for the color, <code>seagreen</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374576"></a>nameToColor(&quot;seagreen&quot;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-374577"></a>=&gt; (180 545 341)</pre>
+<h4><em>
+<a name="pgfId-374579"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-376324"></a><a href="chap7.html#30534">Icon Functions</a></p>
+<p>
+<a name="pgfId-374583"></a><a href="chap7.html#26695">hiStringToIcon</a></p>
+
+<!-- [TOPIC_END] -->
+
+<p>
+<a name="pgfId-375612"></a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="chap6.html" id="prev" title="List Box Functions">List Box Functions</a></em></b><b><em><a href="chap8.html" id="nex" title="Form Functions">Form Functions</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

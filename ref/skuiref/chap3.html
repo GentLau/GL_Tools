@@ -1,0 +1,3702 @@
+
+<html><head><title>Menu Functions</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="TopicTags" content="TRUE" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900877" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Menu Functions" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900877" />
+<meta name="NextFile" content="chap4.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="chap2.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Menu Functions" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="chap2.html" title="Command Interpreter Window">Command Interpreter Window</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap4.html" title="Toolbar Functions">Toolbar Functions</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>3
+<a name="pgfId-80531"></a></h1>
+<h1>
+<a name="pgfId-80532"></a><hr />
+<a name="91258"></a>Menu Functions<hr />
+</h1>
+
+<p>
+<a name="pgfId-1016263"></a>This topic provides a list of Cadence<sup>&#174;</sup> SKILL functions associated with menus.</p>
+<p>
+<a name="pgfId-1016678"></a>Only the functions listed here are supported for public use. All other functions, regardless of their name or prefix, and undocumented aspects of the functions described below, are private and are subject to change at any time.</p>
+<ul><li>
+<a name="pgfId-36217"></a><a href="chap3.html#31910">hiAddMenuItem</a></li><li>
+<a name="pgfId-1021084"></a><a href="chap3.html#22328">hiCreate2DMenu</a></li><li>
+<a name="pgfId-1021090"></a><a href="chap3.html#31899">hiCreateHorizontalFixedMenu</a></li><li>
+<a name="pgfId-1021096"></a><a href="chap3.html#11167">hiCreateMenu</a></li><li>
+<a name="pgfId-1021102"></a><a href="chap3.html#86462">hiCreateMenuItem</a></li><li>
+<a name="pgfId-1021108"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></li><li>
+<a name="pgfId-1021114"></a><a href="chap3.html#66897">hiCreateSimpleMenu</a></li><li>
+<a name="pgfId-1021120"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></li><li>
+<a name="pgfId-1021126"></a><a href="chap3.html#12185">hiCreateSliderMenuItem</a></li><li>
+<a name="pgfId-1021132"></a><a href="chap3.html#45315">hiCreateTypeinMenuItem</a></li><li>
+<a name="pgfId-1021138"></a><a href="chap3.html#59660">hiSetTypeinMenuItemCompleterList</a></li><li>
+<a name="pgfId-1021146"></a><a href="chap3.html#35695">hiCreateVerticalFixedMenu</a></li><li>
+<a name="pgfId-1021152"></a><a href="chap3.html#34264">hiDeleteMenu</a></li><li>
+<a name="pgfId-1021159"></a><a href="chap3.html#35954">hiDeleteMenuItem</a></li><li>
+<a name="pgfId-1021165"></a><a href="chap3.html#30372">hiDisableMenuItem</a></li><li>
+<a name="pgfId-1021171"></a><a href="chap3.html#54971">hiDisplayFixedMenu</a></li><li>
+<a name="pgfId-1021177"></a><a href="chap3.html#48530">hiDisplayMenu</a></li><li>
+<a name="pgfId-1021184"></a><a href="chap3.html#29247">hiDisplayWindowMenu</a></li><li>
+<a name="pgfId-1021190"></a><a href="chap3.html#10231">hiEnableMenuItem</a></li><li>
+<a name="pgfId-1021196"></a><a href="chap3.html#39404">hiFixedMenuDown</a></li><li>
+<a name="pgfId-1021203"></a><a href="chap3.html#43593">hiGetMenuItems</a></li><li>
+<a name="pgfId-1021209"></a><a href="chap3.html#42828">hiGetWindowMenu</a></li><li>
+<a name="pgfId-1021216"></a><a href="chap3.html#74498">hiInsertMenuItem</a></li><li>
+<a name="pgfId-1021222"></a><a href="chap3.html#71851">hiIs2DMenu</a></li><li>
+<a name="pgfId-1021229"></a><a href="chap3.html#44330">hiSetMenuItemStatusTip</a></li><li>
+<a name="pgfId-1021235"></a><a href="chap3.html#73999">hiSetMenuItemText</a></li><li>
+<a name="pgfId-1021241"></a><a href="chap3.html#82771">hiSetWindowMenu</a></li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiAddMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36218"></a><a name="31910"></a>hiAddMen<a name="hiAddMenuItem"></a>uItem</h3>
+<a name="pgfId-36219"></a><a name="marker-35630"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiAddMenuItem(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>r_menuItem
+</em></code>) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-46424"></a>Description</h4>
+
+<p>
+<a name="pgfId-36222"></a>Adds the menu item or action to the end of all instances of the specified <span class="webflare-courier-new" style="white-space:pre"><em>hiMenu</em></span>. </p>
+
+<h4>
+<a name="pgfId-46460"></a>Arguments</h4>
+<table class="webflareTable" id="#id1003900">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003902"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003904"></a>Menu created with <code>hiCreateMenu</code> or <code>hiCreatePulldownMenu</code> or <code>hiCreateSeparatorMenuItem</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003906"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_menuItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003908"></a>Menu item description returned by <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code> or action returned <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-46502"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1016781">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003922"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003924"></a>The menu item was added.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003926"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003928"></a>The menu item was not added. An error message is also returned.</p>
+</td>
+</tr>
+</tbody></table>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-983238"></a>Related Topics</pre>
+
+<p>
+<a name="pgfId-1027959"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1016917"></a><a href="chap3.html#11167">hiCreateMenu</a></p>
+<p>
+<a name="pgfId-1016923"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-1016848"></a><a href="chap3.html#86462">hiCreateMenuItem</a></p>
+<p>
+<a name="pgfId-1016865"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+<p>
+<a name="pgfId-1016858"></a><a href="chap3.html#12185">hiCreateSliderMenuItem</a></p>
+<p>
+<a name="pgfId-1016868"></a><a href="chap3.html#35954">hiDeleteMenuItem</a></p>
+<p>
+<a name="pgfId-1016871"></a><a href="chap3.html#30372">hiDisableMenuItem</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreate2DMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36229"></a><a name="22328"></a>hiCreate2DMenu<a name="hiCreate2DMenu"></a> </h3>
+<a name="pgfId-976567"></a><a name="marker-976564"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreate2DMenu(
+<code><em>s_menuHandle
+t_menuTitle
+l_menuItems
+</em></code>) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-46543"></a>Description</h4>
+
+<p>
+<a name="pgfId-36233"></a>Creates a two-dimensional popup menu. Once this menu is created, you can display it with <code>hiDisplayMenu</code> or associate it with a window using <code>hiSetWindowMenu</code>.</p>
+<p>
+<a name="pgfId-979838"></a>A popup menu is a tear-off menu by default, that is, it can be torn off and displayed in its own window anywhere on the screen. </p>
+<p>
+<a name="pgfId-979890"></a>Popup menus can also be created with <code>hiCreateSimpleMenu</code> and <code>hiCreateMenu</code>.</p>
+
+<h4>
+<a name="pgfId-46576"></a>Arguments</h4>
+<table class="webflareTable" id="#id1003935">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003937"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003939"></a>A unique global SKILL symbol used to reference this menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003941"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_menuTitle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003943"></a>Name of the menu that is displayed in the menu bar. </p>
+<p>
+<a name="pgfId-1004044"></a>To set the access key for the menu, add an ampersand before the desired letter. For example, if the menu title is <code>Edit</code> and you want E to be the access key for the menu, you would specify this argument as <code>&quot;&amp;Edit&quot;</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003945"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1003947"></a>List of menu items, each item being a list containing the 2D representation of a form button or label field. Each item list contains three elements: </p>
+
+<ul><li>
+<a name="pgfId-1003986"></a>A button or label form field created by <code><a href="chap8.html#20668">hiCreateButton</a></code> or <code><a href="chap8.html#27506">hiCreateLabel</a></code></li><li>
+<a name="pgfId-1004007"></a>The point where the upper-left corner of this field should be placed .</li><li>
+<a name="pgfId-1004022"></a>A list containing the width and height of the field.</li></ul>
+
+
+
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-46615"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1004049">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004051"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004053"></a>The SKILL structure representing the menu. </p>
+</td>
+</tr>
+</tbody></table>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1016993"></a>Related Topics</pre>
+
+<p>
+<a name="pgfId-1027980"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1017182"></a><h-hot><a href="chap8.html#20668">hiCreateButton</a></h-hot></p>
+<p>
+<a name="pgfId-1017200"></a><h-hot><a href="chap8.html#27506">hiCreateLabel</a></h-hot></p>
+<p>
+<a name="pgfId-1016989"></a><h-hot><a href="chap3.html#hiDisplayMenu">hiDisplayMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1017019"></a><h-hot><a href="chap3.html#hiSetWindowMenu">hiSetWindowMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1017055"></a><h-hot><a href="chap3.html#66897">hiCreateSimpleMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1017073"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateHorizontalFixedMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36245"></a><a name="31899"></a>hiCreateHorizontalFixedMenu<a name="hiCreateHorizontalFixedMenu"></a></h3>
+<a name="pgfId-36246"></a><a name="marker-35647"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateHorizontalFixedMenu(
+<code><em>s_menuHandle</em></code> 
+<code><em>l_menuItems</em></code> 
+<code><em>x_rows</em></code> 
+<code><em>x_cols</em></code> 
+[<code><em> S_doneCallback </em></code>]
+[<code><em> s_showTextWithIcon </em></code>]
+) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-46654"></a>Description</h4>
+
+<p>
+<a name="pgfId-980603"></a>Creates a horizontal fixed menu that is a free-floating menu unattached to any application window. The fixed menu is created as a grid of row x column dimensions, and contains menu item objects created by <code>hiCreateMenuItem</code>. An additional <em>Done</em> item is added as the last item. Selecting Done removes the fixed menu from the screen.</p>
+<p>
+<a name="pgfId-966937"></a>Menu items you want to display in the fixed menu are inserted in row-major order.</p>
+<p>
+<a name="pgfId-980220"></a>The width and height of the horizontal fixed menu is determined by the number of rows and columns in the menu. Once the menu is created, you can display it with <code>hiDisplayFixedMenu</code>.</p>
+<p>
+<a name="pgfId-36259"></a>Horizontal fixed menus appear across the entire top or bottom of the root window (screen), rather than an application window. These fixed menus are shared among all Cadence application windows in the root window. </p>
+
+<h4>
+<a name="pgfId-46691"></a>Arguments</h4>
+<table class="webflareTable" id="#id1004070">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004072"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004074"></a>A unique global SKILL symbol used to reference this menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004076"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004078"></a>List of menu items created by <code>hiCreateMenuItem</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004080"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_rows</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004082"></a>Number of rows in the fixed menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004084"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_cols</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004086"></a>Number of columns in the fixed menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004088"></a><span class="webflare-courier-new" style="white-space:pre"><em>S_doneCallback</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004090"></a>Symbol or string specifying the SKILL function that is called when the menu is closed either by clicking the <code>Done</code> button or by calling <code>hiFixedMenuDown</code>. If you specify a symbol, the function is passed one argument (<span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span>); if you specify a string, the string is evaluated and the function is not passed any argument.</p>
+<p>
+<a name="pgfId-1004106"></a>If you do not want to use this argument but want to use the next argument, specify <code>&#8217;none</code> as the value of this argument. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1004092"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_showTextWithIcon</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004112"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004114"></a>Specifies whether both text and icons should be displayed for all menu items for which both <code>?itemText</code> and <code>?itemIcon</code> have been set. Legal values are <code>&#8217;under</code> (the text is displayed below the icon), <code>&#8217;beside</code> (the text is displayed beside the icon) and <code>&#8217;none</code> (if both <code>?itemText</code> and <code>?itemIcon</code> have been set for a menu item, only the icon is displayed). The default value is <code>&#8217;none</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-86348"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1004119">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004121"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004123"></a>The SKILL structure representing the menu. The <span class="webflare-courier-new" style="white-space:pre"><em>menuHandle</em></span> can be referenced by <em>menu-&gt;hiMenuSym</em>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-84909"></a>Examples</h4>
+
+<p>
+<a name="pgfId-1027661"></a>Creates a horizontal fixed menu with items <code>trMenuItemOne</code> and <code>trMenuItemOne</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-87654"></a>hiCreateHorizontalFixedMenu (<br />   &#8217;trExampleHorizontalFixedMenu<br />   list ( trMenuItemOne trMenuItemTwo )<br />   1 <br />   2 <br />   )</pre>
+
+<p>
+<a name="pgfId-958052"></a>If you need to create a series of menu items for the fixed menu, it is more efficient to create a symbol rather than creating each menu item individually.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-958319"></a>Procedure ( trCreateMenuItem( theMenuSymbol )<br />   set(<br />   theMenuSymbol<br />   hiCreateMenuItem(<br />      ?name theMenuSymbol<br />      ?itemText get_pname( theMenuSymbol )<br />      ?callback sprintf ( nil &quot;println ( &#8217;%L )&quot; theMenuSymbol )<br />      )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-958508"></a>   ) ; set<br />) ; procedure</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-958541"></a>trCreateMenuItem ( &#39;item1 )<br />trCreateMenuItem ( &#39;item2 )<br />trCreateMenuItem ( &#39;item3 )<br />trCreateMenuItem ( &#39;item4 )<br />trCreateMenuItem ( &#39;item5 )<br />trCreateMenuItem ( &#39;item6 )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-958681"></a>hiCreateHorizontalFixedMenu( <br />   &#39;trExampleHorizontalFixedMenu<br />   list( item1 item2 item3 item4 item5 item6 )<br />   1      ;;; number of rows<br />   6      ;;; number of columns<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-958810"></a>hiDisplayFixedMenu( <br />   trExampleHorizontalFixedMenu<br />   &quot;top&quot;<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-959556"></a>hiCreateVerticalFixedMenu( <br />   &#39;trExampleVerticalFixedMenu<br />   list ( item1 item2 item3 item4 item5 item6 )<br />   6      ;;; number of rows<br />   1      ;;; number of columns<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-959619"></a>hiDisplayFixedMenu( <br />   trExampleVerticalFixedMenu<br />   &quot;left&quot;    <br />   )</pre>
+<h4><em>
+<a name="pgfId-1017238"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028015"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1017254"></a><h-hot><a href="chap3.html#hiCreateMenuItem">hiCreateMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-958323"></a><a name="11167"></a>hiCreateMenu<a name="hiCreateMenu"></a> </h3>
+<a name="pgfId-47073"></a><a name="marker-47071"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateMenu(
+<code><em>s_menuHandle</em></code> 
+<code><em>t_menuTitle</em></code> 
+<code><em>l_menuItems</em></code> 
+) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-47086"></a>Description</h4>
+
+<p>
+<a name="pgfId-36274"></a>Returns the SKILL representation of a popup menu. Once this menu is created, you can display it with <code>hiDisplayMenu</code> or associate it with a window using <code>hiSetWindowMenu</code>. </p>
+<p>
+<a name="pgfId-979864"></a>A popup menu is a tear-off menu by default, that is, it can be torn off and displayed in its own window anywhere on the screen. </p>
+<p>
+<a name="pgfId-979906"></a>Popup menus can also be created with <code><a href="chap3.html#22328"></a><h-hot>hiCreate2DMenu</h-hot><code></code></code> and <code><a href="chap3.html#66897"></a><h-hot>hiCreateSimpleMenu</h-hot><code></code></code>.</p>
+
+<h4>
+<a name="pgfId-47107"></a>Arguments</h4>
+<table class="webflareTable" id="#id1004130">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004132"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004134"></a>A unique global SKILL symbol used to reference this menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004136"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_menuTitle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004138"></a>Title that is displayed in the menu bar.</p>
+<p>
+<a name="pgfId-1004161"></a>To set the access key for the menu, add an ampersand before the desired letter. For example, if the menu title is <code>Edit</code> and you want E to be the access key for the menu, you would specify this argument as <code>&quot;&amp;Edit&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004140"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004142"></a>List of menu items, each created by <code>hiCreateMenuItem</code>, <code>hiCreateSliderMenuItem</code>, <code><a href="chap3.html#41775"></a><h-hot>hiCreateSeparatorMenuItem</h-hot><code></code></code>, or <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-1006813"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006808">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006810"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006812"></a>The SKILL structure representing the menu. The <span class="webflare-courier-new" style="white-space:pre"><em>menuHandle</em></span> can be referenced by <code>menu-&gt;hiMenuSym</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1018696"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028037"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1017342"></a><a href="chap3.html#hiDisplayMenu"></a><h-hot>hiDisplayMenu</h-hot></p>
+<p>
+<a name="pgfId-1017358"></a><h-hot>hiSetWindowMenu</h-hot></p>
+<p>
+<a name="pgfId-1018619"></a><h-hot><a href="chap3.html#hiCreateMenuItem">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1018636"></a><h-hot><a href="chap3.html#hiCreateSliderMenuItem">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1018652"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-1006820"></a><a name="86462"></a>hiCrea<a name="hiCreateMenuItem"></a>teMenuItem</h3>
+<a name="pgfId-1006824"></a><a name="marker-1006821"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateMenuItem(
+<code>?name</code> <code><em>s_itemHandle</em></code> 
+<code>?itemText</code> <code><em>t_menuItemText</em></code> 
+[ <code>?itemIcon</code> <code><em>g_menuIcon</em></code> ] 
+[<code> ?callback</code> <code><em>t_itemCallback </em></code>]
+[<code> ?disable</code> <code><em>g_disabled</em></code> ] 
+[<code> ?statusTip</code> <code><em>t_statusTip </em></code>]
+[<code> ?font</code> <code><em>t_font </em></code>]
+) 
+=&gt; <code><em>r_hiMenuItem</em></code></pre>
+<h4>
+<a name="pgfId-47165"></a>Description</h4>
+
+<p>
+<a name="pgfId-36289"></a>Creates a menu item that can be used in any type of menu, except two-dimensional menus and simple menus. </p>
+<p>
+<a name="pgfId-981989"></a>The menu item should contain text <span class="webflare-courier-new" style="white-space:pre"><em>t_menuItemText</em></span> and optionally an icon <span class="webflare-courier-new" style="white-space:pre"><em>g_menuIcon</em></span> to be displayed adjacent to the text. Also, the menu item can have a SKILL callback procedure associated with its selection (<span class="webflare-courier-new" style="white-space:pre"><em>t_itemCallback</em></span>). </p>
+<p>
+<a name="pgfId-982896"></a>If an action was created with a callback of the same name as the callback for this function, and if an icon was specified for the action, then that icon is used for this menu item. Otherwise, the icon you specify is used. The menu item can also have an access key or shortcut. Pressing this key selects the menu item.</p>
+<p>
+<a name="pgfId-982083"></a>You can use the same menu item in multiple menus.</p>
+<p>
+<a name="pgfId-982102"></a>The menu item created with this function is a non-slider entry, that is, it cannot display a submenu. Use <code>hiCreateSliderMenuItem</code> to create slider items and use <code>hiCreateSeparatorMenuItem</code> to create separators.</p>
+
+<h4>
+<a name="pgfId-47192"></a>Arguments</h4>
+<table class="webflareTable" id="#id1004260">
+<tbody><tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1026909"></a><code>?name</code><span class="webflare-courier-new" style="white-space:pre"><em> s_itemHandle</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004458"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004460"></a>SKILL handle to the menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1026925"></a><code>?itemText</code><span class="webflare-courier-new" style="white-space:pre"><em> t_menuItemText</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004462"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004464"></a>String representing text for the menu item. </p>
+<p>
+<a name="pgfId-1004566"></a>To set an access key for the menu item, add an ampersand (<code>&amp;</code>) before the desired letter. For example, if the menu item is <code>Replace</code> and you want P to be the access key, you would specify this argument as <code>&quot;Re&amp;place&quot;</code>.</p>
+<p>
+<a name="pgfId-1018735"></a>In pulldown and popup menus, an icon is displayed automatically with the text menu item if <span class="webflare-courier-new" style="white-space:pre"><em>t_menuItemText</em></span> begins with one of the following strings:</p>
+<p>
+<a name="pgfId-1004599"></a><code>&quot;Load&quot;</code></p>
+<p>
+<a name="pgfId-1004614"></a><code>&quot;Open&quot;</code></p>
+<p>
+<a name="pgfId-1004629"></a><code>&quot;Close&quot;</code></p>
+<p>
+<a name="pgfId-1004644"></a><code>&quot;Save As&quot;</code></p>
+<p>
+<a name="pgfId-1004659"></a><code>&quot;Undo&quot;</code></p>
+<p>
+<a name="pgfId-1004674"></a><code>&quot;Redo&quot;</code></p>
+<p>
+<a name="pgfId-1004689"></a><code>&quot;Exit&quot;</code></p>
+<p>
+<a name="pgfId-1004704"></a><code>&quot;Print&quot;</code></p>
+<p>
+<a name="pgfId-1004719"></a>If you do not want to display the default icon in the menu, add the following variable to your <code>.cdsenv</code> file:</p>
+<p>
+<a name="pgfId-1004720"></a><code>ui useAutoPixmaps boolean nil</code></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1026951"></a><code>?itemIcon</code><span class="webflare-courier-new" style="white-space:pre"><em> g_menuIcon</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004515"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004517"></a>List representing an icon menu item. The icon occupies the icon area on the left of the menu item, and the text (specified in t_menuItemText) is displayed alongside.&#160;&#160;Menu icons can only be 16x16 pixels in size. If the icon is larger than 16x16 pixels, it gets shrunk (which is why only 16x16 icons are recommended for the menu items). </p>
+
+<p>
+<a name="pgfId-1004521"></a>If an action was created with a callback of the same name as the callback for this function, and if an icon was specified for the action, then that icon is used for this menu item. Otherwise, the icon you specify for this argument is used. </p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1026965"></a><code>?callback</code><span class="webflare-courier-new" style="white-space:pre"><em> t_itemCallback</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004529"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004531"></a>String that represents a SKILL callback procedure to be executed when that menu item is selected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1026983"></a><code>?disable</code><span class="webflare-courier-new" style="white-space:pre"><em> g_disabled</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004533"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004535"></a>Disables the menu item, grayed out and unselectable, when displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1027002"></a><code>?statusTip</code><span class="webflare-courier-new" style="white-space:pre"><em> t_statusTip</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004537"></a><span class="webflare-courier-new" style="white-space:pre"><em></em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004539"></a>The status text is displayed in the status bar at the bottom of the window when the mouse hovers over the menu item. If you do not specify this argument, the item text (<span class="webflare-courier-new" style="white-space:pre"><em>t_menuItemText</em></span>) is displayed.</p>
+<p>
+<a name="pgfId-1004750"></a>To set the status tip after the menu is instantiated, you can use the <code><a href="chap3.html#44330"></a><h-hot>hiSetMenuItemStatusTip</h-hot><code></code></code> function.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004548"></a><code>?font</code><span class="webflare-courier-new" style="white-space:pre"><em> t_font</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004550"></a>This argument is ignored.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-47213"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1004785">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004787"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenuItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004789"></a>The SKILL structure representing the menu item. The item handle and text menu item can be referenced by <span class="webflare-courier-new" style="white-space:pre"><em>menuItem</em></span>-&gt;<code>hiMenuItemSym</code> and <span class="webflare-courier-new" style="white-space:pre"><em>menuItem</em></span>-&gt;<code>hiItemText</code> respectively.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-84190"></a>Examples</h4>
+
+<p>
+<a name="pgfId-1024928"></a>Creates two menu items as <code>One</code> and <code>Two</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989335"></a>trMenuItemOne = hiCreateMenuItem(</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989336"></a> ?name &#8217;trMenuItemOne</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989337"></a> ?itemText &quot;One&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989338"></a> ?callback &quot;println( \&quot;One\&quot; )&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-957544"></a> )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989327"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989308"></a>trMenuItemTwo = hiCreateMenuItem(</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989309"></a> ?name &#8217;trMenuItemTwo</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989310"></a> ?itemText &quot;Two&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-989311"></a> ?callback &quot;println ( \&quot;Two\&quot; )&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-961875"></a> )</pre>
+
+<p>
+<a name="pgfId-1024907"></a>Adds a new entry, <em>Library Browser, </em>to the CIW. It looks for the <em>Library Manager</em> entry in all the menus of the CIW, and adds an entry for the Library Browser immediately after it.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024908"></a>let( ((ciwBannerMenus hiGetBannerMenus(window(1))) toolMenu<br />      pdItem menuList found libBrowser)<br />   while(ciwBannerMenus<br />      pdItem = eval(car(ciwBannerMenus))<br />      ciwBannerMenus = cdr(ciwBannerMenus)<br />      menuList = pdItem -&gt;_menuItemList<br />      while(menuList<br />         menuItem = car(menuList)<br />         menuList = cdr(menuList)<br />         when(menuItem == &#8217;LibMan<br />            found = t<br />            menuList = nil<br />            ciwBannerMenus = nil<br />         )<br />      )<br />   )<br />   when( found<br />      libBrowser = hiCreateMenuItem(<br />          ?name         &#8217;LibBrowser<br />          ?itemText     &quot;Library Browser...&quot;<br />          ?callback     &quot;dmbOpenLibDAGBrowser()&quot;<br />          )<br />      hiInsertMenuItem(pdItem libBrowser &#8217;LibMan)<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024909"></a>)</pre>
+<h4><em>
+<a name="pgfId-1027918"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028071"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-983177"></a><a href="chap3.html#31910">hiAddMenuItem</a></p>
+<p>
+<a name="pgfId-1018797"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+<p>
+<a name="pgfId-1018800"></a><a href="chap3.html#12185">hiCreateSliderMenuItem</a></p>
+<p>
+<a name="pgfId-1018809"></a><a href="chap3.html#35954">hiDeleteMenuItem</a></p>
+<p>
+<a name="pgfId-1018812"></a><a href="chap3.html#30372">hiDisableMenuItem</a></p>
+<p>
+<a name="pgfId-1018816"></a><a href="chap3.html#10231">hiEnableMenuItem</a></p>
+<p>
+<a name="pgfId-1018820"></a><a href="chap3.html#43593">hiGetMenuItems</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreatePulldownMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-978137"></a><a name="67924"></a>hiCreatePulldownMenu<a name="hiCreatePulldownMenu"></a></h3>
+<a name="pgfId-978141"></a><a name="marker-978138"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreatePulldownMenu( 
+<code><em>s_menuHandle</em></code> 
+<code><em>g_menuTitle</em></code> 
+<code><em>l_menuItems</em></code> 
+) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-47238"></a>Description</h4>
+
+<p>
+<a name="pgfId-980656"></a>Creates a pulldown menu that contains text, icon, or slider menu items. <span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span> is the SKILL symbol set to the created menu.</p>
+<p>
+<a name="pgfId-978768"></a>After you create a pulldown menu, you need to add it to the menu bar of a window using <code>hiInsertBannerMenu</code>, or insert it as a submenu using <code>hiCreateSliderMenuItem</code>. You can share pulldown menus by placing the same menu in different windows.</p>
+<p>
+<a name="pgfId-986738"></a>A pulldown menu is a tear-off menu by default, it can be detached from the menu bar or the main menu and displayed in its own window anywhere on the screen.</p>
+
+<h4>
+<a name="pgfId-47265"></a>Arguments</h4>
+<table class="webflareTable" id="#id1004794">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004796"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004798"></a>A unique global SKILL symbol used to reference this menu. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004800"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_menuTitle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004802"></a>Title that is displayed in the menu bar. This can be either a text string or an icon.</p>
+<p>
+<a name="pgfId-1004843"></a>If you specify a text string, to set the access key for the menu, add an ampersand before the desired letter in the menu title. For example, if the menu title is <code>Edit</code> and you want E to be the access key for the menu, you would specify this argument as <code>&quot;&amp;Edit&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004812"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004814"></a>List of menu items created by <code>hiCreateMenuItem</code>, <code>hiCreateSliderMenuItem</code>, <code>hiCreateSeparatorMenuItem</code>, or <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-47298"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1004875">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004877"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004879"></a>The SKILL structure representing the menu. The <span class="webflare-courier-new" style="white-space:pre"><em>menuHandle</em></span> can be referenced by <code>menu-&gt;hiMenuSym</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-84284"></a>Examples</h4>
+
+<p>
+<a name="pgfId-94207"></a>Creates a pulldown menu named Navigation and inserts it in the leftmost position of the CIW menu banner. If you select the Navigation-Raise Current Window, the current window is raised to the top of the screen.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-84356"></a>hiCreatePulldownMenu(
+&#160;&#160;&#160;&#160;&#8217;trPulldownMenu
+&#160;&#160;&#160;&#160;&quot;Example Menu&quot;
+&#160;&#160;&#160;&#160;list ( trMenuItemOne trMenuItemTwo )
+&#160;&#160;&#160;&#160;)</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024649"></a>;;; Creating a new window to be used as the current window<br />hiOpenWindow()</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024650"></a>;;; creating the &quot;Raise Current Window&quot; menu item<br />trRaiseCurrentWindow = hiCreateMenuItem(<br />   ?name        &#39;trRaiseCurrentWindow<br />   ?itemText    &quot;Raise Current Window&quot;<br />   ?callback    &quot;hiRaiseWindow( hiGetCurrentWindow() )&quot;<br />   )<br />
+;;; creating the Navigation pulldown menu
+hiCreatePulldownMenu(
+&#160;&#160; &#39;trPulldownMenu    ;;; menu handle<br />   &quot;Navigation&quot;       ;;; menu title<br />   list( trRaiseCurrentWindow)<br />   &quot;&quot;                 ;;; empty help string<br />   ) ; hiCreatePulldownMenu<br />
+;;; inserting the pulldown menu in the CIW
+<a href="chap10.html#96701">hiInsertBannerMenu</a>(<br />   window( 1 )<br />   trPulldownMenu<br />   0<br />   )</pre>
+<p class="webflare-indent1">
+<a name="pgfId-1024654"></a>To remove the Navigation pulldown menu from the CIW menu banner use the following command:</p>
+<pre class="webflare-courier-new webflare-indent1 codeContent">
+<a name="pgfId-1024658"></a><a href="chap10.html#39358">hiDeleteBannerMenu</a>( window(1) 0 )</pre>
+
+<p>
+<a name="pgfId-1024818"></a>Creates a pulldown menu named Example Menu. The first menu item of this pulldown menu is a slider menu item that prints the letters A, B, or C when selected. The second menu item resizes the CIW.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024820"></a>;;; creating menu items for the slider menu<br />trA_MenuItem = hiCreateMenuItem(<br />   ?name &#8217;trA_MenuItem<br />   ?itemText &quot;A&quot;<br />   ?callback &quot;println(&#8217;A)&quot; ;;; prints A in the CIW<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024821"></a>trB_MenuItem = hiCreateMenuItem(<br />   ?name &#8217;trB_MenuItem<br />   ?itemText &quot;B&quot;<br />   ?callback &quot;println(&#8217;B)&quot; ;;; prints B in the CIW<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024822"></a>trC_MenuItem = hiCreateMenuItem(<br />   ?name &#8217;trC_MenuItem<br />   ?itemText &quot;C&quot;<br />   ?callback &quot;println(&#8217;C)&quot; ;;; prints C in the CIW<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024823"></a>;;; building the slider menu<br />hiCreatePulldownMenu( <br />   &#8217;trSubMenu<br />   &quot;&quot;<br />   list( ; the list of menu items in the slider menu<br />      trA_MenuItem<br />      trB_MenuItem<br />      trC_MenuItem<br />      )<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024824"></a>;;; creating the first menu item for the pulldown menu<br />trSliderMenuItem = hiCreateSliderMenuItem(<br />   ?name &#8217;trSliderMenuItem<br />   ?itemText &quot;Print&quot;<br />   ?subMenu trSubMenu<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024825"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024826"></a>;;; creating the second menu item for the pulldown menu<br />trMenuItemResize = hiCreateMenuItem(<br />   ?name &#8217;trMenuItemResize<br />   ?itemText &quot;Resize&quot;<br />   ?callback &quot;hiResizeWindow( window(1) list(0:0 500:500))&quot;<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024827"></a>;;; creating the Example Menu pulldown menu<br />hiCreatePulldownMenu(<br />   &#8217;trPulldownMenu<br />   &quot;Example Menu&quot;<br />   list( trSliderMenuItem trMenuItemResize )<br />   )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024828"></a>;;; inserting the pulldown menu in the CIW<br /><a href="chap10.html#96701">hiInsertBannerMenu</a>( window(1) trPulldownMenu 0 )</pre>
+
+<p>
+<a name="pgfId-1024832"></a>To test the sample menu, from the Example Menu pulldown menu, select <em>Print</em>. Selecting each letter in the slider menu displays it in the CIW. Selecting the <em>Resize</em> menu item from the pulldown menu resizes the CIW.</p>
+
+<p class="webflare-indent1">
+<a name="pgfId-1024833"></a>To delete the Example Menu:</p>
+<pre class="webflare-courier-new webflare-indent1 codeContent">
+<a name="pgfId-1024834"></a>hiDeleteBannerMenu( window(1) 0 )</pre>
+<h4><em>
+<a name="pgfId-1018862"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028093"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1018945"></a><h-hot><a href="chap10.html#96701">hiInsertBannerMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1018858"></a><h-hot><a href="chap10.html#96701">hiInsertBannerMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1018888"></a><h-hot>hiCreateSliderMenuItem</h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateSimpleMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-88077"></a><a name="66897"></a>hiCreateSimpleMenu <a name="hiCreateSimpleMenu"></a></h3>
+<a name="pgfId-88081"></a><a name="marker-88078"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateSimpleMenu(
+<code><em>s_menuHandle</em></code> 
+<code><em>t_menuTitle</em></code> 
+<code><em>l_menuItems</em></code> 
+<code><em>l_menuItemCallbacks</em></code> 
+) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-47333"></a>Description</h4>
+
+<p>
+<a name="pgfId-36339"></a>Returns the SKILL description of a simple menu, which is a single level menu containing only text menu items, none of which invoke a submenu. Once this menu is created, you can display it with <code>hiDisplayMenu</code> or associate it with a window using <code>hiSetWindowMenu</code>.</p>
+
+<h4>
+<a name="pgfId-72535"></a>Arguments</h4>
+<table class="webflareTable" id="#id1004888">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004890"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004892"></a>A unique global SKILL symbol used to reference this menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004894"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_menuTitle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004896"></a>Title that is displayed in the menu bar.</p>
+<p>
+<a name="pgfId-1004921"></a>To set the access key for the menu, add an ampersand before the desired letter. For example, if the menu title is <code>Edit</code> and you want E to be the access key for the menu, you would specify this argument as <code>&quot;&amp;Edit&quot;</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004898"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004900"></a>List of strings that are the menu items for the simple menu.</p>
+<p>
+<a name="pgfId-1004928"></a>To set access keys for the menu items, add an ampersand before the desired letter in each menu item name. For example, if you want P to be the access key for the menu item <code>Replace</code>, you would specify the menu item as <code>&quot;Re&amp;place&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1004934"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItemCallbacks</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004902"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;   </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004904"></a>List of string specifications of SKILL callback procedures that are called when the menu item is selected. There should be one callback string listed for every menu item. If only one callback string is specified, that routine is called back regardless of which menu item is selected. In this case, the text of the selected menu item gets appended to the callback string.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-47405"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1004941">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004943"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004945"></a>The SKILL structure representing the menu. The <span class="webflare-courier-new" style="white-space:pre"><em>menuHandle</em></span> can be referenced by <em>menu-&gt;hiMenuSym</em>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-83430"></a>Examples</h4>
+
+<p>
+<a name="pgfId-1027073"></a>The following sample first creates a popup menu that lists the Virtuoso windows currently accessible on the desktop, and then sets the F6 function key to display this popup menu.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-83469"></a>hiCreateSimpleMenu(<br />   &#8217;trExampleMenu<br />   &quot;Example Menu&quot;<br />   &#8217;( &quot;One&quot; &quot;Two&quot; )<br />   &#8217;( &quot;println( \&quot;One\&quot; )&quot; &quot;println( \&quot;Two\&quot; )&quot; ) )<br />    =&gt; array[7]:27015368</pre>
+
+<p>
+<a name="pgfId-1024683"></a></p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024684"></a>procedure( trDisplayWindowsPopUp()<br />   hiDisplayMenu(<br />      ;;; creating a dynamic popup menu<br />      hiCreateSimpleMenu(<br />         &#39;trWindowsPopUp<br />         &quot;Windows&quot;<br />         foreach( mapcar wid hiGetWindowList()<br />            hiSetWindowName( wid )<br />            ) ; foreach<br />         foreach( mapcar wid hiSetWindowName()<br />            sprintf( <br />               nil <br />               &quot;<a href="chap9.html#23005">hiRaiseWindow</a>( window( %d ))&quot;<br />               wid-&gt;windowNum<br />               )<br />            ) ; foreach<br />         ) ; hiCreateSimpleMenu<br />      ) ; hiDisplayMenu<br />   ) ; procedure<br />
+;;; Setting the F6 function key to display the popup menu
+<a href="chap11.html#15994">hiSetBindKey</a>( &quot;Command Interpreter&quot; &quot;&lt;Key&gt;F6&quot;<br />&quot;trDisplayWindowsPopUp()&quot; )</pre>
+<h4><em>
+<a name="pgfId-1024715"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028115"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1024716"></a><h-hot>hiDisplayMenu</h-hot></p>
+<p>
+<a name="pgfId-1024717"></a><h-hot>hiSetWindowMenu</h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateSeparatorMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-976256"></a><a name="41775"></a>hiCreateSeparatorMe<a name="hiCreateSeparatorMenuItem"></a>nuItem</h3>
+<a name="pgfId-976264"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateSeparatorMenuItem(
+<code>?name</code> <code><em>s_itemHandle
+</em></code>)
+=&gt; <code><em>r_hiSeparatorMenuItem</em></code></pre>
+<h4>
+<a name="pgfId-976268"></a>Description</h4>
+
+<p>
+<a name="pgfId-976269"></a>Creates a menu separator&#8212;a horizontal line that separates menu items. This menu item is used in the <span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span> argument of the <code>hiCreateMenu</code> and <code>hiCreatePulldownMenu</code> functions. You can use the separator menu item in more than one menu or in multiple locations in the same menu.</p>
+
+<h4>
+<a name="pgfId-976270"></a>Argument</h4>
+<table class="webflareTable" id="#id1004950">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004952"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004954"></a>SKILL handle to the menu item.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-976272"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1004959">
+<tbody><tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1004969"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiSeparatorMenuItem</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004961"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1004963"></a>The SKILL structure representing the separator menu item. </p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1018988"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028137"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019021"></a><h-hot>hiDisplayMenu</h-hot></p>
+<p>
+<a name="pgfId-1019026"></a><h-hot><a href="chap3.html#22328">hiCreate2DMenu</a> </h-hot></p>
+<p>
+<a name="pgfId-1019030"></a><h-hot><a href="chap3.html#66897">hiCreateSimpleMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019032"></a><h-hot><a href="chap3.html#hiCreateMenuItem">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019034"></a><h-hot><a href="chap3.html#hiCreateSliderMenuItem">hiCreateSliderMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateSliderMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36351"></a><a name="12185"></a>hiCre<a name="hiCreateSliderMenuItem"></a>ateSliderMenuItem</h3>
+<a name="pgfId-36352"></a><a name="marker-35692"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateSliderMenuItem(
+<code>?name</code> <code><em>s_itemHandle</em></code> 
+<code>?itemText</code> <code><em>t_menuItemText</em></code> 
+<code>?subMenu</code> <code><em>r_pulldownMenu</em></code> 
+[<code> ?itemIcon</code> <code><em>l_menuIcon </em></code>]
+[<code> ?disable</code> <code><em>g_disabled </em></code>]
+[<code> ?statusTip</code> <code><em>t_statusTip</em></code> ]
+[<code> ?font</code> <code><em>t_font </em></code>]
+) 
+=&gt; <code><em>r_hiSliderItem</em></code></pre>
+<h4>
+<a name="pgfId-47444"></a>Description</h4>
+
+<p>
+<a name="pgfId-36355"></a>Creates a slider menu item that is used in functions that create a menu, all menus except simple or 2D menus. Slider menu items bring up submenus when selected. They can contain text (<span class="webflare-courier-new" style="white-space:pre"><em>t_menuItemText</em></span>) or icon (<span class="webflare-courier-new" style="white-space:pre"><em>l_menuIcon</em></span>) information.</p>
+<p>
+<a name="pgfId-978752"></a>A slider menu entry is a composite object. You must create all its subobjects before making your slider menu entries. Call <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code> to create your pulldown menu items and then <code>hiCreatePulldownMenu</code> to generate your slider menu entry. </p>
+<p>
+<a name="pgfId-978755"></a>You can use slider menu items within a popup or pulldown menu. You can also share them by placing the same menu item within different menus.</p>
+
+<h4>
+<a name="pgfId-47477"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005061">
+<tbody><tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005063"></a><code>?name</code><span class="webflare-courier-new" style="white-space:pre"><em> s_itemHandle</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005191"></a><code>&#160;&#160; </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005193"></a>SKILL handle to the menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005067"></a><code>?itemText</code><span class="webflare-courier-new" style="white-space:pre"><em> t_menuItemText</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005198"></a><code>&#160;&#160;   </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005200"></a>String representing a text menu item.</p>
+<p>
+<a name="pgfId-1005201"></a>To set the access key for the menu item, add an ampersand before the desired letter. For example, if the menu item is <code>Replace</code> and you want P to be its access key, you would specify this argument as <code>&quot;Re&amp;place&quot;</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005071"></a><code>?subMenu</code><span class="webflare-courier-new" style="white-space:pre"><em> r_pulldownMenu</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005211"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005213"></a>Unlike <code>hiCreateMenuItem</code>, a user-defined callback procedure is not associated with slider menu items but with the menu items in <span class="webflare-courier-new" style="white-space:pre"><em>r_pulldownMenu</em></span>. <span class="webflare-courier-new" style="white-space:pre"><em>r_pulldownMenu</em></span> is a menu created with <code>hiCreatePulldownMenu</code> and displays when this menu item is selected.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005075"></a><code>?itemIcon</code><span class="webflare-courier-new" style="white-space:pre"><em> l_menuIcon</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005218"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005222"></a>List representing an icon menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005079"></a><code>?disable</code><span class="webflare-courier-new" style="white-space:pre"><em> g_disabled</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005228"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005230"></a>Disables the slider menu item when displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005083"></a><code>?statusTip</code><span class="webflare-courier-new" style="white-space:pre"><em> t_statusTip</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005235"></a><code>&#160;&#160;  </code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005237"></a>The status text that is displayed in the status bar at the bottom of the window when the mouse hovers over the menu item. If you do not specify this argument, the menu item text (<span class="webflare-courier-new" style="white-space:pre"><em>t_menuItemText</em></span>) is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005087"></a><code>?font</code><span class="webflare-courier-new" style="white-space:pre"><em> t_font</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005089"></a>This argument is ignored.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-1005152"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1005157">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005159"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiSliderItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005161"></a>The SKILL structure representing the menu item. The <span class="webflare-courier-new" style="white-space:pre"><em>itemHandle</em></span>, <span class="webflare-courier-new" style="white-space:pre"><em>menuItemText</em></span>, and <span class="webflare-courier-new" style="white-space:pre"><em>pulldownMenu</em></span> can be referenced by:<br /><code>menuItem-&gt;hiMenuItemSym <br />menuItem-&gt;hiItemText <br />menuItem-&gt;hiSubMenu</code></p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1019111"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028161"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019185"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-1019121"></a><h-hot><a href="chap3.html#66897">hiCreateSimpleMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019123"></a><h-hot><a href="chap3.html#hiCreateMenuItem">hiCreateMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateTypeinMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-997713"></a><a name="45315"></a>hiCreateTyp<a name="hiCreateTypeinMenuItem"></a>einMenuItem</h3>
+<a name="pgfId-997718"></a><a name="marker-997714"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateTypeinMenuItem(
+<code>?name</code> <code><em>s_name</em></code> 
+[ <code>?itemIcon</code> <code><em>g_icon</em></code> ] 
+[ <code>?itemText</code> <code><em>t_text</em></code> ] 
+[ <code>?callback</code> <code><em>S_funcname </em></code>] 
+[ <code>?disable</code> <code><em>g_disable</em></code> ] 
+[ <code>?statusTip</code> <code><em>t_statusTip </em></code>] 
+[ <code>?toolTip</code> <code><em>t_toolTip</em></code> ] 
+[ <code>?completerType</code> <code><em>s_type</em></code> ] 
+[ <code>?completerList</code> <code><em>l_list</em></code> ]
+) 
+=&gt; r_<code><em>menuItem</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-997719"></a>Description</h4>
+
+<p>
+<a name="pgfId-997721"></a>Creates a type-in menu item that can receive user inputs. When a user types text in the type-in menu item created using this function and presses <code>Enter</code>, the specified callback function <span class="webflare-courier-new" style="white-space:pre"><em>S_funcname</em></span> is run. </p>
+
+<h4>
+<a name="pgfId-997722"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005349">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005351"></a><code>?name</code><span class="webflare-courier-new" style="white-space:pre"><em> s_name</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005353"></a>SKILL handle to the menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005355"></a><code>?itemIcon</code><span class="webflare-courier-new" style="white-space:pre"><em> g_icon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005357"></a>The icon associated with the menu item. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005359"></a><code>?itemText</code><span class="webflare-courier-new" style="white-space:pre"><em> t_text</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005361"></a>The placeholder text set to prompt user input in the type-in menu item. This text is displayed when the menu item is not in focus. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005518"></a><code>?callback</code><span class="webflare-courier-new" style="white-space:pre"><em> S_funcname</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005363"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005365"></a>The callback function that is run when user accesses the menu item and presses <code>Enter</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005525"></a><code>?disable</code><span class="webflare-courier-new" style="white-space:pre"><em> g_disable</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005367"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;   </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005369"></a>Disables the menu item (grayed out and unselectable) when displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005532"></a><code>?statusTip</code><span class="webflare-courier-new" style="white-space:pre"><em> t_statusTip</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005371"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;   </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005373"></a>The status text is displayed in the status bar at the bottom of the window when the menu item is in focus. If you do not specify this argument, the menu item text <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005539"></a><code>?toolTip</code><span class="webflare-courier-new" style="white-space:pre"><em> t_toolTip</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005375"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005377"></a>Displays tool tip when the mouse hovers over the menu item. If you do not specify this argument, the menu item text <span class="webflare-courier-new" style="white-space:pre"><em>t_text</em></span> is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005546"></a><code>?completerType</code><span class="webflare-courier-new" style="white-space:pre"><em> s_type</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005379"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160; </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005381"></a>The setting to assist user input in the type-in menu item. This argument can have one of the following values: </p>
+
+<ul><li>
+<a name="pgfId-1005433"></a><code>inline</code>: The history of user inputs is displayed in line.</li><li>
+<a name="pgfId-1005448"></a><code>popup</code>: The history of user inputs appears in a popup list.</li><li>
+<a name="pgfId-1005463"></a><code>none</code>: The history of user inputs is not shown.</li></ul>
+
+
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005559"></a><code>?completerList</code><span class="webflare-courier-new" style="white-space:pre"><em> l_list</em></span><a name="lListTypein"></a></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005395"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005397"></a>The list of strings that store the history of the previous user inputs. This list is used to assist user inputs in the type-in menu item. It is updated when the user types text in the type-in menu item and presses <code>Enter</code>. The latest user inputs are placed in the begining of the history list and older inputs are moved below in the list. </p>
+<p>
+<a name="pgfId-1005490"></a>It is possible to set or replace this list of strings with custom strings using <code>hiSetTypeinMenuItemCompleterList</code>.</p>
+<p>
+<a name="pgfId-1005506"></a>All instances of the same type-in menu item share the same history list. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-997739"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1005570">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005572"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_menuItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005574"></a>The SKILL structure representing the type-in menu item. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005576"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005578"></a>The menu item could not be created.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-997742"></a>Example</h4>
+
+<p>
+<a name="pgfId-997743"></a>The following code creates a type-in menu item with a pre-seeded completer list and a popup completer. This code can be specified in the list of menu items, for example, <code>hiCreatePulldownMenu</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997744"></a>PopupTypein = hiCreateTypeinMenuItem( ?name &#39;PopupCompleter ?itemText &quot;Has Popup&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997745"></a>                                      ?itemIcon &quot;search.png&quot; ?callback &quot;println&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997746"></a>                                      ?completerType &#39;popup</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997747"></a>                                      ?completerList &#39;( &quot;Apple&quot; &quot;Orange&quot; &quot;Grape&quot; &quot;Grapefruit&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997748"></a>                                                       &quot;Guava&quot; &quot;Stawberry&quot; &quot;Watermelon&quot; )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997749"></a>                                      ?toolTip &quot;This has a popup completer&quot; )</pre>
+<h4><em>
+<a name="pgfId-1019198"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028183"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019216"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-997763"></a><a href="chap3.html#59660">hiSetTypeinMenuItemCompleterList</a></p>
+<p>
+<a name="pgfId-1019246"></a><a href="chap3.html#86462">hiCreateMenuItem</a></p>
+<p>
+<a name="pgfId-1019249"></a><a href="chap3.html#31910">hiAddMenuItem</a></p>
+<p>
+<a name="pgfId-1019254"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetTypeinMenuItemCompleterList
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-997794"></a><a name="59660"></a>hiSetTypeinMen<a name="hiSetTypeinMenuItemCompleterList"></a>uItemCompleterList</h3>
+<a name="pgfId-997796"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetTypeinMenuItemCompleterList(
+<code><em>r_menu</em></code> 
+<code><em>s_menuItem</em></code> 
+<code><em>l_completerList</em></code> 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-997797"></a>Description</h4>
+
+<p>
+<a name="pgfId-997799"></a>Replaces the list of strings that store the history of user inputs for the specified type-in menu item. This list is used to assist user inputs in the type-in menu item.</p>
+
+<h4>
+<a name="pgfId-997800"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005583">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005585"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_menu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005587"></a>The popup or pull-down menu containing the type-in menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005589"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005591"></a>The symbol name of the type-in menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005593"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_completerList</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005595"></a>The list of strings that must replace the current history list of the type-in menu item used to assists users to input data.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-997804"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1005604">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005606"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005608"></a>The list of strings was replaced successfully.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005610"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005612"></a>The list of strings could not be replaced.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-997807"></a>Examples</h4>
+
+<p>
+<a name="pgfId-997808"></a>Consider that the menu <code>MyMenu</code> contains the type-in menu item <code>MyTypein</code> and the <code>completerType</code> argument was not set to <code>none</code> when this menu item was created using <code>hiCreateTypeinMenuItem</code>. To replace the list of strings that assist users to input data in <code>MyTypein</code> with a custom list, use the following command:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-997810"></a>hiSetTypeinMenuItemCompleterList( MyMenu &#39;MyTypein &#39;(&quot;One&quot; &quot;Two&quot; &quot;Three&quot; &quot;Four&quot; ) )</pre>
+<h4><em>
+<a name="pgfId-1019282"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028205"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-997824"></a><a href="chap3.html#45315">hiCreateTypeinMenuItem</a></p>
+<p>
+<a name="pgfId-1019298"></a><a href="chap3.html#86462">hiCreateMenuItem</a></p>
+<p>
+<a name="pgfId-1019309"></a><a href="chap3.html#31910">hiAddMenuItem</a></p>
+<p>
+<a name="pgfId-1019312"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+<p>
+<a name="pgfId-1019316"></a><a href="chap3.html#35954">hiDeleteMenuItem</a></p>
+<p>
+<a name="pgfId-1019321"></a><a href="chap3.html#10231">hiEnableMenuItem</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiCreateVerticalFixedMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-963013"></a><a name="35695"></a>hiCreateVerticalFixedMenu<a name="hiCreateVerticalFixedMenu"></a> </h3>
+<a name="pgfId-36376"></a><a name="marker-35701"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiCreateVerticalFixedMenu(
+<code><em>s_menuHandle</em></code><em> 
+</em><code><em>l_menuItems</em></code><em> 
+</em><code><em>x_rows</em></code><em> 
+</em><code><em>x_cols</em></code><em> 
+</em>[ <code><em>S_doneCallback</em></code> ]
+[ <code><em>s_showTextWithIcon</em></code> ]
+) 
+=&gt; <code><em>r_hiMenu</em></code> </pre>
+<h4>
+<a name="pgfId-47521"></a>Description</h4>
+
+<p>
+<a name="pgfId-980880"></a>Creates a vertical fixed menu that can be displayed in the root window. Fixed menus can no longer be displayed in application windows; use the new toolbar functions to create toolbars for windows instead. </p>
+<p>
+<a name="pgfId-980862"></a>The fixed menu is created as a grid of row x column dimensions, and contains menu item objects created by <code>hiCreateMenuItem</code>. An additional <em>Done</em> item is added as the last menu item. Selecting Done removes the fixed menu from the screen. </p>
+<p>
+<a name="pgfId-36380"></a>The width and height of the vertical fixed menu is determined by the number of rows and columns in the menu. Menu items you want to display within the fixed menu are inserted in row-major order. </p>
+<p>
+<a name="pgfId-979950"></a>Vertical fixed menus appear along the side of the root window (the screen). These fixed menus are shared among all Cadence application windows contained within the root window. To display a fixed menu, use <code>hiDisplayFixedMenu</code>. </p>
+<p>
+<a name="pgfId-980887"></a>Fixed menus can no longer be displayed in windows. Use the new toolbar functions or toolbar files to create toolbars for windows instead. Existing fixed menus that are attached to windows placed in session windows are no longer displayed. Existing fixed menus attached to stand-alone windows are displayed but might have display problems. Therefore, you should replace all existing fixed menus attached to windows with toolbars.</p>
+
+<h4>
+<a name="pgfId-47542"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005617">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005619"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_menuHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005621"></a>A unique global SKILL symbol used to reference this menu. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005623"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005625"></a>List of menu items created by <code>hiCreateMenuItem</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005627"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_rows</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005629"></a>Number of rows in the fixed menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005631"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_cols</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005633"></a>Number of columns in the fixed menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005635"></a><span class="webflare-courier-new" style="white-space:pre"><em>S_doneCallback</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005637"></a>Symbol or string specifying the SKILL function that is called when the menu is closed either by clicking the <code>Done</code> button or by calling <code>hiFixedMenuDown</code>. If you specify a symbol, the function is passed one argument (<span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span>); if you specify a string, the string is evaluated and the function is not passed any argument.</p>
+<p>
+<a name="pgfId-1005691"></a>If you do not want to use this argument but want to use the next argument, specify <code>&#8217;none</code> as the value of this argument. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="2" rowspan="1">
+<p>
+<a name="pgfId-1005703"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_showTextWithIcon</em></span></p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005643"></a><span class="webflare-courier-new" style="white-space:pre"><em>&#160;&#160;  </em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005664"></a>Specifies whether both text and icons should be displayed for all menu items for which both <code>?itemText</code> and <code>?itemIcon</code> have been set. Legal values are <code>&#8217;under</code> (the text is displayed below the icon), <code>&#8217;beside</code> (the text is displayed beside the icon) and <code>&#8217;none</code> (if both <code>?itemText</code> and <code>?itemIcon</code> have been set for a menu item, only the icon is displayed). The default value is <code>&#8217;none</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-47573"></a>Value Returned</h4>
+<table class="webflareTable" id="#id1005709">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005711"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005713"></a>The SKILL structure representing the menu. The <span class="webflare-courier-new" style="white-space:pre"><em>menuHandle</em></span> can be referenced by <em>menu-&gt;hiMenuSym</em>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-1024793"></a>Examples</h4>
+
+<p>
+<a name="pgfId-1024753"></a>Creates a vertical fixed menu, displays it, and then attaches it to a window. In this example, the trCreateMenuItem procedure allows an easy means of generating menu items with a similar callback.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024754"></a>;;; The following procedure returns a menu item <br />;;; based on theMenuSymbol.<br />procedure( trCreateMenuItem( theMenuSymbol )<br />   ;;; The set function assigns the menu item data structure<br />   ;;; to the theMenuSymbol&#8217;s value.<br />   set( <br />      theMenuSymbol<br />      hiCreateMenuItem( <br />         ?name        theMenuSymbol<br />         ;;; get_pname returns the name of the symbol <br />         ;;; as a text string.<br />         ?itemText   get_pname( theMenuSymbol )<br />         ;;; All menu items will have a similar callback<br />         ;;; that prints the menu item&#8217;s ?name variable.<br />         ?callback    sprintf( nil &quot;println( &#39;%L )&quot; theMenuSymbol )<br />         )<br />      ) ; set<br />   ) ; procedure</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024755"></a>;;; creating the menu items for the fixed menu<br />trCreateMenuItem( &#39;item1 )<br />trCreateMenuItem( &#39;item2 )<br />trCreateMenuItem( &#39;item3 )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024756"></a>;;; creating the vertical fixed menu<br />hiCreateVerticalFixedMenu( <br />   &#39;trExampleVerticalFixedMenu<br />   list( item1 item2 item3 )<br />   3      ;;; number of rows<br />   1      ;;; number of columns<br />   )</pre>
+
+<p>
+<a name="pgfId-1024757"></a>To display the sample fixed menu, use the following function:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024758"></a>hiDisplayFixedMenu( <br />   trExampleVerticalFixedMenu<br />   &quot;left&quot;   ;;; placement must be one of &quot;top&quot;, &quot;bottom&quot;, <br />            ;;; &quot;right&quot;, or &quot;left&quot;<br />   )</pre>
+
+<p>
+<a name="pgfId-1024759"></a>After the fixed menu is displayed, press the menu items. Each menu item displays its name in the CIW.</p>
+<p>
+<a name="pgfId-1024761"></a>You can add a vertical fixed menu to a window of type <code>graphics</code>, <code>browser</code>, <code>form</code>, <code>text</code>, or <code>encap</code>. The following example opens a text file named <code>fixedmenu.sample</code> and attaches the <code>trExampleVerticalFixedMenu</code> to this text window. You can open a different window and replace its <span class="webflare-courier-new" style="white-space:pre"><em>wid</em></span> with <code>window(3)</code> in the following example.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024762"></a>view(&quot;~/test/fixedmenu.sample&quot;)<br />;;; The file is displayed as window(3).<br /></pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1024763"></a>hiAddFixedMenu( ?window window(3) ?fixedMenu trExampleVerticalFixedMenu)</pre>
+
+<p>
+<a name="pgfId-1024764"></a>After the fixed menu is attached to the window, select the menu items. Each menu item displays its name in the CIW.</p>
+<p>
+<a name="pgfId-1024765"></a>To remove <code>trExampleVerticalFixedMenu</code> from <code>window(3)</code>, use the following command:</p>
+<p>
+<a name="pgfId-1024749"></a>hiRemoveFixedMenu( window(3) )</p>
+
+<h4><em>
+<a name="pgfId-1019350"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028227"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019346"></a><h-hot><a href="chap3.html#54971">hiDisplayFixedMenu</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDeleteMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-959762"></a><a name="34264"></a>hiDeleteMenu<a name="hiDeleteMenu"></a> </h3>
+<a name="pgfId-36394"></a><a name="marker-35709"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDeleteMenu(
+<code><em>r_hiMenu</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-40807"></a>Description</h4>
+
+<p>
+<a name="pgfId-36397"></a>Destroys the menu given by <span class="webflare-courier-new" style="white-space:pre"><em>hiMenu</em></span>, which must be a valid data structure. Individual menu items contained in this menu are also destroyed.</p>
+
+<h4>
+<a name="pgfId-40822"></a>Argument</h4>
+<table class="webflareTable" id="#id1005720">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005722"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005724"></a>The menu returned by any of the menu creation routines, except for <code>hiCreatePulldownMenu</code>. </p>
+
+<p>
+<a name="pgfId-1005756"></a>To delete window fixed menus, first use <code>hiRemoveFixedMenu</code> to remove the fixed menu from the window, and then use <code>hiDeleteMenu</code> to destroy the fixed menu.</p>
+
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-40843"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1005774">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005776"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005778"></a>The menu is deleted.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005780"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005782"></a>The menu is not deleted. The SKILL handle referencing this menu is reset to <code>nil</code>. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1019393"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028255"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019389"></a><h-hot><a href="chap10.html#39358">hiDeleteBannerMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019419"></a><h-hot><a href="chap9.html#56467">hiRemoveFixedMenu</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDeleteMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36404"></a><a name="35954"></a>hiDeleteMen<a name="hiDeleteMenuItem"></a>uItem </h3>
+<a name="pgfId-36405"></a><a name="marker-35717"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDeleteMenuItem(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>s_itemHandle
+</em></code>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-40870"></a>Description</h4>
+
+<p>
+<a name="pgfId-36408"></a>Deletes a menu item or action from all instances of the specified <span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span>. </p>
+
+<h4>
+<a name="pgfId-40903"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005788">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005790"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005792"></a>Menu created with <code>hiCreateMenu</code> or <code>hiCreatePulldownMenu</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005794"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005796"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code>, <code>hiCreateSliderMenuItem</code> or <code>hiCreateSeparatorMenuItem</code>, or when the action was created with <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-40942"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1019467">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005814"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005816"></a>The menu item is deleted.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005818"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005820"></a>The menu item is not deleted. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1019523"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028283"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019541"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019621"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019549"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019627"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019557"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisableMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36416"></a><a name="30372"></a>hiDisableMenuItem<a name="hiDisableMenuItem"></a></h3>
+<a name="pgfId-36417"></a><a name="marker-35725"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisableMenuItem(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>s_itemHandle
+</em></code>[ <code><em>w_windowId</em></code> ]<em> 
+</em>) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-40981"></a>Description</h4>
+
+<p>
+<a name="pgfId-36420"></a>Grays out a menu item on pull-down, pop-up, or fixed menus, making it unselectable. </p>
+<p>
+<a name="pgfId-36421"></a>Unless otherwise specified, all menu items are selectable when they are created. </p>
+
+<h4>
+<a name="pgfId-41014"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005826">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005828"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005830"></a>Menu created with <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005832"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005834"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>, or when the action was created with <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005836"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005838"></a>Window argument created with <code>hiCreateWindow</code> or <code>hiOpenWindow</code>. If this argument is used, only the menu item in a menu on this window is disabled. This is useful for shared menus, when you want to disable a menu item in one menu only and leave the other occurrences of the same menu item enabled. This argument is also necessary when disabling a menu item on a window fixed menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41053"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1005857">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005859"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005861"></a>The menu items are disabled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005863"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005865"></a>The menu items are not disabled. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1019700"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028313"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019740"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019744"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019748"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019752"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019756"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisplayFixedMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36455"></a><a name="54971"></a>hiDisplayFixedMenu<a name="hiDisplayFixedMenu"></a></h3>
+<a name="pgfId-36456"></a><a name="marker-35741"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisplayFixedMenu(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>g_menuLocation
+</em></code>[ <code><em>x_width</em></code> ]
+[<code><em> x_height </em></code>] 
+[ g_<code><em>staysOnTop</em></code> }
+) 
+=&gt; <code>t / nil </code></pre>
+<h4>
+<a name="pgfId-980726"></a>Description</h4>
+
+<p>
+<a name="pgfId-994117"></a>Displays the specified fixed menu in the default root window (screen). The menu appears on a side of the screen, to be shared among Cadence application windows contained within the screen. The <span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span> and <span class="webflare-courier-new" style="white-space:pre"><em>y_height</em></span> arguments are ignored and currently exist only for compatability reasons. <span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span> and <span class="webflare-courier-new" style="white-space:pre"><em>y_height</em></span> of the menu are automatically determined by the size of the menu items and the number of columns and rows. </p>
+
+<h4>
+<a name="pgfId-41250"></a>Arguments</h4>
+<table class="webflareTable" id="#id1005872">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005874"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005876"></a>The menu returned from <code>hiCreateHorizontalFixedMenu</code> or <code>hiCreateVerticalFixedMenu</code> or an Edge-styled fixed menu created with the menutrans program.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005878"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_menuLocation</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005880"></a>This argument must be one of the following, which aligns the fixed menu along the edge of the screen:</p>
+<p>
+<a name="pgfId-1005954"></a><code>&quot;top&quot;</code></p>
+<p>
+<a name="pgfId-1005969"></a><code>&quot;bottom&quot;</code></p>
+<p>
+<a name="pgfId-1005984"></a><code>&quot;left&quot;</code></p>
+<p>
+<a name="pgfId-1005999"></a><code>&quot;right&quot;</code></p>
+<p>
+<a name="pgfId-1006053"></a><code>&quot;topLeft&quot;</code></p>
+<p>
+<a name="pgfId-1006054"></a><code>&quot;topRight&quot;</code></p>
+<p>
+<a name="pgfId-1006061"></a><code>&quot;bottomLeft&quot;</code></p>
+<p>
+<a name="pgfId-1006076"></a><code>&quot;bottomRight&quot;</code></p>
+<p>
+<a name="pgfId-1006091"></a>The <code>&quot;top&quot;</code> and <code>&quot;bottom&quot; </code>are allowed only for horizontal fixed menus and <code>&quot;left&quot;</code> and <code>&quot;right&quot;</code> for vertical fixed menus. </p>
+<p>
+<a name="pgfId-1006106"></a>The options <code>&quot;topLeft&quot;</code>, <code>&quot;topRight&quot;</code>, <code>&quot;bottomLeft&quot;</code> and <code>&quot;bottomRight&quot;</code> place the menus in the corners. For the corner options, either horizontal or vertical menus are allowed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005922"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_width</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005924"></a>Specifies the width of the menu. However, even if specified this value is ignored and currently exists only for compatability reasons.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005926"></a><span class="webflare-courier-new" style="white-space:pre"><em>x_height</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1005928"></a>Specifies the height of the menu. However, even if specified this value is ignored and currently exists only for compatability reasons.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1010294"></a>g_<span class="webflare-courier-new" style="white-space:pre"><em>staysOnTop</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1010343"></a>When set to <code>t</code>, the vertical or horizontal fixed menus stay on top of other windows.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-976962"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006117">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006119"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006121"></a>The menu is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006123"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006125"></a>The menu is not displayed. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-85029"></a>Examples</h4>
+
+<p>
+<a name="pgfId-85097"></a>The following example displays trExampleHorizontalFixedMenu. Before using this example, see the <code>hiCreateHorizontalFixedMenu</code> example to find out how to create trExampleHorizontalFixedMenu.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-85134"></a>hiDisplayFixedMenu(
+&#160;&#160;&#160;&#160;trExampleHorizontalFixedMenu
+&#160;&#160;&#160;&#160;&quot;top&quot;
+&#160;&#160;&#160;&#160;)</pre>
+<h4><em>
+<a name="pgfId-1019787"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028335"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019783"></a><a href="chap3.html#hiCreateHorizontalFixedMenu"></a><h-hot>hiCreateHorizontalFixedMenu</h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisplayMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36475"></a><a name="48530"></a>hiDisplayMenu<a name="hiDisplayMenu"></a></h3>
+<a name="pgfId-36476"></a><a name="marker-35749"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisplayMenu(
+<code><em>r_hiMenu</em></code> 
+[ <code><em>l_position </em></code>] 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-41306"></a>Description</h4>
+
+<p>
+<a name="pgfId-36479"></a>Displays a menu created by <code>hiCreateMenu</code>, <code>hiCreateSimpleMenu</code>, or <code>hiCreate2DMenu</code>. For non-2D menus, the menu is always displayed at the current cursor&#8217;s position at the time <code>hiDisplayMenu</code> is called. </p>
+<p>
+<a name="pgfId-1009471"></a>A call to <code>hiDisplayMenu()</code> for 2D menus immediately returns <code>t</code>. However, if you want that the call to <code>hiDisplayMenu()</code> should not return <code>t</code> until the menu is closed (to match the behavior of the previous release), set the menu property <code>dontBlock</code> to <code>nil</code> after creating the menu, as shown below:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1009361"></a>MyMenu = hiCreate2DMenu( &#8230; )</pre>
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-1009363"></a>MyMenu-&gt;dontBlock = nil</pre>
+<h4>
+<a name="pgfId-41327"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006130">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006132"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006134"></a>The menu returned from a call to <code>hiCreateMenu</code>, <code>hiCreateSimpleMenu</code> or <code>hiCreate2DMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006136"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_position</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006138"></a>Optional x, y screen coordinates used for 2D menus. If specified, the 2D menus are displayed with its upper left corner at this position (assuming <code>0:0</code> to be the upper left corner of the screen). If not specified, the 2D menu is displayed at the location of the last mouse button click in the window or, if no previous button click has occurred in the window, the exact location is undefined. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41354"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006152">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006154"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006156"></a>The menu is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006158"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006160"></a>The menu is not displayed. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-83843"></a>Examples</h4>
+
+<p>
+<a name="pgfId-88024"></a>The following example uses the <code>hiSetBindKey</code> function to define a bindkey for the Schematics application. The bindkey displays the <code>trExampleMenu</code> pop-up menu. For an example of creating this pop-up menu, see <code>hiCreateSimpleMenu</code>.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-88025"></a>hiSetBindKey( &quot;Schematics&quot;
+&#160;&#160;&#160;&#160;&quot;Shift Ctrl&lt;Btn2Down&gt; ( 2 )&quot;
+&#160;&#160;&#160;&#160;&quot;hiDisplayMenu( trExampleMenu )&quot; )</pre>
+<h4><em>
+<a name="pgfId-1019926"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028357"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1019902"></a><h-hot>hiSetWindowMenu</h-hot></p>
+<p>
+<a name="pgfId-1019906"></a><h-hot><a href="chap3.html#22328">hiCreate2DMenu</a> </h-hot></p>
+<p>
+<a name="pgfId-1019910"></a><h-hot><a href="chap3.html#66897">hiCreateSimpleMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1019975"></a><a href="chap11.html#15994">hiSetBindKey</a></p>
+<p>
+<a name="pgfId-1019912"></a><h-hot><a href="chap3.html#hiCreateMenuItem">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1019914"></a><h-hot><a href="chap3.html#hiCreateSliderMenuItem">hiCreateSliderMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiDisplayWindowMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36486"></a><a name="29247"></a>hiDisplayWindowMenu<a name="hiDisplayWindowMenu"></a></h3>
+<a name="pgfId-36487"></a><a name="marker-35757"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiDisplayWindowMenu(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-41385"></a>Description</h4>
+
+<p>
+<a name="pgfId-36490"></a>Displays the popup menu associated with the given <span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span>, which must be a valid data structure returned by a call to <code>hiOpenWindow</code> or <code>hiCreateWindow</code>. </p>
+
+<h4>
+<a name="pgfId-41418"></a>Argument</h4>
+<table class="webflareTable" id="#id1006166">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006168"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006170"></a>Window ID you specify. A menu can be associated with a window by calling <code>hiSetWindowMenu</code>. The menu is displayed at the current cursor&#8217;s position at the time <code>hiDisplayWindowMenu</code> was called. The menu is brought down by a menu selection or by clicking outside the menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41457"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006176">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006178"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006180"></a>The menu is displayed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006182"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006184"></a>The menu is not displayed. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1019991"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028379"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020007"></a><h-hot><a href="chap9.html#29940">hiOpenWindow</a></h-hot></p>
+<p>
+<a name="pgfId-1020061"></a><a href="chap3.html#29247">hiDisplayWindowMenu</a></p>
+<p>
+<a name="pgfId-1019992"></a><h-hot>hiSetWindowMenu</h-hot></p>
+<p>
+<a name="pgfId-1019996"></a><h-hot><a href="chap3.html#22328">hiCreate2DMenu</a> </h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiEnableMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36508"></a><a name="10231"></a>hiEnableMenuItem<a name="hiEnableMenuItem"></a></h3>
+<a name="pgfId-36509"></a><a name="marker-35774"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiEnableMenuItem(
+<code><em>r_hiMenu 
+s_itemHandle
+</em></code>[<code><em> w_windowId</em></code> ] 
+) 
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-41607"></a>Description</h4>
+
+<p>
+<a name="pgfId-36512"></a>Makes unselectable menu items in pull-down, pop-up, or fixed menus selectable.</p>
+<p>
+<a name="pgfId-36513"></a>All menu items are selectable when created.</p>
+
+<h4>
+<a name="pgfId-41640"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006189">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006191"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1020103"></a>Menu created with <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006195"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1020105"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>, or when the action was created with <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006199"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1020107"></a>Window argument created with <code>hiCreateWindow</code> or <code>hiOpenWindow</code>. If this argument is used, only the menu item in a menu on this window is disabled. This is useful for shared menus, when you want to disable a menu item in one menu only and leave the other occurrences of the same menu item enabled. This argument is also necessary when disabling a menu item on a window fixed menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41679"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006225">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006227"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006229"></a>The menu items are disabled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006231"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006233"></a>The menu items are not disabled. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020295"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028401"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020118"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020122"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020126"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020130"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020134"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiFixedMenuDown
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-979075"></a><a name="39404"></a>hiFixedMenuDown<a name="hiFixedMenuDown"></a></h3>
+<a name="pgfId-36522"></a><a name="marker-35783"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiFixedMenuDown(
+<code><em>r_hiMenu</em></code> 
+) 
+=&gt; <code>t / nil </code></pre>
+<h4>
+<a name="pgfId-980761"></a>Description</h4>
+
+<p>
+<a name="pgfId-980763"></a>Removes the specified fixed menu from the screen. </p>
+
+<h4>
+<a name="pgfId-41751"></a>Argument</h4>
+<table class="webflareTable" id="#id1006239">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006241"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006243"></a>Specifies the menu to be removed</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41790"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006248">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006250"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006252"></a>The menu is removed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006254"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006256"></a>The menu is not removed. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028420"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028424"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetMenuItems
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-979102"></a><a name="43593"></a>hiGetMe<a name="hiGetMenuItems"></a>nuItems</h3>
+<a name="pgfId-979107"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetMenuItems(
+<code><em>r_hiMenu
+</em></code>)
+=&gt; <code><em>l_menuItems</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-979108"></a>Description</h4>
+
+<p>
+<a name="pgfId-979109"></a>Returns a list of the menu items in the specified menu. </p>
+
+<h4>
+<a name="pgfId-979110"></a>Argument</h4>
+<table class="webflareTable" id="#id1006261">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006263"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006265"></a>The menu SKILL structure, returned by <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-979112"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006282">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006284"></a><span class="webflare-courier-new" style="white-space:pre"><em>l_menuItems</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006286"></a>The list of menu items in the specified menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006288"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006290"></a>There was an error, such as the following: <span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span> is not a menu structure or <span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span> is a 2D menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-979117"></a>Examples</h4>
+
+<p>
+<a name="pgfId-979113"></a>The following code gets the list of menu items from the first menu on the CIW:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a name="pgfId-979164"></a>hiGetMenuItems(eval(car(hiGetBannerMenus(hiGetCIWindow()))))</pre>
+<h4><em>
+<a name="pgfId-1028450"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028454"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020327"></a><a href="chap3.html#11167">hiCreateMenu</a></p>
+<p>
+<a name="pgfId-1020331"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-1020335"></a><a href="chap3.html#86462">hiCreateMenuItem</a></p>
+<p>
+<a name="pgfId-1020339"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+<p>
+<a name="pgfId-1020343"></a><a href="chap3.html#12185">hiCreateSliderMenuItem</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiGetWindowMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36532"></a><a name="42828"></a>hiGetWindo<a name="hiGetWindowMenu"></a>wMenu</h3>
+<a name="pgfId-36533"></a><a name="marker-35792"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiGetWindowMenu(
+<code><em>w_windowId</em></code> 
+) 
+=&gt; <code><em>s_hiMenu</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-41829"></a>Description</h4>
+
+<p>
+<a name="pgfId-36536"></a>Returns the symbol of the menu associated with the specified window. This menu was associated with a window by using <code>hiSetWindowMenu</code>. </p>
+
+<h4>
+<a name="pgfId-41862"></a>Argument</h4>
+<table class="webflareTable" id="#id1006295">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006297"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006299"></a>Window ID you specify. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-41901"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006304">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006306"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006308"></a>The symbol of the menu associated with the window.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006310"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006312"></a>There is no menu associated with the window.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020366"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028485"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020379"></a><h-hot>hiSetWindowMenu</h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiInsertMenuItem
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36543"></a><a name="74498"></a>hiInsertMen<a name="hiInsertMenuItem"></a>uItem</h3>
+<a name="pgfId-36544"></a><a name="marker-35800"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiInsertMenuItem(
+<code><em>r_hiMenu 
+r_menuItem
+g_position</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-41940"></a>Description</h4>
+
+<p>
+<a name="pgfId-36547"></a>Inserts a menu item or action into a specified position of all instances of <span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span>.</p>
+
+<h4>
+<a name="pgfId-41973"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006317">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006319"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006321"></a>Menu created with <code>hiCreateMenu</code> or <code>hiCreatePulldownMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006323"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_menuItem</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1020432"></a>Menu item description returned from with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>, or when the action was created with <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006327"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_position</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006329"></a>Symbol or integer specifying the item to insert after. The only way to insert a menu item at the beginning of a menu is to specify position 0. An integer position that is larger than the number of menu items defaults to the end of the menu; a negative position defaults to 0. Any symbol specified must represent the menu item handle used when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42012"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006345">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006347"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006349"></a>The menu item is inserted.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006351"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006353"></a>The menu item is not inserted. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020501"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028551"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020509"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020513"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020517"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020521"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020525"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiIs2DMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-978633"></a><a name="71851"></a>hiIs2DMe<a name="hiIs2DMenu"></a>nu</h3>
+<a name="pgfId-978637"></a><a name="marker-978634"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiIs2DMenu(
+<code><em>g_menu</em></code> 
+) 
+=&gt; <code><em>non-nil</em></code> / <code>nil</code></pre>
+<h4>
+<a name="pgfId-42051"></a>Description</h4>
+
+<p>
+<a name="pgfId-36562"></a>Determines whether the specified argument is a valid 2D menu. </p>
+
+<h4>
+<a name="pgfId-42084"></a>Argument</h4>
+<table class="webflareTable" id="#id1006358">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006360"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_menu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006362"></a>Menu you specified. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42122"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006367">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006369"></a><span class="webflare-courier-new" style="white-space:pre"><em>non-nil</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006371"></a>The specified menu is a valid 2D menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006373"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006375"></a>The menu is not a 2D menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028568"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028572"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiIsIcon
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36570"></a><a name="18816"></a>hiIsIco<a name="hiIsIcon"></a>n</h3>
+<a name="pgfId-36571"></a><a name="marker-35816"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiIsIcon(
+<code><em>g_icon</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-42161"></a>Description</h4>
+
+<p>
+<a name="pgfId-36574"></a>Determines whether the specified argument is a valid icon.</p>
+<p>
+<a name="pgfId-984154"></a>This function only checks whether the argument types are valid, not whether the icon itself is valid. </p>
+
+<h4>
+<a name="pgfId-42194"></a>Argument</h4>
+<table class="webflareTable" id="#id1006380">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006382"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_icon</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006384"></a>The icon you want to check. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42232"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006389">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006391"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006393"></a>The specified icon is valid.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006395"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006397"></a>The icon is not valid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028591"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028595"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiIsMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36583"></a>hiIsMen<a name="hiIsMenu"></a>u</h3>
+<a name="pgfId-36584"></a><a name="marker-35824"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiIsMenu(
+<code><em>g_menu</em></code> 
+) 
+=&gt; <code>non-nil / nil</code></pre>
+<h4>
+<a name="pgfId-42271"></a>Description</h4>
+
+<p>
+<a name="pgfId-36587"></a>Determines whether the specified argument is a valid menu.</p>
+
+<h4>
+<a name="pgfId-42304"></a>Argument</h4>
+<table class="webflareTable" id="#id1006403">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006405"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_menu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006407"></a>Specify the menu. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42343"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006412">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006414"></a><code>non-nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006416"></a>The specified menu is a valid popup, pulldown, or fixed menu.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006418"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006420"></a>The menu is not valid.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028615"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028619"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiIsMenuItemEnabled
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36593"></a><a name="92718"></a>hiIsMenuItemEn<a name="hiIsMenuItemEnabled"></a>abled</h3>
+<a name="pgfId-36594"></a><a name="marker-35833"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiIsMenuItemEnabled(
+<code><em>r_hiMenu
+s_itemHandle
+</em></code>[ <code><em>w_windowId </em></code>]
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-42382"></a>Description</h4>
+
+<p>
+<a name="pgfId-36599"></a>Determines whether a menu item is enabled. </p>
+
+<h4>
+<a name="pgfId-42415"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006427">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006429"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006431"></a>Menu created with <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006433"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006435"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>, or when the action was created with <code>hiCreateAction</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006437"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006439"></a>Optional window argument. If specified, only the menu on this window is looked at. This is useful if the same menu has been placed on more than one menu. This argument is also necessary when disabling a menu item on a window fixed menu.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42454"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006451">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006453"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006455"></a>The specified menu item is enabled.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006457"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006459"></a>The menu or menu item cannot be found, or the menu item is disabled.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028641"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028645"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020662"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-1020666"></a><a href="chap3.html#11167">hiCreateMenu</a></p>
+<p>
+<a name="pgfId-1020670"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020674"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020678"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020682"></a><h-hot><a href="chap4.html#29540">hiSetActionChecked</a></h-hot></p>
+<p>
+<a name="pgfId-1020644"></a><h-hot><a href="chap3.html#30372">hiDisableMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020713"></a><h-hot><a href="chap3.html#10231">hiEnableMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetMenuItemCallback
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36633"></a><a name="80909"></a>hiSetMenuIte<a name="hiSetMenuItemCallback"></a>mCallback</h3>
+<a name="pgfId-36634"></a><a name="marker-35851"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetMenuItemCallback(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>s_itemHandle</em></code><em> 
+</em><code><em>t_callback</em></code><em> 
+</em>) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-42604"></a>Description</h4>
+
+<p>
+<a name="pgfId-36637"></a>Changes the callback associated with all instances of a specified menu item.</p>
+
+<h4>
+<a name="pgfId-42637"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006465">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006467"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006469"></a>Menu created with <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006471"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006473"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>.</p>
+
+<p>
+<a name="pgfId-1006507"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span> cannot be an action.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006479"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_callback</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006481"></a>Specifies the new SKILL procedure to run when this menu item is selected. Separate multiple procedures with a space.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42676"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006524">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006526"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006528"></a>The callback is changed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006530"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006532"></a>The callback is unchanged. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020733"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028680"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020748"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020752"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020756"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020760"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020764"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020772"></a><h-hot><a href="chap3.html#30372">hiDisableMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020776"></a><h-hot><a href="chap3.html#10231">hiEnableMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetMenuItemStatusTip
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-983038"></a><a name="44330"></a>hiSetMenuIte<a name="hiSetMenuItemStatusTip"></a>mStatusTip</h3>
+<a name="pgfId-983039"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetMenuItemStatusTip(
+<code><em>r_hiMenu
+s_itemHandle
+t_statusTip
+</em></code>)
+=&gt; <code>t / nil</code></pre>
+<h4>
+<a name="pgfId-983040"></a>Description</h4>
+
+<p>
+<a name="pgfId-983041"></a>Sets the status tip for the specified menu item. The status tip is displayed on the status bar at the bottom of the window when the mouse hovers over the menu item.</p>
+
+<h4>
+<a name="pgfId-983042"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006537">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006539"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006541"></a>Menu created with <code>hiCreateMenu</code>, <code>hiCreatePulldownMenu</code>, <code>hiCreateHorizontalFixedMenu</code>, or <code>hiCreateVerticalFixedMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006543"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006545"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>.</p>
+
+<p>
+<a name="pgfId-1006579"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span> cannot be an action.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006551"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_statusTip</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006553"></a>Displays status tip when the mouse hovers over the menu item.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-983044"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006596">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006598"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006600"></a>The status tip was set for the menu item.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006602"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006604"></a>There was an error.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1028692"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028696"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020798"></a><h-hot><a href="chap3.html#67924">hiCreatePulldownMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020802"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020806"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020810"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020814"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020822"></a><h-hot><a href="chap3.html#30372">hiDisableMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020826"></a><h-hot><a href="chap3.html#10231">hiEnableMenuItem</a></h-hot></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetMenuItemText
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-89150"></a><a name="73999"></a>hiSetMe<a name="hiSetMenuItemText"></a>nuItemText</h3>
+<a name="pgfId-89154"></a><a name="marker-89151"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetMenuItemText(
+<code><em>r_hiMenu</em></code><em> 
+</em><code><em>s_itemHandle</em></code><em> 
+</em><code><em>t_itemText</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-42715"></a>Description</h4>
+
+<p>
+<a name="pgfId-36650"></a>Changes the text associated with all instances of a specified menu item.</p>
+
+<h4>
+<a name="pgfId-42748"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006609">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006611"></a><span class="webflare-courier-new" style="white-space:pre"><em>r_hiMenu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006613"></a>Created with <code>hiCreateMenu</code> or <code>hiCreatePulldownMenu</code>.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006615"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006617"></a>SKILL menu item handle specified when the menu item was created with <code>hiCreateMenuItem</code> or <code>hiCreateSliderMenuItem</code>.</p>
+
+<p>
+<a name="pgfId-1006658"></a><span class="webflare-courier-new" style="white-space:pre"><em>s_itemHandle</em></span> cannot be an action.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006623"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_itemText</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006625"></a>Displays the new text specified in the menu item.</p>
+<p>
+<a name="pgfId-1006686"></a>To set the access key for the menu item, add an ampersand before the desired letter. For example, if the menu item is <code>Replace</code> and you want P to be the access key, you would specify this argument as <code>&quot;Re&amp;place&quot;</code>.</p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42787"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006702">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006704"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006706"></a>The text is changed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006708"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006710"></a>The text is unchanged. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020869"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028721"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020873"></a><a href="chap3.html#67924">hiCreatePulldownMenu</a></p>
+<p>
+<a name="pgfId-1020877"></a><a href="chap3.html#11167">hiCreateMenu</a></p>
+<p>
+<a name="pgfId-1020881"></a><a href="chap3.html#86462">hiCreateMenuItem</a></p>
+<p>
+<a name="pgfId-1020885"></a><a href="chap3.html#12185">hiCreateSliderMenuItem</a></p>
+<p>
+<a name="pgfId-1020889"></a><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></p>
+<p>
+<a name="pgfId-1020897"></a><a href="chap3.html#30372">hiDisableMenuItem</a></p>
+<p>
+<a name="pgfId-1020901"></a><a href="chap3.html#10231">hiEnableMenuItem</a></p>
+
+<!-- [TOPIC_END] -->
+  <!--  [TOPIC_START_OPEN]type=cmdref
+
+[TOPIC_START_ATTR]text=hiSetWindowMenu
+
+[TOPIC_START_ATTR]description=
+
+[TOPIC_START_ATTR]keyword=
+
+[TOPIC_START_CLOSE] -->
+
+
+
+
+<h3>
+<a name="pgfId-36659"></a><a name="hiSetWindowMenu"></a><a name="82771"></a>hiSetWindowMenu</h3>
+<a name="pgfId-36700"></a><a name="marker-35867"></a><pre class="webflare-courier-new webflare-syx-syntax codeContent">
+hiSetWindowMenu(
+<code><em>g_menu</em></code><em> 
+</em><code><em>w_windowId</em></code> 
+) 
+=&gt; <code>t / nil</code> </pre>
+<h4>
+<a name="pgfId-42826"></a>Description</h4>
+
+<p>
+<a name="pgfId-36775"></a>Associates the given menu with the specified window.</p>
+
+<h4>
+<a name="pgfId-42859"></a>Arguments</h4>
+<table class="webflareTable" id="#id1006720">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006722"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_menu</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006724"></a>Menu must have been returned by a call to either <code>hiCreateSimpleMenu</code> or <code>hiCreateMenu</code>. If menu is <code>nil</code>, any previous menu gets disassociated with the window. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006726"></a><span class="webflare-courier-new" style="white-space:pre"><em>w_windowId</em></span></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006728"></a>Window ID you specify. You should not associate a fixed menu with a window. Only one menu can be associated with a window at any given time. Multiple calls to this routine disassociate any previous menu that was set. After a menu has been associated with a window, the menu can be displayed with <code>hiDisplayWindowMenu</code>. </p>
+</td>
+</tr>
+</tbody></table>
+<h4>
+<a name="pgfId-42898"></a>Values Returned</h4>
+<table class="webflareTable" id="#id1006740">
+<tbody><tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006742"></a><code>t</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006744"></a>The menu is set.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006746"></a><code>nil</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a name="pgfId-1006748"></a>The menu is not set. An error message is also issued.</p>
+</td>
+</tr>
+</tbody></table>
+<h4><em>
+<a name="pgfId-1020920"></a>Related Topics</em></h4>
+
+<p>
+<a name="pgfId-1028743"></a><h-hot><a href="chap3.html#91258">Menu Functions</a></h-hot></p>
+<p>
+<a name="pgfId-1020928"></a><h-hot><a href="chap3.html#11167">hiCreateMenu</a></h-hot></p>
+<p>
+<a name="pgfId-1020932"></a><h-hot><a href="chap3.html#86462">hiCreateMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020936"></a><h-hot><a href="chap3.html#12185">hiCreateSliderMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020940"></a><h-hot><a href="chap3.html#41775">hiCreateSeparatorMenuItem</a></h-hot></p>
+<p>
+<a name="pgfId-1020944"></a><h-hot><a href="chap4.html#29540">hiSetActionChecked</a></h-hot></p>
+<p>
+<a name="pgfId-1020916"></a><a href="chap3.html#29247">hiDisplayWindowMenu</a></p>
+
+<!-- [TOPIC_END] -->
+
+<p>
+<a name="pgfId-1026298"></a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="chap2.html" id="prev" title="Command Interpreter Window">Command Interpreter Window</a></em></b><b><em><a href="chap4.html" id="nex" title="Toolbar Functions">Toolbar Functions</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

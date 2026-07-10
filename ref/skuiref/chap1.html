@@ -1,0 +1,850 @@
+
+<html><head><title>Cadence User Interface</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Approver" content="Technical Publications" />
+<meta name="Author" content="dishika" />
+<meta name="CreateDate" content="2023-04-19" />
+<meta name="CreateTime" content="1681900865" />
+<meta name="DataType" content="Manuals" />
+<meta name="Description" content="Describes SKILL functions that you can use to create or modify user interfaces programmatically." />
+<meta name="DocTitle" content="Cadence User Interface SKILL Reference" />
+<meta name="DocType" content="SKILL Reference" />
+<meta name="FileTitle" content="Cadence User Interface" />
+<meta name="FileType" content="Chapter" />
+<meta name="FMWikiRelease" content="FM-Wiki-4.0.0" />
+<meta name="Keyword" content="skuiref" />
+<meta name="Language" content="English" />
+<meta name="ModifiedDate" content="2023-04-19" />
+<meta name="ModifiedTime" content="1681900865" />
+<meta name="NextFile" content="chap2.html" />
+<meta name="Group" content="SKILL Language" />
+<meta name="Platform" content="Cadence Shared Tools" />
+<meta name="PrevFile" content="preface.html" />
+<meta name="c_product" content="Virtuoso Layout Suite,Virtuoso Schematic Editor,Virtuoso Analog Design Environment" />
+<meta name="Product" content="SKILL" />
+<meta name="ProductFamily" content="SKILL" />
+<meta name="ProductVersion" content="IC6.1.8" />
+<meta name="RightsManagement" content="Copyright 2023 Cadence Design Systems Inc." />
+<meta name="Title" content="Cadence User Interface SKILL Reference -- Cadence User Interface" />
+<meta name="Keywords" content="" />
+<meta name="topic_type" content="" />
+<meta name="reference_type" content="" />
+<meta name="prod_feature" content="" />
+<meta name="prod_subfeature" content="" />
+<meta name="new_topic" content="No" />
+<meta name="spotlight_topic" content="0" />
+<meta name="Version" content="IC6.1.8" />
+<meta name="SpaceKey" content="skuirefIC618" />
+<meta name="webflare-version" content="2.5" />
+<link rel="stylesheet" href="styles/webflare.css" type="text/css" />
+
+
+  <script>/*<![CDATA[*/
+ document.addEventListener("DOMContentLoaded", function(event) {  document.querySelectorAll("img").forEach((img, index) => {
+if (img.hasAttribute("usemap")){return;}else{img.classList.add("cursorclass");} img.addEventListener("click", (e) => {if(img.hasAttribute("usemap")){            img.setAttribute("style","cursor:none;");return;};document.querySelector("#cad_image_modal").classList.add("opac");document.querySelector("#cad_image_modal_center").innerHTML = `<img style="position:absolute;top:0;bottom:0;left:0;right:0;margin: auto;max-height:95%;"  src="${e.target.src}">`;});});});
+/*]]>*/</script> 
+
+
+
+
+ <style>/*<![CDATA[*/
+.cursorclass{cursor:pointer;}#cad_image_modal{position:fixed;left:0;top:0;width:100%;background:#00000099;overflow:hidden;height:0;opacity:0;transition: height 0ms 1s, opacity 1s 0ms;}#cad_image_modal.opac{height: 100%;opacity: 1;transition: height 0ms 0ms, opacity 1s 0ms;}#cad_image_modal span{position:fixed;right:10px;top:10px;cursor:pointer;color:#fff;}
+/*]]>*/</style> 
+</head><body style="background-color: #FFFFFF;"><a name="pagetop"></a>
+<!-- Begin Buttons -->
+<header><div class="docHeadr">Product Documentation<img src="icons/Cadence-Logo.jpg" /></div><nav class="blueHead"><ul><li><a class="content" href="skuirefTOC.html">Contents</a></li><li><a class="prev" href="preface.html" title="Preface">Preface</a></li><li style="float: right;"><a class="viewPrint" href="skuiref.pdf">View/Print PDF</a></li><li style="float: right;margin-right: 25px;"><a class="nextd" href="chap2.html" title="Command Interpreter Window">Command Interpreter Window</a></li></ul></nav></header>
+<!-- End Buttons -->
+<h5><center>Cadence User Interface SKILL Reference<br />Product Version IC6.1.8, May 2023</center></h5><div id="main-content" style="min-height: 50vh; margin-left: 5%; margin-right: 2%;"><a name="#firstpage"></a>
+
+<h1>1
+<a id="pgfId-115216"></a></h1>
+<h1>
+<a id="pgfId-115671"></a><hr />
+Cadence User Interface<hr />
+</h1>
+
+<p>
+<a id="pgfId-116656"></a>At system start-up, the look and feel of the system is determined by a configurable system <a id="marker-115180"></a>start-up file. Once the system is running, changing the look and feel of the system, creating new objects, and object manipulation is possible through SKILL and C user interface access routines. The goal of these interface routines is to provide layered, controlled access to the user interface and its objects. </p>
+<p>
+<a id="pgfId-115228"></a>Access is available through <a id="marker-115181"></a>high-level objects, composed of primitive user interface elements: menus, scroll bars, popup menus, labels, command buttons, or through primitive objects themselves. Several layers of start up configuration files are supplied. You can customize the functionality at each level.</p>
+
+<h3>
+<a id="pgfId-115396"></a>Bottom-Up Construction</h3>
+
+<p>
+<a id="pgfId-115231"></a>Larger, <a id="marker-115191"></a>composite user-interface objects must follow bottom-up construction; that is, each sub-object that makes up a composite object must be created before the composite object is created. A menu is an example of a composite object. Each menu item must be created before the call to <code>hiCreateMenu</code>, which accepts menu item objects as arguments. </p>
+
+<h3>
+<a id="pgfId-115409"></a>Global Symbols</h3>
+
+<p>
+<a id="pgfId-115236"></a>Most of the user interface objects you create, such as forms, menus, list boxes, non-blocking dialog boxes, are used and accessed in more than one SKILL routine. For this reason it is necessary to use a unique <a id="marker-115192"></a>global SKILL symbol as the SKILL handle in the creation routines. The user interface code depends on this. </p>
+<p>
+<a id="pgfId-115229"></a>For example, when a form is created and the SKILL handle passed to <code>hiCreateAppForm</code> or <code>hiCreateForm</code> is not global, any attempts to close this form (via the <em>OK</em> or <em>Cancel</em> button) fails. This is because the user interface code cannot access the form contents if the form symbol is not global.</p>
+<p>
+<a id="pgfId-471967"></a>When defining names for forms, fields, or other user interface objects, do not use any characters other than alphanumerics, underscore, and question mark. Do not begin the name with a numeric character or a question mark.</p>
+
+<h3>
+<a id="pgfId-115426"></a>Destroying the User Interface</h3>
+
+<p>
+<a id="pgfId-115235"></a>It is recommended to avoid destroying a user- interface object by resetting its SKILL handle to <code>nil</code>. This destroys the SKILL contents of the object, but leaves the memory associated with the object unreferenced, and impossible to free. For menus and forms, use the appropriate delete function, such as <code>hiDeleteMenu</code> or <code>hiDeleteForm</code>. List boxes and dialog boxes gets destroyed when they are removed from the screen.</p>
+
+<h4><em>
+<a id="pgfId-476481"></a>Related Topics</em></h4>
+
+<p>
+<a id="pgfId-478904"></a><a href="chap1.html#32513">Cadence User Interface Callback Routines</a></p>
+<p>
+<a id="pgfId-478916"></a><a href="chap1.html#30422">Callbacks Supported by HI Forms and Fields</a></p>
+<p>
+<a id="pgfId-478928"></a><a href="chap1.html#57770">Function Object Callbacks</a></p>
+<p>
+<a id="pgfId-476477"></a><a href="chap3.html#11167">hiCreateMenu</a></p>
+<p>
+<a id="pgfId-476634"></a><a href="chap8.html#50399">hiCreateAppForm</a></p>
+<p>
+<a id="pgfId-476640"></a><a href="chap8.html#14172">hiCreateForm</a></p>
+
+<h2>
+<a id="pgfId-472517"></a><a id="marker-115176"></a><a id="32513"></a>Cadence User Interface Call<a id="callbackroutine"></a>back Routines</h2>
+
+<p>
+<a id="pgfId-472518"></a>User interface objects can have callback routines associated with them. A callback is a SKILL routine that is asynchronously called back if some triggering user action takes place. Examples of such actions would be values being changed on forms, menu item selection, or dialog box confirmation. Typically, callbacks analyze and process data that you provide. In the case of forms, for example, a callback can be specified for each form field or for the form itself.</p>
+<p>
+<a id="pgfId-472542"></a>SKILL callbacks can be strings, symbols, or function objects. In any case, the string, the function specified by its symbol, or the function object, is evaluated in SKILL at the time the callback is triggered. </p>
+<p>
+<a id="pgfId-472543"></a>If the callback is:</p>
+<ul><li>
+<a id="pgfId-472544"></a>a string, it must be a complete, valid SKILL expression because the string is passed directly to SKILL for evaluation. </li><li>
+<a id="pgfId-472545"></a>a symbol, it is assumed that the value of this symbol is a function, and a predetermined set of arguments is passed to that function.</li><li>
+<a id="pgfId-472546"></a>a function object, a predetermined set of arguments are passed to that function.</li></ul>
+
+
+<p>
+<a id="pgfId-472547"></a>A function object callback offers the following advantages over the string and symbol types:</p>
+<ul><li>
+<a id="pgfId-472548"></a>String and symbol callbacks are required to be in the global namespace. However, you need not define a function object type callback in the global namespace and if you define it in SKILL++, it is evaluated in the same environment in which it is defined.</li><li>
+<a id="pgfId-472549"></a>When string and symbol callbacks are used, to access a field, you have to know where that field is used at the callback creation time. However, for a function object, you do not need to know the location of the field.</li></ul>
+
+<p>
+<a id="pgfId-479026"></a>The functionality of callback routines follow the following guidelines:</p>
+<ul><li>
+<a id="pgfId-479028"></a>They cannot return data on a stack. Instead, <a id="marker-479027"></a>callback expressions return a value: <br /><pre class="webflare-pre-block webflare-courier-new" id="#id479029">
+<a id="pgfId-479029"></a><code>someSymbol</code> = hiSomeRoutine(y)</pre>
+<a id="pgfId-479030"></a>In this example, <code>someSymbol</code> is a global SKILL symbol to be accessed later. </li><li>
+<a id="pgfId-479031"></a>Make callbacks concise. In particular, avoid corrupting program data. As an example, the results can be unpredictable if a form callback modifies the form itself. Callbacks with destructive actions such as form modification, should be associated with actions that cannot be reversed, and cannot be done programmatically; that is, do not have a destructive action associated with a toggle button press (the toggle button has two states). This process can be simulated programmatically, doing so may unintentionally execute the destructive callback multiple times. In this case, the callback should be associated with a form button, which is an irreversible, non-programmatic action. </li><li>
+<a id="pgfId-479033"></a><a id="marker-479032"></a>Avoid recursion in programming callbacks. This is a common mistake, and is easily demonstrated by a field callback which again sets the value of the field itself. Since callbacks are called when the value of the field changes, this would recursively continue calling the field callback, which sets the field value, which calls the field&#8217;s callback, which sets the field&#8217;s value, and so on.</li></ul>
+
+
+
+
+
+
+<p>
+<a id="pgfId-479035"></a>If an error is detected in a callback routine, a dialog box should be brought up to <a id="marker-479034"></a>flag the error, or an error logged in the CIW output panel. The field (type-in fields only) can be highlighted as well.</p>
+
+<h4><em>
+<a id="pgfId-478938"></a>Related Topics</em></h4>
+
+<p>
+<a id="pgfId-478951"></a><a href="chap1.html#30422">Callbacks Supported by HI Forms and Fields</a></p>
+<p>
+<a id="pgfId-478957"></a><a href="chap1.html#57770">Function Object Callbacks</a></p>
+
+<h2>
+<a id="pgfId-472551"></a><a id="30422"></a>Callbacks Supported by HI Forms and Fields</h2>
+
+<p>
+<a id="pgfId-472552"></a>In <code>HI</code> forms, you can define callbacks for the <em>OK</em> and <em>Cancel</em> buttons, customized callbacks in <code>?buttonLayout</code>, and <code>mapCallback</code>. In HI fields, the most common callback is the common value change callback (<code>?callback</code>). However, there are 22 different types of HI fields and you can define callbacks to handle different events for these fields. For example, for the type-in fields you can define the <code>?modifyCallback</code> and <code>?focusInCallback</code>. For report and tree fields, you can define callbacks to handle pointer events. </p>
+<p>
+<a id="pgfId-472656"></a>The following table lists the various callbacks supported by <code>HI</code> forms and fields.</p>
+<table class="webflareTable" id="#id472553">
+<tbody><tr>
+<th class="webflareTh" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472555"></a>HI Form/Field Name</p>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472557"></a>Callback Name</p>
+</th>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472559"></a><a href="chap8.html#50399">hiCreateAppForm</a> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472561"></a><code>?callback<br /></code>?mapCB </pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472563"></a><a href="chap8.html#44451">hiChangeFormCallback</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472565"></a><code>?callback </code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472567"></a><a href="chap8.html#67108">hiCreateStringField</a></p>
+<p>
+<a id="pgfId-472568"></a>Supports the same callbacks as hiCreateStringField</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472570"></a><code>?callback<br />?modifyCallback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472572"></a><a href="chap8.html#13739">hiCreateIntField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472574"></a><code>?callback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472576"></a><h-hot>hiCreateFloatField</h-hot></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472578"></a><code>?callback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472580"></a><a href="chap8.html#90491">hiCreateListField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472582"></a><code>?callback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472584"></a><a href="chap8.html#88772">hiCreatePointField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472586"></a><code>?callback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472588"></a><a href="chap8.html#14168">hiCreateBBoxField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472590"></a><code>?callback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472592"></a><a href="chap8.html#25837">hiCreateComboField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472594"></a><code>?callback<br />?modifyCallback<br />?focusInCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472596"></a><a href="chap8.html#25270">hiCreateMLTextField</a> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472598"></a><code>?callback<br />?focusInCallback<br />?changeCB</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472600"></a><a href="chap8.html#31314">hiCreateToggleField</a> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472602"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472604"></a><a href="chap8.html#15818">hiCreateRadioField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472606"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472608"></a><a href="chap8.html#31600">hiCreateCyclicField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472610"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472612"></a><a href="chap8.html#11874">hiCreateButtonBoxField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472614"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472616"></a><a href="chap8.html#58342">hiCreateSpinBox</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472618"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472620"></a><a href="chap8.html#40617">hiCreateFloatSpinBox</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472622"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472624"></a><a href="chap8.html#21016">hiCreateScaleField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472626"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472628"></a><a href="chap8.html#61412">hiCreateHypertextField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472630"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472632"></a><a href="chap8.html#20668">hiCreateButton</a></p>
+<p>
+<a id="pgfId-472633"></a>hiCreateFormButton is an alias to hiCreateButton and therefore the arguments remains the same for both the functions</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472635"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472637"></a><a href="chap8.html#63414">hiCreateBooleanButton</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472639"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472641"></a><a href="chap8.html#74159">hiCreateTabField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472643"></a><code>?callback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472645"></a><a href="chap8.html#28183">hiCreateListBoxField</a> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472647"></a><code>?callback<br />?changeCB<br />?doubleClickCB</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472649"></a><a href="chap8.html#88272">hiCreateReportField</a> </p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472651"></a><code>?callback<br />?doubleClickCB<br />?sortCallback</code></pre>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472653"></a><a href="chap8.html#18455">hiCreateTreeTable</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472655"></a><code>?callback<br />?expandCallback<br />?collapseCallback<br />?hiDoubleClickCallback<br />?sortCallback</code></pre>
+</td>
+</tr>
+</tbody></table>
+
+<h4><em>
+<a id="pgfId-478964"></a>Related Topics</em></h4>
+
+<p>
+<a id="pgfId-476710"></a><a href="chap1.html#32513">Cadence User Interface Callback Routines</a></p>
+<p>
+<a id="pgfId-478978"></a><a href="chap1.html#57770">Function Object Callbacks</a></p>
+
+<h2>
+<a id="pgfId-472658"></a><a id="57770"></a>Function Object Callbacks</h2>
+
+<p>
+<a id="pgfId-472661"></a>The syntax of a function object callback is the following:</p>
+
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472662"></a>&lt;<code><em>callback</em></code>&gt; (<code><em>o_field g_scope</em></code> @<code><em>rest_args</em></code>)</pre>
+
+<p>
+<a id="pgfId-472663"></a>where,</p>
+<ul><li>
+<a id="pgfId-472664"></a><span class="webflare-courier-new" style="white-space:pre"><em>o_field</em></span><code> </code>is the field whose callback is triggered. It can be used to access the properties of the field (<span class="webflare-courier-new" style="white-space:pre"><em>o_field</em></span><code>-&gt;</code><span class="webflare-courier-new" style="white-space:pre"><em>value</em></span><code>)</code>. </li><li>
+<a id="pgfId-472665"></a><span class="webflare-courier-new" style="white-space:pre"><em>g_scope</em></span> is the location where the field is instantiated. It can be a HI form, a scroll-region field, or a page of a tab field. It can be used to access fields that are placed in the same scroll-region, tab page, or form where the field (<span class="webflare-courier-new" style="white-space:pre"><em>o_field</em></span>) for which the callback is triggered placed. To access the fields in the same form but outside <span class="webflare-courier-new" style="white-space:pre"><em>g_scope</em></span>, a function is provided. The function name is hiGetFieldScope.<br />
+<a id="pgfId-472666"></a>The syntax for hiGetFieldScope is <code>(hiGetFieldScope </code><span class="webflare-courier-new" style="white-space:pre"><em>g_field</em></span><code>)</code>. 
+When the given <span class="webflare-courier-new" style="white-space:pre"><em>g_field</em></span> is a HI field, which can be a scroll-region, tab or tab-page field, the function returns the scope containing the field. The return value can be a scroll-region, a tab page, a tab field, form, or nil.</li><li>
+<a id="pgfId-472667"></a><code>@</code><span class="webflare-courier-new" style="white-space:pre"><em>rest_args</em></span> is a variable argument list that is used for those fields whose callback expects one or more additional arguments.</li></ul>
+
+
+
+
+<h4>
+<a id="pgfId-472669"></a>Examples</h4>
+
+<p>
+<a id="pgfId-478760"></a>In this example, the function <code>make_radians_degrees_fields()</code> creates two type-in fields, <code>Radians</code> and <code>Degrees</code> with a local callback <code>converter</code>. The callback is used to set the value of the <code>Radians</code> field based on the value of the <code>Degrees </code>field and vice versa. Also, in this example, the callback is not defined in the global namespace and that there is no need to know where the two type-in fields are to be placed.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474143"></a>(defun converter (field scope)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474144"></a>  (let ((scale 180.0/3.14159265))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474145"></a>    (caseq field-&gt;hiFieldSym</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474146"></a>    (radians scope-&gt;degrees-&gt;value = (round field-&gt;value * scale))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474147"></a>    (degrees scope-&gt;radians-&gt;value = field-&gt;value / scale)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474148"></a>    (t (assert &quot;this shouldn&#39;t happen&quot;)))))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474149"></a>      </pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474150"></a>(defun make_radians_degrees_fields ()</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474151"></a>  (list</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474152"></a>    (hiCreateFloatField ?name &#39;radians ?callback &#39;converter ?prompt &quot;Radians&quot; ?value 0.0)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474153"></a>    (hiCreateIntField ?name &#39;degrees ?callback &#39;converter  ?prompt &quot;Degrees&quot; ?value 0)))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474154"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474155"></a>;; create the form</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474156"></a>Form2D = hiCreateAppForm(</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474157"></a>                ?name           &#39;Form2D</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474158"></a>                ?formTitle      &quot;R2D&amp;D2R Converter&quot;</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474159"></a>                ?fields (make_radians_degrees_fields)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-474160"></a>             )</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472681"></a>hiDisplayForm(Form2D)</pre>
+
+<p>
+<a id="pgfId-472683"></a>In this example, the function <code>list_png_files()</code> searches for all the <code>.png</code> files in the given directory, lists them in a cyclic field, and prints the filename when an icon is selected from the cyclic field.</p>
+
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472684"></a>(defun list_png_files ( dir )</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472685"></a>  (let ((png_files (rexMatchList &quot;.png$&quot; (getDirFiles dir)))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472686"></a>        (png_table (makeTable &quot;icon to .png file name&quot; nil)))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472687"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472688"></a>    ;; establish mapping</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472689"></a>    (mapcar (lambda (x) png_table[ (hiLoadIconFile x 24 24) ] = x) png_files)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472690"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472691"></a>    (hiDisplayForm</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472692"></a>     (hiCreateAppForm</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472693"></a>      ?name &#39;png_list_form ?formTitle &quot;PNG List&quot; ?buttonLayout &#39;Close</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472694"></a>      ?fields (list (hiCreateCyclicField</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472695"></a>                     ?name &#39;icons ?prompt &quot;Icons&quot; ?choices png_table-&gt;?</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472696"></a>                     ?callback (lambda (field scope item)</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472697"></a>                                 (printf &quot;selected item is %L\n&quot; png_table[ item]))))))))</pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472698"></a></pre>
+<pre class="webflare-courier-new codeContent">
+<a id="pgfId-472699"></a>(list_png_files (prependInstallPath &quot;../../share/cdssetup/icons/24x24&quot;))</pre>
+<h3>
+<a id="pgfId-472702"></a>Function Object <a id="44350"></a><a id="53345"></a>Callbacks with Additional Arguments</h3>
+
+<p>
+<a id="pgfId-472703"></a>Function object callbacks in Cadence User Interface generally accept two standard arguments <span class="webflare-courier-new" style="white-space:pre"><em>o_field</em></span>, which represents the field whose callback is triggered and <span class="webflare-courier-new" style="white-space:pre"><em>g_scope</em></span>, which represents the location where the field is instantiated. Other than these two standard arguments the callbacks of function object type for certain <code>HI</code> fields require additional arguments.The following table lists such callbacks:</p>
+<table class="webflareTable" id="#id476771">
+<tbody><tr>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id472706">
+<a id="pgfId-472706"></a>Field Names</span>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id472708">
+<a id="pgfId-472708"></a>Callback Name</span>
+</th>
+<th class="webflareTh" colspan="1" rowspan="1">
+<span class="tbl-head" id="#id472710">
+<a id="pgfId-472710"></a>Callback Syntax</span>
+</th>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472712"></a><a href="chap8.html#31314">hiCreateToggleField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472714"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472716"></a><code>&lt; toggle field callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope s_item g_value</em></span>)</p>
+<p>
+<a id="pgfId-472717"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>s_item</em></span> is the name of the item specified as a symbol.<br /><span class="webflare-courier-new" style="white-space:pre"><em>g_value</em></span> specifies the value of the toggle item whose value was changed.</p>
+<p>
+<a id="pgfId-472718"></a>If the toggle field is instantiated at multiple places, <span class="webflare-courier-new" style="white-space:pre"><em>g_scope</em></span> passed to a toggle field callback can be different from the one in which the toggle field is placed. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472720"></a><a href="chap8.html#11874">hiCreateButtonBoxField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472722"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472724"></a><code>&lt; button box field callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope t_button_text</em></span>)</p>
+<p>
+<a id="pgfId-472725"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>t_button_text</em></span> specifies the text string of the button that was pressed.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472727"></a><a href="chap8.html#63414">hiCreateBooleanButton</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472729"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472731"></a><code>&lt; boolean button field callback &gt; </code>( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope g_value</em></span>) </p>
+<p>
+<a id="pgfId-472732"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>g_value</em></span> specifies the value of the boolean button.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472734"></a><a href="chap8.html#15818">hiCreateRadioField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472736"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472738"></a><code>&lt; radio field callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope t_selection</em></span>) </p>
+
+<p>
+<a id="pgfId-472739"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>t_selection</em></span> specifies the string representing the radio item that was selected.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472741"></a><a href="chap8.html#31600">hiCreateCyclicField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472743"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472745"></a><code>&lt; cyclic field callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope g_item</em></span> )</p>
+
+<p>
+<a id="pgfId-472746"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>g_item </em></span>specifies the item selected, which can be either text or icon.</p>
+
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472748"></a><a href="chap8.html#88272">hiCreateReportField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472750"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472752"></a><code>&lt; report callback &gt; </code>( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope l_selected_items</em></span> )</p>
+
+<p>
+<a id="pgfId-472753"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>l_selected_items</em></span> specifies a list of integers representing the selected items of the report.</p>
+
+<p>
+<a id="pgfId-472754"></a>The <span class="webflare-courier-new" style="white-space:pre"><em>g_scope</em></span> argument passed to a report field callback can be different from the one in which the report field is placed, if the report field is instantiated multiple times. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472756"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472758"></a><code>?doubleClickCB</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472760"></a><code>&lt; double click callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope x_item_index</em></span> )</p>
+<p>
+<a id="pgfId-472761"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>x_item_index</em></span> specifies an integer representing the item that was double-clicked.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472763"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472765"></a><code>?sortCallback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472767"></a><code>&lt; sort callback &gt; </code>( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope l_sort_property </em></span>)</p>
+<p>
+<a id="pgfId-472768"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>l_sort_property</em></span> is a list (columnToSort sortDirection), where <code>columnToSort</code> is an integer indicating the column to sort and <code>sortDirection</code> is <code>t</code> or <code>nil</code>, indicating descending or ascending order, respectively. </p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472770"></a><a href="chap8.html#18455">hiCreateTreeTable</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472772"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472774"></a> <code>&lt; tree table callback &gt; </code>( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope l_items</em></span> )</p>
+<p>
+<a id="pgfId-472775"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>l_items</em></span><code> </code>is the list of selected items (symbols).</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472777"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472779"></a><code>?sortCallback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472781"></a><code>&lt; sort callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope l_sort_property </em></span>)</p>
+<p>
+<a id="pgfId-472782"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>l_sort_property</em></span> is a list (columnToSort sortDirection), where <span class="webflare-courier-new" style="white-space:pre"><em>columnToSort</em></span> is an integer indicating the column to sort and <span class="webflare-courier-new" style="white-space:pre"><em>sortDirection</em></span> is <code>t</code> or <code>nil</code>, indicating descending or ascending order, respectively.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472784"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472786"></a><code>?expandCallback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472788"></a><code>&lt; expand callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope s_item</em></span> )</p>
+<p>
+<a id="pgfId-472789"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>s_item</em></span> is the symbol of the item being expanded.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472791"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472793"></a><code>?collapseCallback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472795"></a><code>&lt; collapse callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope s_item</em></span> )</p>
+<p>
+<a id="pgfId-472796"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>s_item </em></span>is the symbol of the item being collapsed</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472798"></a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472800"></a><code>?doubleClickCB</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472802"></a><code>&lt; double click callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope s_item</em></span> )</p>
+<p>
+<a id="pgfId-472803"></a>where,<br /><span class="webflare-courier-new" style="white-space:pre"><em>s_item</em></span> is the symbol of the item being double-clicked</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472805"></a><a href="chap8.html#67108">hiCreateStringField</a>hiCreateComboField</p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472807"></a><code>?modifyCallback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472809"></a><code>&lt; field modify callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope t_latestTextValue g_sourceOfChange</em></span>) </p>
+<p>
+<a id="pgfId-472810"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>t_latestTextValue</em></span> is the latest text value of the field<br /><span class="webflare-courier-new" style="white-space:pre"><em>g_sourceOfChange </em></span>is<code> t</code> or <code>nil,</code> where <code>t </code>indicates that the change was made through the program (by changing the value of the field) and <code>nil</code> indicates that the change was made by a user action.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472812"></a><a href="chap8.html#61412">hiCreateHypertextField</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472814"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472816"></a><code>&lt; hypertext field callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>o_field g_scope t_hyperlinkName t_hyperlinkRef</em></span>)</p>
+<p>
+<a id="pgfId-472817"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>t_hyperlinkName</em></span> is the name of the hyperlink.</p>
+<p>
+<a id="pgfId-472818"></a><span class="webflare-courier-new" style="white-space:pre"><em>t_hyperlinkRef</em></span> is the URL associated with the link.</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472820"></a><a href="chap8.html#50399">hiCreateAppForm</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472822"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472824"></a><code>&lt; form callback &gt;</code> ( <span class="webflare-courier-new" style="white-space:pre"><em>r_form </em></span>)</p>
+<p>
+<a id="pgfId-472825"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>r_form</em></span> is the form for which an <em>OK</em>, <em>Cancel</em>, or custom action is triggered</p>
+</td>
+</tr>
+<tr>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472827"></a><a href="chap8.html#44451">hiChangeFormCallback</a></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472829"></a><code>?callback</code></p>
+</td>
+<td class="webflareTd" colspan="1" rowspan="1">
+<p>
+<a id="pgfId-472831"></a><code>&lt; form callback &gt; </code>( <span class="webflare-courier-new" style="white-space:pre"><em>r_form </em></span>)</p>
+<p>
+<a id="pgfId-472832"></a>where, <br /><span class="webflare-courier-new" style="white-space:pre"><em>r_form</em></span> is the form for which an <em>OK</em>, <em>Cancel</em>, or custom action is triggered</p>
+</td>
+</tr>
+</tbody></table>
+
+<h4><em>
+<a id="pgfId-478990"></a>Related Topics</em></h4>
+
+<p>
+<a id="pgfId-478994"></a><a href="chap1.html#32513">Cadence User Interface Callback Routines</a></p>
+<p>
+<a id="pgfId-478998"></a><a href="chap1.html#30422">Callbacks Supported by HI Forms and Fields</a></p>
+
+<br /><a href="#pagetop">Return to top</a><br /></div>
+<!-- Begin Buttons --><!-- End Buttons -->
+<footer><nav class="navigation"><b><em><a href="preface.html" id="prev" title="Preface">Preface</a></em></b><b><em><a href="chap2.html" id="nex" title="Command Interpreter Window">Command Interpreter Window</a></em></b></nav><div>
+            For further assistance, contact <a href="https://support.cadence.com">Cadence Online Support</a>. Copyright &#169; 2023, <a href="https://www.cadence.com">Cadence Design Systems, Inc.</a> All rights reserved. 
+          </div></footer>
+ 
+
+ <div id="cad_image_modal" style="background-color: rgba(0, 0, 0, 0.6);"><center id="cad_image_modal_center">&#160;⠀ </center><span style="margin-right:50px;margin-top:100px;font-weight:bold;font-size:20px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:25px;height:30px;width:20px;padding-left:6px;padding-top:2px;color: black;" onclick="document.querySelector('#cad_image_modal').classList.remove('opac');">X</span></div> 
+
+</body></html>

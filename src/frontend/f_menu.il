@@ -1,0 +1,254 @@
+;; ===================================================================
+;; f_menu.il — 菜单注册表与菜单运行时模块
+;;
+;; 职责：菜单注册表维护、内置项与动态 CMD 项生成、菜单重建、cmd:* 运行时行为
+;; 依赖：u_string.il（GLTi_strEqual）, u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
+;;       b_file_io.il（GLTi_getFileModifiedTime）, b_cmd.il（GLTi_executeFile）
+;; 持有变量：GLTv_registry、GLTv_menu
+;; 读取变量：GLTv_config.cmdPresets
+;; ===================================================================
+
+;; 内部：构造菜单节点
+procedure(GLTf_menuBuildNode(id label type callback enabled children)
+  list(
+    list('id id)
+    list('label label)
+    list('type type)
+    list('callback callback)
+    list('enabled enabled)
+    list('children children)
+  )
+)
+
+;; 内部：把注册表里的 callback 规格转换成公开菜单 API 需要的 callback string
+procedure(GLTf_menuBuildCallbackString(callback)
+  let((args renderedArgs)
+    if(stringp(callback) then
+      callback
+    else
+      if(symbolp(callback) then
+        sprintf(nil "%L()" callback)
+      else
+        if(listp(callback) && symbolp(car(callback)) then
+          args = cdr(callback)
+          renderedArgs = ""
+          foreach(arg args
+            renderedArgs = if(GLTi_strEqual(renderedArgs "") then
+              sprintf(nil "%L" arg)
+            else
+              strcat(renderedArgs " " sprintf(nil "%L" arg))
+            )
+          )
+          sprintf(nil "%L(%s)" car(callback) renderedArgs)
+        else
+          nil
+        )
+      )
+    )
+  )
+)
+
+;; 内部：把树形菜单节点展开成当前版本可渲染的普通菜单项列表
+;; 说明：当前版本不支持真实 submenu，因此对于 type='submenu 的节点，
+;;       仅递归展开其 children，并按普通菜单项平铺处理。
+procedure(GLTf_menuBuildRenderableItems(nodes)
+  let((menuItems)
+    menuItems = nil
+    foreach(node nodes
+      let((id label callback type children itemSym callbackString)
+        id = GLTi_assocGet('id node)
+        label = GLTi_assocGet('label node)
+        callback = GLTi_assocGet('callback node)
+        type = GLTi_assocGet('type node)
+        children = GLTi_assocGet('children node)
+        itemSym = concat(id)
+        callbackString = GLTf_menuBuildCallbackString(callback)
+        cond(
+          ((type == 'separator)
+            menuItems = append1(menuItems hiCreateSeparatorMenuItem(?name itemSym))
+          )
+          ((type == 'submenu)
+            menuItems = append(menuItems GLTf_menuBuildRenderableItems(children))
+          )
+          (t
+            menuItems = append1(menuItems
+              hiCreateMenuItem(?name itemSym ?itemText label ?callback callbackString))
+          )
+        )
+      )
+    )
+    menuItems
+  )
+)
+
+;; 输入：无（隐式读取 GLTv_registry.menuItems）
+;; 输出：t / nil
+;; 功能：销毁旧 GLTv_menu，按注册表有序列表逐项构建 SKILL menu 对象，
+;;       写入 GLTv_menu 并插入 CIW banner 末尾
+procedure(GLTf_rebuildMenu()
+  prog((menuItems ciwWindow bannerPos)
+    menuItems = GLTf_menuBuildRenderableItems(GLTi_assocGet('menuItems GLTv_registry))
+    ; 销毁旧菜单
+    when(GLTv_menu
+      GLTi_writeLog('DEBUG "Destroying old menu")
+      ciwWindow = hiGetCIWindow()
+      ; 查找 GLTv_menu 位置并删除
+      let((menus numMenus i found)
+        menus = hiGetBannerMenus(ciwWindow)
+        numMenus = hiGetNumMenus(ciwWindow)
+        found = nil
+        for(i 0 numMenus - 1
+          when(nth(i menus) == 'GLT_Menu
+            hiDeleteBannerMenu(ciwWindow i)
+            found = t
+          )
+        )
+        unless(found
+          GLTi_writeLog('ERROR "Old menu marker not found in banner"))
+      )
+    )
+    ; 创建新菜单
+    GLTv_menu = hiCreatePulldownMenu('GLT_Menu "GL_Tools" menuItems)
+    ciwWindow = hiGetCIWindow()
+    bannerPos = hiGetNumMenus(ciwWindow)
+    hiInsertBannerMenu(ciwWindow GLTv_menu bannerPos)
+    GLTi_writeLog('DEBUG sprintf(nil "Menu rebuilt, pos=%d" bannerPos))
+    return(t)
+  )
+)
+
+;; 输入：无（隐式读取 GLTv_config.cmdPresets）
+;; 输出：t / nil
+;; 功能：向 GLTv_registry.menuItems 注册内置项——固定项 config 和分隔线 sep:cmd 始终存在；
+;;       遍历 cmdPresets 中 menuEnabled=t 的条目，分别注册 cmd:<name> 动态项
+procedure(GLTf_registerBuiltinMenuItems()
+  let((presets items)
+    ; 清空旧注册表
+    items = nil
+    ; 固定项：config
+    items = append1(items
+      GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil))
+    ; 固定分隔线
+    items = append1(items
+      GLTf_menuBuildNode("sep:cmd" "" 'separator nil t nil))
+    ; 动态 CMD 项
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    if(presets then
+      foreach(p presets
+        when(nth(3 p)  ; menuEnabled=t
+          let((cmdName cmdPath)
+            cmdName = nth(0 p)
+            cmdPath = nth(1 p)
+            items = append1(items
+              GLTf_menuBuildNode(sprintf(nil "cmd:%s" cmdName) cmdName 'item
+                list('GLTf_menuCmdCallback cmdPath) t nil))
+            GLTi_writeLog('DEBUG sprintf(nil "Registering CMD menu item: %s" cmdName))
+          )
+        )
+      )
+    else
+      GLTi_writeLog('DEBUG "No CMD presets to register")
+    )
+    GLTv_registry = GLTi_assocSet('menuItems items GLTv_registry)
+    GLTi_writeLog('DEBUG sprintf(nil "Registered %d menu items" length(items)))
+    t
+  )
+)
+
+;; 菜单项 cmd:<name> 的运行时回调
+;; 输入：cmdPath — CMD 文件路径
+;; 功能：1) 检查文件修改时间 → 有变化清零计数
+;;       2) 检查提醒标记和（更新后的）执行次数 → 需提醒则弹窗确认
+;;       3) 执行文件 → 成功计数+1
+procedure(GLTf_menuCmdCallback(cmdPath)
+  prog((presets entry found answer)
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    ; 查找对应 preset
+    found = nil
+    foreach(p presets
+      when(GLTi_strEqual(nth(1 p) cmdPath)
+        entry = p
+        found = t
+      )
+    )
+    unless(found
+      GLTi_writeLog('WARN sprintf(nil "CMD preset not found: %s" cmdPath))
+      GLTf_showWarningDialog("Command Not Found" "This command no longer exists in the preset list.")
+      return(nil)
+    )
+    ; 1. 检查修改时间
+    let((mtimeResult newMtime oldMtime)
+      mtimeResult = GLTi_getFileModifiedTime(cmdPath)
+      unless(car(mtimeResult)
+        GLTi_writeLog('DEBUG sprintf(nil "mtime unavailable, using old value: %s" cmdPath)))
+      when(car(mtimeResult)
+        newMtime = caddr(mtimeResult)
+        oldMtime = nth(6 entry)
+        unless(GLTi_strEqual(newMtime oldMtime)
+          ; 有变化 → 清零计数 + 更新时间
+          GLTi_writeLog('DEBUG sprintf(nil "CMD modified, count reset: %s" cmdPath))
+          GLTf_menuUpdateCmdEntry(cmdPath nil newMtime)
+          entry = GLTf_menuFindCmdEntry(cmdPath)
+        )
+      )
+    )
+    ; 2. 提醒检查
+    when(nth(4 entry) && nth(5 entry) > 0  ; reminderEnabled && executionCount > 0
+      answer = GLTf_askYesNoDialog("Confirm Re-run" sprintf(nil "This command has been executed %d time(s). Continue?" nth(5 entry)))
+      unless(answer
+        GLTi_writeLog('INFO sprintf(nil "CMD re-run cancelled: %s" cmdPath))
+        return(nil)  ; 用户取消
+      )
+    )
+    ; 3. 执行文件
+    let((execResult r)
+      execResult = GLTi_executeFile(cmdPath)
+      r = car(caddr(execResult))   ; menu 只传单条路径, result 只有一行
+      if(cadr(r) then
+        ; 成功 → 计数 +1
+        GLTi_writeLog('INFO sprintf(nil "CMD executed: %s" cmdPath))
+        GLTf_menuUpdateCmdEntry(cmdPath t nth(6 entry))
+      else
+        ; 失败弹窗
+        GLTi_writeLog('WARN sprintf(nil "CMD execution failed: %s" cmdPath))
+        GLTf_showWarningDialog("Cannot Load" sprintf(nil "%s:\n%s" cmdPath if(caddr(r) then caddr(r) else "unknown error")))
+      )
+    )
+  )
+)
+
+;; 内部：查找 cmd preset 条目
+procedure(GLTf_menuFindCmdEntry(cmdPath)
+  let((presets found)
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    found = nil
+    foreach(p presets
+      when(GLTi_strEqual(nth(1 p) cmdPath)
+        unless(found
+          found = p
+        )
+      )
+    )
+    found
+  )
+)
+
+;; 内部：更新 cmd preset 条目（计数变化或时间变化）
+procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
+  let((presets newPresets)
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    newPresets = nil
+    foreach(p presets
+      if(GLTi_strEqual(nth(1 p) cmdPath) then
+        newPresets = cons(list(
+          nth(0 p) nth(1 p) nth(2 p) nth(3 p) nth(4 p)
+          if(incrementCount then nth(5 p) + 1 else 0)
+          if(newMtime then newMtime else nth(6 p)
+        )) newPresets)
+      else
+        newPresets = cons(p newPresets)
+      )
+    )
+    GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
+  )
+)
