@@ -62,7 +62,7 @@ def assemble():
     # 尾部预埋：loaderFilePath 指向装配体自身
     result = "".join(parts).lstrip("\n")
     result += "\n\n;; ========== bootstrap pre-embed ==========\n"
-    result += "GLTv_bootstrap = list(list('loaderFilePath \"/share/jtliu/GLT_env/release/GL_Tools.il\"))\n"
+    result += "GLTv_bootstrap = list(list('loaderFilePath get_filename(piport)))\n"
     # 统一换行为 LF
     result = result.replace("\r\n", "\n").replace("\r", "\n")
 

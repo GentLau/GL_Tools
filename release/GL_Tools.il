@@ -1090,7 +1090,7 @@ procedure(GLTi_saveConfig(configFilePath config)
         prog(()
           port = outfile(configFilePath "w")
           if(port then nil else return(nil))
-          fprintf(port "; GL_Tools config v4 — auto-generated, do not edit\n\n")
+          fprintf(port "; GL_Tools config — auto-generated, do not edit\n\n")
           GLTi_saveConfig_writeSection(port "Paths" config '(cacheDir cmdSavePath))
           GLTi_saveConfig_writeSection(port "Log" config '(logConfig))
           GLTi_saveConfig_writeSection(port "CMD Presets" config '(cmdPresets))
@@ -3731,13 +3731,15 @@ procedure(GLTf_createConfigForm()
       list(hiCreateStringField(?name 'configFileField ?prompt "Config File:" ?value "" ?editable nil ?enabled t) 30:40 600:30 120)
       list(hiCreateButton(?name 'configFileViewButton ?buttonText "View"
         ?callback 'GLTf_configFileViewButtonCB) 640:40 70:30)
-      list(hiCreateStringField(?name 'cacheDirField ?prompt "Cache Dir:" ?value ""
+      list(hiCreateFileSelectorField(?name 'cacheDirField ?mode 'directoryOnly
+        ?prompt "Cache Dir:" ?value ""
         ?editable t ?enabled t
         ?modifyCallback 'GLTf_cacheDirFieldChangedCB) 30:75 600:30 120)
       list(hiCreateLabel(?name 'cacheDirHintLabel ?labelText " ") 160:105 550:20)
 
       list(hiCreateFrameField(?name 'logSettingsFrame ?labelText "Log Settings") 10:145 740:170 16)
-      list(hiCreateStringField(?name 'logFileField ?prompt "Log File:" ?value ""
+      list(hiCreateFileSelectorField(?name 'logFileField ?mode 'anyFile
+        ?prompt "Log File:" ?value ""
         ?editable t ?enabled t
         ?modifyCallback 'GLTf_logFileFieldChangedCB) 30:175 600:30 120)
       list(hiCreateButton(?name 'logViewButton ?buttonText "View"
@@ -3759,7 +3761,8 @@ procedure(GLTf_createConfigForm()
     ; === Page2: Skill Management ===
     page2Fields = list(
       list(hiCreateFrameField(?name 'scriptScanFrame ?labelText "Script Scan") 10:10 740:260 16)
-      list(hiCreateStringField(?name 'sourceDirInputField ?prompt "Source Dir:" ?value ""
+      list(hiCreateFileSelectorField(?name 'sourceDirInputField ?mode 'directoryOnly
+        ?prompt "Source Dir:" ?value ""
         ?editable t ?enabled t) 30:40 600:30 120)
       list(hiCreateButton(?name 'addSourceButton ?buttonText "Add Source"
         ?callback 'GLTf_addSourceButtonCB) 30:75 100:30)
@@ -3775,7 +3778,8 @@ procedure(GLTf_createConfigForm()
       list(hiCreateLabel(?name 'skillStatusLabel ?labelText "Scripts found: 0") 140:230 220:25)
 
       list(hiCreateFrameField(?name 'scriptMgmtFrame ?labelText "Script Management") 10:290 740:310 16)
-      list(hiCreateStringField(?name 'scriptPathField ?prompt "Script Path:" ?value ""
+      list(hiCreateFileSelectorField(?name 'scriptPathField ?mode 'existingFile
+        ?prompt "Script Path:" ?value ""
         ?editable t ?enabled t) 30:320 600:30 120)
       list(hiCreateButton(?name 'addScriptButton ?buttonText "Add Script"
         ?callback 'GLTf_addScriptButtonCB) 30:355 100:30)
@@ -3795,7 +3799,8 @@ procedure(GLTf_createConfigForm()
     ; === Page3: CMD Management ===
     page3Fields = list(
       list(hiCreateFrameField(?name 'cmdPathFrame ?labelText "Path Setting") 10:10 740:85 16)
-      list(hiCreateStringField(?name 'cmdSavePathField ?prompt "IL Save Path:" ?value ""
+      list(hiCreateFileSelectorField(?name 'cmdSavePathField ?mode 'directoryOnly
+        ?prompt "IL Save Path:" ?value ""
         ?editable t ?enabled t
         ?modifyCallback 'GLTf_cmdSavePathFieldChangedCB) 30:40 600:30 120)
       list(hiCreateLabel(?name 'cmdSavePathHintLabel ?labelText " ") 160:70 550:20)
@@ -3857,6 +3862,28 @@ procedure(GLTf_createConfigForm()
       ?callback list('GLTf_submitCB 'GLTf_cancelCB)
       ?fields list(list(tabFields 10:10 760:690))
     )
+
+    ; -- Page1: cacheDirField --
+    GLTv_windowForm->configTab->tabPage_Basic_Config->cacheDirField->hiSimplifyFilename = t
+    GLTv_windowForm->configTab->tabPage_Basic_Config->cacheDirField->hiFileDialogCaption = "Select Cache Directory"
+
+    ; -- Page1: logFileField --
+    GLTv_windowForm->configTab->tabPage_Basic_Config->logFileField->hiSimplifyFilename = t
+    GLTv_windowForm->configTab->tabPage_Basic_Config->logFileField->hiFileDialogCaption = "Select Log File"
+    GLTv_windowForm->configTab->tabPage_Basic_Config->logFileField->hiFileDialogFilter = "Log File (*.log);;All Files (*)"
+
+    ; -- Page2: sourceDirInputField --
+    GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirInputField->hiSimplifyFilename = t
+    GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirInputField->hiFileDialogCaption = "Select Source Directory"
+
+    ; -- Page2: scriptPathField --
+    GLTv_windowForm->configTab->tabPage_Skill_Management->scriptPathField->hiSimplifyFilename = t
+    GLTv_windowForm->configTab->tabPage_Skill_Management->scriptPathField->hiFileDialogCaption = "Select SKILL Script"
+    GLTv_windowForm->configTab->tabPage_Skill_Management->scriptPathField->hiFileDialogFilter = "SKILL Script (*.il *.ils);;All Files (*)"
+
+    ; -- Page3: cmdSavePathField --
+    GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->hiSimplifyFilename = t
+    GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->hiFileDialogCaption = "Select CMD Save Directory"
   )
 )
 ; ====== END OLD createConfigForm ======
@@ -4151,4 +4178,4 @@ procedure(GLTf_bootstrapBuildDefaults()
 
 
 ;; ========== bootstrap pre-embed ==========
-GLTv_bootstrap = list(list('loaderFilePath "/share/jtliu/GLT_env/release/GL_Tools.il"))
+GLTv_bootstrap = list(list('loaderFilePath get_filename(piport)))

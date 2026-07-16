@@ -111,6 +111,32 @@ procedure(TB_boot_cleanup()
 
 ;; ── 运行入口 ──
 
+;; ── 验证 loadi 期间 get_filename(piport) 返回当前文件路径 ──
+
+procedure(TB_test_piport_self_path()
+  printf("--- piport self-path ---\n")
+  TB_reset()
+  let((tmpPath p captured)
+    tmpPath = strcat(GLT_tb_envRoot "/temp/tb_piport_test.il")
+    when(isFile(tmpPath) deleteFile(tmpPath))
+    p = outfile(tmpPath "w")
+    when(p
+      fprintf(p "GLT_tb_capturedPath = get_filename(piport)\n")
+      close(p)
+    )
+    GLT_tb_capturedPath = nil
+    loadi(tmpPath)
+    captured = GLT_tb_capturedPath
+    TB_assert(stringp(captured) "返回值是字符串")
+    TB_assert(neq(captured nil) "返回值非nil")
+    TB_assert(not(GLTi_strEqual(captured "")) "返回值非空")
+    TB_assert(GLTi_strEqual(simplifyFilename(captured)
+      simplifyFilename(tmpPath)) "返回路径与文件实际路径一致")
+    when(isFile(tmpPath) deleteFile(tmpPath))
+  )
+  TB_report("piport self-path")
+)
+
 procedure(TB_run_bootstrap()
   printf("\n########## f_bootstrap 测试 ##########\n")
   printf("TB_BUILD 2026-06-21 00:00:00\n")
@@ -118,6 +144,7 @@ procedure(TB_run_bootstrap()
   TB_test_GLT_init_normal()
   TB_test_GLT_init_empty()
   TB_test_GLT_init_bad()
+  TB_test_piport_self_path()
   TB_boot_cleanup()
   printf("\n")
 )
