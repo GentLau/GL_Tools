@@ -7,10 +7,16 @@
 ;; ===================================================================
 
 ;; 输入：id — 唯一标识（必须以 "GLT_Menu" 开头），label — 显示文本，
-;;       callback — 回调函数，style — 样式 plist（可选）
+;;       callback — 回调函数（type='submenu 时为 nil），style — 样式 plist（可选）
+;;       style 可包含:
+;;         'type     — 'item (默认) / 'separator / 'submenu
+;;         'enabled  — t (默认) / nil
+;;         'children — type='submenu 时必填: list of GLTf_menuBuildNode(...)
 ;; 输出：t / nil
 ;; 功能：向 GLTv_registry.menuItems 注册新菜单项并自动重建菜单。
 ;;       防护：id 不以 "GLT_Menu" 开头则拒绝；id 已存在则覆盖
+;;       支持层次化子菜单：设置 style 中 type='submenu 并传入 children 列表。
+;;       children 递归支持任意深度嵌套，删除父节点时子树自动清理。
 procedure(GLT_addMenuItem(id label callback @optional style)
   prog((actualType actualEnabled actualChildren items)
     unless(GLTi_strStartsWith(id "GLT_Menu")
@@ -44,6 +50,7 @@ procedure(GLT_addMenuItem(id label callback @optional style)
 ;; 输出：t / nil
 ;; 功能：从 GLTv_registry.menuItems 移除指定项并自动重建菜单。
 ;;       防护：id 不以 "GLT_Menu" 开头则拒绝（禁止越权操作内置项）
+;;       若被移除的是 type='submenu 节点，其整个子树自动清理。
 procedure(GLT_removeMenuItem(id)
   prog(()
     unless(GLTi_strStartsWith(id "GLT_Menu")
