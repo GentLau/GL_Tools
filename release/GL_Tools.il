@@ -4177,5 +4177,9 @@ procedure(GLTf_bootstrapBuildDefaults()
 )
 
 
-;; ========== bootstrap pre-embed ==========
-GLTv_bootstrap = list(list('loaderFilePath get_filename(piport)))
+;; ===================================================================
+;; 预埋 loaderFilePath 到 bootstrap，configFilePath 由 GLT_init 补入
+;; ===================================================================
+GLTv_bootstrap = list(
+  list('loaderFilePath simplifyFilename(get_filename(piport)))
+)

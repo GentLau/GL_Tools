@@ -45,7 +45,7 @@
 
 | 按钮 | 行为 | 数据需求 | 后端需求 |
 |------|------|---------|---------|
-| **OK** | 1. 防重入检查（若前一次未完成则静默忽略）<br>2. 采集表单全部字段<br>3. 校验：配置类字段（cacheDir/logFile/cmdSavePath/maxLogLines）非法回退已保存值不阻塞；填写类字段非法停止并提示<br>4. 打包数据<br>5. 调后端加载脚本（跳过已 loaded），写回 status → 写盘<br>6. 写盘失败则弹窗"重试/放弃"：重试→重新写盘；放弃→调后端从磁盘重载配置到 `GLTv_config` → 前端重建菜单 → 关闭窗口（结束 OK 流程，不再执行步骤 7-8）<br>7. 写盘成功后前端重建菜单<br>8. 关闭窗口<br>9. 清除防重入标志位<br><br>**异常兜底**：任何步骤异常时清除防重入标志位，确保永不残留 | 读 `GLTv_config` 全部<br>写 `GLTv_config`（后端返回含 status）<br>读/写 `GLTv_doneInProgress`<br>读/写 `GLTv_menuItems`<br>写 `GLTv_menu` | 1. 加载已启用但未 loaded 的脚本（失败不阻塞）<br>2. 写盘持久化 |
+| **OK** | 1. 防重入检查（若前一次未完成则静默忽略）<br>2. 采集表单全部字段<br>3. 校验：配置类字段（cacheDir/logFile/cmdSavePath/maxLogLines）非法回退已保存值不阻塞；填写类字段非法停止并提示<br>4. 打包数据<br>5. 调后端加载脚本（跳过已 loaded），写回 status → 写盘<br>6. 写盘失败则弹窗"重试/放弃"：重试→重新写盘；放弃→调后端从磁盘重载配置到 `GLTv_config` → 前端重建菜单 → 关闭窗口（结束 OK 流程，不再执行步骤 7-8）<br>7. 写盘成功后前端重建菜单<br>8. 关闭窗口<br>9. 清除防重入标志位<br><br>**异常兜底**：任何步骤异常时清除防重入标志位，确保永不残留 | 读 `GLTv_config` 全部<br>写 `GLTv_config`（后端返回含 status）<br>读/写 `GLTv_doneInProgress`<br>读/写 `GLTv_registry.menuItems`<br>写 `GLTv_menu` | 1. 加载已启用但未 loaded 的脚本（失败不阻塞）<br>2. 写盘持久化 |
 | **Apply** | 与 OK 完全相同，但**不关闭窗口** | 同上 | 同上 |
 | **Cancel** | 清空窗口对象、防重入标志，放弃所有未保存修改。关闭窗口 | 写 `GLTv_windowForm = nil`<br>写 `GLTv_doneInProgress = nil` | 无 |
 | **Defaults** | 从 `GLTv_bootstrap.defaults` 读取默认值，填入三页各控件（输入控件直接回填）。**报表列表数据（skillSourceDirs / skillScripts / cmdPresets）一律清空**，对应报表显示为空、依赖选中行的按钮全部禁用。仅刷新表单，不写盘 | 读 `GLTv_bootstrap.defaults` | 无 |
@@ -75,8 +75,8 @@
 1. 接收配置文件路径参数，写入 `GLTv_bootstrap.configFilePath` 和 `GLTv_bootstrap.loaderFilePath`
 2. 将前端硬编码的默认值常量结构体写入 `GLTv_bootstrap.defaults`（结构与 config 一致）
 3. 调后端从磁盘加载配置 → 若返回 nil 则用 `GLTv_bootstrap.defaults` 填入 `GLTv_config`；否则直接写入
-4. 调后端加载所有已启用脚本（跳过已 loaded），将返回的 status 写回 `GLTv_config`，并将 status="loaded" 的路径注册到 `GLTv_loadedPaths`
-5. 向 `GLTv_menuItems` 注册内置项（`"config"` / `"sep:cmd"` / 当前菜单启用的 `cmd:*` 项）→ 前端按 `GLTv_menuItems` 顺序构建 SKILL menu 对象写入 `GLTv_menu` → 插入 CIW banner 末尾
+4. 调后端加载所有已启用脚本（跳过已 loaded），将返回的 status 写回 `GLTv_config`，并将 status="loaded" 的路径注册到 `GLTv_registry.loadedPaths`
+5. 向 `GLTv_registry.menuItems` 注册内置项（`"config"` / `"sep:cmd"` / 当前菜单启用的 `cmd:*` 项）→ 前端按 `GLTv_registry.menuItems` 顺序构建 SKILL menu 对象写入 `GLTv_menu` → 插入 CIW banner 末尾
 6. 标记初始化完成
 
 ---
@@ -209,8 +209,8 @@
 | scriptPathField | StringField | 失焦前端校验路径格式，非法拒绝写入保留原始输入 | 无 | 无 |
 | addScriptButton | Button("Add Script") | 读输入框 → 前端校验路径格式 → 前端查 `GLTv_config.skillScripts` 检查重复 → 重复弹 Warning；不重复追加 → 刷新报表 → 清空输入框 | 读/写 `GLTv_config.skillScripts` | 无 |
 | removeScriptButton | Button("Remove Script") | **默认禁用**。报表有选中时启用。点击从 `GLTv_config.skillScripts` 移除选中脚本 → 刷新报表 → 列表空则禁用自身 | 写 `GLTv_config.skillScripts` | 无 |
-| skillApplyButton | Button("Apply") | 采集当前脚本启用状态 → 调后端加载新启用脚本（跳过已 loaded）→ 返回更新 status 后的列表（含失败信息和卸载警告）→ 写回 `GLTv_` → 将 status="loaded" 的路径注册到 `GLTv_loadedPaths` → 刷新报表。后端返回的 errorMsg 含警告时弹窗提示用户 | 读 `GLTv_config.skillScripts`<br>写 `GLTv_config.skillScripts[].status` | 加载已启用但未 loaded 的脚本（失败不阻塞）；已 loaded 被禁用时通过 errorMsg 返回提示 |
-| reloadAllButton | Button("Reload All") | 调后端强制加载所有已启用脚本（含已 loaded）→ 返回更新 status 后的列表（含失败信息）→ 写回 `GLTv_` → 将 status="loaded" 的路径注册到 `GLTv_loadedPaths` → 刷新 Status 列。若有失败则弹窗提示用户（含失败脚本名和原因） | 读 `GLTv_config.skillScripts`<br>写 `GLTv_config.skillScripts[].status` | 加载所有已启用脚本（失败不阻塞，返回失败列表） |
+| skillApplyButton | Button("Apply") | 采集当前脚本启用状态 → 调后端加载新启用脚本（跳过已 loaded）→ 返回更新 status 后的列表（含失败信息和卸载警告）→ 写回 `GLTv_` → 将 status="loaded" 的路径注册到 `GLTv_registry.loadedPaths` → 刷新报表。后端返回的 errorMsg 含警告时弹窗提示用户 | 读 `GLTv_config.skillScripts`<br>写 `GLTv_config.skillScripts[].status` | 加载已启用但未 loaded 的脚本（失败不阻塞）；已 loaded 被禁用时通过 errorMsg 返回提示 |
+| reloadAllButton | Button("Reload All") | 调后端强制加载所有已启用脚本（含已 loaded）→ 返回更新 status 后的列表（含失败信息）→ 写回 `GLTv_` → 将 status="loaded" 的路径注册到 `GLTv_registry.loadedPaths` → 刷新 Status 列。若有失败则弹窗提示用户（含失败脚本名和原因） | 读 `GLTv_config.skillScripts`<br>写 `GLTv_config.skillScripts[].status` | 加载所有已启用脚本（失败不阻塞，返回失败列表） |
 | skillReportField | ReportField | 标题 "Skills"，extended 模式（普通点击单选，Ctrl+click 追加，Shift+click 范围选择）。单击列标题排序。双击行切换启用标记（v↔x），等 Apply 统一执行。**注意**：已 loaded 脚本被标记为禁用时，Apply 时由后端返回提示信息 | 写 `GLTv_config.skillScripts[selected].enabled` | 无 |
 
 **列定义**：
@@ -219,7 +219,7 @@
 |----|------|------|
 | Use | 40 | v=启用，x=禁用。双击切换，Apply 时统一加载 |
 | Name | 140 | 脚本文件名 |
-| Status | 80 | loaded / unloaded。不落盘。前端渲染时查 `GLTv_loadedPaths`：路径在表中→loaded，不在→unloaded |
+| Status | 80 | loaded / unloaded。不落盘。前端渲染时查 `GLTv_registry.loadedPaths`：路径在表中→loaded，不在→unloaded |
 | Path | 280 | 脚本完整路径 |
 
 ### 本页路径字段分类
@@ -393,7 +393,7 @@ CIW 顶部菜单栏
     └── ...
 ```
 
-> 上图仅示意典型布局。实际显示顺序由 `GLTv_menuItems` 注册顺序决定，第三方扩展项可注册到任意位置（包括穿插在 CMD 项之间），不受图示约束。
+> 上图仅示意典型布局。实际显示顺序由 `GLTv_registry.menuItems` 注册顺序决定，第三方扩展项可注册到任意位置（包括穿插在 CMD 项之间），不受图示约束。
 
 ### 5.2 设计原则
 
@@ -406,7 +406,7 @@ CIW 顶部菜单栏
 ### 5.3 注册表数据结构
 
 ```
-GLTv_menuItems        ; 菜单树根列表，按显示顺序排列
+GLTv_registry.menuItems        ; 菜单树根列表，按显示顺序排列
 
 每一项：
 (
@@ -425,12 +425,12 @@ GLTv_menuItems        ; 菜单树根列表，按显示顺序排列
   label       type='separator 时忽略
   callback    仅 type='item 时使用；必须是公开菜单 API 可接受的 callback string
   enabled     nil 时显示为灰色
-  children    仅 type='submenu 时使用；其元素结构与 GLTv_menuItems 完全相同
+  children    仅 type='submenu 时使用；其元素结构与 GLTv_registry.menuItems 完全相同
 ```
 
 说明：
 
-- `GLTv_menuItems` 的目标结构是**树形菜单注册表**，而不是仅能表达平铺项的四元组列表
+- `GLTv_registry.menuItems` 的目标结构是**树形菜单注册表**，而不是仅能表达平铺项的四元组列表
 - submenu 必须通过 `children` 明确写出下属项，否则无法表达真实层级菜单
 - `type='submenu` 的节点本身不承担普通 item callback 语义；其行为由 `children` 对应的真实子菜单定义
 
@@ -455,7 +455,7 @@ CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本�
 | `type` | `'item` / `'separator` / `'submenu` | `'item` | 普通项 / 分隔线 / 子菜单 |
 | `callback` | string 或 nil | nil | 仅 type=`'item` 时使用，必须是公开菜单 API 可接受的 callback string |
 | `enabled` | t / nil | t | 项是否可点击；nil 时显示为灰色 |
-| `children` | list 或 nil | nil | 仅 type=`'submenu` 时使用，结构同 `GLTv_menuItems` |
+| `children` | list 或 nil | nil | 仅 type=`'submenu` 时使用，结构同 `GLTv_registry.menuItems` |
 | `tooltip` | string 或 nil | nil | 鼠标悬停提示文本（若 SKILL UI 支持） |
 | `accelerator` | string 或 nil | nil | 快捷键描述（若 SKILL UI 支持） |
 
@@ -463,7 +463,7 @@ CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本�
 
 ### 5.6 接口
 
-前端内部使用 `GLTf_*` 函数管理 `GLTv_menuItems`、刷新 CIW 菜单，具体函数划分由实现自行决定，本文档不规定。
+前端内部使用 `GLTf_*` 函数管理 `GLTv_registry.menuItems`、刷新 CIW 菜单，具体函数划分由实现自行决定，本文档不规定。
 
 对外需提供一组 `GLT_*` 前缀的扩展接口，用于第三方注册/注销自己的菜单项。要求：
 
@@ -476,8 +476,8 @@ CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本�
 | 时机 | 操作 |
 |------|------|
 | 系统初始化 | 注册内置项（config / sep:cmd / cmd:* 当前启用项）→ 触发菜单重建插入 CIW banner 末尾 |
-| OK / Apply | 写盘后，根据 `GLTv_config.cmdPresets` 中 `menuEnabled=t` 的条目重算 `cmd:*` 段 → 更新 `GLTv_menuItems` → 菜单重建。第三方 `GLT_*` 增删由接口内部自动触发重建 |
-| CMD Add / Remove / 菜单启停 | **不更新 `GLTv_menuItems`，不触发菜单重建**。仅更新 `GLTv_config.cmdPresets` |
+| OK / Apply | 写盘后，根据 `GLTv_config.cmdPresets` 中 `menuEnabled=t` 的条目重算 `cmd:*` 段 → 更新 `GLTv_registry.menuItems` → 菜单重建。第三方 `GLT_*` 增删由接口内部自动触发重建 |
+| CMD Add / Remove / 菜单启停 | **不更新 `GLTv_registry.menuItems`，不触发菜单重建**。仅更新 `GLTv_config.cmdPresets` |
 
 ---
 
@@ -503,7 +503,7 @@ CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本�
 
 ## 八、全局变量
 
-共 **8 个**，按功能模块分五组。
+共 **8 个**，按功能模块分六组。
 
 ### 8.0 Version — 软件版本
 
@@ -525,17 +525,18 @@ GLTv_bootstrap =
   (configFilePath  "/path/to/config.cfg")   ; 配置文件绝对路径
   (loaderFilePath  "/path/to/loader.il")    ; loader 自身文件路径（扫描时排除自身）
   (defaults                                 ; 前端硬编码默认值，结构与 GLTv_config 完全一致
-    (cacheDir       "/default/cache")
-    (cmdSavePath    "/default/cmd")
+    (cacheDir       "./cache/")
+    (cmdSavePath    "./cmd/")
     (logConfig
-      (logFilePath  "/default/log")
+      (GLT_debug    nil)                    ; DEBUG 日志开关（nil=关闭，t=开启）
+      (logFilePath  "./GLT.log")
       (logToFile    t)
       (logToCIW     t)
       (maxLogLines  500)
     )
-    (skillSourceDirs  ())
-    (skillScripts     ())
-    (cmdPresets       ())
+    (skillSourceDirs  nil)
+    (skillScripts     nil)
+    (cmdPresets       nil)
   )
 )
 ```
@@ -555,6 +556,7 @@ GLTv_config =
   (cacheDir        string)       ; 缓存目录
   (cmdSavePath     string)       ; CMD 文件保存目录
   (logConfig                      ; 日志配置（日志模块可直接取整组）
+    (GLT_debug     t/nil)        ;   DEBUG 开关（GLT_debugOn / GLT_debugOff 切换）
     (logFilePath   string)       ;   日志文件路径
     (logToFile     t/nil)        ;   日志写文件开关
     (logToCIW      t/nil)        ;   日志输出 CIW 开关
@@ -566,7 +568,7 @@ GLTv_config =
 )
 ```
 
-> `skillScripts[].status` 不落盘，前端渲染时查 `GLTv_loadedPaths` 判定（路径在表中 → `"loaded"`，不在 → `"unloaded"`）。`cmdPresets[].type` 为符号 `cmd` / `file`。
+> `skillScripts[].status` 不落盘，前端渲染时查 `GLTv_registry.loadedPaths` 判定（路径在表中 → `"loaded"`，不在 → `"unloaded"`）。`cmdPresets[].type` 为符号 `cmd` / `file`。
 
 ### 8.3 Window — 窗口运行时
 
@@ -574,45 +576,76 @@ GLTv_config =
 |------|------|------|
 | `GLTv_windowForm` | form / nil | 窗口单实例对象，nil 表示未创建。首次打开时创建，后续复用。Cancel 后清空（下次打开重建） |
 | `GLTv_doneInProgress` | t / nil | OK/Apply 防重入标志位。OK/Apply 开始时置 t，结束时（含异常兜底）置 nil |
-| `GLTv_loadedPaths` | list | 已成功 loadi 的脚本路径列表。前端在每次调用 `GLTi_loadScripts` 后，将返回中 status="loaded" 的路径注册到此表；不落盘。`skillScripts[].status` 的 loaded 判定以此表为准 |
 
-### 8.4 Menu — 菜单
+### 8.4 Registry — 注册表
+
+| 变量 | 类型 | 说明 |
+|------|------|------|
+| `GLTv_registry` | assoc-list | 内存索引容器，不落盘。聚合菜单注册表与脚本加载路径两个子键，统一管理运行时注册数据 |
+
+结构：
+
+```lisp
+GLTv_registry =
+'(
+  (menuItems     list)          ; 树形菜单注册表（数据源）。根层为有序列表；
+                                ; 每项为 assoc-list，至少包含 id / label / type /
+                                ; callback / enabled / children。
+                                ; 内置项、CMD 动态项、第三方扩展项统一挂在此树上。
+                                ; 每项详细结构见 §5.3 注册表数据结构
+  (loadedPaths   list)          ; 已成功 load 的脚本路径列表。
+                                ; 前端在每次调用 GLTi_loadScripts 后，
+                                ; 将返回中 status="loaded" 的路径注册到此表；不落盘。
+                                ; skillScripts[].status 的 loaded 判定以此表为准
+)
+```
+
+根层结构示例：
+
+```lisp
+GLTv_registry =
+'(
+  (menuItems list(
+    list(
+      list('id "config")
+      list('label "config")
+      list('type 'item)
+      list('callback GLTf_openConfigForm)
+      list('enabled t)
+      list('children nil)
+    )
+    list(
+      list('id "tools")
+      list('label "Tools")
+      list('type 'submenu)
+      list('callback nil)
+      list('enabled t)
+      list('children list(
+        list(
+          list('id "tools:modelValidation")
+          list('label "Model Validation")
+          list('type 'item)
+          list('callback GLTf_modelValidationCB)
+          list('enabled t)
+          list('children nil)
+        )
+      ))
+    )
+  ))
+  (loadedPaths list("/path/to/loaded.il"))
+)
+```
+
+### 8.5 Log — 日志计数器
+
+| 变量 | 类型 | 说明 |
+|------|------|------|
+| `GLTv_logLineCount` | int / nil | 当前日志文件行数计数器。nil 表示尚未初始化（惰性初始化：首次写文件时从磁盘逐行读取计数）。用于配合 maxLogLines 实现日志轮转。不落盘 |
+
+### 8.6 Menu — 菜单控件
 
 > 说明：此结构只做 UI 设计稿参考使用，实际代码实现可能会出现如兼容 symbol、不兼容 string 的情况，具体实现以 SKILL 语法与可用公开 API 为准。
 
 | 变量 | 类型 | 说明 |
 |------|------|------|
-| `GLTv_menuItems` | list | 树形菜单注册表（数据源）。根层为有序列表；每项为 assoc-list，至少包含 `id / label / type / callback / enabled / children`。内置项、CMD 动态项、第三方扩展项都统一挂在此树上。**这是目标数据结构；当前实现代码仍停留在旧四元组平铺结构。** |
-| `GLTv_menu` | object / nil | 渲染后的 SKILL menu 对象。每次 `GLTv_menuItems` 变更后销毁旧对象重新构建。两者在每次重建结束时同步，其余时间以 `GLTv_menuItems` 为唯一数据源 |
-
-根层结构：
-
-```lisp
-GLTv_menuItems = list(
-  list(
-    list('id "config")
-    list('label "config")
-    list('type 'item)
-    list('callback "GLTf_openConfigForm()")
-    list('enabled t)
-    list('children nil)
-  )
-  list(
-    list('id "tools")
-    list('label "Tools")
-    list('type 'submenu)
-    list('callback nil)
-    list('enabled t)
-    list('children list(
-      list(
-        list('id "tools:modelValidation")
-        list('label "Model Validation")
-        list('type 'item)
-        list('callback "GLTf_modelValidationCB()")
-        list('enabled t)
-        list('children nil)
-      )
-    ))
-  )
-)
-```
+| `GLTv_menu` | object / nil | 渲染后的 SKILL menu 对象。每次 `GLTv_registry.menuItems` 变更后销毁旧对象重新构建。两者在每次重建结束时同步，其余时间以 `GLTv_registry.menuItems` 为唯一数据源 |
