@@ -48,9 +48,9 @@ procedure(GLTf_menuBuildCallbackString(callback)
   )
 )
 
-;; 内部：把树形菜单节点展开成当前版本可渲染的普通菜单项列表
-;; 说明：当前版本不支持真实 submenu，因此对于 type='submenu 的节点，
-;;       仅递归展开其 children，并按普通菜单项平铺处理。
+;; 内部：把树形菜单节点展开成可渲染的菜单项列表
+;; 说明：type='submenu 节点通过 hiCreateSliderMenuItem 实现真正的级联子菜单，
+;;       不再扁平化。子节点的 children 递归处理，支持任意深度嵌套。
 procedure(GLTf_menuBuildRenderableItems(nodes)
   let((menuItems)
     menuItems = nil
@@ -68,7 +68,13 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
             menuItems = append1(menuItems hiCreateSeparatorMenuItem(?name itemSym))
           )
           ((type == 'submenu)
-            menuItems = append(menuItems GLTf_menuBuildRenderableItems(children))
+            let((subMenuSym subMenuItems subMenu)
+              subMenuSym = concat(strcat(id "_submenu"))
+              subMenuItems = GLTf_menuBuildRenderableItems(children)
+              subMenu = hiCreatePulldownMenu(subMenuSym "" subMenuItems)
+              menuItems = append1(menuItems
+                hiCreateSliderMenuItem(?name itemSym ?itemText label ?subMenu subMenu))
+            )
           )
           (t
             menuItems = append1(menuItems
