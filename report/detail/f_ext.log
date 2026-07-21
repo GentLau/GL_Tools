@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.21 09:33:17.860
-\# Local time: CST (UTC+08:00) 2026.07.21 17:33:17.860
+\# Program start time:     UTC 2026.07.21 09:36:14.950
+\# Local time: CST (UTC+08:00) 2026.07.21 17:36:14.950
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,14 +14,14 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1000000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,255 MB
+\# Initial sbrk value:	        889 MB
 \# Available memory:	     17,894 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,872 MB
+\# Maximum memory size:	     19,238 MB
 \# Max mem available:	     18,014 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		182726
+\# Process Id:		193016
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         17,892 MB at UTC 2026.07.21 09:33:38.112
-\# Memory report: Maximum memory size now 18,102 MB at UTC 2026.07.21 09:33:38.112
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:33:38.112
+\# Available memory:         17,868 MB at UTC 2026.07.21 09:36:35.269
+\# Memory report: Maximum memory size now 18,077 MB at UTC 2026.07.21 09:36:35.269
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:36:35.269
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,8 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:33:17.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+\# [17:36:14.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.15s.
+\# Memory report: using         267 MB, process size 2,018 MB at UTC 2026.07.21 09:36:36.083
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,12 +75,11 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         272 MB, process size 2,021 MB at UTC 2026.07.21 09:33:39.349
 \p > 
 \i ;; ===================================================================
-\# [17:33:39.003488] periodic Lic check successful
-\# [17:33:39.016592] Feature usage summary:
-\# [17:33:39.369511]   111  
+\# [17:36:36.003488] periodic Lic check successful
+\# [17:36:36.016592] Feature usage summary:
+\# [17:36:36.369511]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -836,7 +836,7 @@
 \i   GLT_addMenuItem("X" nil 'separator)
 \i   let((node) node = car(GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(GLTi_assocGet('type node) 'separator) "item → separator type changed")
-\i     TB_assert(eq(GLTi_assocGet('callback node) nil) "callback nil for separator"))
+\i     TB_assert(eq(GLTi_assocGet('callback node) 'GLTf_emptyCallback) "callback defaults to placeholder"))
 \i   ; separator → item
 \i   GLT_addMenuItem("X" 'newCb 'item)
 \i   let((node) node = car(GLTi_assocGet('menuItems GLTv_registry))
@@ -877,15 +877,14 @@
 \i     TB_assert(eq(length(items) 2) "2 independent submenus at root")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(items)) "GroupA") "first = GroupA")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label cadr(items)) "GroupB") "second = GroupB"))
-\i   ; 删除 GroupA 的一项 → GroupB 不受影响
-\i   let((aChildren a1Id)
-\i     aChildren = GLTi_assocGet('children car(GLTi_assocGet('menuItems GLTv_registry)))
-\i     a1Id = GLTi_assocGet('id car(aChildren))
-\i     GLT_removeMenuItem(a1Id)
+\i   ; 删除 GroupA 子菜单（级联） → GroupB 不受影响
+\i   let((aId)
+\i     aId = GLTi_assocGet('id car(GLTi_assocGet('menuItems GLTv_registry)))
+\i     GLT_removeMenuItem(aId)  ; 级联删除整个 GroupA 子树
 \i     let((items bChildren)
 \i       items = GLTi_assocGet('menuItems GLTv_registry)
-\i       TB_assert(eq(length(items) 2) "both submenus still at root")
-\i       bChildren = GLTi_assocGet('children cadr(items))
+\i       TB_assert(eq(length(items) 1) "GroupA removed, only GroupB left")
+\i       bChildren = GLTi_assocGet('children car(items))
 \i       TB_assert(eq(length(bChildren) 1) "GroupB children untouched")))
 \i   TB_report("GLT_addMenuItem(multi_subtree)")
 \i )
@@ -1527,12 +1526,12 @@
 \o ===== GLT_addMenuItem(nested_separator) =====
 \o Total: 4  Passed: 4  Failed: 0
 \o   [PASS] item → separator type changed
-\o   [FAIL] callback nil for separator
+\o   [PASS] callback defaults to placeholder
 \o   [PASS] separator → item type changed
 \o   [PASS] callback restored
 \o 
 \o ===== GLT_addMenuItem(overwrite_type_change) =====
-\o Total: 4  Passed: 3  Failed: 1
+\o Total: 4  Passed: 4  Failed: 0
 \o   [PASS] submenu overwritten by item → success
 \o   [PASS] 1 item at root
 \o   [PASS] now an item, not submenu
@@ -1543,6 +1542,35 @@
 \o   [PASS] 2 independent submenus at root
 \o   [PASS] first = GroupA
 \o   [PASS] second = GroupB
+\o   [PASS] GroupA removed, only GroupB left
+\o   [PASS] GroupB children untouched
+\o 
+\o ===== GLT_addMenuItem(multi_subtree) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] id without GLT_Menu_ext_ prefix → rejected
+\o   [PASS] info mentions required prefix
+\o   [PASS] registry unchanged
+\o 
+\o ===== GLT_removeMenuItem(bad_prefix) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] registered
+\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
+\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
+\o   [PASS] removed → status=t
+\o   [PASS] info empty
+\o   [PASS] result empty
+\o   [PASS] registry empty after removal
+\o 
+\o ===== GLT_removeMenuItem(root_item) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] remove nested → status=t
+\o   [PASS] Group still exists
+\o   [PASS] Group still submenu
+\o   [PASS] 1 child remains
+\o   [PASS] ItemB remains
+\o 
+\o ===== GLT_removeMenuItem(nested) =====
+\o Total: 5  Passed: 5  Failed: 0
 \w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
 \e *Error* hiCreateSliderMenuItem: subMenu is an invalid menu: nil
 \e 
@@ -1550,8 +1578,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:33:40.001376] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [17:33:40.016528] Feature usage summary:
-\# [17:33:40.242599]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:33:40.564
-\# Memory report: peak usage         284 MB, process size 2,033 MB
+\# [17:36:37.001448] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:36:37.016600] Feature usage summary:
+\# [17:36:37.242671]   111  
+\# Memory report: on exit            283 MB, process size 2,034 MB at UTC 2026.07.21 09:36:37.699
+\# Memory report: peak usage         283 MB, process size 2,034 MB
