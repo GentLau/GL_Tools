@@ -92,7 +92,7 @@ procedure(GLTf_resolveIdConflict(menuItems id)
 ;; 功能：校验 "/A/B/" 格式，剥去首尾 "/" 后按 "/" 拆分，返回段列表
 ;;       "/"、""、nil 均返回 nil（根层级）
 procedure(GLTf_parseParentPath(pathStr)
-  let((str len inner)
+  prog((str len inner)
     unless(stringp(pathStr)
       return(nil)
     )
@@ -116,7 +116,7 @@ procedure(GLTf_parseParentPath(pathStr)
     if(strlen(inner) == 0 then
       return(nil)
     )
-    GLTi_strSplitBy(inner "/")
+    return(GLTi_strSplitBy(inner "/"))
   )
 )
 
@@ -140,7 +140,7 @@ procedure(GLTf_findNodeAtLevel(nodes label)
 ;; 功能：从 nodes 出发，按 segments 逐层深入查找子节点；
 ;;       中间段必须有 type='submenu 且有 children；找到最后一段返回该节点
 procedure(GLTf_findNodeByPath(nodes segments)
-  let((current node children segCount i)
+  prog((current node children segCount i)
     current = nodes
     segCount = length(segments)
     for(i 0 segCount - 1
@@ -156,7 +156,7 @@ procedure(GLTf_findNodeByPath(nodes segments)
         current = children
       )
     )
-    node
+    return(node)
   )
 )
 
