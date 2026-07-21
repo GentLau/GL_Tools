@@ -1,0 +1,588 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.813
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.813
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_menu_tb.il -log /share/jtliu/logs_v20/f_menu.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,577 MB
+\# Available memory:	     17,912 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     18,550 MB
+\# Max mem available:	     18,032 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141923
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,896 MB at UTC 2026.07.21 09:08:32.187
+\# Memory report: Maximum memory size now 18,106 MB at UTC 2026.07.21 09:08:32.187
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.187
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.21 09:08:33.091
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\p > 
+\i ;; ===================================================================
+\i ;; f_menu_tb.il — Menu 测试（3 优 + 1 良）
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i unless(boundp('TB_reset)
+\i   load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\i )
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\t t
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_getFileModifiedTime)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_configFileFieldFill)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+\i )
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\t t
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o function TB_reset redefined
+\o function TB_assert redefined
+\o function TB_report redefined
+\o function TB_setDialogAnswer redefined
+\o function TB_popDialogAnswer redefined
+\o function TB_dialogCalled redefined
+\o function TB_lastDialog redefined
+\o function TB_lastDialogTitle redefined
+\o function TB_lastDialogMessage redefined
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function TB_makeFullWindowForm redefined
+\t t
+\p > 
+\i unless(boundp('GLTf_registerBuiltinMenuItems)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_menu_log.txt")
+\t "/share/jtliu/GLT_env/temp/tb_menu_log.txt"
+\p > 
+\i procedure(GLTi_executeFile(content)
+\i   if(boundp('TB_execFileResult) && TB_execFileResult then TB_execFileResult
+\i   else list(t "1 succeeded, 0 failed" list(list(content t t)))
+\i )
+\i )
+\t GLTi_executeFile
+\p > 
+\i procedure(GLTi_getFileModifiedTime(path)
+\i   if(boundp('TB_mtimeResult) && TB_mtimeResult then TB_mtimeResult
+\i   else list(t nil "00:00:00 01/01/26")
+\i )
+\i )
+\o function GLTi_getFileModifiedTime redefined
+\t GLTi_getFileModifiedTime
+\p > 
+\i ;; ===================================================================
+\i procedure(TB_run_menu()
+\i   printf("\n########## f_menu tests ##########\n")
+\i   printf("TB_BUILD 2026-06-08 13:58:24\n")
+\i   printf("MENU_TB_BUILD 2026-06-08 15:05:00\n")
+\i   printf("--- excellent ---\n")
+\i   TB_test_menuBuildNode_good()
+\i   TB_test_menuBuildCallbackString_good()
+\i   TB_test_registerBuiltinMenuItems_优()
+\i   TB_test_menuFindCmdEntry_优()
+\i   TB_test_menuUpdateCmdEntry_优()
+\i   printf("--- menuCmdCallback (good) ---\n")
+\i   TB_test_menuCmdCallback_success()
+\i   TB_test_menuCmdCallback_withReminder_yes()
+\i   TB_test_menuCmdCallback_withReminder_no()
+\i   TB_test_menuCmdCallback_fail()
+\i   TB_test_menuCmdCallback_failNonString()
+\i   TB_test_menuCmdCallback_mtimeChange()
+\i   TB_test_menuCmdCallback_mtimeNoChange()
+\i   printf("\n")
+\i )
+\t TB_run_menu
+\p > 
+\i ;; ===================================================================
+\i ;; menuBuildNode / menuBuildCallbackString (excellent)
+\i ;; ===================================================================
+\i procedure(TB_test_menuBuildNode_good()
+\i   let((node)
+\i     TB_reset()
+\i     node = GLTf_menuBuildNode("tool" "Tool" 'submenu nil t list(
+\i       GLTf_menuBuildNode("tool:a" "A" 'item 'GLTf_openConfigForm t nil)
+\i     ))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id node) "tool") "node keeps id")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "Tool") "node keeps label")
+\i     TB_assert(eq(GLTi_assocGet('type node) 'submenu) "node keeps type")
+\i     TB_assert(eq(GLTi_assocGet('enabled node) t) "node keeps enabled")
+\i     TB_assert(eq(length(GLTi_assocGet('children node)) 1) "node keeps children")
+\i     TB_report("GLTf_menuBuildNode(good)")
+\i   )
+\i )
+\t TB_test_menuBuildNode_good
+\p > 
+\i procedure(TB_test_menuBuildCallbackString_good()
+\i   let((s)
+\i     TB_reset()
+\i     s = GLTf_menuBuildCallbackString('GLTf_openConfigForm)
+\i     TB_assert(GLTi_strEqual(s "GLTf_openConfigForm()") "symbol callback rendered")
+\i     s = GLTf_menuBuildCallbackString(list('GLTf_menuCmdCallback "/tmp/a.il"))
+\i     TB_assert(GLTi_strEqual(s "GLTf_menuCmdCallback(\"/tmp/a.il\")") "list callback rendered")
+\i     s = GLTf_menuBuildCallbackString("TB_rebuildMenu_dummyCB()")
+\i     TB_assert(GLTi_strEqual(s "TB_rebuildMenu_dummyCB()") "string callback kept")
+\i     TB_report("GLTf_menuBuildCallbackString(good)")
+\i   )
+\i )
+\t TB_test_menuBuildCallbackString_good
+\p > 
+\i ;; ===================================================================
+\i ;; registerBuiltinMenuItems (优)
+\i ;; ===================================================================
+\i procedure(TB_test_registerBuiltinMenuItems_优()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('menuItems nil GLTv_registry)
+\i   GLTv_config = list(
+\i     list('cmdPresets list(
+\i       list("Cmd1" "/s/c1.il" 'cmd t nil 0 "")
+\i       list("Cmd2" "/s/c2.il" 'file nil t 5 "2026-01-01")
+\i       list("Cmd3" "/s/c3.il" 'file t nil 0 "")))
+\i     list('logConfig list(
+\i       list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   GLTf_registerBuiltinMenuItems()
+\i   let((items) items = GLTi_assocGet('menuItems GLTv_registry)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(items)) "config") "首项=config")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "sep:cmd") "第二项=sep:cmd")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id caddr(items)) "cmd:Cmd1") "第三项=cmd:Cmd1")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(cdddr(items))) "cmd:Cmd3") "第四项=cmd:Cmd3")
+\i     TB_assert(eq(length(items) 4) "仅注册 menuEnabled=t 的 cmd 项")
+\i   )
+\i   TB_report("GLTf_registerBuiltinMenuItems(优)")
+\i )
+\t TB_test_registerBuiltinMenuItems_\344\274\230
+\p > 
+\i ;; ===================================================================
+\i ;; menuFindCmdEntry (优)
+\i ;; ===================================================================
+\i procedure(TB_test_menuFindCmdEntry_优()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(
+\i     list("Test" "/test.il" 'file t nil 0 "") list("Other" "/other.il" 'cmd nil nil 0 ""))))
+\i   let((f) f = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(neq(f nil) "找到")
+\i     TB_assert(GLTi_strEqual(car(f) "Test") "名称正确")
+\i     f = GLTf_menuFindCmdEntry("/noexist.il")
+\i     TB_assert(eq(f nil) "不存在→nil"))
+\i   GLTv_config = list(list('cmdPresets list()))
+\i   TB_assert(eq(GLTf_menuFindCmdEntry("/test.il") nil) "空presets→nil")
+\i   TB_report("GLTf_menuFindCmdEntry(优)")
+\i )
+\t TB_test_menuFindCmdEntry_\344\274\230
+\p > 
+\i ;; ===================================================================
+\i ;; menuUpdateCmdEntry (优)
+\i ;; ===================================================================
+\i procedure(TB_test_menuUpdateCmdEntry_优()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file t nil 3 "2026-01-01"))))
+\i   GLTf_menuUpdateCmdEntry("/test.il" t "2026-06-01")
+\i   let((p e)
+\i     p = GLTi_assocGet('cmdPresets GLTv_config)
+\i     e = car(p)
+\i     TB_assert(eq(nth(5 e) 4) "count+1")
+\i     TB_assert(GLTi_strEqual(nth(6 e) "2026-06-01") "mtime更新")
+\i   )
+\i   GLTf_menuUpdateCmdEntry("/test.il" t nil)
+\i   let((p e)
+\i     p = GLTi_assocGet('cmdPresets GLTv_config)
+\i     e = car(p)
+\i     TB_assert(eq(nth(5 e) 5) "count再+1")
+\i     TB_assert(GLTi_strEqual(nth(6 e) "2026-06-01") "mtime不变")
+\i   )
+\i   GLTf_menuUpdateCmdEntry("/test.il" nil "2026-07-01")
+\i   let((p e)
+\i     p = GLTi_assocGet('cmdPresets GLTv_config)
+\i     e = car(p)
+\i     TB_assert(eq(nth(5 e) 0) "不增→清零")
+\i     TB_assert(GLTi_strEqual(nth(6 e) "2026-07-01") "mtime更新")
+\i   )
+\i   errset(GLTf_menuUpdateCmdEntry("/noexist.il" t "now") nil)
+\i   TB_assert(t "不存在→不崩溃")
+\i   TB_report("GLTf_menuUpdateCmdEntry")
+\i )
+\t TB_test_menuUpdateCmdEntry_\344\274\230
+\p > 
+\i ;; ===================================================================
+\i ;; menuCmdCallback (良)
+\i ;; ===================================================================
+\i procedure(TB_test_menuCmdCallback_success()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('cmdPresets list(list("Test" "/test.il" 'file nil nil 0 "")))
+\i     list('logConfig list(
+\i       list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   TB_execFileResult = list(t "1 succeeded, 0 failed" list(list("/test.il" t t)))
+\i   GLTf_menuCmdCallback("/test.il")
+\i   let((e) e = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(eq(nth(5 e) 1) "执行成功→计数+1"))
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "CMD executed: /test.il") "log: CMD executed")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_menuCmdCallback(success)")
+\i )
+\t TB_test_menuCmdCallback_success
+\p > 
+\i procedure(TB_test_menuCmdCallback_withReminder_yes()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file t t 3 "same"))))
+\i   TB_mtimeResult = list(t nil "same")
+\i   TB_execFileResult = list(t "1 succeeded, 0 failed" list(list("/test.il" t t)))
+\i   TB_setDialogAnswer(t)
+\i   GLTf_menuCmdCallback("/test.il")
+\i   TB_assert(TB_dialogCalled('yesno) "有提醒→确认弹窗")
+\i   let((e) e = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(eq(nth(5 e) 4) "确认→计数+1"))
+\i   TB_report("GLTf_menuCmdCallback(withReminder_yes)")
+\i )
+\t TB_test_menuCmdCallback_withReminder_yes
+\p > 
+\i procedure(TB_test_menuCmdCallback_withReminder_no()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file t t 3 "same"))))
+\i   TB_mtimeResult = list(t nil "same")
+\i   TB_setDialogAnswer(nil)
+\i   GLTf_menuCmdCallback("/test.il")
+\i   TB_assert(TB_dialogCalled('yesno) "有提醒→确认弹窗")
+\i   let((e) e = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(eq(nth(5 e) 3) "取消→计数不变"))
+\i   TB_report("GLTf_menuCmdCallback(withReminder_no)")
+\i )
+\t TB_test_menuCmdCallback_withReminder_no
+\p > 
+\i procedure(TB_test_menuCmdCallback_fail()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file nil nil 0 ""))))
+\i   TB_execFileResult = list(nil "0 succeeded, 1 failed, check CIW for details" list(list("/test.il" nil "exec error")))
+\i   GLTf_menuCmdCallback("/test.il")
+\i   TB_assert(TB_dialogCalled('warning) "失败→warning")
+\i   TB_assert(GLTi_strStartsWith(TB_lastDialogMessage('warning) "/test.il") "warning含文件路径")
+\i   TB_assert(GLTi_strStartsWith(TB_lastDialogTitle('warning) "Cannot Load") "warning title=Cannot Load")
+\i   TB_assert(index(TB_lastDialogMessage('warning) "exec error") "warning含错误详情")
+\i   TB_report("GLTf_menuCmdCallback(fail)")
+\i )
+\t TB_test_menuCmdCallback_fail
+\p > 
+\i ;; 失败但 caddr(r) 是符号(非字符串) → %L 序列化兜底
+\i procedure(TB_test_menuCmdCallback_failNonString()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file nil nil 0 ""))))
+\i   TB_execFileResult = list(nil "0 succeeded, 1 failed, check CIW for details" list(list("/test.il" nil 'syntaxError)))
+\i   GLTf_menuCmdCallback("/test.il")
+\i   TB_assert(TB_dialogCalled('warning) "失败→warning")
+\i   TB_assert(GLTi_strStartsWith(TB_lastDialogMessage('warning) "/test.il") "warning含文件路径")
+\i   TB_assert(index(TB_lastDialogMessage('warning) "syntaxError") "warning含符号错误详情")
+\i   TB_report("GLTf_menuCmdCallback(failNonString)")
+\i )
+\t TB_test_menuCmdCallback_failNonString
+\p > 
+\i ;; mtime 有变化 → 清零计数 + 更新 mtime → 执行 → 计数变 1
+\i procedure(TB_test_menuCmdCallback_mtimeChange()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file nil nil 5 "old"))))
+\i   TB_mtimeResult = list(t nil "new")
+\i   TB_execFileResult = list(t "1 succeeded, 0 failed" list(list("/test.il" t t)))
+\i   GLTf_menuCmdCallback("/test.il")
+\i   let((e) e = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(eq(nth(5 e) 1) "mtime 变化→count 清零→执行→count=1")
+\i     TB_assert(GLTi_strEqual(nth(6 e) "new") "mtime 已更新为 new"))
+\i   TB_report("GLTf_menuCmdCallback(mtimeChange)")
+\i )
+\t TB_test_menuCmdCallback_mtimeChange
+\p > 
+\i ;; mtime 不变 → 保留原计数 → 执行 → 计数 +1
+\i procedure(TB_test_menuCmdCallback_mtimeNoChange()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdPresets list(list("Test" "/test.il" 'file nil nil 5 "same"))))
+\i   TB_mtimeResult = list(t nil "same")
+\i   TB_execFileResult = list(t "1 succeeded, 0 failed" list(list("/test.il" t t)))
+\i   GLTf_menuCmdCallback("/test.il")
+\i   let((e) e = GLTf_menuFindCmdEntry("/test.il")
+\i     TB_assert(eq(nth(5 e) 6) "mtime 不变→count 保留→执行→count=6")
+\i     TB_assert(GLTi_strEqual(nth(6 e) "same") "mtime 不变"))
+\i   TB_report("GLTf_menuCmdCallback(mtimeNoChange)")
+\i )
+\t TB_test_menuCmdCallback_mtimeNoChange
+\p > 
+\i TB_run_menu()
+\o 
+\o ########## f_menu tests ##########
+\o TB_BUILD 2026-06-08 13:58:24
+\o MENU_TB_BUILD 2026-06-08 15:05:00
+\o --- excellent ---
+\o   [PASS] node keeps id
+\o   [PASS] node keeps label
+\o   [PASS] node keeps type
+\o   [PASS] node keeps enabled
+\o   [PASS] node keeps children
+\o 
+\o ===== GLTf_menuBuildNode(good) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] symbol callback rendered
+\o   [PASS] list callback rendered
+\o   [PASS] string callback kept
+\o 
+\o ===== GLTf_menuBuildCallbackString(good) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] 首项=config
+\o   [PASS] 第二项=sep:cmd
+\o   [PASS] 第三项=cmd:Cmd1
+\o   [PASS] 第四项=cmd:Cmd3
+\o   [PASS] 仅注册 menuEnabled=t 的 cmd 项
+\o 
+\o ===== GLTf_registerBuiltinMenuItems(优) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] 找到
+\o   [PASS] 名称正确
+\o   [PASS] 不存在→nil
+\o   [PASS] 空presets→nil
+\o 
+\o ===== GLTf_menuFindCmdEntry(优) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] count+1
+\o   [PASS] mtime更新
+\o   [PASS] count再+1
+\o   [PASS] mtime不变
+\o   [PASS] 不增→清零
+\o   [PASS] mtime更新
+\o   [PASS] 不存在→不崩溃
+\o 
+\o ===== GLTf_menuUpdateCmdEntry =====
+\o Total: 7  Passed: 7  Failed: 0
+\o --- menuCmdCallback (good) ---
+\o   [PASS] 执行成功→计数+1
+\o   [PASS] log: CMD executed
+\o 
+\o ===== GLTf_menuCmdCallback(success) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] 有提醒→确认弹窗
+\o   [PASS] 确认→计数+1
+\o 
+\o ===== GLTf_menuCmdCallback(withReminder_yes) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] 有提醒→确认弹窗
+\o   [PASS] 取消→计数不变
+\o 
+\o ===== GLTf_menuCmdCallback(withReminder_no) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] 失败→warning
+\o   [PASS] warning含文件路径
+\o   [PASS] warning title=Cannot Load
+\o   [PASS] warning含错误详情
+\o 
+\o ===== GLTf_menuCmdCallback(fail) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] 失败→warning
+\o   [PASS] warning含文件路径
+\o   [PASS] warning含符号错误详情
+\o 
+\o ===== GLTf_menuCmdCallback(failNonString) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] mtime 变化→count 清零→执行→count=1
+\o   [PASS] mtime 已更新为 new
+\o 
+\o ===== GLTf_menuCmdCallback(mtimeChange) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] mtime 不变→count 保留→执行→count=6
+\o   [PASS] mtime 不变
+\o 
+\o ===== GLTf_menuCmdCallback(mtimeNoChange) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o 
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:08:34.609
+\# Memory report: peak usage         284 MB, process size 2,033 MB

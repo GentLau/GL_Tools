@@ -1,0 +1,405 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.747
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.747
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay u_path_tb.il -log /share/jtliu/logs_v20/u_path.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x1800000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,495 MB
+\# Available memory:	     17,912 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     18,632 MB
+\# Max mem available:	     18,032 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141891
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,908 MB at UTC 2026.07.21 09:08:32.029
+\# Memory report: Maximum memory size now 18,118 MB at UTC 2026.07.21 09:08:32.029
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.029
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\# Memory report: using         272 MB, process size 2,021 MB at UTC 2026.07.21 09:08:33.337
+\p > 
+\i ;; ===================================================================
+\i ;; u_path_tb.il — u_path.il 模块 testbench
+\i ;; 用法：loadi("path/to/tb/u_path_tb.il")（需先加载 u_string.il 和 u_path.il）
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i TB_total = 0
+\t 0
+\p > 
+\i TB_passed = 0
+\t 0
+\p > 
+\i TB_failed = 0
+\t 0
+\p > 
+\i procedure(TB_assert(condition message)
+\i   TB_total = TB_total + 1
+\i   if(condition then
+\i     TB_passed = TB_passed + 1
+\i     printf("  [PASS] %s\n" message)
+\i   else
+\i     TB_failed = TB_failed + 1
+\i     printf("  [FAIL] %s\n" message)
+\i   )
+\i )
+\t TB_assert
+\p > 
+\i procedure(TB_report(testName)
+\i   printf("\n===== %s =====\n" testName)
+\i   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
+\i )
+\t TB_report
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i ;; --- GLTi_pathIsValid ---
+\i procedure(GLT_tb_test_pathIsValid()
+\i   printf("=== GLTi_pathIsValid ===\n")
+\i   ; 基本规则
+\i   TB_assert(equal(GLTi_pathIsValid("/home/user/file.il") t) "absolute path")
+\i   TB_assert(equal(GLTi_pathIsValid("./subdir/file.il") t) "relative path")
+\i   TB_assert(equal(GLTi_pathIsValid("/") t) "root path")
+\i   TB_assert(equal(GLTi_pathIsValid("./dir/") t) "relative dir")
+\i   TB_assert(equal(GLTi_pathIsValid(".") nil) "dot only")
+\i   TB_assert(equal(GLTi_pathIsValid("./") nil) "dot slash only")
+\i   TB_assert(equal(GLTi_pathIsValid("..") nil) "dot dot")
+\i   TB_assert(equal(GLTi_pathIsValid("../file.il") nil) "parent relative")
+\i   TB_assert(equal(GLTi_pathIsValid("/foo/../bar.il") nil) "dot dot in middle")
+\i   TB_assert(equal(GLTi_pathIsValid("file.il") nil) "bare name")
+\i   TB_assert(equal(GLTi_pathIsValid("") nil) "empty")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathIsValid("/tmp/dir/") t) "abs dir path")
+\i   TB_assert(equal(GLTi_pathIsValid("./a/b/") t) "rel multi dir")
+\i   TB_assert(equal(GLTi_pathIsValid("./a") t) "rel file no slash end")
+\i   TB_assert(equal(GLTi_pathIsValid("./a/b") t) "rel nested file")
+\i   TB_assert(equal(GLTi_pathIsValid("./../x") nil) "embedded parent in rel")
+\i   TB_assert(equal(GLTi_pathIsValid("/../x") nil) "embedded parent at root")
+\i   TB_report("GLT_tb_test_pathIsValid")
+\i )
+\t GLT_tb_test_pathIsValid
+\p > 
+\i ;; --- GLTi_pathEnsureTrailingSlash ---
+\i procedure(GLT_tb_test_pathEnsureTrailingSlash()
+\i   printf("=== GLTi_pathEnsureTrailingSlash ===\n")
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("/home/user") "/home/user/") "no slash")
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("/home/user/") "/home/user/") "has slash")
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("") "") "empty")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("./dir") "./dir/") "relative dir no slash")
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("./dir/") "./dir/") "relative dir has slash")
+\i   TB_assert(equal(GLTi_pathEnsureTrailingSlash("/") "/") "root keep slash")
+\i   TB_report("GLT_tb_test_pathEnsureTrailingSlash")
+\i )
+\t GLT_tb_test_pathEnsureTrailingSlash
+\p > 
+\i ;; --- GLTi_pathIsFileLine ---
+\i procedure(GLT_tb_test_pathIsFileLine()
+\i   printf("=== GLTi_pathIsFileLine ===\n")
+\i   TB_assert(equal(GLTi_pathIsFileLine("/path/to/file.il") t) "abs .il file")
+\i   TB_assert(equal(GLTi_pathIsFileLine("./path/file.ils") t) "rel .ils file")
+\i   TB_assert(equal(GLTi_pathIsFileLine("/path/to/file.txt") nil) "not .il")
+\i   TB_assert(equal(GLTi_pathIsFileLine("file.il") nil) "bare .il")
+\i   TB_assert(equal(GLTi_pathIsFileLine("../file.il") nil) "invalid path")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathIsFileLine("./file.il") t) "rel .il simple")
+\i   TB_assert(equal(GLTi_pathIsFileLine("./a/b/c.il") t) "rel nested .il")
+\i   TB_assert(equal(GLTi_pathIsFileLine("/dir/file.il/") nil) "trailing slash invalid")
+\i   TB_assert(equal(GLTi_pathIsFileLine("/dir/file.il.bak") nil) "backup suffix invalid")
+\i   TB_report("GLT_tb_test_pathIsFileLine")
+\i )
+\t GLT_tb_test_pathIsFileLine
+\p > 
+\i ;; --- GLTi_pathJoin ---
+\i procedure(GLT_tb_test_pathJoin()
+\i   printf("=== GLTi_pathJoin ===\n")
+\i   TB_assert(equal(GLTi_pathJoin("/home/" "file.il") "/home/file.il") "dir with slash")
+\i   TB_assert(equal(GLTi_pathJoin("/home" "file.il") "/home/file.il") "dir no slash")
+\i   TB_assert(equal(GLTi_pathJoin("" "file.il") "file.il") "empty dir")
+\i   TB_assert(equal(GLTi_pathJoin("/home/" "") "/home/") "empty name")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathJoin("/" "a.il") "/a.il") "root join")
+\i   TB_assert(equal(GLTi_pathJoin("./dir" "a.il") "./dir/a.il") "relative join no slash")
+\i   TB_assert(equal(GLTi_pathJoin("./dir/" "a.il") "./dir/a.il") "relative join has slash")
+\i   TB_report("GLT_tb_test_pathJoin")
+\i )
+\t GLT_tb_test_pathJoin
+\p > 
+\i ;; --- GLTi_pathBasename ---
+\i procedure(GLT_tb_test_pathBasename()
+\i   printf("=== GLTi_pathBasename ===\n")
+\i   TB_assert(equal(GLTi_pathBasename("/home/user/file.il") "file.il") "file path")
+\i   TB_assert(equal(GLTi_pathBasename("/home/user/") "") "trailing slash")
+\i   TB_assert(equal(GLTi_pathBasename("file.il") "file.il") "no dir")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathBasename("/a.il") "a.il") "root file")
+\i   TB_assert(equal(GLTi_pathBasename("./dir/a.il") "a.il") "relative file")
+\i   TB_assert(equal(GLTi_pathBasename("/") "") "root only")
+\i   TB_assert(equal(GLTi_pathBasename("") "") "empty basename")
+\i   TB_report("GLT_tb_test_pathBasename")
+\i )
+\t GLT_tb_test_pathBasename
+\p > 
+\i ;; --- GLTi_pathStripExt ---
+\i procedure(GLT_tb_test_pathStripExt()
+\i   printf("=== GLTi_pathStripExt ===\n")
+\i   TB_assert(equal(GLTi_pathStripExt("file.il") "file") ".il ext")
+\i   TB_assert(equal(GLTi_pathStripExt("file.ils") "file") ".ils ext")
+\i   TB_assert(equal(GLTi_pathStripExt("file") "file") "no ext")
+\i   TB_assert(equal(GLTi_pathStripExt("/path/to/script.il") "/path/to/script") "full path")
+\i   ; 项目场景补充
+\i   TB_assert(equal(GLTi_pathStripExt("file.il.bak") "file.il.bak") "backup ext untouched")
+\i   TB_assert(equal(GLTi_pathStripExt("file.il/") "file.il/") "trailing slash untouched")
+\i   TB_assert(equal(GLTi_pathStripExt("file.IL") "file.IL") "upper case untouched")
+\i   TB_report("GLT_tb_test_pathStripExt")
+\i )
+\t GLT_tb_test_pathStripExt
+\p > 
+\i ;; --- GLTi_pathToAbsolute ---
+\i procedure(GLT_tb_test_pathToAbsolute()
+\i   printf("=== GLTi_pathToAbsolute ===\n")
+\i   let((baseDir)
+\i     ; 设置 bootstrap 提供 config 目录基准
+\i     GLTv_bootstrap = list(
+\i       list('configFilePath "/share/jtliu/GLT_env/temp/tb_abs_cfg.cfg")
+\i     )
+\i     baseDir = "/share/jtliu/GLT_env/temp/"
+\i     ; 相对路径 → 绝对
+\i     TB_assert(equal(GLTi_pathToAbsolute("./foo.il")
+\i         strcat(baseDir "foo.il")) "./ basic")
+\i     TB_assert(equal(GLTi_pathToAbsolute("./sub/dir/file.il")
+\i         strcat(baseDir "sub/dir/file.il")) "./ subdir")
+\i     TB_assert(equal(GLTi_pathToAbsolute("./GLT.log")
+\i         strcat(baseDir "GLT.log")) "./GLT.log default")
+\i     TB_assert(equal(GLTi_pathToAbsolute("./cmd/")
+\i         strcat(baseDir "cmd/")) "./cmd/ default")
+\i     TB_assert(equal(GLTi_pathToAbsolute("./cache/")
+\i         strcat(baseDir "cache/")) "./cache/ default")
+\i     ; ./ 单独（bare dot-slash）→ 尾部保留 /
+\i     TB_assert(equal(GLTi_pathToAbsolute("./")
+\i         baseDir) "./ bare")
+\i     ; 绝对路径 → 原样
+\i     TB_assert(equal(GLTi_pathToAbsolute("/home/user/file.il")
+\i         "/home/user/file.il") "absolute unchanged")
+\i     TB_assert(equal(GLTi_pathToAbsolute("/root.il")
+\i         "/root.il") "root path")
+\i     ; 无 ./ 前缀 → 原样
+\i     TB_assert(equal(GLTi_pathToAbsolute("file.il")
+\i         "file.il") "bare name")
+\i     TB_assert(equal(GLTi_pathToAbsolute("../file.il")
+\i         "../file.il") "parent relative")
+\i     ; 边界
+\i     TB_assert(equal(GLTi_pathToAbsolute("")
+\i         "") "empty string")
+\i     TB_assert(equal(GLTi_pathToAbsolute(".")
+\i         ".") "dot only")
+\i     TB_assert(equal(GLTi_pathToAbsolute("..")
+\i         "..") "dot dot only")
+\i     TB_assert(equal(GLTi_pathToAbsolute("../")
+\i         "../") "parent relative slash")
+\i     ; ./ 开头但后面也是 ./ — 不递归
+\i     TB_assert(equal(GLTi_pathToAbsolute("././foo.il")
+\i         strcat(baseDir "./foo.il")) "././foo")
+\i   )
+\i   TB_report("GLT_tb_test_pathToAbsolute")
+\i )
+\t GLT_tb_test_pathToAbsolute
+\p > 
+\i ;; --- 主入口 ---
+\i procedure(GLT_tb_run_path()
+\i   GLT_tb_test_pathIsValid()
+\i   GLT_tb_test_pathEnsureTrailingSlash()
+\i   GLT_tb_test_pathIsFileLine()
+\i   GLT_tb_test_pathJoin()
+\i   GLT_tb_test_pathBasename()
+\i   GLT_tb_test_pathStripExt()
+\i   GLT_tb_test_pathToAbsolute()
+\i   TB_report("u_path")
+\i )
+\t GLT_tb_run_path
+\p > 
+\i GLT_tb_run_path()
+\o === GLTi_pathIsValid ===
+\o   [PASS] absolute path
+\o   [PASS] relative path
+\o   [PASS] root path
+\o   [PASS] relative dir
+\o   [PASS] dot only
+\o   [PASS] dot slash only
+\o   [PASS] dot dot
+\o   [PASS] parent relative
+\o   [PASS] dot dot in middle
+\o   [PASS] bare name
+\o   [PASS] empty
+\o   [PASS] abs dir path
+\o   [PASS] rel multi dir
+\o   [PASS] rel file no slash end
+\o   [PASS] rel nested file
+\o   [PASS] embedded parent in rel
+\o   [PASS] embedded parent at root
+\o 
+\o ===== GLT_tb_test_pathIsValid =====
+\o Total: 17  Passed: 17  Failed: 0
+\o === GLTi_pathEnsureTrailingSlash ===
+\o   [PASS] no slash
+\o   [PASS] has slash
+\o   [PASS] empty
+\o   [PASS] relative dir no slash
+\o   [PASS] relative dir has slash
+\o   [PASS] root keep slash
+\o 
+\o ===== GLT_tb_test_pathEnsureTrailingSlash =====
+\o Total: 23  Passed: 23  Failed: 0
+\o === GLTi_pathIsFileLine ===
+\o   [PASS] abs .il file
+\o   [PASS] rel .ils file
+\o   [PASS] not .il
+\o   [PASS] bare .il
+\o   [PASS] invalid path
+\o   [PASS] rel .il simple
+\o   [PASS] rel nested .il
+\o   [PASS] trailing slash invalid
+\o   [PASS] backup suffix invalid
+\o 
+\o ===== GLT_tb_test_pathIsFileLine =====
+\o Total: 32  Passed: 32  Failed: 0
+\o === GLTi_pathJoin ===
+\o   [PASS] dir with slash
+\o   [PASS] dir no slash
+\o   [PASS] empty dir
+\o   [PASS] empty name
+\o   [PASS] root join
+\o   [PASS] relative join no slash
+\o   [PASS] relative join has slash
+\o 
+\o ===== GLT_tb_test_pathJoin =====
+\o Total: 39  Passed: 39  Failed: 0
+\o === GLTi_pathBasename ===
+\o   [PASS] file path
+\o   [PASS] trailing slash
+\o   [PASS] no dir
+\o   [PASS] root file
+\o   [PASS] relative file
+\o   [PASS] root only
+\o   [PASS] empty basename
+\o 
+\o ===== GLT_tb_test_pathBasename =====
+\o Total: 46  Passed: 46  Failed: 0
+\o === GLTi_pathStripExt ===
+\o   [PASS] .il ext
+\o   [PASS] .ils ext
+\o   [PASS] no ext
+\o   [PASS] full path
+\o   [PASS] backup ext untouched
+\o   [PASS] trailing slash untouched
+\o   [PASS] upper case untouched
+\o 
+\o ===== GLT_tb_test_pathStripExt =====
+\o Total: 53  Passed: 53  Failed: 0
+\o === GLTi_pathToAbsolute ===
+\o   [PASS] ./ basic
+\o   [PASS] ./ subdir
+\o   [PASS] ./GLT.log default
+\o   [PASS] ./cmd/ default
+\o   [PASS] ./cache/ default
+\o   [PASS] ./ bare
+\o   [PASS] absolute unchanged
+\o   [PASS] root path
+\o   [PASS] bare name
+\o   [PASS] parent relative
+\o   [PASS] empty string
+\o   [PASS] dot only
+\o   [PASS] dot dot only
+\o   [PASS] parent relative slash
+\o   [PASS] ././foo
+\o 
+\o ===== GLT_tb_test_pathToAbsolute =====
+\o Total: 68  Passed: 68  Failed: 0
+\o 
+\o ===== u_path =====
+\o Total: 68  Passed: 68  Failed: 0
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.21 09:08:34.434
+\# Memory report: peak usage         283 MB, process size 2,032 MB

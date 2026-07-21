@@ -1,0 +1,360 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.765
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.765
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_special_promoted_tb.il -log /share/jtliu/logs_v20/f_special.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x2200000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	        832 MB
+\# Available memory:	     17,913 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     19,295 MB
+\# Max mem available:	     18,033 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141928
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,908 MB at UTC 2026.07.21 09:08:32.052
+\# Memory report: Maximum memory size now 18,118 MB at UTC 2026.07.21 09:08:32.052
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.052
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\# Memory report: using         272 MB, process size 2,021 MB at UTC 2026.07.21 09:08:33.044
+\p > 
+\i ;; ===================================================================
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; f_special_promoted_tb.il - promoted special-function testbench
+\i ;;
+\i ;; Coverage:
+\i ;;   - GLTf_cancelCB
+\i ;;   - GLTf_submitCB
+\i ;;   - GLT_init
+\i ;;   - GLT_addMenuItem
+\i ;;   - GLT_removeMenuItem
+\i ;;
+\i ;; Constraints:
+\i ;;   - Do not add any new mock except GLTf_rebuildMenu.
+\i ;;   - Use real GLTi_loadConfig / GLTi_loadScripts / GLTi_saveConfig.
+\i ;;
+\i ;; Usage:
+\i ;;   loadi("/home/jtliu/share/jtliu/GLT_env/tb/f_special_promoted_tb.il")
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i unless(boundp('TB_reset)
+\i   load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\i )
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\t t
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_valConfigField)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_validation.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_loadConfig)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_fileExists)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_loadScripts)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_script.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTv_menu)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_registerLoadedPaths)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_skill_management.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_registerBuiltinMenuItems)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
+\i )
+\t t
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/special_mock.il"))
+\o function GLTf_rebuildMenu redefined
+\t t
+\p > 
+\i unless(boundp('GLTf_cacheDirFieldBlurCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_cmdSavePathFieldBlurCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_submitCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_window_lifecycle.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLT_init)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_bootstrap.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLT_addMenuItem)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_ext_interface.il"))
+\i )
+\t t
+\p > 
+\i TB_promoted_configPath = "/tmp/glt_promoted_tb_config.il"
+\t "/tmp/glt_promoted_tb_config.il"
+\p > 
+\i TB_promoted_loaderPath = "/tmp/glt_promoted_loader.il"
+\t "/tmp/glt_promoted_loader.il"
+\p > 
+\i procedure(TB_promotedBuildDefaults()
+\i   GLTf_bootstrapBuildDefaults()
+\i )
+\t TB_promotedBuildDefaults
+\p > 
+\i procedure(TB_promotedBuildConfig(cacheDir cmdSavePath)
+\i   list(
+\i     list('cacheDir cacheDir)
+\i     list('cmdSavePath cmdSavePath)
+\i     list('logConfig list(
+\i       list('logFilePath "/tmp/glt_promoted_tb.log")
+\i       list('logToFile t)
+\i       list('logToCIW t)
+\i       list('maxLogLines 500)
+\i     ))
+\i     list('skillSourceDirs nil)
+\i     list('skillScripts nil)
+\i     list('cmdPresets nil)
+\i   )
+\i )
+\t TB_promotedBuildConfig
+\p > 
+\i procedure(TB_resetPromotedState()
+\i   TB_reset()
+\i   TB_resetSpecialMocks()
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath TB_promoted_configPath)
+\i     list('loaderFilePath TB_promoted_loaderPath)
+\i     list('defaults TB_promotedBuildDefaults())
+\i   )
+\i   GLTv_config = TB_promotedBuildDefaults()
+\i   GLTv_windowForm = 'TB_fakeForm
+\i   GLTv_doneInProgress = nil
+\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i )
+\t TB_resetPromotedState
+\p > 
+\i procedure(TB_writeFixtureConfig(cacheDir cmdSavePath)
+\i   let((cfg result)
+\i     cfg = TB_promotedBuildConfig(cacheDir cmdSavePath)
+\i     result = GLTi_saveConfig(TB_promoted_configPath cfg)
+\i     TB_assert(car(result) "fixture config saved")
+\i     cfg
+\i   )
+\i )
+\t TB_writeFixtureConfig
+\p > 
+\i procedure(TB_promotedDummyCB()
+\i   t
+\i )
+\t TB_promotedDummyCB
+\p > 
+\i procedure(TB_test_cancelCB_good()
+\i   TB_resetPromotedState()
+\i   GLTv_windowForm = 'SomeForm
+\i   GLTv_doneInProgress = t
+\i   GLTf_cancelCB('SomeForm)
+\i   TB_assert(eq(GLTv_windowForm nil) "cancel clears window")
+\i   TB_assert(eq(GLTv_doneInProgress nil) "cancel clears done flag")
+\i   TB_report("GLTf_cancelCB(good)")
+\i )
+\t TB_test_cancelCB_good
+\p > 
+\i procedure(TB_test_submitCB_good_success()
+\i   TB_resetPromotedState()
+\i   TB_cacheDirField_value = "/tmp/cache_submit"
+\i   TB_logFileField_value = "/tmp/glt_submit.log"
+\i   TB_logToFileCheck_value = t
+\i   TB_logToCIWCheck_value = t
+\i   TB_maxLogLinesField_value = "500"
+\i   TB_cmdSavePathField_value = "/tmp/cmd_submit"
+\i   GLTf_submitCB('TB_fakeForm)
+\i   TB_assert(TB_rebuildMenu_called "submit calls rebuildMenu")
+\i   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
+\i   TB_assert(neq(GLTi_loadConfig(TB_promoted_configPath) nil) "submit writes config file")
+\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 2) "submit rebuilds menu items")
+\i   TB_report("GLTf_submitCB(good_success)")
+\i )
+\t TB_test_submitCB_good_success
+\p > 
+\i procedure(TB_test_init_good()
+\i   TB_resetPromotedState()
+\i   TB_writeFixtureConfig("/tmp/cache_init" "/tmp/cmd_init")
+\i   GLT_init(TB_promoted_configPath TB_promoted_loaderPath)
+\i   GLTf_rebuildMenu()  ; simulate hiEnqueueCmd deferred execution
+\i   TB_assert(TB_rebuildMenu_called "init calls rebuildMenu")
+\i   TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/tmp/cache_init") "init loads config from file")
+\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 2) "init initializes menu items")
+\i   TB_report("GLT_init(good)")
+\i )
+\t TB_test_init_good
+\p > 
+\i procedure(TB_test_addRemoveMenuItem_good()
+\i   TB_resetPromotedState()
+\i   GLT_addMenuItem("GLT_Menu:demo" "Demo" 'TB_promotedDummyCB nil)
+\i   TB_assert(TB_rebuildMenu_called "addMenuItem calls rebuildMenu")
+\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 1) "addMenuItem appends node")
+\i   TB_assert(GLTi_strEqual(GLTi_assocGet('id car(GLTi_assocGet('menuItems GLTv_registry))) "GLT_Menu:demo") "addMenuItem keeps id")
+\i   TB_resetSpecialMocks()
+\i   GLT_removeMenuItem("GLT_Menu:demo")
+\i   TB_assert(TB_rebuildMenu_called "removeMenuItem calls rebuildMenu")
+\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 0) "removeMenuItem removes node")
+\i   TB_report("GLT_addMenuItem/GLT_removeMenuItem(good)")
+\i )
+\t TB_test_addRemoveMenuItem_good
+\p > 
+\i procedure(TB_run_special_promoted()
+\i   printf("\n########## promoted special tb ##########\n")
+\i   printf("TB_BUILD 2026-06-09 00:00:00\n")
+\i   printf("SPECIAL_PROMOTED_TB_BUILD 2026-06-09 00:00:00\n")
+\i   TB_test_cancelCB_good()
+\i   TB_test_submitCB_good_success()
+\i   TB_test_init_good()
+\i   TB_test_addRemoveMenuItem_good()
+\i )
+\t TB_run_special_promoted
+\p > 
+\i TB_run_special_promoted()
+\o 
+\o ########## promoted special tb ##########
+\o TB_BUILD 2026-06-09 00:00:00
+\o SPECIAL_PROMOTED_TB_BUILD 2026-06-09 00:00:00
+\o   [PASS] cancel clears window
+\o   [PASS] cancel clears done flag
+\o 
+\o ===== GLTf_cancelCB(good) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o [Jul 21 17:08:33 2026][INFO] Submit completed
+\o   [PASS] submit calls rebuildMenu
+\o   [PASS] submit clears done flag
+\o   [PASS] submit writes config file
+\o   [PASS] submit rebuilds menu items
+\o 
+\o ===== GLTf_submitCB(good_success) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] fixture config saved
+\o [Jul 21 17:08:33 2026][INFO] Scripts loaded: 0
+\o [Jul 21 17:08:33 2026][INFO] GL_Tools initialized
+\o   [PASS] init calls rebuildMenu
+\o   [PASS] init loads config from file
+\o   [PASS] init initializes menu items
+\o 
+\o ===== GLT_init(good) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [FAIL] addMenuItem calls rebuildMenu
+\o   [FAIL] addMenuItem appends node
+\o   [FAIL] addMenuItem keeps id
+\o [Jul 21 17:08:33 2026][WARN] GLT_removeMenuItem rejected: id 'GLT_Menu:demo' must start with 'GLT_Menu_ext_'
+\o   [FAIL] removeMenuItem calls rebuildMenu
+\o   [PASS] removeMenuItem removes node
+\o 
+\o ===== GLT_addMenuItem/GLT_removeMenuItem(good) =====
+\o Total: 5  Passed: 1  Failed: 4
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:08:34.430
+\# Memory report: peak usage         284 MB, process size 2,033 MB

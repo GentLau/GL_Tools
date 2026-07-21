@@ -1,0 +1,665 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.845
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.845
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_log_tb.il -log /share/jtliu/logs_v20/b_log.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x3200000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	        913 MB
+\# Available memory:	     17,914 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     19,214 MB
+\# Max mem available:	     18,034 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141897
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,880 MB at UTC 2026.07.21 09:08:32.245
+\# Memory report: Maximum memory size now 18,090 MB at UTC 2026.07.21 09:08:32.246
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.246
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.21s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.21 09:08:33.045
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\p > 
+\i ;; ===================================================================
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; b_log_tb.il — b_log.il 模块 testbench
+\i ;;
+\i ;; 测试条件：
+\i ;; 1. 需先加载 u_string.il、u_list_assoc.il、b_log.il
+\i ;; 2. 需提供全局变量 GLTv_config，且其中含 logConfig
+\i ;; 3. 使用 /share/jtliu/GLT_env/temp/tb_log.log 作为临时日志文件
+\i ;; 4. 覆盖：基本写、debug 门控、轮转、maxLines=0、开关组合、
+\i ;;          ERROR/INFO/WARN/DEBUG 四级、首次惰性计数、CIW 人工确认
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i GLT_tb_logFile = strcat(GLT_tb_envRoot "/temp/tb_log.log")
+\t "/share/jtliu/GLT_env/temp/tb_log.log"
+\p > 
+\i GLT_tb_logBak  = strcat(GLT_tb_logFile ".bak")
+\t "/share/jtliu/GLT_env/temp/tb_log.log.bak"
+\p > 
+\i GLT_tb_oldConfig = nil
+\t nil
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i TB_total = 0
+\t 0
+\p > 
+\i TB_passed = 0
+\t 0
+\p > 
+\i TB_failed = 0
+\t 0
+\p > 
+\i procedure(TB_assert(condition message)
+\i   TB_total = TB_total + 1
+\i   if(condition then
+\i     TB_passed = TB_passed + 1
+\i     printf("  [PASS] %s\n" message)
+\i   else
+\i     TB_failed = TB_failed + 1
+\i     printf("  [FAIL] %s\n" message)
+\i   )
+\i )
+\t TB_assert
+\p > 
+\i procedure(TB_report(testName)
+\i   printf("\n===== %s =====\n" testName)
+\i   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
+\i )
+\t TB_report
+\p > 
+\i ;; ===================================================================
+\i ;; 辅助函数
+\i ;; ===================================================================
+\i procedure(GLT_tb_log_setup(logToFile logToCIW maxLines @optional debugOn)
+\i   unless(GLT_tb_oldConfig
+\i     if(boundp('GLTv_config) then
+\i       GLT_tb_oldConfig = GLTv_config
+\i     else
+\i       GLT_tb_oldConfig = nil
+\i     )
+\i   )
+\i   GLTv_config = list(
+\i     list('logConfig list(
+\i       list('GLT_debug if(debugOn then t else nil))
+\i       list('logFilePath GLT_tb_logFile)
+\i       list('logToFile logToFile)
+\i       list('logToCIW logToCIW)
+\i       list('maxLogLines maxLines)
+\i     ))
+\i   )
+\i   ; 每次 setup 重置计数器，避免测试间污染
+\i   GLTv_logLineCount = nil
+\i   errset(deleteFile(GLT_tb_logFile) nil)
+\i   errset(deleteFile(GLT_tb_logBak) nil)
+\i )
+\t GLT_tb_log_setup
+\p > 
+\i procedure(GLT_tb_log_count_lines(path)
+\i   let((port line count)
+\i     count = 0
+\i     port = infile(path)
+\i     if(port then
+\i       while(gets(line port)
+\i         count = count + 1
+\i       )
+\i       close(port)
+\i       count
+\i     else
+\i       0
+\i     )
+\i   )
+\i )
+\t GLT_tb_log_count_lines
+\p > 
+\i procedure(GLT_tb_log_read_text(path)
+\i   let((port line text)
+\i     text = ""
+\i     port = infile(path)
+\i     if(port then
+\i       while(gets(line port)
+\i         text = strcat(text line)
+\i       )
+\i       close(port)
+\i       text
+\i     else
+\i       ""
+\i     )
+\i   )
+\i )
+\t GLT_tb_log_read_text
+\p > 
+\i procedure(GLT_tb_log_restore()
+\i   GLTv_config = GLT_tb_oldConfig
+\i   GLTv_logLineCount = nil
+\i   errset(deleteFile(GLT_tb_logFile) nil)
+\i   errset(deleteFile(GLT_tb_logBak) nil)
+\i )
+\t GLT_tb_log_restore
+\p > 
+\i ;; ===================================================================
+\i ;; 1. 基本写 — 四级日志
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_basic()
+\i   printf("=== GLTi_writeLog basic ===\n")
+\i   GLT_tb_log_setup(t nil 0 t)  ; debug=t
+\i   let((result text)
+\i     result = GLTi_writeLog('ERROR "error msg")
+\i     TB_assert(equal(car(result) t) "writeLog ERROR success")
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[ERROR\\]" text) t) "line has ERROR")
+\i     GLTi_writeLog('WARN "warn msg")
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[WARN\\]" text) t) "line has WARN")
+\i     GLTi_writeLog('INFO "info msg")
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[INFO\\]" text) t) "line has INFO")
+\i     GLTi_writeLog('DEBUG "debug msg")
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[DEBUG\\]" text) t) "line has DEBUG")
+\i     TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 4) "all 4 levels written")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_basic")
+\i )
+\t GLT_tb_test_writeLog_basic
+\p > 
+\i ;; ===================================================================
+\i ;; 2. DEBUG 门控 — debug=nil 时 DEBUG 静默跳过
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_debug_gate_off()
+\i   printf("=== GLTi_writeLog debug gate OFF ===\n")
+\i   GLT_tb_log_setup(t nil 0)  ; debug=nil（默认）
+\i   GLTi_writeLog('ERROR "e")
+\i   GLTi_writeLog('WARN  "w")
+\i   GLTi_writeLog('INFO  "i")
+\i   GLTi_writeLog('DEBUG "d")
+\i   let((text)
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[ERROR\\]" text) t) "ERROR present")
+\i     TB_assert(equal(pcreMatchp("\\[WARN\\]"  text) t) "WARN present")
+\i     TB_assert(equal(pcreMatchp("\\[INFO\\]"  text) t) "INFO present")
+\i     TB_assert(equal(pcreMatchp("\\[DEBUG\\]" text) nil) "DEBUG absent")
+\i     TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 3) "3 lines total")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_debug_gate_off")
+\i )
+\t GLT_tb_test_writeLog_debug_gate_off
+\p > 
+\i procedure(GLT_tb_test_writeLog_debug_gate_on()
+\i   printf("=== GLTi_writeLog debug gate ON ===\n")
+\i   GLT_tb_log_setup(t nil 0 t)  ; debug=t
+\i   GLTi_writeLog('ERROR "e")
+\i   GLTi_writeLog('DEBUG "d")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 2) "2 lines written")
+\i   TB_report("GLT_tb_test_writeLog_debug_gate_on")
+\i )
+\t GLT_tb_test_writeLog_debug_gate_on
+\p > 
+\i ;; ===================================================================
+\i ;; 3. 轮转 — maxLines 满后 rename → .bak
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_rotate()
+\i   printf("=== GLTi_writeLog rotate ===\n")
+\i   GLT_tb_log_setup(t nil 3 t)  ; maxLines=3
+\i   GLTi_writeLog('INFO "line1")
+\i   GLTi_writeLog('INFO "line2")
+\i   GLTi_writeLog('INFO "line3")  ; count=3 >= 3 → 触发轮转，旧内容→.bak
+\i   GLTi_writeLog('INFO "line4")  ; count=1（轮转后归零+1），不触发
+\i   GLTi_writeLog('INFO "line5")  ; count=2，验证新文件持续追加
+\i   let((bakLines curLines)
+\i     bakLines = GLT_tb_log_count_lines(GLT_tb_logBak)
+\i     curLines = GLT_tb_log_count_lines(GLT_tb_logFile)
+\i     TB_assert(equal((bakLines >= 3) t) ".bak has old lines")
+\i     TB_assert(equal((curLines >= 1) t) "current has new content")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_rotate")
+\i )
+\t GLT_tb_test_writeLog_rotate
+\p > 
+\i ;; ===================================================================
+\i ;; 4. maxLines=0 — 不轮转
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_no_rotate()
+\i   printf("=== GLTi_writeLog maxLines=0 (no rotate) ===\n")
+\i   GLT_tb_log_setup(t nil 0 t)
+\i   GLTi_writeLog('INFO "line1")
+\i   GLTi_writeLog('INFO "line2")
+\i   GLTi_writeLog('INFO "line3")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 3) "3 lines, no rotation")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logBak) 0) "no bak file")
+\i   TB_report("GLT_tb_test_writeLog_no_rotate")
+\i )
+\t GLT_tb_test_writeLog_no_rotate
+\p > 
+\i ;; ===================================================================
+\i ;; 5. 开关组合 — file/CIW/both/neither
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_switch_matrix()
+\i   printf("=== GLTi_writeLog switch matrix ===\n")
+\i   ; file only
+\i   GLT_tb_log_setup(t nil 0 t)
+\i   GLTi_writeLog('WARN "file only")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 1) "file only -> file")
+\i   ; CIW only
+\i   GLT_tb_log_setup(nil t 0 t)
+\i   GLTi_writeLog('INFO "ciw only")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 0) "ciw only -> no file")
+\i   ; both off
+\i   GLT_tb_log_setup(nil nil 0 t)
+\i   GLTi_writeLog('INFO "silent")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 0) "both off -> no file")
+\i   TB_report("GLT_tb_test_writeLog_switch_matrix")
+\i )
+\t GLT_tb_test_writeLog_switch_matrix
+\p > 
+\i ;; ===================================================================
+\i ;; 6. ERROR 级别 — debug 开关不影响
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_error_always()
+\i   printf("=== GLTi_writeLog ERROR always passes ===\n")
+\i   GLT_tb_log_setup(t nil 0)  ; debug=nil
+\i   GLTi_writeLog('ERROR "critical")
+\i   let((text)
+\i     text = GLT_tb_log_read_text(GLT_tb_logFile)
+\i     TB_assert(equal(pcreMatchp("\\[ERROR\\]" text) t) "ERROR written even with debug=off")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_error_always")
+\i )
+\t GLT_tb_test_writeLog_error_always
+\p > 
+\i ;; ===================================================================
+\i ;; 7. 首次惰性计数 — 预热已有日志文件
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_lazy_count()
+\i   printf("=== GLTi_writeLog lazy count ===\n")
+\i   GLT_tb_log_setup(t nil 10 t)
+\i   ; 手动写 3 行到文件（绕过 GLTi_writeLog）
+\i   let((p)
+\i     p = outfile(GLT_tb_logFile "w")
+\i     fprintf(p "preexisting line1\n")
+\i     fprintf(p "preexisting line2\n")
+\i     fprintf(p "preexisting line3\n")
+\i     close(p)
+\i   )
+\i   ; 计数器应为 nil
+\i   GLTv_logLineCount = nil
+\i   ; 第一次 writeLog → 惰性计数 3 行 → 追加
+\i   GLTi_writeLog('INFO "new line")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 4) "counted 3 + 1 new = 4 lines")
+\i   TB_report("GLT_tb_test_writeLog_lazy_count")
+\i )
+\t GLT_tb_test_writeLog_lazy_count
+\p > 
+\i ;; ===================================================================
+\i ;; 8. debug 快速路径 — 返回 (t "") 不碰 IO
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_debug_fastpath()
+\i   printf("=== GLTi_writeLog debug fastpath ===\n")
+\i   GLT_tb_log_setup(t t 0)  ; debug=nil
+\i   let((result)
+\i     result = GLTi_writeLog('DEBUG "should be skipped")
+\i     TB_assert(equal(car(result) t) "fastpath returns success")
+\i     TB_assert(equal(GLTi_strEqual(cadr(result) "") t) "fastpath returns empty info")
+\i     TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 0) "fastpath no file write")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_debug_fastpath")
+\i )
+\t GLT_tb_test_writeLog_debug_fastpath
+\p > 
+\i ;; ===================================================================
+\i ;; 9. CIW only 模式 — 不写文件但计数器正常累加
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_ciw_only()
+\i   printf("=== GLTi_writeLog CIW only ===\n")
+\i   GLT_tb_log_setup(nil t 0 t)  ; logToFile=nil, logToCIW=t, debug=t
+\i   GLTi_writeLog('ERROR "e")
+\i   GLTi_writeLog('WARN  "w")
+\i   GLTi_writeLog('INFO  "i")
+\i   GLTi_writeLog('DEBUG "d")
+\i   ; CIW 输出无法在 TB 中自动截获，但可验证副作用
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 0) "ciw only -> no file")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logBak) 0) "ciw only -> no bak")
+\i   TB_report("GLT_tb_test_writeLog_ciw_only")
+\i )
+\t GLT_tb_test_writeLog_ciw_only
+\p > 
+\i ;; ===================================================================
+\i ;; 10. 双通道 — logToFile=t + logToCIW=t 同时输出非 DEBUG
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_dual_channel()
+\i   printf("=== GLTi_writeLog dual channel ===\n")
+\i   GLT_tb_log_setup(t t 0 t)  ; both=true, debug=t, maxLines=0
+\i   let((result)
+\i     result = GLTi_writeLog('INFO "dual channel")
+\i     TB_assert(equal(car(result) t) "dual: success")
+\i     TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 1) "dual: file written")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_dual_channel")
+\i )
+\t GLT_tb_test_writeLog_dual_channel
+\p > 
+\i ;; ===================================================================
+\i ;; 11. logConfig 缺失 — 返回错误
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_no_logConfig()
+\i   printf("=== GLTi_writeLog no logConfig ===\n")
+\i   let((result)
+\i     GLTv_config = nil
+\i     GLTv_logLineCount = nil
+\i     result = GLTi_writeLog('INFO "no config")
+\i     TB_assert(equal(car(result) nil) "no config: returns nil")
+\i     TB_assert(equal(GLTi_strEqual(cadr(result) "logConfig not found") t) "no config: error msg")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_no_logConfig")
+\i )
+\t GLT_tb_test_writeLog_no_logConfig
+\p > 
+\i ;; ===================================================================
+\i ;; 12. maxLogLines 键缺失 — 默认 0
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_maxLines_absent()
+\i   printf("=== GLTi_writeLog maxLines absent ===\n")
+\i   errset(deleteFile(GLT_tb_logFile) nil)
+\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('logConfig list(
+\i       list('GLT_debug t)
+\i       list('logFilePath GLT_tb_logFile)
+\i       list('logToFile t)
+\i       list('logToCIW nil)
+\i       ; 故意不写 maxLogLines
+\i     ))
+\i   )
+\i   GLTi_writeLog('INFO "line1")
+\i   GLTi_writeLog('INFO "line2")
+\i   GLTi_writeLog('INFO "line3")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logFile) 3) "absent maxLines -> no rotation")
+\i   TB_assert(equal(GLT_tb_log_count_lines(GLT_tb_logBak) 0) "absent maxLines -> no bak")
+\i   TB_report("GLT_tb_test_writeLog_maxLines_absent")
+\i )
+\t GLT_tb_test_writeLog_maxLines_absent
+\p > 
+\i ;; ===================================================================
+\i ;; 14. 相对路径 — logFilePath="./rel.log" → 写入 config 目录
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_relPath()
+\i   printf("=== GLTi_writeLog relative path ===\n")
+\i   GLT_tb_log_setup(t nil 0 t)
+\i   let((absLogFile absLogBak text)
+\i     ; bootstrap 指向 temp 下的虚拟 cfg，log "./rel.log" 应落入同目录
+\i     GLTv_bootstrap = list(
+\i       list('configFilePath strcat(GLT_tb_envRoot "/temp/tb_cfg_test.cfg"))
+\i     )
+\i     GLTv_config = list(
+\i       list('logConfig list(
+\i         list('GLT_debug t)
+\i         list('logFilePath "./rel.log")
+\i         list('logToFile t)
+\i         list('logToCIW nil)
+\i         list('maxLogLines 3)
+\i       ))
+\i     )
+\i     GLTv_logLineCount = nil
+\i     absLogFile = strcat(GLT_tb_envRoot "/temp/rel.log")
+\i     absLogBak  = strcat(absLogFile ".bak")
+\i     errset(deleteFile(absLogFile) nil)
+\i     errset(deleteFile(absLogBak) nil)
+\i     ; 写 3 行触发轮转
+\i     GLTi_writeLog('INFO "r1")
+\i     GLTi_writeLog('INFO "r2")
+\i     GLTi_writeLog('INFO "r3")
+\i     GLTi_writeLog('INFO "r4")
+\i     text = GLT_tb_log_read_text(absLogFile)
+\i     TB_assert(equal(neq(text "") t) "rel path file created")
+\i     TB_assert(equal(neq(index(text "r4") nil) t) "rel path log has r4")
+\i     TB_assert(equal(GLT_tb_log_count_lines(absLogBak) >= 3 t) "rel path bak created")
+\i     errset(deleteFile(absLogFile) nil)
+\i     errset(deleteFile(absLogBak) nil)
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_relPath")
+\i )
+\t GLT_tb_test_writeLog_relPath
+\p > 
+\i ;; ===================================================================
+\i ;; 15. logFilePath="" 且 logToFile=t — 文件输出静默跳过
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_writeLog_empty_path()
+\i   printf("=== GLTi_writeLog empty path ===\n")
+\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('logConfig list(
+\i       list('GLT_debug t)
+\i       list('logFilePath "")
+\i       list('logToFile t)
+\i       list('logToCIW nil)
+\i       list('maxLogLines 500)
+\i     ))
+\i   )
+\i   let((result)
+\i     result = GLTi_writeLog('INFO "empty path")
+\i     TB_assert(equal(car(result) t) "empty path: returns success")
+\i   )
+\i   TB_report("GLT_tb_test_writeLog_empty_path")
+\i )
+\t GLT_tb_test_writeLog_empty_path
+\p > 
+\i ;; ===================================================================
+\i ;; 运行入口
+\i ;; ===================================================================
+\i procedure(GLT_tb_run_log()
+\i   GLT_tb_test_writeLog_basic()
+\i   GLT_tb_test_writeLog_debug_gate_off()
+\i   GLT_tb_test_writeLog_debug_gate_on()
+\i   GLT_tb_test_writeLog_rotate()
+\i   GLT_tb_test_writeLog_no_rotate()
+\i   GLT_tb_test_writeLog_switch_matrix()
+\i   GLT_tb_test_writeLog_error_always()
+\i   GLT_tb_test_writeLog_lazy_count()
+\i   GLT_tb_test_writeLog_debug_fastpath()
+\i   GLT_tb_test_writeLog_ciw_only()
+\i   GLT_tb_test_writeLog_dual_channel()
+\i   GLT_tb_test_writeLog_no_logConfig()
+\i   GLT_tb_test_writeLog_maxLines_absent()
+\i   GLT_tb_test_writeLog_empty_path()
+\i   GLT_tb_test_writeLog_relPath()
+\i   GLT_tb_log_restore()
+\i   TB_report("b_log")
+\i )
+\t GLT_tb_run_log
+\p > 
+\i GLT_tb_run_log()
+\o === GLTi_writeLog basic ===
+\o   [PASS] writeLog ERROR success
+\o   [PASS] line has ERROR
+\o   [PASS] line has WARN
+\o   [PASS] line has INFO
+\o   [PASS] line has DEBUG
+\o   [PASS] all 4 levels written
+\o 
+\o ===== GLT_tb_test_writeLog_basic =====
+\o Total: 6  Passed: 6  Failed: 0
+\o === GLTi_writeLog debug gate OFF ===
+\o   [PASS] ERROR present
+\o   [PASS] WARN present
+\o   [PASS] INFO present
+\o   [PASS] DEBUG absent
+\o   [PASS] 3 lines total
+\o 
+\o ===== GLT_tb_test_writeLog_debug_gate_off =====
+\o Total: 11  Passed: 11  Failed: 0
+\o === GLTi_writeLog debug gate ON ===
+\o   [PASS] 2 lines written
+\o 
+\o ===== GLT_tb_test_writeLog_debug_gate_on =====
+\o Total: 12  Passed: 12  Failed: 0
+\o === GLTi_writeLog rotate ===
+\o   [PASS] .bak has old lines
+\o   [PASS] current has new content
+\o 
+\o ===== GLT_tb_test_writeLog_rotate =====
+\o Total: 14  Passed: 14  Failed: 0
+\o === GLTi_writeLog maxLines=0 (no rotate) ===
+\o   [PASS] 3 lines, no rotation
+\o   [PASS] no bak file
+\o 
+\o ===== GLT_tb_test_writeLog_no_rotate =====
+\o Total: 16  Passed: 16  Failed: 0
+\o === GLTi_writeLog switch matrix ===
+\o   [PASS] file only -> file
+\o [Jul 21 17:08:33 2026][INFO] ciw only
+\o   [PASS] ciw only -> no file
+\o   [PASS] both off -> no file
+\o 
+\o ===== GLT_tb_test_writeLog_switch_matrix =====
+\o Total: 19  Passed: 19  Failed: 0
+\o === GLTi_writeLog ERROR always passes ===
+\o   [PASS] ERROR written even with debug=off
+\o 
+\o ===== GLT_tb_test_writeLog_error_always =====
+\o Total: 20  Passed: 20  Failed: 0
+\o === GLTi_writeLog lazy count ===
+\o   [PASS] counted 3 + 1 new = 4 lines
+\o 
+\o ===== GLT_tb_test_writeLog_lazy_count =====
+\o Total: 21  Passed: 21  Failed: 0
+\o === GLTi_writeLog debug fastpath ===
+\o   [PASS] fastpath returns success
+\o   [PASS] fastpath returns empty info
+\o   [PASS] fastpath no file write
+\o 
+\o ===== GLT_tb_test_writeLog_debug_fastpath =====
+\o Total: 24  Passed: 24  Failed: 0
+\o === GLTi_writeLog CIW only ===
+\o [Jul 21 17:08:33 2026][ERROR] e
+\o [Jul 21 17:08:33 2026][WARN] w
+\o [Jul 21 17:08:33 2026][INFO] i
+\o [Jul 21 17:08:33 2026][DEBUG] d
+\o   [PASS] ciw only -> no file
+\o   [PASS] ciw only -> no bak
+\o 
+\o ===== GLT_tb_test_writeLog_ciw_only =====
+\o Total: 26  Passed: 26  Failed: 0
+\o === GLTi_writeLog dual channel ===
+\o [Jul 21 17:08:33 2026][INFO] dual channel
+\o   [PASS] dual: success
+\o   [PASS] dual: file written
+\o 
+\o ===== GLT_tb_test_writeLog_dual_channel =====
+\o Total: 28  Passed: 28  Failed: 0
+\o === GLTi_writeLog no logConfig ===
+\o   [PASS] no config: returns nil
+\o   [PASS] no config: error msg
+\o 
+\o ===== GLT_tb_test_writeLog_no_logConfig =====
+\o Total: 30  Passed: 30  Failed: 0
+\o === GLTi_writeLog maxLines absent ===
+\o   [PASS] absent maxLines -> no rotation
+\o   [PASS] absent maxLines -> no bak
+\o 
+\o ===== GLT_tb_test_writeLog_maxLines_absent =====
+\o Total: 32  Passed: 32  Failed: 0
+\o === GLTi_writeLog empty path ===
+\o   [PASS] empty path: returns success
+\o 
+\o ===== GLT_tb_test_writeLog_empty_path =====
+\o Total: 33  Passed: 33  Failed: 0
+\o === GLTi_writeLog relative path ===
+\o   [PASS] rel path file created
+\o   [PASS] rel path log has r4
+\o   [PASS] rel path bak created
+\o 
+\o ===== GLT_tb_test_writeLog_relPath =====
+\o Total: 36  Passed: 36  Failed: 0
+\o 
+\o ===== b_log =====
+\o Total: 36  Passed: 36  Failed: 0
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.21 09:08:34.653
+\# Memory report: peak usage         283 MB, process size 2,032 MB

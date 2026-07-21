@@ -1,0 +1,709 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.773
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.773
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_script_tb.il -log /share/jtliu/logs_v20/b_script.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x2400000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,466 MB
+\# Available memory:	     17,912 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     18,661 MB
+\# Max mem available:	     18,032 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141898
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,908 MB at UTC 2026.07.21 09:08:32.064
+\# Memory report: Maximum memory size now 18,117 MB at UTC 2026.07.21 09:08:32.064
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.064
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.11s.
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\# Memory report: using         272 MB, process size 2,021 MB at UTC 2026.07.21 09:08:33.070
+\p > 
+\i ;; ===================================================================
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; b_script_tb.il — b_script.il 模块 testbench
+\i ;;
+\i ;; 测试条件：
+\i ;; 1. 需先加载 u_string.il、u_path.il、b_script.il
+\i ;; 2. 需要 /share/jtliu/GLT_env/temp 可读写
+\i ;; 3. 本 tb 覆盖：扫描、去重、disabled 跳过、selfPath 排除、同名不同路径、load 成功、load 失败、forceReload、skip loaded
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i GLT_tb_script_dir = strcat(GLT_tb_envRoot "/temp/tb_script_scan")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan"
+\p > 
+\i GLT_tb_script_a = strcat(GLT_tb_script_dir "/a.il")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan/a.il"
+\p > 
+\i GLT_tb_script_b = strcat(GLT_tb_script_dir "/b.ils")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan/b.ils"
+\p > 
+\i GLT_tb_script_self = strcat(GLT_tb_script_dir "/self.il")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan/self.il"
+\p > 
+\i GLT_tb_script_bad = strcat(GLT_tb_script_dir "/bad.il")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan/bad.il"
+\p > 
+\i GLT_tb_script_txt = strcat(GLT_tb_script_dir "/c.txt")
+\t "/share/jtliu/GLT_env/temp/tb_script_scan/c.txt"
+\p > 
+\i GLT_tb_script_disabled_dir = strcat(GLT_tb_envRoot "/temp/tb_script_disabled")
+\t "/share/jtliu/GLT_env/temp/tb_script_disabled"
+\p > 
+\i GLT_tb_script_disabled = strcat(GLT_tb_script_disabled_dir "/disabled.il")
+\t "/share/jtliu/GLT_env/temp/tb_script_disabled/disabled.il"
+\p > 
+\i GLT_tb_script_second_dir = strcat(GLT_tb_envRoot "/temp/tb_script_second")
+\t "/share/jtliu/GLT_env/temp/tb_script_second"
+\p > 
+\i GLT_tb_script_same_name = strcat(GLT_tb_script_second_dir "/a.il")
+\t "/share/jtliu/GLT_env/temp/tb_script_second/a.il"
+\p > 
+\i GLT_tb_script_empty_dir = strcat(GLT_tb_envRoot "/temp/tb_script_empty")
+\t "/share/jtliu/GLT_env/temp/tb_script_empty"
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_scanSkillScripts)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_script.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_readFileContent)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
+\i )
+\t t
+\p > 
+\i TB_total = 0
+\t 0
+\p > 
+\i TB_passed = 0
+\t 0
+\p > 
+\i TB_failed = 0
+\t 0
+\p > 
+\i procedure(TB_assert(condition message)
+\i   TB_total = TB_total + 1
+\i   if(condition then
+\i     TB_passed = TB_passed + 1
+\i     printf("  [PASS] %s\n" message)
+\i   else
+\i     TB_failed = TB_failed + 1
+\i     printf("  [FAIL] %s\n" message)
+\i   )
+\i )
+\t TB_assert
+\p > 
+\i procedure(TB_report(testName)
+\i   printf("\n===== %s =====\n" testName)
+\i   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
+\i )
+\t TB_report
+\p > 
+\i ;; ── 日志测试环境 ──
+\i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_script_log.txt")
+\t "/share/jtliu/GLT_env/temp/tb_script_log.txt"
+\p > 
+\i GLTv_config = list(
+\i   list('logConfig list(
+\i     list('GLT_debug t)
+\i     list('logFilePath GLT_tb_logPath)
+\i     list('logToFile t)
+\i     list('logToCIW nil)
+\i     list('maxLogLines 0)
+\i   ))
+\i )
+\t ((logConfig 
+\t 	((GLT_debug t) 
+\t 	    (logFilePath "/share/jtliu/GLT_env/temp/tb_script_log.txt") 
+\t 	    (logToFile t) 
+\t 	    (logToCIW nil) 
+\t 	    (maxLogLines 0)
+\t 	)
+\t     )
+\t )
+\p > 
+\i GLTv_logLineCount = nil
+\t nil
+\p > 
+\i procedure(GLT_tb_script_setup()
+\i   errset(createDir(GLT_tb_script_dir) nil)
+\i   errset(createDir(GLT_tb_script_disabled_dir) nil)
+\i   errset(createDir(GLT_tb_script_second_dir) nil)
+\i   errset(createDir(GLT_tb_script_empty_dir) nil)
+\i   let((p)
+\i     p = outfile(GLT_tb_script_a "w")
+\i     when(p fprintf(p ";; a\n") close(p))
+\i     p = outfile(GLT_tb_script_b "w")
+\i     when(p fprintf(p ";; b\n") close(p))
+\i     p = outfile(GLT_tb_script_self "w")
+\i     when(p fprintf(p ";; self\n") close(p))
+\i     p = outfile(GLT_tb_script_bad "w")
+\i     when(p fprintf(p "(this is invalid skill syntax\n") close(p))
+\i     p = outfile(GLT_tb_script_txt "w")
+\i     when(p fprintf(p "ignore\n") close(p))
+\i     p = outfile(GLT_tb_script_disabled "w")
+\i     when(p fprintf(p ";; disabled\n") close(p))
+\i     p = outfile(GLT_tb_script_same_name "w")
+\i     when(p fprintf(p ";; same name, different path\n") close(p))
+\i   )
+\i )
+\t GLT_tb_script_setup
+\p > 
+\i procedure(GLT_tb_script_cleanup()
+\i   errset(deleteFile(GLT_tb_script_a) nil)
+\i   errset(deleteFile(GLT_tb_script_b) nil)
+\i   errset(deleteFile(GLT_tb_script_self) nil)
+\i   errset(deleteFile(GLT_tb_script_bad) nil)
+\i   errset(deleteFile(GLT_tb_script_txt) nil)
+\i   errset(deleteFile(GLT_tb_script_disabled) nil)
+\i   errset(deleteFile(GLT_tb_script_same_name) nil)
+\i   errset(deleteDir(GLT_tb_script_empty_dir) nil)
+\i )
+\t GLT_tb_script_cleanup
+\p > 
+\i procedure(GLT_tb_test_scanSkillScripts()
+\i   printf("=== GLTi_scanSkillScripts ===\n")
+\i   GLT_tb_script_setup()
+\i   let((sourceDirs existingScripts result info scripts paths)
+\i     sourceDirs = list(
+\i       list(GLT_tb_script_dir t)
+\i       list(GLT_tb_script_disabled_dir nil)
+\i       list(GLT_tb_script_second_dir t)
+\i     )
+\i     existingScripts = list(list(t "a.il" "unloaded" GLT_tb_script_a))
+\i     result = GLTi_scanSkillScripts(sourceDirs existingScripts GLT_tb_script_self)
+\i     info = cadr(result)
+\i     scripts = caddr(result)
+\i     TB_assert(equal(car(result) t) "scan success")
+\i     ; a.il, b.ils, self.il, bad.il, second_dir/a.il -> 5 script files; selfPath excluded => scannedCount 4
+\i     TB_assert(equal(GLTi_assocGet('scannedCount info) 4) "scanned count")
+\i     ; existingScripts 已有 path=a.il，被 path 去重；b.ils、bad.il、second_dir/a.il 保留 => added 3
+\i     TB_assert(equal(GLTi_assocGet('addedCount info) 3) "added count")
+\i     TB_assert(equal(GLTi_assocGet('skippedCount info) 1) "skipped count")
+\i     TB_assert(equal(GLTi_strEqual(car(car(GLTi_assocGet('skippedInfo info))) "a.il") t) "skipped a.il")
+\i     TB_assert(equal(GLTi_strEqual(GLTi_assocGet('hint info) "Scanned 4, Added 3, Skipped 1") t) "hint matches")
+\i     TB_assert(equal(length(scripts) 3) "new script length")
+\i     when(scripts
+\i       paths = list(nth(3 nth(0 scripts)) nth(3 nth(1 scripts)) nth(3 nth(2 scripts)))
+\i       TB_assert(equal(if(member(GLT_tb_script_b paths) then t else nil) t) "contains b.ils")
+\i       TB_assert(equal(if(member(GLT_tb_script_bad paths) then t else nil) t) "contains bad.il")
+\i       TB_assert(equal(if(member(GLT_tb_script_same_name paths) then t else nil) t) "contains same name different path")
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_scanSkillScripts")
+\i )
+\t GLT_tb_test_scanSkillScripts
+\p > 
+\i procedure(GLT_tb_test_loadScripts_skip_loaded()
+\i   printf("=== GLTi_loadScripts skip loaded ===\n")
+\i   let((scriptList result updated)
+\i     scriptList = list(
+\i       list(t "a.il" "loaded" GLT_tb_script_a)
+\i       list(nil "b.ils" "unloaded" GLT_tb_script_b)
+\i     )
+\i     result = GLTi_loadScripts(scriptList nil)
+\i     updated = caddr(result)
+\i     TB_assert(equal(car(result) t) "loadScripts success")
+\i     TB_assert(equal(length(updated) 2) "updated length")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 car(updated)) "loaded") t) "already loaded preserved")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(1 updated)) "unloaded") t) "disabled untouched")
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_skip_loaded")
+\i )
+\t GLT_tb_test_loadScripts_skip_loaded
+\p > 
+\i procedure(GLT_tb_test_loadScripts_success_and_failure()
+\i   printf("=== GLTi_loadScripts success/failure ===\n")
+\i   let((scriptList result info failures updated)
+\i     scriptList = list(
+\i       list(t "a.il" "unloaded" GLT_tb_script_a)
+\i       list(t "bad.il" "unloaded" GLT_tb_script_bad)
+\i       list(nil "b.ils" "unloaded" GLT_tb_script_b)
+\i     )
+\i     result = GLTi_loadScripts(scriptList nil)
+\i     info = cadr(result)
+\i     failures = cadr(info)
+\i     updated = caddr(result)
+\i     TB_assert(equal(car(result) t) "mixed load success wrapper")
+\i     TB_assert(equal(length(updated) 3) "updated count")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(0 updated)) "loaded") t) "success item loaded")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(1 updated)) "unloaded") t) "failure item stays unloaded")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(2 updated)) "unloaded") t) "disabled item untouched")
+\i     TB_assert(equal(length(failures) 1) "failures count")
+\i     when(failures
+\i       TB_assert(equal(GLTi_strEqual(car(car(failures)) GLT_tb_script_bad) t) "failure path recorded")
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_success_and_failure")
+\i )
+\t GLT_tb_test_loadScripts_success_and_failure
+\p > 
+\i procedure(GLT_tb_test_loadScripts_forceReload()
+\i   printf("=== GLTi_loadScripts forceReload ===\n")
+\i   let((scriptList result updated)
+\i     scriptList = list(
+\i       list(t "a.il" "loaded" GLT_tb_script_a)
+\i     )
+\i     result = GLTi_loadScripts(scriptList t)
+\i     updated = caddr(result)
+\i     TB_assert(equal(car(result) t) "forceReload wrapper success")
+\i     TB_assert(equal(length(updated) 1) "forceReload count")
+\i     when(updated
+\i       TB_assert(equal(GLTi_strEqual(nth(2 car(updated)) "loaded") t) "forceReload keeps loaded")
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_forceReload")
+\i )
+\t GLT_tb_test_loadScripts_forceReload
+\p > 
+\i ;; ===================================================================
+\i ;; scanSkillScripts: 边界 — 空 sourceDirs
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_scanSkillScripts_emptyDirs()
+\i   printf("=== GLTi_scanSkillScripts empty sourceDirs ===\n")
+\i   let((result info scripts)
+\i     result = GLTi_scanSkillScripts(list() list() GLT_tb_script_self)
+\i     info = cadr(result)
+\i     scripts = caddr(result)
+\i     TB_assert(equal(car(result) t) "empty dirs success flag")
+\i     TB_assert(equal(GLTi_assocGet('scannedCount info) 0) "empty dirs scannedCount")
+\i     TB_assert(equal(GLTi_assocGet('addedCount info) 0) "empty dirs addedCount")
+\i     TB_assert(equal(GLTi_assocGet('skippedCount info) 0) "empty dirs skippedCount")
+\i     TB_assert(equal(eq(GLTi_assocGet('skippedInfo info) nil) t) "empty dirs skippedInfo nil")
+\i     TB_assert(equal(eq(scripts nil) t) "empty dirs scripts nil")
+\i   )
+\i   TB_report("GLT_tb_test_scanSkillScripts_emptyDirs")
+\i )
+\t GLT_tb_test_scanSkillScripts_emptyDirs
+\p > 
+\i ;; ===================================================================
+\i ;; scanSkillScripts: 边界 — 全部 disabled
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_scanSkillScripts_allDisabled()
+\i   printf("=== GLTi_scanSkillScripts all disabled ===\n")
+\i   let((sourceDirs result info scripts)
+\i     sourceDirs = list(
+\i       list(GLT_tb_script_dir nil)
+\i       list(GLT_tb_script_disabled_dir nil)
+\i     )
+\i     result = GLTi_scanSkillScripts(sourceDirs list() GLT_tb_script_self)
+\i     info = cadr(result)
+\i     scripts = caddr(result)
+\i     TB_assert(equal(car(result) t) "all disabled success flag")
+\i     TB_assert(equal(GLTi_assocGet('scannedCount info) 0) "all disabled scannedCount")
+\i     TB_assert(equal(GLTi_assocGet('addedCount info) 0) "all disabled addedCount")
+\i     TB_assert(equal(GLTi_assocGet('skippedCount info) 0) "all disabled skippedCount")
+\i     TB_assert(equal(eq(GLTi_assocGet('skippedInfo info) nil) t) "all disabled skippedInfo nil")
+\i     TB_assert(equal(eq(scripts nil) t) "all disabled scripts nil")
+\i   )
+\i   TB_report("GLT_tb_test_scanSkillScripts_allDisabled")
+\i )
+\t GLT_tb_test_scanSkillScripts_allDisabled
+\p > 
+\i ;; ===================================================================
+\i ;; scanSkillScripts: 相对路径 — ./temp/tb_script_scan 相对 config=temp
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_scanSkillScripts_rel()
+\i   printf("=== GLTi_scanSkillScripts relative path ===\n")
+\i   GLT_tb_script_setup()
+\i   let((sourceDirs result info scripts)
+\i     GLTv_bootstrap = list(
+\i       list('configFilePath strcat(GLT_tb_envRoot "/temp/tb_cfg_test.cfg"))
+\i     )
+\i     sourceDirs = list(list("./tb_script_scan" t))
+\i     result = GLTi_scanSkillScripts(sourceDirs list() GLT_tb_script_self)
+\i     info = cadr(result)
+\i     scripts = caddr(result)
+\i     TB_assert(equal(car(result) t) "rel scan success")
+\i     TB_assert(equal(GLTi_assocGet('scannedCount info) >= 3 t) "rel scannedCount")
+\i     when(scripts
+\i       TB_assert(equal(neq(scripts nil) t) "rel scripts non-nil")
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_scanSkillScripts_rel")
+\i )
+\t GLT_tb_test_scanSkillScripts_rel
+\p > 
+\i ;; ===================================================================
+\i ;; loadScripts: 相对路径 — 脚本路径为 ./ 相对
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_loadScripts_rel()
+\i   printf("=== GLTi_loadScripts relative path ===\n")
+\i   GLT_tb_script_setup()
+\i   let((scriptList result updated)
+\i     GLTv_bootstrap = list(
+\i       list('configFilePath strcat(GLT_tb_envRoot "/temp/tb_cfg_test.cfg"))
+\i     )
+\i     ; a.il 相对路径：./tb_script_scan/a.il（相对于 temp/）
+\i     scriptList = list(
+\i       list(t "a.il" "unloaded" strcat("./tb_script_scan/a.il"))
+\i       list(t "b.ils" "unloaded" strcat("./tb_script_scan/b.ils"))
+\i     )
+\i     result = GLTi_loadScripts(scriptList nil)
+\i     updated = caddr(result)
+\i     TB_assert(equal(car(result) t) "rel load success")
+\i     when(updated
+\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(0 updated)) "loaded") t) "rel a.il loaded")
+\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(1 updated)) "loaded") t) "rel b.ils loaded")
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_rel")
+\i )
+\t GLT_tb_test_loadScripts_rel
+\p > 
+\i ;; ===================================================================
+\i ;; scanSkillScripts: 边界 — 启用目录但无 .il/.ils 文件
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_scanSkillScripts_noMatchingFiles()
+\i   printf("=== GLTi_scanSkillScripts empty dir ===\n")
+\i   let((sourceDirs result info scripts)
+\i     sourceDirs = list(list(GLT_tb_script_empty_dir t))
+\i     result = GLTi_scanSkillScripts(sourceDirs list() GLT_tb_script_self)
+\i     info = cadr(result)
+\i     scripts = caddr(result)
+\i     TB_assert(equal(car(result) t) "empty dir success flag")
+\i     TB_assert(equal(GLTi_assocGet('scannedCount info) 0) "empty dir scannedCount")
+\i     TB_assert(equal(GLTi_assocGet('addedCount info) 0) "empty dir addedCount")
+\i     TB_assert(equal(GLTi_assocGet('skippedCount info) 0) "empty dir skippedCount")
+\i     TB_assert(equal(eq(GLTi_assocGet('skippedInfo info) nil) t) "empty dir skippedInfo nil")
+\i     TB_assert(equal(eq(scripts nil) t) "empty dir scripts nil")
+\i   )
+\i   TB_report("GLT_tb_test_scanSkillScripts_noMatchingFiles")
+\i )
+\t GLT_tb_test_scanSkillScripts_noMatchingFiles
+\p > 
+\i ;; ===================================================================
+\i ;; loadScripts: 边界 — 全部成功（无 failures）
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_loadScripts_allSuccess()
+\i   printf("=== GLTi_loadScripts all success ===\n")
+\i   GLT_tb_script_setup()
+\i   let((scriptList result info failures updated)
+\i     scriptList = list(
+\i       list(t "a.il" "unloaded" GLT_tb_script_a)
+\i       list(t "b.ils" "unloaded" GLT_tb_script_b)
+\i     )
+\i     result = GLTi_loadScripts(scriptList nil)
+\i     info = cadr(result)
+\i     failures = cadr(info)
+\i     updated = caddr(result)
+\i     TB_assert(equal(car(result) t) "all success wrapper")
+\i     TB_assert(equal(length(updated) 2) "all success updated count")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(0 updated)) "loaded") t) "first loaded")
+\i     TB_assert(equal(GLTi_strEqual(nth(2 nth(1 updated)) "loaded") t) "second loaded")
+\i     TB_assert(equal(eq(failures nil) t) "failures empty")
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_allSuccess")
+\i )
+\t GLT_tb_test_loadScripts_allSuccess
+\p > 
+\i ;; ===================================================================
+\i ;; loadScripts: 边界 — 全部失败
+\i ;; ===================================================================
+\i procedure(GLT_tb_test_loadScripts_allFail()
+\i   printf("=== GLTi_loadScripts all fail ===\n")
+\i   let((scriptList result info failures updated)
+\i     scriptList = list(
+\i       list(t "bad1.il" "unloaded" GLT_tb_script_bad)
+\i     )
+\i     ; 第二个坏文件临时创建一个
+\i     let((bad2 p)
+\i       bad2 = strcat(GLT_tb_script_dir "/bad2.il")
+\i       p = outfile(bad2 "w")
+\i       when(p fprintf(p "(this is also invalid\n") close(p))
+\i       scriptList = list(
+\i         list(t "bad.il" "unloaded" GLT_tb_script_bad)
+\i         list(t "bad2.il" "unloaded" bad2)
+\i       )
+\i       result = GLTi_loadScripts(scriptList nil)
+\i       info = cadr(result)
+\i       failures = cadr(info)
+\i       updated = caddr(result)
+\i       TB_assert(equal(car(result) t) "all fail wrapper success")
+\i       TB_assert(equal(length(updated) 2) "all fail updated count")
+\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(0 updated)) "unloaded") t) "first stays unloaded")
+\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(1 updated)) "unloaded") t) "second stays unloaded")
+\i       TB_assert(equal(length(failures) 2) "all fail failures count")
+\i       when(failures
+\i         TB_assert(equal(GLTi_strEqual(car(car(failures)) GLT_tb_script_bad) t) "first failure path")
+\i         TB_assert(equal(GLTi_strEqual(car(cadr(failures)) bad2) t) "second failure path")
+\i       )
+\i       errset(deleteFile(bad2) nil)
+\i     )
+\i   )
+\i   TB_report("GLT_tb_test_loadScripts_allFail")
+\i )
+\t GLT_tb_test_loadScripts_allFail
+\p > 
+\i procedure(GLT_tb_run_script()
+\i   GLT_tb_test_scanSkillScripts()
+\i   GLT_tb_test_scanSkillScripts_emptyDirs()
+\i   GLT_tb_test_scanSkillScripts_allDisabled()
+\i   GLT_tb_test_scanSkillScripts_noMatchingFiles()
+\i   GLT_tb_test_loadScripts_skip_loaded()
+\i   GLT_tb_test_loadScripts_success_and_failure()
+\i   GLT_tb_test_loadScripts_allSuccess()
+\i   GLT_tb_test_loadScripts_allFail()
+\i   GLT_tb_test_loadScripts_forceReload()
+\i   GLT_tb_test_scanSkillScripts_rel()
+\i   GLT_tb_test_loadScripts_rel()
+\i   printf("=== Log Output Verification ===\n")
+\i   GLTv_logLineCount = nil
+\i   ; ── B4 正向：不存在的目录 → getDirFiles 失败 ──
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   let((sourceDirs result logResult logContent)
+\i     sourceDirs = list(list("/__tb_nosuch_dir__/" t))
+\i     GLTi_scanSkillScripts(sourceDirs list() GLT_tb_script_self)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(equal(if(index(logContent "getDirFiles failed") then t else nil) t) "log: B4 getDirFiles failed")
+\i     when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   )
+\i   ; ── B1/B2/B3：混合 load → Loaded / Load failed / Skipping ──
+\i   GLT_tb_script_setup()
+\i   let((sourceDirs result)
+\i     sourceDirs = list(list(GLT_tb_script_dir t))
+\i     GLTi_scanSkillScripts(sourceDirs list() GLT_tb_script_self)
+\i   )
+\i   let((scriptList)
+\i     scriptList = list(
+\i       list(t "a.il" "unloaded" GLT_tb_script_a)
+\i       list(t "bad.il" "unloaded" GLT_tb_script_bad)
+\i       list(t "a_loaded.il" "loaded" GLT_tb_script_a)
+\i     )
+\i     GLTi_loadScripts(scriptList nil)
+\i   )
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(equal(if(index(logContent "Loaded:") then t else nil) t) "log: B1 Loaded")
+\i     TB_assert(equal(if(index(logContent "Load failed:") then t else nil) t) "log: B2 Load failed")
+\i     TB_assert(equal(if(index(logContent "Skipping:") then t else nil) t) "log: B3 Skipping")
+\i     TB_assert(equal(if(index(logContent "Executed:") then t else nil) nil) "log: no Executed cross-talk")
+\i     TB_assert(equal(if(index(logContent "getDirFiles failed") then t else nil) nil) "log: no getDirFiles from normal dir")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   GLT_tb_script_cleanup()
+\i   TB_report("b_script")
+\i )
+\t GLT_tb_run_script
+\p > 
+\i GLT_tb_run_script()
+\o === GLTi_scanSkillScripts ===
+\o   [PASS] scan success
+\o   [PASS] scanned count
+\o   [PASS] added count
+\o   [PASS] skipped count
+\o   [PASS] skipped a.il
+\o   [PASS] hint matches
+\o   [PASS] new script length
+\o   [PASS] contains b.ils
+\o   [PASS] contains bad.il
+\o   [PASS] contains same name different path
+\o 
+\o ===== GLT_tb_test_scanSkillScripts =====
+\o Total: 10  Passed: 10  Failed: 0
+\o === GLTi_scanSkillScripts empty sourceDirs ===
+\o   [PASS] empty dirs success flag
+\o   [PASS] empty dirs scannedCount
+\o   [PASS] empty dirs addedCount
+\o   [PASS] empty dirs skippedCount
+\o   [PASS] empty dirs skippedInfo nil
+\o   [PASS] empty dirs scripts nil
+\o 
+\o ===== GLT_tb_test_scanSkillScripts_emptyDirs =====
+\o Total: 16  Passed: 16  Failed: 0
+\o === GLTi_scanSkillScripts all disabled ===
+\o   [PASS] all disabled success flag
+\o   [PASS] all disabled scannedCount
+\o   [PASS] all disabled addedCount
+\o   [PASS] all disabled skippedCount
+\o   [PASS] all disabled skippedInfo nil
+\o   [PASS] all disabled scripts nil
+\o 
+\o ===== GLT_tb_test_scanSkillScripts_allDisabled =====
+\o Total: 22  Passed: 22  Failed: 0
+\o === GLTi_scanSkillScripts empty dir ===
+\o   [PASS] empty dir success flag
+\o   [PASS] empty dir scannedCount
+\o   [PASS] empty dir addedCount
+\o   [PASS] empty dir skippedCount
+\o   [PASS] empty dir skippedInfo nil
+\o   [PASS] empty dir scripts nil
+\o 
+\o ===== GLT_tb_test_scanSkillScripts_noMatchingFiles =====
+\o Total: 28  Passed: 28  Failed: 0
+\o === GLTi_loadScripts skip loaded ===
+\o   [PASS] loadScripts success
+\o   [PASS] updated length
+\o   [PASS] already loaded preserved
+\o   [PASS] disabled untouched
+\o 
+\o ===== GLT_tb_test_loadScripts_skip_loaded =====
+\o Total: 32  Passed: 32  Failed: 0
+\o === GLTi_loadScripts success/failure ===
+\w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
+\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\e *Error* eval: undefined function - this
+\o   [PASS] mixed load success wrapper
+\o   [PASS] updated count
+\o   [PASS] success item loaded
+\o   [PASS] failure item stays unloaded
+\o   [PASS] disabled item untouched
+\o   [PASS] failures count
+\o   [PASS] failure path recorded
+\o 
+\o ===== GLT_tb_test_loadScripts_success_and_failure =====
+\o Total: 39  Passed: 39  Failed: 0
+\o === GLTi_loadScripts all success ===
+\o   [PASS] all success wrapper
+\o   [PASS] all success updated count
+\o   [PASS] first loaded
+\o   [PASS] second loaded
+\o   [PASS] failures empty
+\o 
+\o ===== GLT_tb_test_loadScripts_allSuccess =====
+\o Total: 44  Passed: 44  Failed: 0
+\o === GLTi_loadScripts all fail ===
+\w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
+\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\e *Error* eval: undefined function - this
+\w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
+\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad2.il 
+\e *Error* eval: undefined function - this
+\o   [PASS] all fail wrapper success
+\o   [PASS] all fail updated count
+\o   [PASS] first stays unloaded
+\o   [PASS] second stays unloaded
+\o   [PASS] all fail failures count
+\o   [PASS] first failure path
+\o   [PASS] second failure path
+\o 
+\o ===== GLT_tb_test_loadScripts_allFail =====
+\o Total: 51  Passed: 51  Failed: 0
+\o === GLTi_loadScripts forceReload ===
+\o   [PASS] forceReload wrapper success
+\o   [PASS] forceReload count
+\o   [PASS] forceReload keeps loaded
+\o 
+\o ===== GLT_tb_test_loadScripts_forceReload =====
+\o Total: 54  Passed: 54  Failed: 0
+\o === GLTi_scanSkillScripts relative path ===
+\o   [PASS] rel scan success
+\o   [PASS] rel scannedCount
+\o   [PASS] rel scripts non-nil
+\o 
+\o ===== GLT_tb_test_scanSkillScripts_rel =====
+\o Total: 57  Passed: 57  Failed: 0
+\o === GLTi_loadScripts relative path ===
+\o   [PASS] rel load success
+\o   [PASS] rel a.il loaded
+\o   [PASS] rel b.ils loaded
+\o 
+\o ===== GLT_tb_test_loadScripts_rel =====
+\o Total: 60  Passed: 60  Failed: 0
+\o === Log Output Verification ===
+\o   [PASS] log: B4 getDirFiles failed
+\w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
+\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\e *Error* eval: undefined function - this
+\o   [PASS] log: B1 Loaded
+\o   [PASS] log: B2 Load failed
+\o   [PASS] log: B3 Skipping
+\o   [PASS] log: no Executed cross-talk
+\o   [PASS] log: no getDirFiles from normal dir
+\o 
+\o ===== b_script =====
+\o Total: 66  Passed: 66  Failed: 0
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:08:34.468
+\# Memory report: peak usage         284 MB, process size 2,033 MB

@@ -1,0 +1,1509 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.748
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.748
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_skill_management_tb.il -log /share/jtliu/logs_v20/f_skill.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0xc00000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,481 MB
+\# Available memory:	     17,913 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     18,646 MB
+\# Max mem available:	     18,033 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141909
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,908 MB at UTC 2026.07.21 09:08:31.999
+\# Memory report: Maximum memory size now 18,118 MB at UTC 2026.07.21 09:08:31.999
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:31.999
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\# Memory report: using         226 MB, process size 1,968 MB at UTC 2026.07.21 09:08:32.029
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\p > 
+\i ;; ===================================================================
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; f_skill_management_tb.il — Page2 全业务场景测试
+\i ;; 覆盖 21 个 active 函数
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\t t
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\t t
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o function TB_reset redefined
+\o function TB_assert redefined
+\o function TB_report redefined
+\o function TB_setDialogAnswer redefined
+\o function TB_popDialogAnswer redefined
+\o function TB_dialogCalled redefined
+\o function TB_lastDialog redefined
+\o function TB_lastDialogTitle redefined
+\o function TB_lastDialogMessage redefined
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function TB_makeFullWindowForm redefined
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_skill_management.il"))
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_readFileContent)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
+\i )
+\t t
+\p > 
+\i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_skill_log.txt")
+\t "/share/jtliu/GLT_env/temp/tb_skill_log.txt"
+\p > 
+\i ;; ===================================================================
+\i ;; Backend mock — 匹配真实函数签n名和返回格式
+\i ;; ===================================================================
+\i procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
+\i   if(boundp('TB_scanResult) && TB_scanResult then
+\i     TB_scanResult
+\i   else
+\i     list(nil "scan not configured" nil)
+\i   )
+\i )
+\t GLTi_scanSkillScripts
+\p > 
+\i ; info 格式与真实 GLTi_loadScripts 一致: list("" failures)
+\i procedure(GLTi_loadScripts(scripts forceReload)
+\i   if(boundp('TB_loadResult) && TB_loadResult then
+\i     TB_loadResult
+\i   else
+\i     list(nil "load not configured" nil)
+\i   )
+\i )
+\t GLTi_loadScripts
+\p > 
+\i ;; ===================================================================
+\i ;; 入口
+\i ;; ===================================================================
+\i procedure(TB_run_skill_management()
+\i   printf("\n########## f_skill_management tests ##########\n")
+\i   printf("TB_BUILD 2026-06-12 00:00:00\n")
+\i   printf("\n--- 优 functions ---\n")
+\i   TB_test_skillSourceDirExists()
+\i   TB_test_skillScriptPathExists()
+\i   TB_test_skillGetStatus()
+\i   TB_test_skillUpdateListItem()
+\i   TB_test_registerLoadedPaths()
+\i   TB_test_registerLoadedPaths_duplicateGuard()
+\i   TB_test_rebuildSkillScriptStatusFromLoadedPaths()
+\i   printf("\n--- addSourceButton ---\n")
+\i   TB_test_addSourceButtonCB_valid()
+\i   TB_test_addSourceButtonCB_empty()
+\i   TB_test_addSourceButtonCB_duplicate()
+\i   TB_test_addSourceButtonCB_invalid()
+\i   printf("\n--- removeSourceButton ---\n")
+\i   TB_test_removeSourceButtonCB_selected()
+\i   TB_test_removeSourceButtonCB_multiSelected()
+\i   TB_test_removeSourceButtonCB_none()
+\i   TB_test_removeSourceButtonCB_sorted()
+\i   printf("\n--- sourceDirsReportField ---\n")
+\i   TB_test_sourceDirsReportFieldSelectionCB_selected()
+\i   TB_test_sourceDirsReportFieldSelectionCB_none()
+\i   TB_test_sourceDirsReportFieldDoubleClickCB_toggle()
+\i   TB_test_sourceDirsReportFieldDoubleClickCB_none()
+\i   TB_test_sourceDirsReportFieldDoubleClickCB_outOfRange()
+\i   TB_test_sourceDirsReportFieldDoubleClickCB_sorted()
+\i   TB_test_sourceDirsReportFieldRefresh()
+\i   TB_test_sourceDirsReportFieldRefresh_empty()
+\i   printf("\n--- scanButton ---\n")
+\i   TB_test_scanButtonCB_new()
+\i   TB_test_scanButtonCB_noNew()
+\i   TB_test_scanButtonCB_noSkip()
+\i   TB_test_scanButtonCB_fail()
+\i   printf("\n--- skillStatusLabel ---\n")
+\i   TB_test_skillStatusLabelRefresh()
+\i   TB_test_skillStatusLabelRefresh_nil()
+\i   printf("\n--- addScriptButton ---\n")
+\i   TB_test_addScriptButtonCB_valid()
+\i   TB_test_addScriptButtonCB_empty()
+\i   TB_test_addScriptButtonCB_duplicate()
+\i   TB_test_addScriptButtonCB_invalid()
+\i   printf("\n--- removeScriptButton ---\n")
+\i   TB_test_removeScriptButtonCB_selected()
+\i   TB_test_removeScriptButtonCB_multiSelected()
+\i   TB_test_removeScriptButtonCB_none()
+\i   TB_test_removeScriptButtonCB_sorted()
+\i   printf("\n--- skillApplyButton / reloadAllButton ---\n")
+\i   TB_test_skillApplyButtonCB_allSuccess()
+\i   TB_test_skillApplyButtonCB_withFailures()
+\i   TB_test_skillApplyButtonCB_emptyScripts()
+\i   TB_test_skillApplyButtonCB_loadFail()
+\i   TB_test_reloadAllButtonCB_allSuccess()
+\i   TB_test_reloadAllButtonCB_withFailures()
+\i   TB_test_reloadAllButtonCB_emptyScripts()
+\i   TB_test_reloadAllButtonCB_loadFail()
+\i   printf("\n--- skillShowLoadResult ---\n")
+\i   TB_test_skillShowLoadResult()
+\i   printf("\n--- skillReportField ---\n")
+\i   TB_test_skillReportFieldSelectionCB_selected()
+\i   TB_test_skillReportFieldSelectionCB_none()
+\i   TB_test_skillReportFieldDoubleClickCB_toggle()
+\i   TB_test_skillReportFieldDoubleClickCB_none()
+\i   TB_test_skillReportFieldDoubleClickCB_outOfRange()
+\i   TB_test_skillReportFieldDoubleClickCB_sorted()
+\i   TB_test_skillReportFieldRefresh()
+\i   TB_test_skillReportFieldRefresh_empty()
+\i   printf("\n")
+\i )
+\t TB_run_skill_management
+\p > 
+\i ;; ===================================================================
+\i ;; 优 functions
+\i ;; ===================================================================
+\i procedure(TB_test_skillSourceDirExists()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" nil))))
+\i   TB_assert(GLTf_skillSourceDirExists("/a") "finds existing")
+\i   TB_assert(not(GLTf_skillSourceDirExists("/c")) "missing -> nil")
+\i   GLTv_config = list(list('skillSourceDirs list()))
+\i   TB_assert(not(GLTf_skillSourceDirExists("/a")) "empty list -> nil")
+\i   TB_report("GLTf_skillSourceDirExists")
+\i )
+\t TB_test_skillSourceDirExists
+\p > 
+\i procedure(TB_test_skillScriptPathExists()
+\i   TB_reset()
+\i   let((scripts)
+\i     scripts = list(list(t "a.il" "unloaded" "/a.il") list(nil "b.il" "loaded" "/b.il"))
+\i     TB_assert(GLTf_skillScriptPathExists("/a.il" scripts) "finds existing")
+\i     TB_assert(not(GLTf_skillScriptPathExists("/c.il" scripts)) "missing -> nil")
+\i     TB_assert(not(GLTf_skillScriptPathExists("/a.il" list())) "empty list -> nil")
+\i   )
+\i   TB_report("GLTf_skillScriptPathExists")
+\i )
+\t TB_test_skillScriptPathExists
+\p > 
+\i procedure(TB_test_skillGetStatus()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il" "/b.il") GLTv_registry)
+\i   TB_assert(GLTi_strEqual(GLTf_skillGetStatus(list(t "a.il" "unloaded" "/a.il")) "loaded") "loaded")
+\i   TB_assert(GLTi_strEqual(GLTf_skillGetStatus(list(t "c.il" "unloaded" "/c.il")) "unloaded") "unloaded")
+\i   TB_report("GLTf_skillGetStatus")
+\i )
+\t TB_test_skillGetStatus
+\p > 
+\i procedure(TB_test_skillUpdateListItem()
+\i   TB_reset()
+\i   let((r)
+\i     r = GLTf_skillUpdateListItem(list("a" "b" "c" "d") 1 "X")
+\i     TB_assert(eq(length(r) 4) "length preserved")
+\i     TB_assert(GLTi_strEqual(cadr(r) "X") "middle replaced")
+\i     r = GLTf_skillUpdateListItem(list("a" "b") 0 "Z")
+\i     TB_assert(GLTi_strEqual(car(r) "Z") "first replaced")
+\i     r = GLTf_skillUpdateListItem(list("a" "b") 1 "Y")
+\i     TB_assert(GLTi_strEqual(cadr(r) "Y") "last replaced")
+\i   )
+\i   TB_report("GLTf_skillUpdateListItem")
+\i )
+\t TB_test_skillUpdateListItem
+\p > 
+\i procedure(TB_test_registerLoadedPaths()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('loadedPaths list("/old.il") GLTv_registry)
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "a.il" "loaded" "/a.il")
+\i     list(t "b.il" "unloaded" "/b.il")
+\i     list(nil "c.il" "loaded" "/c.il"))))
+\i   GLTf_registerLoadedPaths()
+\i   TB_assert(member("/a.il" GLTi_assocGet('loadedPaths GLTv_registry)) "loaded -> added")
+\i   TB_assert(not(member("/b.il" GLTi_assocGet('loadedPaths GLTv_registry))) "unloaded -> not added")
+\i   TB_assert(member("/c.il" GLTi_assocGet('loadedPaths GLTv_registry)) "disabled but loaded -> added")
+\i   TB_assert(member("/old.il" GLTi_assocGet('loadedPaths GLTv_registry)) "old preserved")
+\i   TB_report("GLTf_registerLoadedPaths")
+\i )
+\t TB_test_registerLoadedPaths
+\p > 
+\i procedure(TB_test_registerLoadedPaths_duplicateGuard()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "loaded" "/a.il"))))
+\i   GLTf_registerLoadedPaths()
+\i   TB_assert(eq(length(GLTi_assocGet('loadedPaths GLTv_registry)) 1) "already in loadedPaths -> not re-added")
+\i   TB_report("GLTf_registerLoadedPaths(duplicateGuard)")
+\i )
+\t TB_test_registerLoadedPaths_duplicateGuard
+\p > 
+\i procedure(TB_test_rebuildSkillScriptStatusFromLoadedPaths()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il" "/c.il") GLTv_registry)
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "a.il" "unloaded" "/a.il")
+\i     list(nil "b.il" "loaded" "/b.il")
+\i     list(t "c.il" "unloaded" "/c.il"))))
+\i   GLTf_rebuildSkillScriptStatusFromLoadedPaths()
+\i   let((s)
+\i     s = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(GLTi_strEqual(nth(2 car(s)) "loaded") "path in loadedPaths -> loaded")
+\i     TB_assert(GLTi_strEqual(nth(2 cadr(s)) "unloaded") "path not in -> unloaded")
+\i     TB_assert(GLTi_strEqual(nth(2 caddr(s)) "loaded") "path in loadedPaths -> loaded")
+\i   )
+\i   TB_report("GLTf_rebuildSkillScriptStatusFromLoadedPaths")
+\i )
+\t TB_test_rebuildSkillScriptStatusFromLoadedPaths
+\p > 
+\i ;; ===================================================================
+\i ;; addSourceButton
+\i ;; ===================================================================
+\i procedure(TB_test_addSourceButtonCB_valid()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   TB_sourceDirInputField_value = "/test/dir"
+\i   GLTv_config = list(list('skillSourceDirs list()) list('logConfig list(
+\i     list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTf_addSourceButtonCB(nil nil)
+\i   let((dirs)
+\i     dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
+\i     TB_assert(eq(length(dirs) 1) "one dir added")
+\i     TB_assert(GLTi_strEqual(car(car(dirs)) "/test/dir/") "trailing slash added")
+\i     TB_assert(cadr(car(dirs)) "enabled=t by default")
+\i   )
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "") "input cleared")
+\i   TB_assert(not(TB_removeSourceButton_enabled) "refresh disables remove")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Source dir added: /test/dir/") "log: Source dir added")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_addSourceButtonCB(valid)")
+\i )
+\t TB_test_addSourceButtonCB_valid
+\p > 
+\i procedure(TB_test_addSourceButtonCB_empty()
+\i   TB_reset()
+\i   TB_sourceDirInputField_value = ""
+\i   GLTv_config = list(list('skillSourceDirs list()))
+\i   GLTf_addSourceButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "empty -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Empty") "warning title=Empty")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Source directory path is empty.") "warning msg=empty提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 0) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "") "input not cleared")
+\i   TB_report("GLTf_addSourceButtonCB(empty)")
+\i )
+\t TB_test_addSourceButtonCB_empty
+\p > 
+\i procedure(TB_test_addSourceButtonCB_duplicate()
+\i   TB_reset()
+\i   TB_sourceDirInputField_value = "/test/dir"
+\i   GLTv_config = list(list('skillSourceDirs list(list("/test/dir/" t))))
+\i   GLTf_addSourceButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "duplicate -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Duplicate") "warning title=Duplicate")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Source directory already exists.") "warning msg=duplicate提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 1) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "/test/dir") "input not cleared")
+\i   TB_report("GLTf_addSourceButtonCB(duplicate)")
+\i )
+\t TB_test_addSourceButtonCB_duplicate
+\p > 
+\i procedure(TB_test_addSourceButtonCB_invalid()
+\i   TB_reset()
+\i   TB_sourceDirInputField_value = "../bad"
+\i   GLTv_config = list(list('skillSourceDirs list()))
+\i   GLTf_addSourceButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "invalid -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "warning title=Invalid Path")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Invalid directory path format.") "warning msg=invalid提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 0) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "../bad") "input not cleared")
+\i   TB_report("GLTf_addSourceButtonCB(invalid)")
+\i )
+\t TB_test_addSourceButtonCB_invalid
+\p > 
+\i ;; ===================================================================
+\i ;; removeSourceButton
+\i ;; ===================================================================
+\i procedure(TB_test_removeSourceButtonCB_selected()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   TB_selected_sourceDirs = list(0)
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t))) list('logConfig list(
+\i     list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTf_removeSourceButtonCB(nil nil)
+\i   let((dirs) dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
+\i     TB_assert(eq(length(dirs) 1) "one removed")
+\i     TB_assert(GLTi_strEqual(car(car(dirs)) "/b") "remaining dir")
+\i   )
+\i   TB_assert(not(TB_removeSourceButton_enabled) "refresh disables remove")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Source dirs removed: 1") "log: Source dirs removed: 1")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_removeSourceButtonCB(selected)")
+\i )
+\t TB_test_removeSourceButtonCB_selected
+\p > 
+\i procedure(TB_test_removeSourceButtonCB_multiSelected()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = list(0 1)
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t) list("/c" t))))
+\i   GLTf_removeSourceButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 1) "two removed, one left")
+\i   TB_assert(not(TB_removeSourceButton_enabled) "refresh disables remove")
+\i   TB_report("GLTf_removeSourceButtonCB(multi-selected)")
+\i )
+\t TB_test_removeSourceButtonCB_multiSelected
+\p > 
+\i procedure(TB_test_removeSourceButtonCB_none()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = nil
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t))))
+\i   GLTf_removeSourceButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 1) "none -> unchanged")
+\i   TB_report("GLTf_removeSourceButtonCB(none)")
+\i )
+\t TB_test_removeSourceButtonCB_none
+\p > 
+\i ;; ===================================================================
+\i ;; sourceDirsReportField
+\i ;; ===================================================================
+\i procedure(TB_test_sourceDirsReportFieldSelectionCB_selected()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = list(0)
+\i   GLTf_sourceDirsReportFieldSelectionCB(nil nil)
+\i   TB_assert(TB_removeSourceButton_enabled "selected -> enable remove")
+\i   TB_report("GLTf_sourceDirsReportFieldSelectionCB(selected)")
+\i )
+\t TB_test_sourceDirsReportFieldSelectionCB_selected
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldSelectionCB_none()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = nil
+\i   GLTf_sourceDirsReportFieldSelectionCB(nil nil)
+\i   TB_assert(not(TB_removeSourceButton_enabled) "none -> disable remove")
+\i   TB_report("GLTf_sourceDirsReportFieldSelectionCB(none)")
+\i )
+\t TB_test_sourceDirsReportFieldSelectionCB_none
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_toggle()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = list(0)
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t))))
+\i   GLTf_sourceDirsReportFieldDoubleClickCB(nil car(TB_selected_sourceDirs))
+\i   TB_assert(not(cadr(car(GLTi_assocGet('skillSourceDirs GLTv_config)))) "t -> nil")
+\i   TB_report("GLTf_sourceDirsReportFieldDoubleClickCB(toggle)")
+\i )
+\t TB_test_sourceDirsReportFieldDoubleClickCB_toggle
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_none()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = nil
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t))))
+\i   GLTf_sourceDirsReportFieldDoubleClickCB(nil 0)
+\i   TB_assert(not(cadr(car(GLTi_assocGet('skillSourceDirs GLTv_config)))) "double-click toggled")
+\i   TB_assert(t "no crash on valid itemIndex")
+\i   TB_report("GLTf_sourceDirsReportFieldDoubleClickCB(none)")
+\i )
+\t TB_test_sourceDirsReportFieldDoubleClickCB_none
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_outOfRange()
+\i   TB_reset()
+\i   TB_selected_sourceDirs = list(99)
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t))))
+\i   GLTf_sourceDirsReportFieldDoubleClickCB(nil car(TB_selected_sourceDirs))
+\i   TB_assert(cadr(car(GLTi_assocGet('skillSourceDirs GLTv_config))) "entry nil -> unchanged")
+\i   TB_report("GLTf_sourceDirsReportFieldDoubleClickCB(outOfRange)")
+\i )
+\t TB_test_sourceDirsReportFieldDoubleClickCB_outOfRange
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldRefresh()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" nil))))
+\i   GLTf_sourceDirsReportFieldRefresh()
+\i   TB_assert(eq(length(TB_sourceDirsReportField_choices) 2) "two rows")
+\i   TB_assert(not(TB_removeSourceButton_enabled) "refresh disables remove")
+\i   TB_report("GLTf_sourceDirsReportFieldRefresh")
+\i )
+\t TB_test_sourceDirsReportFieldRefresh
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldRefresh_empty()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list()))
+\i   GLTf_sourceDirsReportFieldRefresh()
+\i   TB_assert(eq(TB_sourceDirsReportField_choices nil) "empty -> nil")
+\i   TB_report("GLTf_sourceDirsReportFieldRefresh(empty)")
+\i )
+\t TB_test_sourceDirsReportFieldRefresh_empty
+\p > 
+\i ;; ===================================================================
+\i ;; scanButton
+\i ;; ===================================================================
+\i procedure(TB_test_scanButtonCB_new()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('skillSourceDirs list(list("/test" t))) list('skillScripts list())
+\i     list('logConfig list(
+\i       list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTv_bootstrap = list(list('loaderFilePath "/self.il"))
+\i   TB_scanResult = list(t
+\i     list(list('hint "Scanned 2, Added 1, Skipped 1") list('scannedCount 2) list('addedCount 1)
+\i          list('skippedCount 1) list('skippedInfo list(list("old.il" "already loaded"))))
+\i     list(list(t "new.il" "unloaded" "/test/new.il")))
+\i   GLTf_scanButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "new script added")
+\i   TB_assert(TB_dialogCalled('info) "skipped > 0 -> dialog")
+\i   TB_assert(GLTi_strEqual(TB_skillStatusLabel_value "Scanned 2, Added 1, Skipped 1") "statusLabel shows hint")
+\i   TB_assert(eq(length(TB_skillReportField_choices) 1) "reportField has 1 entry")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Scan: scanned 2, added 1, skipped 1") "log: Scan")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_scanButtonCB(new)")
+\i )
+\t TB_test_scanButtonCB_new
+\p > 
+\i procedure(TB_test_scanButtonCB_noNew()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/test" t))) list('skillScripts list(list(t "old.il" "unloaded" "/test/old.il"))))
+\i   GLTv_bootstrap = list(list('loaderFilePath "/self.il"))
+\i   TB_scanResult = list(t
+\i     list(list('hint "Scanned 1, Added 0, Skipped 1") list('scannedCount 1) list('addedCount 0)
+\i          list('skippedCount 1) list('skippedInfo list(list("old.il" "already loaded"))))
+\i     nil)
+\i   GLTf_scanButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "no new -> unchanged")
+\i   TB_assert(TB_dialogCalled('info) "skipped > 0 -> dialog")
+\i   TB_assert(GLTi_strEqual(TB_skillStatusLabel_value "Scanned 1, Added 0, Skipped 1") "statusLabel shows hint")
+\i   TB_assert(eq(length(TB_skillReportField_choices) 1) "reportField has existing entry")
+\i   TB_report("GLTf_scanButtonCB(noNew)")
+\i )
+\t TB_test_scanButtonCB_noNew
+\p > 
+\i procedure(TB_test_scanButtonCB_noSkip()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/test" t))) list('skillScripts list()))
+\i   GLTv_bootstrap = list(list('loaderFilePath "/self.il"))
+\i   TB_scanResult = list(t
+\i     list(list('hint "Scanned 2, Added 2, Skipped 0") list('scannedCount 2) list('addedCount 2)
+\i          list('skippedCount 0) list('skippedInfo nil))
+\i     list(list(t "a.il" "unloaded" "/test/a.il") list(t "b.il" "unloaded" "/test/b.il")))
+\i   GLTf_scanButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 2) "two new scripts added")
+\i   TB_assert(not(TB_dialogCalled('info)) "skipped=0 -> no dialog")
+\i   TB_assert(GLTi_strEqual(TB_skillStatusLabel_value "Scanned 2, Added 2, Skipped 0") "statusLabel shows hint")
+\i   TB_assert(eq(length(TB_skillReportField_choices) 2) "reportField has 2 entries")
+\i   TB_report("GLTf_scanButtonCB(noSkip)")
+\i )
+\t TB_test_scanButtonCB_noSkip
+\p > 
+\i procedure(TB_test_scanButtonCB_fail()
+\i   TB_reset()
+\i   GLTv_config = list(
+\i     list('skillSourceDirs list(list("/test" t)))
+\i     list('skillScripts list())
+\i     list('logConfig list(
+\i       list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTv_bootstrap = list(list('loaderFilePath "/self.il"))
+\i   TB_scanResult = list(nil "scan error" nil)
+\i   GLTf_scanButtonCB(nil nil)
+\i   TB_assert(t "scan fail -> no crash")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Scan failed: scan error") "log: Scan failed")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_scanButtonCB(fail)")
+\i )
+\t TB_test_scanButtonCB_fail
+\p > 
+\i ;; ===================================================================
+\i ;; skillStatusLabel
+\i ;; ===================================================================
+\i procedure(TB_test_skillStatusLabelRefresh()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.il" "loaded" "/b.il"))))
+\i   GLTf_skillStatusLabelRefresh(list(
+\i     list('hint "Scanned 3, Added 1, Skipped 0") list('scannedCount 3) list('addedCount 1)
+\i     list('skippedCount 0) list('skippedInfo nil)))
+\i   TB_assert(GLTi_strEqual(TB_skillStatusLabel_value "Scanned 3, Added 1, Skipped 0") "shows scan stats")
+\i   TB_report("GLTf_skillStatusLabelRefresh")
+\i )
+\t TB_test_skillStatusLabelRefresh
+\p > 
+\i procedure(TB_test_skillStatusLabelRefresh_nil()
+\i   TB_reset()
+\i   GLTf_skillStatusLabelRefresh(nil)
+\i   TB_assert(eq(TB_skillStatusLabel_value nil) "nil info -> nil label")
+\i   TB_report("GLTf_skillStatusLabelRefresh(nil)")
+\i )
+\t TB_test_skillStatusLabelRefresh_nil
+\p > 
+\i ;; ===================================================================
+\i ;; addScriptButton
+\i ;; ===================================================================
+\i procedure(TB_test_addScriptButtonCB_valid()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   TB_scriptPathField_value = "/test/script.il"
+\i   GLTv_config = list(list('skillScripts list()) list('logConfig list(
+\i     list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTf_addScriptButtonCB(nil nil)
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(eq(length(scripts) 1) "one script added")
+\i     TB_assert(GLTi_strEqual(nth(3 car(scripts)) "/test/script.il") "path correct")
+\i     TB_assert(GLTi_strEqual(nth(1 car(scripts)) "script.il") "name extracted")
+\i     TB_assert(GLTi_strEqual(nth(2 car(scripts)) "unloaded") "status = unloaded")
+\i   )
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "") "input cleared")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "refresh disables remove")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Script added: /test/script.il") "log: Script added")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_addScriptButtonCB(valid)")
+\i )
+\t TB_test_addScriptButtonCB_valid
+\p > 
+\i procedure(TB_test_addScriptButtonCB_empty()
+\i   TB_reset()
+\i   TB_scriptPathField_value = ""
+\i   GLTv_config = list(list('skillScripts list()))
+\i   GLTf_addScriptButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "empty -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "warning title=Invalid Path")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Invalid file path format.") "warning msg=invalid提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 0) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "") "input not cleared")
+\i   TB_report("GLTf_addScriptButtonCB(empty)")
+\i )
+\t TB_test_addScriptButtonCB_empty
+\p > 
+\i procedure(TB_test_addScriptButtonCB_duplicate()
+\i   TB_reset()
+\i   TB_scriptPathField_value = "/test/script.il"
+\i   GLTv_config = list(list('skillScripts list(list(t "script.il" "unloaded" "/test/script.il"))))
+\i   GLTf_addScriptButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "duplicate -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Duplicate") "warning title=Duplicate")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Script path already exists.") "warning msg=duplicate提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "/test/script.il") "input not cleared")
+\i   TB_report("GLTf_addScriptButtonCB(duplicate)")
+\i )
+\t TB_test_addScriptButtonCB_duplicate
+\p > 
+\i procedure(TB_test_addScriptButtonCB_invalid()
+\i   TB_reset()
+\i   TB_scriptPathField_value = "../bad"
+\i   GLTv_config = list(list('skillScripts list()))
+\i   GLTf_addScriptButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('warning) "invalid -> warning")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "warning title=Invalid Path")
+\i   TB_assert(GLTi_strEqual(TB_lastDialogMessage('warning) "Invalid file path format.") "warning msg=invalid提示")
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 0) "count unchanged")
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "../bad") "input not cleared")
+\i   TB_report("GLTf_addScriptButtonCB(invalid)")
+\i )
+\t TB_test_addScriptButtonCB_invalid
+\p > 
+\i ;; ===================================================================
+\i ;; removeScriptButton
+\i ;; ===================================================================
+\i procedure(TB_test_removeScriptButtonCB_selected()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   TB_selected_skills = list(0)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.il" "unloaded" "/b.il"))) list('logConfig list(
+\i     list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTf_removeScriptButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "selected -> removed")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "refresh disables remove")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Scripts removed: 1") "log: Scripts removed: 1")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_removeScriptButtonCB(selected)")
+\i )
+\t TB_test_removeScriptButtonCB_selected
+\p > 
+\i procedure(TB_test_removeScriptButtonCB_none()
+\i   TB_reset()
+\i   TB_selected_skills = nil
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTf_removeScriptButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "none -> unchanged")
+\i   TB_report("GLTf_removeScriptButtonCB(none)")
+\i )
+\t TB_test_removeScriptButtonCB_none
+\p > 
+\i procedure(TB_test_removeScriptButtonCB_multiSelected()
+\i   TB_reset()
+\i   TB_selected_skills = list(0 1)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.il" "unloaded" "/b.il") list(t "c.il" "unloaded" "/c.il"))))
+\i   GLTf_removeScriptButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "two removed, one left")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "refresh disables remove")
+\i   TB_report("GLTf_removeScriptButtonCB(multi-selected)")
+\i )
+\t TB_test_removeScriptButtonCB_multiSelected
+\p > 
+\i ;; ===================================================================
+\i ;; skillApplyButton / reloadAllButton
+\i ;; GLTi_loadScripts mock 返回格式与真实函数一致:
+\i ;;   list(t list("" failures) updatedList)
+\i ;; 无失败时 info=("" nil), 有失败时 info=("" ((path reason) ...))
+\i ;; ===================================================================
+\i procedure(TB_test_skillApplyButtonCB_allSuccess()
+\i   TB_reset()
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "unloaded" "/b.ils")))
+\i     list('logConfig list(
+\i       list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" nil) list(list(t "a.il" "loaded" "/a.il") list(t "b.ils" "loaded" "/b.ils")))
+\i   GLTf_skillApplyButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 2) "scripts preserved")
+\i   TB_assert(not(TB_dialogCalled('info)) "no failures -> no dialog")
+\i   let((logResult logContent)
+\i     logResult = GLTi_readFileContent(GLT_tb_logPath)
+\i     logContent = caddr(logResult)
+\i     TB_assert(index(logContent "Apply: 2 scripts, 0 failed") "log: Apply")
+\i   )
+\i   TB_assert(member("/a.il" GLTi_assocGet('loadedPaths GLTv_registry)) "loadedPaths contains /a.il")
+\i   TB_assert(member("/b.ils" GLTi_assocGet('loadedPaths GLTv_registry)) "loadedPaths contains /b.ils")
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(GLTi_strEqual(nth(2 car(scripts)) "loaded") "/a.il status = loaded")
+\i     TB_assert(GLTi_strEqual(nth(2 cadr(scripts)) "loaded") "/b.ils status = loaded")
+\i   )
+\i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
+\i   TB_report("GLTf_skillApplyButtonCB(allSuccess)")
+\i )
+\t TB_test_skillApplyButtonCB_allSuccess
+\p > 
+\i procedure(TB_test_skillApplyButtonCB_withFailures()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "unloaded" "/b.ils"))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" list(list("/a.il" "syntax error")))
+\i     list(list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "loaded" "/b.ils")))
+\i   GLTf_skillApplyButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('info) "has failures -> info dialog")
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(GLTi_strEqual(nth(2 car(scripts)) "unloaded") "failed /a.il status = unloaded")
+\i     TB_assert(GLTi_strEqual(nth(2 cadr(scripts)) "loaded") "successful /b.ils status = loaded")
+\i   )
+\i   TB_report("GLTf_skillApplyButtonCB(withFailures)")
+\i )
+\t TB_test_skillApplyButtonCB_withFailures
+\p > 
+\i procedure(TB_test_skillApplyButtonCB_emptyScripts()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list()))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" nil) nil)
+\i   GLTf_skillApplyButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 0) "empty stays empty")
+\i   TB_report("GLTf_skillApplyButtonCB(emptyScripts)")
+\i )
+\t TB_test_skillApplyButtonCB_emptyScripts
+\p > 
+\i procedure(TB_test_skillApplyButtonCB_loadFail()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(nil "load engine error" nil)
+\i   GLTf_skillApplyButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "load fail -> scripts unchanged")
+\i   TB_report("GLTf_skillApplyButtonCB(loadFail)")
+\i )
+\t TB_test_skillApplyButtonCB_loadFail
+\p > 
+\i procedure(TB_test_reloadAllButtonCB_allSuccess()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "unloaded" "/b.ils"))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" nil) list(list(t "a.il" "loaded" "/a.il") list(t "b.ils" "loaded" "/b.ils")))
+\i   GLTf_reloadAllButtonCB(nil nil)
+\i   TB_assert(not(TB_dialogCalled('info)) "no failures -> no dialog")
+\i   TB_assert(member("/a.il" GLTi_assocGet('loadedPaths GLTv_registry)) "loadedPaths contains /a.il")
+\i   TB_assert(member("/b.ils" GLTi_assocGet('loadedPaths GLTv_registry)) "loadedPaths contains /b.ils")
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(GLTi_strEqual(nth(2 car(scripts)) "loaded") "/a.il status = loaded")
+\i     TB_assert(GLTi_strEqual(nth(2 cadr(scripts)) "loaded") "/b.ils status = loaded")
+\i   )
+\i   TB_report("GLTf_reloadAllButtonCB(allSuccess)")
+\i )
+\t TB_test_reloadAllButtonCB_allSuccess
+\p > 
+\i procedure(TB_test_reloadAllButtonCB_withFailures()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "unloaded" "/b.ils"))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" list(list("/a.il" "load error")))
+\i     list(list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "loaded" "/b.ils")))
+\i   GLTf_reloadAllButtonCB(nil nil)
+\i   TB_assert(TB_dialogCalled('info) "has failures -> info dialog")
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(GLTi_strEqual(nth(2 car(scripts)) "unloaded") "failed /a.il status = unloaded")
+\i     TB_assert(GLTi_strEqual(nth(2 cadr(scripts)) "loaded") "successful /b.ils status = loaded")
+\i   )
+\i   TB_report("GLTf_reloadAllButtonCB(withFailures)")
+\i )
+\t TB_test_reloadAllButtonCB_withFailures
+\p > 
+\i procedure(TB_test_reloadAllButtonCB_emptyScripts()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list()))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(t list("" nil) nil)
+\i   GLTf_reloadAllButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 0) "empty stays empty")
+\i   TB_report("GLTf_reloadAllButtonCB(emptyScripts)")
+\i )
+\t TB_test_reloadAllButtonCB_emptyScripts
+\p > 
+\i procedure(TB_test_reloadAllButtonCB_loadFail()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTv_registry = GLTi_assocSet('loadedPaths nil GLTv_registry)
+\i   TB_loadResult = list(nil "reload engine error" nil)
+\i   GLTf_reloadAllButtonCB(nil nil)
+\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "load fail -> scripts unchanged")
+\i   TB_report("GLTf_reloadAllButtonCB(loadFail)")
+\i )
+\t TB_test_reloadAllButtonCB_loadFail
+\p > 
+\i ;; ===================================================================
+\i ;; skillShowLoadResult
+\i ;; ===================================================================
+\i procedure(TB_test_skillShowLoadResult()
+\i   TB_reset()
+\i   GLTf_skillShowLoadResult("Apply" list(list("a.il" "syntax error")))
+\i   TB_assert(TB_dialogCalled('info) "shows info dialog")
+\i   TB_report("GLTf_skillShowLoadResult")
+\i )
+\t TB_test_skillShowLoadResult
+\p > 
+\i ;; ===================================================================
+\i ;; skillReportField
+\i ;; ===================================================================
+\i procedure(TB_test_skillReportFieldSelectionCB_selected()
+\i   TB_reset()
+\i   TB_selected_skills = list(0)
+\i   GLTf_skillReportFieldSelectionCB(nil nil)
+\i   TB_assert(TB_removeScriptButton_enabled "selected -> enable remove")
+\i   TB_report("GLTf_skillReportFieldSelectionCB(selected)")
+\i )
+\t TB_test_skillReportFieldSelectionCB_selected
+\p > 
+\i procedure(TB_test_skillReportFieldSelectionCB_none()
+\i   TB_reset()
+\i   TB_selected_skills = nil
+\i   GLTf_skillReportFieldSelectionCB(nil nil)
+\i   TB_assert(not(TB_removeScriptButton_enabled) "none -> disable remove")
+\i   TB_report("GLTf_skillReportFieldSelectionCB(none)")
+\i )
+\t TB_test_skillReportFieldSelectionCB_none
+\p > 
+\i procedure(TB_test_skillReportFieldDoubleClickCB_toggle()
+\i   TB_reset()
+\i   TB_selected_skills = list(0)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTf_skillReportFieldDoubleClickCB(nil car(TB_selected_skills))
+\i   TB_assert(not(car(car(GLTi_assocGet('skillScripts GLTv_config)))) "t -> nil")
+\i   TB_report("GLTf_skillReportFieldDoubleClickCB(toggle)")
+\i )
+\t TB_test_skillReportFieldDoubleClickCB_toggle
+\p > 
+\i procedure(TB_test_skillReportFieldDoubleClickCB_none()
+\i   TB_reset()
+\i   TB_selected_skills = nil
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTf_skillReportFieldDoubleClickCB(nil 0)
+\i   TB_assert(not(car(car(GLTi_assocGet('skillScripts GLTv_config)))) "double-click toggled")
+\i   TB_assert(t "no crash on valid itemIndex")
+\i   TB_report("GLTf_skillReportFieldDoubleClickCB(none)")
+\i )
+\t TB_test_skillReportFieldDoubleClickCB_none
+\p > 
+\i procedure(TB_test_skillReportFieldDoubleClickCB_outOfRange()
+\i   TB_reset()
+\i   TB_selected_skills = list(99)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
+\i   GLTf_skillReportFieldDoubleClickCB(nil car(TB_selected_skills))
+\i   TB_assert(car(car(GLTi_assocGet('skillScripts GLTv_config))) "entry nil -> unchanged")
+\i   TB_report("GLTf_skillReportFieldDoubleClickCB(outOfRange)")
+\i )
+\t TB_test_skillReportFieldDoubleClickCB_outOfRange
+\p > 
+\i procedure(TB_test_skillReportFieldRefresh()
+\i   TB_reset()
+\i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
+\i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(nil "b.il" "unloaded" "/b.il"))))
+\i   GLTf_skillReportFieldRefresh()
+\i   TB_assert(eq(length(TB_skillReportField_choices) 2) "two rows")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "refresh disables remove")
+\i   TB_report("GLTf_skillReportFieldRefresh")
+\i )
+\t TB_test_skillReportFieldRefresh
+\p > 
+\i procedure(TB_test_skillReportFieldRefresh_empty()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list()))
+\i   GLTf_skillReportFieldRefresh()
+\i   TB_assert(eq(TB_skillReportField_choices nil) "empty -> nil")
+\i   TB_report("GLTf_skillReportFieldRefresh(empty)")
+\i )
+\t TB_test_skillReportFieldRefresh_empty
+\p > 
+\i ;; ===================================================================
+\i ;; Stubs for choices reading
+\i ;; ===================================================================
+\i procedure(GLTf_sourceDirsReportFieldGetChoices()
+\i   if(boundp('TB_srcChoices) && TB_srcChoices then TB_srcChoices
+\i   else
+\i     let((dirs data)
+\i       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
+\i       data = nil
+\i       foreach(d dirs
+\i         data = append1(data list(if(cadr(d) then "v" else "x") car(d))))
+\i       data
+\i     )
+\i   )
+\i )
+\o function GLTf_sourceDirsReportFieldGetChoices redefined
+\t GLTf_sourceDirsReportFieldGetChoices
+\p > 
+\i procedure(GLTf_skillReportFieldGetChoices()
+\i   if(boundp('TB_skChoices) && TB_skChoices then TB_skChoices
+\i   else
+\i     let((scripts data)
+\i       scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i       data = nil
+\i       foreach(s scripts
+\i         data = append1(data list(if(car(s) then "v" else "x") nth(1 s) GLTf_skillGetStatus(s) nth(3 s))))
+\i       data
+\i     )
+\i   )
+\i )
+\o function GLTf_skillReportFieldGetChoices redefined
+\t GLTf_skillReportFieldGetChoices
+\p > 
+\i ;; ===================================================================
+\i ;; 排序安全测试
+\i ;; ===================================================================
+\i procedure(TB_test_removeSourceButtonCB_sorted()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t) list("/c" t))))
+\i   TB_srcChoices = list(list("v" "/c") list("v" "/b") list("v" "/a"))
+\i   TB_selected_sourceDirs = list(2)
+\i   GLTf_removeSourceButtonCB(nil nil)
+\i   let((dirs)
+\i     dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
+\i     TB_assert(eq(length(dirs) 2) "two remain")
+\i     TB_assert(GLTi_strEqual(nth(0 nth(0 dirs)) "/b") "B remains")
+\i     TB_assert(GLTi_strEqual(nth(0 nth(1 dirs)) "/c") "C remains")
+\i   )
+\i   TB_srcChoices = nil
+\i   TB_report("GLTf_removeSourceButtonCB(sorted)")
+\i )
+\t TB_test_removeSourceButtonCB_sorted
+\p > 
+\i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_sorted()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t) list("/c" t))))
+\i   TB_srcChoices = list(list("v" "/c") list("v" "/b") list("v" "/a"))
+\i   TB_selected_sourceDirs = list(0)
+\i   GLTf_sourceDirsReportFieldDoubleClickCB(nil car(TB_selected_sourceDirs))
+\i   let((dirs)
+\i     dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
+\i     TB_assert(not(cadr(nth(2 dirs))) "/c disabled")
+\i     TB_assert(cadr(nth(1 dirs)) "/b unchanged")
+\i     TB_assert(cadr(nth(0 dirs)) "/a unchanged")
+\i   )
+\i   TB_srcChoices = nil
+\i   TB_report("GLTf_sourceDirsReportFieldDoubleClickCB(sorted)")
+\i )
+\t TB_test_sourceDirsReportFieldDoubleClickCB_sorted
+\p > 
+\i procedure(TB_test_removeScriptButtonCB_sorted()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "A" "unloaded" "/a.il") list(t "B" "unloaded" "/b.il") list(t "C" "unloaded" "/c.il"))))
+\i   TB_skChoices = list(
+\i     list("v" "C" "unloaded" "/c.il") list("v" "B" "unloaded" "/b.il") list("v" "A" "unloaded" "/a.il"))
+\i   TB_selected_skills = list(2)
+\i   GLTf_removeScriptButtonCB(nil nil)
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(eq(length(scripts) 2) "two remain")
+\i     TB_assert(GLTi_strEqual(nth(1 nth(0 scripts)) "B") "B remains")
+\i     TB_assert(GLTi_strEqual(nth(1 nth(1 scripts)) "C") "C remains")
+\i   )
+\i   TB_skChoices = nil
+\i   TB_report("GLTf_removeScriptButtonCB(sorted)")
+\i )
+\t TB_test_removeScriptButtonCB_sorted
+\p > 
+\i procedure(TB_test_skillReportFieldDoubleClickCB_sorted()
+\i   TB_reset()
+\i   GLTv_config = list(list('skillScripts list(
+\i     list(t "A" "unloaded" "/a.il") list(t "B" "unloaded" "/b.il") list(t "C" "unloaded" "/c.il"))))
+\i   TB_skChoices = list(
+\i     list("v" "C" "unloaded" "/c.il") list("v" "B" "unloaded" "/b.il") list("v" "A" "unloaded" "/a.il"))
+\i   TB_selected_skills = list(0)
+\i   GLTf_skillReportFieldDoubleClickCB(nil car(TB_selected_skills))
+\i   let((scripts)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     TB_assert(not(car(nth(2 scripts))) "C disabled")
+\i     TB_assert(car(nth(1 scripts)) "B unchanged")
+\i     TB_assert(car(nth(0 scripts)) "A unchanged")
+\i   )
+\i   TB_skChoices = nil
+\i   TB_report("GLTf_skillReportFieldDoubleClickCB(sorted)")
+\i )
+\t TB_test_skillReportFieldDoubleClickCB_sorted
+\p > 
+\i TB_run_skill_management()
+\o 
+\o ########## f_skill_management tests ##########
+\o TB_BUILD 2026-06-12 00:00:00
+\o 
+\o --- 优 functions ---
+\o   [PASS] finds existing
+\o   [PASS] missing -> nil
+\o   [PASS] empty list -> nil
+\o 
+\o ===== GLTf_skillSourceDirExists =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] finds existing
+\o   [PASS] missing -> nil
+\o   [PASS] empty list -> nil
+\o 
+\o ===== GLTf_skillScriptPathExists =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] loaded
+\o   [PASS] unloaded
+\o 
+\o ===== GLTf_skillGetStatus =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] length preserved
+\o   [PASS] middle replaced
+\o   [PASS] first replaced
+\o   [PASS] last replaced
+\o 
+\o ===== GLTf_skillUpdateListItem =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] loaded -> added
+\o   [PASS] unloaded -> not added
+\o   [PASS] disabled but loaded -> added
+\o   [PASS] old preserved
+\o 
+\o ===== GLTf_registerLoadedPaths =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] already in loadedPaths -> not re-added
+\o 
+\o ===== GLTf_registerLoadedPaths(duplicateGuard) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] path in loadedPaths -> loaded
+\o   [PASS] path not in -> unloaded
+\o   [PASS] path in loadedPaths -> loaded
+\o 
+\o ===== GLTf_rebuildSkillScriptStatusFromLoadedPaths =====
+\o Total: 3  Passed: 3  Failed: 0
+\o 
+\o --- addSourceButton ---
+\o   [PASS] one dir added
+\o   [PASS] trailing slash added
+\o   [PASS] enabled=t by default
+\o   [PASS] input cleared
+\o   [PASS] refresh disables remove
+\o   [PASS] log: Source dir added
+\o 
+\o ===== GLTf_addSourceButtonCB(valid) =====
+\o Total: 6  Passed: 6  Failed: 0
+\o   [PASS] empty -> warning
+\o   [PASS] warning title=Empty
+\o   [PASS] warning msg=empty提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addSourceButtonCB(empty) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] duplicate -> warning
+\o   [PASS] warning title=Duplicate
+\o   [PASS] warning msg=duplicate提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addSourceButtonCB(duplicate) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] invalid -> warning
+\o   [PASS] warning title=Invalid Path
+\o   [PASS] warning msg=invalid提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addSourceButtonCB(invalid) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o 
+\o --- removeSourceButton ---
+\o   [PASS] one removed
+\o   [PASS] remaining dir
+\o   [PASS] refresh disables remove
+\o   [PASS] log: Source dirs removed: 1
+\o 
+\o ===== GLTf_removeSourceButtonCB(selected) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] two removed, one left
+\o   [PASS] refresh disables remove
+\o 
+\o ===== GLTf_removeSourceButtonCB(multi-selected) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] none -> unchanged
+\o 
+\o ===== GLTf_removeSourceButtonCB(none) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] two remain
+\o   [PASS] B remains
+\o   [PASS] C remains
+\o 
+\o ===== GLTf_removeSourceButtonCB(sorted) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o 
+\o --- sourceDirsReportField ---
+\o   [PASS] selected -> enable remove
+\o 
+\o ===== GLTf_sourceDirsReportFieldSelectionCB(selected) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] none -> disable remove
+\o 
+\o ===== GLTf_sourceDirsReportFieldSelectionCB(none) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] t -> nil
+\o 
+\o ===== GLTf_sourceDirsReportFieldDoubleClickCB(toggle) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] double-click toggled
+\o   [PASS] no crash on valid itemIndex
+\o 
+\o ===== GLTf_sourceDirsReportFieldDoubleClickCB(none) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] entry nil -> unchanged
+\o 
+\o ===== GLTf_sourceDirsReportFieldDoubleClickCB(outOfRange) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] /c disabled
+\o   [PASS] /b unchanged
+\o   [PASS] /a unchanged
+\o 
+\o ===== GLTf_sourceDirsReportFieldDoubleClickCB(sorted) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] two rows
+\o   [PASS] refresh disables remove
+\o 
+\o ===== GLTf_sourceDirsReportFieldRefresh =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] empty -> nil
+\o 
+\o ===== GLTf_sourceDirsReportFieldRefresh(empty) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\o --- scanButton ---
+\o   [PASS] new script added
+\o   [PASS] skipped > 0 -> dialog
+\o   [PASS] statusLabel shows hint
+\o   [PASS] reportField has 1 entry
+\o   [PASS] log: Scan
+\o 
+\o ===== GLTf_scanButtonCB(new) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] no new -> unchanged
+\o   [PASS] skipped > 0 -> dialog
+\o   [PASS] statusLabel shows hint
+\o   [PASS] reportField has existing entry
+\o 
+\o ===== GLTf_scanButtonCB(noNew) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] two new scripts added
+\o   [PASS] skipped=0 -> no dialog
+\o   [PASS] statusLabel shows hint
+\o   [PASS] reportField has 2 entries
+\o 
+\o ===== GLTf_scanButtonCB(noSkip) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] scan fail -> no crash
+\o   [PASS] log: Scan failed
+\o 
+\o ===== GLTf_scanButtonCB(fail) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o 
+\o --- skillStatusLabel ---
+\o   [PASS] shows scan stats
+\o 
+\o ===== GLTf_skillStatusLabelRefresh =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] nil info -> nil label
+\o 
+\o ===== GLTf_skillStatusLabelRefresh(nil) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\o --- addScriptButton ---
+\o   [PASS] one script added
+\o   [PASS] path correct
+\o   [PASS] name extracted
+\o   [PASS] status = unloaded
+\o   [PASS] input cleared
+\o   [PASS] refresh disables remove
+\o   [PASS] log: Script added
+\o 
+\o ===== GLTf_addScriptButtonCB(valid) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] empty -> warning
+\o   [PASS] warning title=Invalid Path
+\o   [PASS] warning msg=invalid提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addScriptButtonCB(empty) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] duplicate -> warning
+\o   [PASS] warning title=Duplicate
+\o   [PASS] warning msg=duplicate提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addScriptButtonCB(duplicate) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] invalid -> warning
+\o   [PASS] warning title=Invalid Path
+\o   [PASS] warning msg=invalid提示
+\o   [PASS] count unchanged
+\o   [PASS] input not cleared
+\o 
+\o ===== GLTf_addScriptButtonCB(invalid) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o 
+\o --- removeScriptButton ---
+\o   [PASS] selected -> removed
+\o   [PASS] refresh disables remove
+\o   [PASS] log: Scripts removed: 1
+\o 
+\o ===== GLTf_removeScriptButtonCB(selected) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] two removed, one left
+\o   [PASS] refresh disables remove
+\o 
+\o ===== GLTf_removeScriptButtonCB(multi-selected) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] none -> unchanged
+\o 
+\o ===== GLTf_removeScriptButtonCB(none) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] two remain
+\o   [PASS] B remains
+\o   [PASS] C remains
+\o 
+\o ===== GLTf_removeScriptButtonCB(sorted) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o 
+\o --- skillApplyButton / reloadAllButton ---
+\o   [PASS] scripts preserved
+\o   [PASS] no failures -> no dialog
+\o   [PASS] log: Apply
+\o   [PASS] loadedPaths contains /a.il
+\o   [PASS] loadedPaths contains /b.ils
+\o   [PASS] /a.il status = loaded
+\o   [PASS] /b.ils status = loaded
+\o 
+\o ===== GLTf_skillApplyButtonCB(allSuccess) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] has failures -> info dialog
+\o   [PASS] failed /a.il status = unloaded
+\o   [PASS] successful /b.ils status = loaded
+\o 
+\o ===== GLTf_skillApplyButtonCB(withFailures) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] empty stays empty
+\o 
+\o ===== GLTf_skillApplyButtonCB(emptyScripts) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] load fail -> scripts unchanged
+\o 
+\o ===== GLTf_skillApplyButtonCB(loadFail) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] no failures -> no dialog
+\o   [PASS] loadedPaths contains /a.il
+\o   [PASS] loadedPaths contains /b.ils
+\o   [PASS] /a.il status = loaded
+\o   [PASS] /b.ils status = loaded
+\o 
+\o ===== GLTf_reloadAllButtonCB(allSuccess) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] has failures -> info dialog
+\o   [PASS] failed /a.il status = unloaded
+\o   [PASS] successful /b.ils status = loaded
+\o 
+\o ===== GLTf_reloadAllButtonCB(withFailures) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] empty stays empty
+\o 
+\o ===== GLTf_reloadAllButtonCB(emptyScripts) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] load fail -> scripts unchanged
+\o 
+\o ===== GLTf_reloadAllButtonCB(loadFail) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\o --- skillShowLoadResult ---
+\o   [PASS] shows info dialog
+\o 
+\o ===== GLTf_skillShowLoadResult =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\o --- skillReportField ---
+\o   [PASS] selected -> enable remove
+\o 
+\o ===== GLTf_skillReportFieldSelectionCB(selected) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] none -> disable remove
+\o 
+\o ===== GLTf_skillReportFieldSelectionCB(none) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] t -> nil
+\o 
+\o ===== GLTf_skillReportFieldDoubleClickCB(toggle) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] double-click toggled
+\o   [PASS] no crash on valid itemIndex
+\o 
+\o ===== GLTf_skillReportFieldDoubleClickCB(none) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] entry nil -> unchanged
+\o 
+\o ===== GLTf_skillReportFieldDoubleClickCB(outOfRange) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] C disabled
+\o   [PASS] B unchanged
+\o   [PASS] A unchanged
+\o 
+\o ===== GLTf_skillReportFieldDoubleClickCB(sorted) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] two rows
+\o   [PASS] refresh disables remove
+\o 
+\o ===== GLTf_skillReportFieldRefresh =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] empty -> nil
+\o 
+\o ===== GLTf_skillReportFieldRefresh(empty) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:08:34.505
+\# Memory report: peak usage         284 MB, process size 2,033 MB

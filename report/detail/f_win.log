@@ -1,0 +1,889 @@
+\# Program start time:     UTC 2026.07.21 09:08:11.908
+\# Local time: CST (UTC+08:00) 2026.07.21 17:08:11.908
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_window_lifecycle_tb.il -log /share/jtliu/logs_v20/f_win.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x1a00000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	        965 MB
+\# Available memory:	     17,913 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     19,162 MB
+\# Max mem available:	     18,033 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
+\# Process Id:		141911
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,894 MB at UTC 2026.07.21 09:08:32.366
+\# Memory report: Maximum memory size now 18,104 MB at UTC 2026.07.21 09:08:32.366
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:08:32.366
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [17:08:11.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.22s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.21 09:08:33.150
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\p > 
+\i ;; ===================================================================
+\# [17:08:33.003456] periodic Lic check successful
+\# [17:08:33.016560] Feature usage summary:
+\# [17:08:33.369479]   111  
+\i ;; f_window_lifecycle_tb.il - window lifecycle tests
+\i ;; 1 excellent + 4 good functions
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\t t
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocSet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\o function GLTi_listAppend redefined
+\o function GLTi_listFilter redefined
+\o function GLTi_listUniqueBy redefined
+\o function GLTi_assocGet redefined
+\o function GLTi_assocSet redefined
+\t t
+\p > 
+\i unless(boundp('GLTi_valConfigField)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_validation.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTv_doneInProgress)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\i )
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\t t
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o function TB_reset redefined
+\o function TB_assert redefined
+\o function TB_report redefined
+\o function TB_setDialogAnswer redefined
+\o function TB_popDialogAnswer redefined
+\o function TB_dialogCalled redefined
+\o function TB_lastDialog redefined
+\o function TB_lastDialogTitle redefined
+\o function TB_lastDialogMessage redefined
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_cacheDirFieldRead redefined
+\o function GLTf_logFileFieldRead redefined
+\o function GLTf_logToFileCheckRead redefined
+\o function GLTf_logToCIWCheckRead redefined
+\o function GLTf_maxLogLinesFieldRead redefined
+\o function GLTf_configFileFieldFill redefined
+\o function GLTf_cacheDirFieldFill redefined
+\o function GLTf_cacheDirHintLabelFill redefined
+\o function GLTf_logFileFieldFill redefined
+\o function GLTf_logFileHintLabelFill redefined
+\o function GLTf_logToFileCheckFill redefined
+\o function GLTf_logToCIWCheckFill redefined
+\o function GLTf_maxLogLinesFieldFill redefined
+\o function GLTf_sourceDirInputFieldRead redefined
+\o function GLTf_scriptPathFieldRead redefined
+\o function GLTf_sourceDirInputFieldFill redefined
+\o function GLTf_sourceDirsReportFieldFill redefined
+\o function GLTf_skillStatusLabelFill redefined
+\o function GLTf_scriptPathFieldFill redefined
+\o function GLTf_skillReportFieldFill redefined
+\o function GLTf_removeSourceButtonSetEnabled redefined
+\o function GLTf_removeScriptButtonSetEnabled redefined
+\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
+\o function GLTf_skillReportFieldReadSelectedItems redefined
+\o function GLTf_cmdSavePathFieldRead redefined
+\o function GLTf_cmdNameFieldRead redefined
+\o function GLTf_cmdReminderCheckRead redefined
+\o function GLTf_cmdCommandFieldRead redefined
+\o function GLTf_cmdSavePathFieldFill redefined
+\o function GLTf_cmdSavePathHintLabelFill redefined
+\o function GLTf_cmdNameFieldFill redefined
+\o function GLTf_cmdReminderCheckFill redefined
+\o function GLTf_cmdCommandFieldFill redefined
+\o function GLTf_cmdHintLabelFill redefined
+\o function GLTf_cmdPresetsReportFieldFill redefined
+\o function GLTf_cmdRemoveButtonSetEnabled redefined
+\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
+\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
+\o function GLTf_cmdToggleAllButtonSetEnabled redefined
+\o function GLTf_cmdTransferButtonSetEnabled redefined
+\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function TB_makeFullWindowForm redefined
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_window_lifecycle.il"))
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_cacheDirHintLabelRefresh)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_cmdSavePathHintLabelRefresh)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
+\i )
+\t t
+\p > 
+\i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_win_log.txt")
+\t "/share/jtliu/GLT_env/temp/tb_win_log.txt"
+\p > 
+\i GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
+\t "/share/jtliu/GLT_env/temp/tb_lifecycle_config.cfg"
+\p > 
+\i TB_called_sourceDirsRefresh = nil
+\t nil
+\p > 
+\i TB_called_skillReportRefresh = nil
+\t nil
+\p > 
+\i TB_called_skillStatusRefresh = nil
+\t nil
+\p > 
+\i TB_called_skillStatusFill = nil
+\t nil
+\p > 
+\i TB_called_cmdPresetsRefresh = nil
+\t nil
+\p > 
+\i TB_dispatchMarker = nil
+\t nil
+\p > 
+\i TB_rebuildMenu_called = nil
+\t nil
+\p > 
+\i procedure(TB_makeStringFieldStub(fieldName)
+\i   putprop('TB_fakeStringField fieldName 'fieldName)
+\i   'TB_fakeStringField
+\i )
+\t TB_makeStringFieldStub
+\p > 
+\i procedure(TB_reset_window_lifecycle_flags()
+\i   TB_called_sourceDirsRefresh = nil
+\i   TB_called_skillReportRefresh = nil
+\i   TB_called_skillStatusRefresh = nil
+\i   TB_called_skillStatusFill = nil
+\i   TB_called_cmdPresetsRefresh = nil
+\i   TB_dispatchMarker = nil
+\i   TB_rebuildMenu_called = nil
+\i )
+\t TB_reset_window_lifecycle_flags
+\p > 
+\i procedure(GLTf_skillStatusLabelFill(value)
+\i   TB_called_skillStatusFill = t
+\i )
+\o function GLTf_skillStatusLabelFill redefined
+\t GLTf_skillStatusLabelFill
+\p > 
+\i procedure(GLTf_sourceDirsReportFieldRefresh()
+\i   TB_called_sourceDirsRefresh = t
+\i )
+\t GLTf_sourceDirsReportFieldRefresh
+\p > 
+\i procedure(GLTf_skillReportFieldRefresh()
+\i   TB_called_skillReportRefresh = t
+\i )
+\t GLTf_skillReportFieldRefresh
+\p > 
+\i procedure(GLTf_skillStatusLabelRefresh(info)
+\i   TB_called_skillStatusRefresh = t
+\i )
+\t GLTf_skillStatusLabelRefresh
+\p > 
+\i procedure(GLTf_cmdPresetsReportFieldRefresh()
+\i   TB_called_cmdPresetsRefresh = t
+\i )
+\o function GLTf_cmdPresetsReportFieldRefresh redefined
+\t GLTf_cmdPresetsReportFieldRefresh
+\p > 
+\i procedure(GLTf_cacheDirFieldChangedCB()
+\i   TB_dispatchMarker = 'cacheDirField
+\i )
+\o function GLTf_cacheDirFieldChangedCB redefined
+\t GLTf_cacheDirFieldChangedCB
+\p > 
+\i procedure(GLTf_logFileFieldChangedCB()
+\i   TB_dispatchMarker = 'logFileField
+\i )
+\o function GLTf_logFileFieldChangedCB redefined
+\t GLTf_logFileFieldChangedCB
+\p > 
+\i procedure(GLTf_maxLogLinesFieldChangedCB()
+\i   TB_dispatchMarker = 'maxLogLinesField
+\i )
+\o function GLTf_maxLogLinesFieldChangedCB redefined
+\t GLTf_maxLogLinesFieldChangedCB
+\p > 
+\i procedure(GLTf_sourceDirInputFieldChangedCB()
+\i   TB_dispatchMarker = 'sourceDirInputField
+\i )
+\t GLTf_sourceDirInputFieldChangedCB
+\p > 
+\i procedure(GLTf_scriptPathFieldChangedCB()
+\i   TB_dispatchMarker = 'scriptPathField
+\i )
+\t GLTf_scriptPathFieldChangedCB
+\p > 
+\i procedure(GLTf_cmdSavePathFieldChangedCB()
+\i   TB_dispatchMarker = 'cmdSavePathField
+\i )
+\o function GLTf_cmdSavePathFieldChangedCB redefined
+\t GLTf_cmdSavePathFieldChangedCB
+\p > 
+\i procedure(GLTf_cmdNameFieldChangedCB()
+\i   TB_dispatchMarker = 'cmdNameField
+\i )
+\o function GLTf_cmdNameFieldChangedCB redefined
+\t GLTf_cmdNameFieldChangedCB
+\p > 
+\i procedure(GLTf_cmdCommandFieldChangedCB()
+\i   TB_dispatchMarker = 'cmdCommandField
+\i )
+\o function GLTf_cmdCommandFieldChangedCB redefined
+\t GLTf_cmdCommandFieldChangedCB
+\p > 
+\i ;; ---- submitCB / cancelCB mock ----
+\i procedure(GLTf_rebuildMenu()
+\i   TB_rebuildMenu_called = t
+\i   t
+\i )
+\t GLTf_rebuildMenu
+\p > 
+\i procedure(GLTi_saveConfig(configFilePath config)
+\i   list(t "")
+\i )
+\t GLTi_saveConfig
+\p > 
+\i procedure(GLTi_loadScripts(scripts forceReload)
+\i   list(nil nil nil)
+\i )
+\t GLTi_loadScripts
+\p > 
+\i procedure(GLTf_registerLoadedPaths()
+\i   t
+\i )
+\t GLTf_registerLoadedPaths
+\p > 
+\i procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
+\i   t
+\i )
+\t GLTf_rebuildSkillScriptStatusFromLoadedPaths
+\p > 
+\i procedure(GLTf_registerBuiltinMenuItems()
+\i   t
+\i )
+\t GLTf_registerBuiltinMenuItems
+\p > 
+\i procedure(TB_run_window_lifecycle()
+\i   printf("\n########## f_window_lifecycle tests ##########\n")
+\i   printf("TB_BUILD 2026-06-08 13:58:24\n")
+\i   printf("\n--- excellent ---\n")
+\i   TB_test_validateConfigData()
+\i   ; printf("\n--- stringFieldModifyCB ---\n")
+\i   ; TB_test_stringFieldModifyCB_cacheDir()
+\i   ; TB_test_stringFieldModifyCB_logFile()
+\i   ; TB_test_stringFieldModifyCB_maxLogLines()
+\i   ; TB_test_stringFieldModifyCB_sourceDir()
+\i   ; TB_test_stringFieldModifyCB_scriptPath()
+\i   ; TB_test_stringFieldModifyCB_cmdSavePath()
+\i   ; TB_test_stringFieldModifyCB_cmdName()
+\i   ; TB_test_stringFieldModifyCB_cmdCommand()
+\i   ; ⬆ GLTf_stringFieldModifyCB 已从源码移除（规避 modify→blur bug），测试暂挂
+\i   printf("\n--- fillConfigForm ---\n")
+\i   TB_test_fillConfigForm_full()
+\i   TB_test_fillConfigForm_noLogConfig()
+\i   printf("\n--- collectConfigData ---\n")
+\i   TB_test_collectConfigData()
+\i   printf("\n--- defaultsCB ---\n")
+\i   TB_test_defaultsCB()
+\i   printf("\n--- submitCB ---\n")
+\i   TB_test_submitCB_good()
+\i   printf("\n--- cancelCB ---\n")
+\i   TB_test_cancelCB_good()
+\i   printf("\n")
+\i )
+\t TB_run_window_lifecycle
+\p > 
+\i procedure(TB_test_validateConfigData()
+\i   TB_reset()
+\i   GLTv_config = list(
+\i     list('cacheDir "/saved/cache")
+\i     list('cmdSavePath "/saved/cmd")
+\i     list('logConfig list(
+\i       list('logFilePath "/saved/log")
+\i       list('logToFile t)
+\i       list('logToCIW t)
+\i       list('maxLogLines 500)
+\i     ))
+\i   )
+\i   let((cfg r v ls)
+\i     cfg = list(
+\i       list('cacheDir "/test/cache")
+\i       list('cmdSavePath "/test/cmd")
+\i       list('logConfig list(
+\i         list('logFilePath "/test/log")
+\i         list('logToFile t)
+\i         list('logToCIW t)
+\i         list('maxLogLines "100")
+\i         list('GLT_debug t)
+\i       ))
+\i       list('skillSourceDirs list())
+\i       list('skillScripts list())
+\i       list('cmdPresets list())
+\i     )
+\i     r = GLTf_validateConfigData(cfg)
+\i     TB_assert(car(r) "all valid returns t")
+\i     v = cadr(r)
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir v)) "/test/cache") "valid cacheDir kept")
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath v)) "/test/cmd") "valid cmdSavePath kept")
+\i     ls = cadr(assoc('logConfig v))
+\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/test/log") "valid logFilePath kept")
+\i     TB_assert(GLTi_strEqual(cadr(assoc('maxLogLines ls)) "100") "valid maxLogLines kept")
+\i     TB_assert(cadr(assoc('GLT_debug ls)) "debug=t preserved")
+\i   )
+\i   let((cfg r v)
+\i     cfg = list(
+\i       list('cacheDir "../bad")
+\i       list('cmdSavePath "/test/cmd")
+\i       list('logConfig list(
+\i         list('logFilePath "/test/log")
+\i         list('logToFile t)
+\i         list('logToCIW t)
+\i         list('maxLogLines "100")
+\i       ))
+\i       list('skillSourceDirs list())
+\i       list('skillScripts list())
+\i       list('cmdPresets list())
+\i     )
+\i     r = GLTf_validateConfigData(cfg)
+\i     v = cadr(r)
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir v)) "/saved/cache") "invalid cacheDir falls back")
+\i   )
+\i   let((cfg r v)
+\i     cfg = list(
+\i       list('cacheDir "/test/cache")
+\i       list('cmdSavePath "../bad")
+\i       list('logConfig list(
+\i         list('logFilePath "/test/log")
+\i         list('logToFile t)
+\i         list('logToCIW t)
+\i         list('maxLogLines "100")
+\i       ))
+\i       list('skillSourceDirs list())
+\i       list('skillScripts list())
+\i       list('cmdPresets list())
+\i     )
+\i     r = GLTf_validateConfigData(cfg)
+\i     v = cadr(r)
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath v)) "/saved/cmd") "invalid cmdSavePath falls back")
+\i   )
+\i   let((cfg r v ls)
+\i     cfg = list(
+\i       list('cacheDir "/test/cache")
+\i       list('cmdSavePath "/test/cmd")
+\i       list('logConfig list(
+\i         list('logFilePath "../bad")
+\i         list('logToFile t)
+\i         list('logToCIW t)
+\i         list('maxLogLines "100")
+\i       ))
+\i       list('skillSourceDirs list())
+\i       list('skillScripts list())
+\i       list('cmdPresets list())
+\i     )
+\i     r = GLTf_validateConfigData(cfg)
+\i     v = cadr(r)
+\i     ls = cadr(assoc('logConfig v))
+\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/saved/log") "invalid logFilePath falls back")
+\i   )
+\i   TB_report("GLTf_validateConfigData")
+\i )
+\t TB_test_validateConfigData
+\p > 
+\i ; ;; ═══════════════════════════════════════════════════════
+\i ; ;; stringFieldModifyCB 测试组 — 已移除
+\i ; ;; GLTf_stringFieldModifyCB 从源码删除（规避 modify→blur bug）
+\i ; ;; =========================================================
+\i ; procedure(TB_test_stringFieldModifyCB_cacheDir()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cacheDirField) "/x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'cacheDirField) "dispatch cacheDirField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(cacheDir)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_logFile()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('logFileField) "/x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'logFileField) "dispatch logFileField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(logFile)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_maxLogLines()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('maxLogLinesField) "10") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'maxLogLinesField) "dispatch maxLogLinesField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(maxLogLines)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_sourceDir()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('sourceDirInputField) "/x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'sourceDirInputField) "dispatch sourceDirInputField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(sourceDir)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_scriptPath()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('scriptPathField) "/x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'scriptPathField) "dispatch scriptPathField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(scriptPath)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_cmdSavePath()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdSavePathField) "/x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'cmdSavePathField) "dispatch cmdSavePathField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(cmdSavePath)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_cmdName()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdNameField) "x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'cmdNameField) "dispatch cmdNameField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(cmdName)")
+\i ; )
+\i ;
+\i ; procedure(TB_test_stringFieldModifyCB_cmdCommand()
+\i ;   TB_reset()
+\i ;   TB_reset_window_lifecycle_flags()
+\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdCommandField) "x") "returns t")
+\i ;   TB_assert(eq(TB_dispatchMarker 'cmdCommandField) "dispatch cmdCommandField")
+\i ;   TB_report("GLTf_stringFieldModifyCB(cmdCommand)")
+\i ; )
+\i procedure(TB_test_fillConfigForm_full()
+\i   TB_reset()
+\i   TB_reset_window_lifecycle_flags()
+\i   GLTv_bootstrap = list(list('configFilePath "/cfg/test.cfg"))
+\i   GLTv_config = list(
+\i     list('cacheDir "/test/cache")
+\i     list('cmdSavePath "/test/cmd")
+\i     list('logConfig list(
+\i       list('logFilePath "/test/log")
+\i       list('logToFile t)
+\i       list('logToCIW nil)
+\i       list('maxLogLines 500)
+\i     ))
+\i   )
+\i   GLTf_fillConfigForm()
+\i   TB_assert(GLTi_strEqual(TB_configFileField_value "/cfg/test.cfg") "configFile filled")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/test/cache") "cacheDir filled")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/test/log") "logFile filled")
+\i   TB_assert(TB_logToFileCheck_value "logToFile filled")
+\i   TB_assert(not(TB_logToCIWCheck_value) "logToCIW filled")
+\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "maxLogLines filled")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/test/cmd") "cmdSavePath filled")
+\i   TB_assert(TB_called_sourceDirsRefresh "sourceDirsRefresh called")
+\i   TB_assert(TB_called_skillReportRefresh "skillReportRefresh called")
+\i   TB_assert(TB_called_skillStatusFill "skillStatusFill called")
+\i   TB_assert(TB_called_cmdPresetsRefresh "cmdPresetsRefresh called")
+\i   TB_assert(not(TB_removeSourceButton_enabled) "removeSource disabled")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "removeScript disabled")
+\i   TB_assert(not(TB_cmdRemoveButton_enabled) "cmdRemove disabled")
+\i   TB_assert(not(TB_cmdTransferButton_enabled) "cmdTransfer disabled")
+\i   TB_assert(not(TB_cmdInsertToMenuButton_enabled) "cmdInsert disabled")
+\i   TB_assert(not(TB_cmdRemoveFromMenuButton_enabled) "cmdRemoveMenu disabled")
+\i   TB_report("GLTf_fillConfigForm(full)")
+\i )
+\t TB_test_fillConfigForm_full
+\p > 
+\i procedure(TB_test_fillConfigForm_noLogConfig()
+\i   TB_reset()
+\i   TB_reset_window_lifecycle_flags()
+\i   GLTv_bootstrap = list(list('configFilePath "/cfg/test.cfg"))
+\i   GLTv_config = list(list('cacheDir "/c") list('cmdSavePath "/s"))
+\i   GLTf_fillConfigForm()
+\i   TB_assert(GLTi_strEqual(TB_configFileField_value "/cfg/test.cfg") "configFile filled")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/c") "cacheDir filled")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "") "no logConfig -> skip log fill")
+\i   TB_report("GLTf_fillConfigForm(noLogConfig)")
+\i )
+\t TB_test_fillConfigForm_noLogConfig
+\p > 
+\i procedure(TB_test_collectConfigData()
+\i   TB_reset()
+\i   TB_cacheDirField_value = "/test/cache"
+\i   TB_cmdSavePathField_value = "/test/cmd"
+\i   TB_logFileField_value = "/test/log"
+\i   TB_logToFileCheck_value = t
+\i   TB_logToCIWCheck_value = nil
+\i   TB_maxLogLinesField_value = "500"
+\i   GLTv_config = list(
+\i     list('logConfig list(
+\i       list('logFilePath "") list('logToFile t) list('logToCIW t) list('GLT_debug t)
+\i     ))
+\i     list('skillSourceDirs list(list("/a" t)))
+\i     list('skillScripts list(list(t "a.il" "unloaded" "/a.il")))
+\i     list('cmdPresets list(list("Test" "/t.il" 'file t nil 0 "")))
+\i   )
+\i   let((cfg ls)
+\i     cfg = GLTf_collectConfigData()
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir cfg)) "/test/cache") "collect cacheDir")
+\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath cfg)) "/test/cmd") "collect cmdSavePath")
+\i     ls = cadr(assoc('logConfig cfg))
+\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/test/log") "collect logFilePath")
+\i     TB_assert(cadr(assoc('logToFile ls)) "collect logToFile")
+\i     TB_assert(not(cadr(assoc('logToCIW ls))) "collect logToCIW")
+\i     TB_assert(eq(cadr(assoc('maxLogLines ls)) 500) "collect maxLogLines")
+\i     TB_assert(cadr(assoc('GLT_debug ls)) "collect debug=t")
+\i     TB_assert(eq(length(GLTi_assocGet('skillSourceDirs cfg)) 1) "collect sourceDirs")
+\i     TB_assert(eq(length(GLTi_assocGet('skillScripts cfg)) 1) "collect scripts")
+\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets cfg)) 1) "collect cmdPresets")
+\i   )
+\i   TB_report("GLTf_collectConfigData")
+\i )
+\t TB_test_collectConfigData
+\p > 
+\i procedure(TB_test_defaultsCB()
+\i   TB_reset()
+\i   GLTv_bootstrap = list(list('defaults list(
+\i     list('cacheDir "/default/cache")
+\i     list('cmdSavePath "/default/cmd")
+\i     list('logConfig list(
+\i       list('logFilePath "/default/log")
+\i       list('logToFile t)
+\i       list('logToCIW t)
+\i       list('maxLogLines 500)
+\i     ))
+\i     list('skillSourceDirs list())
+\i     list('skillScripts list())
+\i     list('cmdPresets list())
+\i   )))
+\i   GLTv_config = list(
+\i     list('cacheDir "/user/cache")
+\i     list('cmdSavePath "/user/cmd")
+\i     list('logConfig list(
+\i       list('logFilePath "/user/log")
+\i       list('logToFile nil)
+\i       list('logToCIW nil)
+\i       list('maxLogLines 123)
+\i     ))
+\i     list('skillSourceDirs list(list("/keep/" t)))
+\i     list('skillScripts list(list(t "keep" "loaded" "/keep.il")))
+\i     list('cmdPresets list(list("Keep" "/keep.il" 'file t nil 1 "same")))
+\i   )
+\i   TB_makeFullWindowForm()
+\i   GLTf_defaultsCB(nil)
+\i   TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/user/cache") "defaults do not overwrite config")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/default/cache") "defaults fill cacheDir field")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/default/cmd") "defaults fill cmdSavePath field")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/default/log") "defaults fill logFile field")
+\i   TB_assert(TB_logToFileCheck_value "defaults fill logToFile")
+\i   TB_assert(TB_logToCIWCheck_value "defaults fill logToCIW")
+\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "defaults fill maxLogLines")
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "") "defaults clear sourceDir input")
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "") "defaults clear scriptPath input")
+\i   TB_assert(GLTi_strEqual(TB_cmdNameField_value "") "defaults clear cmd name")
+\i   TB_assert(not(TB_cmdReminderCheck_value) "defaults clear reminder check")
+\i   TB_assert(GLTi_strEqual(TB_cmdCommandField_value "") "defaults clear cmd content")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "defaults fill cacheDir hint")
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "defaults fill logFile hint")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "defaults fill cmdSavePath hint")
+\i   TB_report("GLTf_defaultsCB")
+\i )
+\t TB_test_defaultsCB
+\p > 
+\i procedure(TB_test_submitCB_good()
+\i   TB_reset()
+\i   TB_reset_window_lifecycle_flags()
+\i   GLTv_logLineCount = nil
+\i   GLTv_bootstrap = list(list('configFilePath GLT_tb_configPath))
+\i   GLTv_config = list(
+\i     list('cacheDir "/saved/cache")
+\i     list('cmdSavePath "/saved/cmd")
+\i     list('logConfig list(
+\i       list('logFilePath strcat(GLT_tb_envRoot "/temp/tb_submit_log.log"))
+\i       list('logToFile t)
+\i       list('logToCIW t)
+\i       list('maxLogLines 500)
+\i     ))
+\i     list('skillSourceDirs list())
+\i     list('skillScripts list())
+\i     list('cmdPresets list(list("TestCmd" "/t.il" 'file t nil 0 "")))
+\i   )
+\i   TB_cacheDirField_value = "/sub/cache"
+\i   TB_cmdSavePathField_value = "/sub/cmd"
+\i   TB_logFileField_value = strcat(GLT_tb_envRoot "/temp/tb_submit_log.log")
+\i   TB_logToFileCheck_value = t
+\i   TB_logToCIWCheck_value = nil
+\i   TB_maxLogLinesField_value = "200"
+\i   GLTf_submitCB('TB_fakeForm)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "submit clears cacheDir hint")
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "submit clears logFile hint")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "submit clears cmdSavePath hint")
+\i   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
+\i   TB_assert(not(TB_called_sourceDirsRefresh) "submit does NOT call sourceDirsRefresh")
+\i   TB_assert(not(TB_called_skillReportRefresh) "submit does NOT call skillReportRefresh")
+\i   TB_assert(not(TB_called_cmdPresetsRefresh) "submit does NOT call cmdPresetsRefresh")
+\i   TB_assert(TB_rebuildMenu_called "submit calls rebuildMenu")
+\i   TB_report("GLTf_submitCB(good)")
+\i )
+\t TB_test_submitCB_good
+\p > 
+\i procedure(TB_test_cancelCB_good()
+\i   TB_reset()
+\i   TB_reset_window_lifecycle_flags()
+\i   GLTv_windowForm = 'SomeForm
+\i   GLTv_doneInProgress = t
+\i   GLTf_cancelCB('SomeForm)
+\i   TB_assert(eq(GLTv_windowForm nil) "cancel clears window")
+\i   TB_assert(eq(GLTv_doneInProgress nil) "cancel clears done flag")
+\i   TB_report("GLTf_cancelCB(good)")
+\i )
+\t TB_test_cancelCB_good
+\p > 
+\i TB_run_window_lifecycle()
+\o 
+\o ########## f_window_lifecycle tests ##########
+\o TB_BUILD 2026-06-08 13:58:24
+\o 
+\o --- excellent ---
+\o   [PASS] all valid returns t
+\o   [PASS] valid cacheDir kept
+\o   [PASS] valid cmdSavePath kept
+\o   [PASS] valid logFilePath kept
+\o   [PASS] valid maxLogLines kept
+\o   [PASS] debug=t preserved
+\o   [PASS] invalid cacheDir falls back
+\o   [PASS] invalid cmdSavePath falls back
+\o   [PASS] invalid logFilePath falls back
+\o 
+\o ===== GLTf_validateConfigData =====
+\o Total: 9  Passed: 9  Failed: 0
+\o 
+\o --- fillConfigForm ---
+\o   [PASS] configFile filled
+\o   [PASS] cacheDir filled
+\o   [PASS] logFile filled
+\o   [PASS] logToFile filled
+\o   [PASS] logToCIW filled
+\o   [PASS] maxLogLines filled
+\o   [PASS] cmdSavePath filled
+\o   [PASS] sourceDirsRefresh called
+\o   [PASS] skillReportRefresh called
+\o   [PASS] skillStatusFill called
+\o   [PASS] cmdPresetsRefresh called
+\o   [PASS] removeSource disabled
+\o   [PASS] removeScript disabled
+\o   [PASS] cmdRemove disabled
+\o   [PASS] cmdTransfer disabled
+\o   [PASS] cmdInsert disabled
+\o   [PASS] cmdRemoveMenu disabled
+\o 
+\o ===== GLTf_fillConfigForm(full) =====
+\o Total: 17  Passed: 17  Failed: 0
+\o   [PASS] configFile filled
+\o   [PASS] cacheDir filled
+\o   [PASS] no logConfig -> skip log fill
+\o 
+\o ===== GLTf_fillConfigForm(noLogConfig) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o 
+\o --- collectConfigData ---
+\o   [PASS] collect cacheDir
+\o   [PASS] collect cmdSavePath
+\o   [PASS] collect logFilePath
+\o   [PASS] collect logToFile
+\o   [PASS] collect logToCIW
+\o   [PASS] collect maxLogLines
+\o   [PASS] collect debug=t
+\o   [PASS] collect sourceDirs
+\o   [PASS] collect scripts
+\o   [PASS] collect cmdPresets
+\o 
+\o ===== GLTf_collectConfigData =====
+\o Total: 10  Passed: 10  Failed: 0
+\o 
+\o --- defaultsCB ---
+\o   [PASS] defaults do not overwrite config
+\o   [PASS] defaults fill cacheDir field
+\o   [PASS] defaults fill cmdSavePath field
+\o   [PASS] defaults fill logFile field
+\o   [PASS] defaults fill logToFile
+\o   [PASS] defaults fill logToCIW
+\o   [PASS] defaults fill maxLogLines
+\o   [PASS] defaults clear sourceDir input
+\o   [PASS] defaults clear scriptPath input
+\o   [PASS] defaults clear cmd name
+\o   [PASS] defaults clear reminder check
+\o   [PASS] defaults clear cmd content
+\o   [PASS] defaults fill cacheDir hint
+\o   [PASS] defaults fill logFile hint
+\o   [PASS] defaults fill cmdSavePath hint
+\o 
+\o ===== GLTf_defaultsCB =====
+\o Total: 15  Passed: 15  Failed: 0
+\o 
+\o --- submitCB ---
+\o   [PASS] submit clears cacheDir hint
+\o   [PASS] submit clears logFile hint
+\o   [PASS] submit clears cmdSavePath hint
+\o   [PASS] submit clears done flag
+\o   [PASS] submit does NOT call sourceDirsRefresh
+\o   [PASS] submit does NOT call skillReportRefresh
+\o   [PASS] submit does NOT call cmdPresetsRefresh
+\o   [PASS] submit calls rebuildMenu
+\o 
+\o ===== GLTf_submitCB(good) =====
+\o Total: 8  Passed: 8  Failed: 0
+\o 
+\o --- cancelCB ---
+\o   [PASS] cancel clears window
+\o   [PASS] cancel clears done flag
+\o 
+\o ===== GLTf_cancelCB(good) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o 
+\t t
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [17:08:34.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:08:34.016568] Feature usage summary:
+\# [17:08:34.242639]   111  
+\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.21 09:08:34.687
+\# Memory report: peak usage         283 MB, process size 2,032 MB
