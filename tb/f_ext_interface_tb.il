@@ -235,7 +235,7 @@ procedure(TB_test_removeNodeByLabel()
 procedure(TB_test_replaceNodeChildren()
   printf("--- TB_test_replaceNodeChildren ---\n")
   TB_reset()
-  let((nodes result)
+  let((nodes newKids result)
     nodes = list(
       GLTf_menuBuildNode("a" "Alpha" 'item 'cbA t nil)
       GLTf_menuBuildNode("b" "Beta" 'submenu nil t
@@ -256,10 +256,10 @@ procedure(TB_test_replaceNodeChildren()
     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(result)) "Alpha") "Alpha untouched")
     ; Gamma untouched (enabled=nil preserved)
     TB_assert(eq(GLTi_assocGet('enabled caddr(result)) nil) "Gamma enabled=nil preserved")
+    ; Label not found → original list unchanged
+    let((r2) r2 = GLTf_replaceNodeChildren(nodes "NoExist" nil)
+      TB_assert(eq(length(r2) 3) "no match → all kept"))
   )
-  ; Label not found → original list unchanged
-  let((result) result = GLTf_replaceNodeChildren(nodes "NoExist" nil)
-    TB_assert(eq(length(result) 3) "no match → all kept"))
   TB_report("GLTf_replaceNodeChildren")
 )
 
