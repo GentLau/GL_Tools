@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.21 09:36:14.954
-\# Local time: CST (UTC+08:00) 2026.07.21 17:36:14.954
+\# Program start time:     UTC 2026.07.21 09:45:33.573
+\# Local time: CST (UTC+08:00) 2026.07.21 17:45:33.573
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x2e00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        729 MB
-\# Available memory:	     17,894 MB
+\# Initial sbrk value:	      1,530 MB
+\# Available memory:	     17,896 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,398 MB
-\# Max mem available:	     18,014 MB
+\# Maximum memory size:	     18,597 MB
+\# Max mem available:	     18,015 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		193017
+\# Process Id:		203355
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         17,875 MB at UTC 2026.07.21 09:36:35.335
-\# Memory report: Maximum memory size now 18,085 MB at UTC 2026.07.21 09:36:35.335
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:36:35.335
+\# Available memory:         17,885 MB at UTC 2026.07.21 09:45:53.858
+\# Memory report: Maximum memory size now 18,095 MB at UTC 2026.07.21 09:45:53.858
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:45:53.858
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -55,6 +55,7 @@
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
 \o Loading vhdl.cxt 
+\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.21 09:45:54.027
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
 \o Loading ams.cxt 
@@ -62,9 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:36:14.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.13s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.21 09:36:36.267
+\# [17:45:33.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.11s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [17:36:36.003488] periodic Lic check successful
-\# [17:36:36.016592] Feature usage summary:
-\# [17:36:36.369511]   111  
+\# [17:45:55.003496] periodic Lic check successful
+\# [17:45:55.016600] Feature usage summary:
+\# [17:45:55.369519]   111  
 \i ;; f_menu_tb.il — Menu 测试（3 优 + 1 良）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -260,7 +260,14 @@
 \i   printf("MENU_TB_BUILD 2026-06-08 15:05:00\n")
 \i   printf("--- excellent ---\n")
 \i   TB_test_menuBuildNode_good()
+\i   TB_test_menuBuildNode_edges()
 \i   TB_test_menuBuildCallbackString_good()
+\i   TB_test_menuBuildCallbackString_edges()
+\i   TB_test_menuBuildRenderableItems_item()
+\i   TB_test_menuBuildRenderableItems_separator()
+\i   TB_test_menuBuildRenderableItems_submenu()
+\i   TB_test_menuBuildRenderableItems_empty_submenu()
+\i   TB_test_menuBuildRenderableItems_mixed()
 \i   TB_test_registerBuiltinMenuItems_优()
 \i   TB_test_menuFindCmdEntry_优()
 \i   TB_test_menuUpdateCmdEntry_优()
@@ -295,6 +302,116 @@
 \i )
 \t TB_test_menuBuildNode_good
 \p > 
+\i procedure(TB_test_menuBuildNode_edges()
+\i   let((node)
+\i     TB_reset()
+\i     ; nil callback + nil children
+\i     node = GLTf_menuBuildNode("e" "Edge" 'item nil t nil)
+\i     TB_assert(eq(GLTi_assocGet('callback node) nil) "nil callback kept")
+\i     TB_assert(eq(GLTi_assocGet('children node) nil) "nil children kept")
+\i     ; nil enabled
+\i     node = GLTf_menuBuildNode("e2" "Edge2" 'item 'cb nil nil)
+\i     TB_assert(eq(GLTi_assocGet('enabled node) nil) "nil enabled kept")
+\i     ; separator type
+\i     node = GLTf_menuBuildNode("sep" "" 'separator nil t nil)
+\i     TB_assert(eq(GLTi_assocGet('type node) 'separator) "separator type kept")
+\i     TB_report("GLTf_menuBuildNode(edges)")
+\i   )
+\i )
+\t TB_test_menuBuildNode_edges
+\p > 
+\i procedure(TB_test_menuBuildCallbackString_edges()
+\i   let((s)
+\i     TB_reset()
+\i     ; nil callback
+\i     s = GLTf_menuBuildCallbackString(nil)
+\i     TB_assert(eq(s nil) "nil callback → nil")
+\i     ; empty list callback
+\i     s = GLTf_menuBuildCallbackString(list())
+\i     TB_assert(eq(s nil) "empty list → nil")
+\i     TB_report("GLTf_menuBuildCallbackString(edges)")
+\i   )
+\i )
+\t TB_test_menuBuildCallbackString_edges
+\p > 
+\i ;; ===================================================================
+\i ;; menuBuildRenderableItems — 渲染分支覆盖
+\i ;; ===================================================================
+\i procedure(TB_test_menuBuildRenderableItems_item()
+\i   let((nodes items)
+\i     TB_reset()
+\i     nodes = list(
+\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
+\i       GLTf_menuBuildNode("b" "Beta" 'item 'cb2 t nil))
+\i     items = GLTf_menuBuildRenderableItems(nodes)
+\i     TB_assert(eq(length(items) 2) "2 items → 2 rendered")
+\i     TB_report("GLTf_menuBuildRenderableItems(item)")
+\i   )
+\i )
+\t TB_test_menuBuildRenderableItems_item
+\p > 
+\i procedure(TB_test_menuBuildRenderableItems_separator()
+\i   let((nodes items)
+\i     TB_reset()
+\i     nodes = list(
+\i       GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+\i       GLTf_menuBuildNode("s" "" 'separator nil t nil)
+\i       GLTf_menuBuildNode("b" "B" 'item 'cb t nil))
+\i     items = GLTf_menuBuildRenderableItems(nodes)
+\i     TB_assert(eq(length(items) 3) "item+sep+item → 3 rendered")
+\i     TB_report("GLTf_menuBuildRenderableItems(separator)")
+\i   )
+\i )
+\t TB_test_menuBuildRenderableItems_separator
+\p > 
+\i procedure(TB_test_menuBuildRenderableItems_submenu()
+\i   let((nodes items)
+\i     TB_reset()
+\i     nodes = list(
+\i       GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+\i       GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
+\i         list(
+\i           GLTf_menuBuildNode("x" "X" 'item 'cbX t nil)
+\i           GLTf_menuBuildNode("y" "Y" 'item 'cbY t nil))))
+\i     items = GLTf_menuBuildRenderableItems(nodes)
+\i     TB_assert(eq(length(items) 2) "item+submenu → 2 at root (submenu is 1 slider)")
+\i     TB_report("GLTf_menuBuildRenderableItems(submenu)")
+\i   )
+\i )
+\t TB_test_menuBuildRenderableItems_submenu
+\p > 
+\i procedure(TB_test_menuBuildRenderableItems_empty_submenu()
+\i   let((nodes items)
+\i     TB_reset()
+\i     ; submenu with nil children — fix: should be skipped, not crash
+\i     nodes = list(
+\i       GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+\i       GLTf_menuBuildNode("empty" "Empty" 'submenu nil t nil))
+\i     errset(
+\i       items = GLTf_menuBuildRenderableItems(nodes)
+\i       TB_assert(eq(length(items) 1) "empty submenu skipped → only item rendered")
+\i     nil)
+\i     TB_report("GLTf_menuBuildRenderableItems(empty_submenu)")
+\i   )
+\i )
+\t TB_test_menuBuildRenderableItems_empty_submenu
+\p > 
+\i procedure(TB_test_menuBuildRenderableItems_mixed()
+\i   let((nodes items)
+\i     TB_reset()
+\i     nodes = list(
+\i       GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+\i       GLTf_menuBuildNode("s" "" 'separator nil t nil)
+\i       GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
+\i         list(GLTf_menuBuildNode("x" "X" 'item 'cbX t nil)))
+\i       GLTf_menuBuildNode("b" "B" 'item 'cb t nil))
+\i     items = GLTf_menuBuildRenderableItems(nodes)
+\i     TB_assert(eq(length(items) 4) "item+sep+submenu+item → 4 at root")
+\i     TB_report("GLTf_menuBuildRenderableItems(mixed)")
+\i   )
+\i )
+\t TB_test_menuBuildRenderableItems_mixed
+\p > 
 \i procedure(TB_test_menuBuildCallbackString_good()
 \i   let((s)
 \i     TB_reset()
@@ -325,9 +442,9 @@
 \i   GLTf_registerBuiltinMenuItems()
 \i   let((items) items = GLTi_assocGet('menuItems GLTv_registry)
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(items)) "config") "首项=config")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "sep:cmd") "第二项=sep:cmd")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id caddr(items)) "cmd:Cmd1") "第三项=cmd:Cmd1")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(cdddr(items))) "cmd:Cmd3") "第四项=cmd:Cmd3")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "sep_cmd") "第二项=sep_cmd")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id caddr(items)) "cmd_Cmd1") "第三项=cmd_Cmd1")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(cdddr(items))) "cmd_Cmd3") "第四项=cmd_Cmd3")
 \i     TB_assert(eq(length(items) 4) "仅注册 menuEnabled=t 的 cmd 项")
 \i   )
 \i   TB_report("GLTf_registerBuiltinMenuItems(优)")
@@ -505,84 +622,43 @@
 \o 
 \o ===== GLTf_menuBuildNode(good) =====
 \o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] nil callback kept
+\o   [PASS] nil children kept
+\o   [PASS] nil enabled kept
+\o   [PASS] separator type kept
+\o 
+\o ===== GLTf_menuBuildNode(edges) =====
+\o Total: 4  Passed: 4  Failed: 0
 \o   [PASS] symbol callback rendered
 \o   [PASS] list callback rendered
 \o   [PASS] string callback kept
 \o 
 \o ===== GLTf_menuBuildCallbackString(good) =====
 \o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] 首项=config
-\o   [PASS] 第二项=sep:cmd
-\o   [PASS] 第三项=cmd:Cmd1
-\o   [PASS] 第四项=cmd:Cmd3
-\o   [PASS] 仅注册 menuEnabled=t 的 cmd 项
+\o   [PASS] nil callback → nil
+\o   [PASS] empty list → nil
 \o 
-\o ===== GLTf_registerBuiltinMenuItems(优) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] 找到
-\o   [PASS] 名称正确
-\o   [PASS] 不存在→nil
-\o   [PASS] 空presets→nil
-\o 
-\o ===== GLTf_menuFindCmdEntry(优) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] count+1
-\o   [PASS] mtime更新
-\o   [PASS] count再+1
-\o   [PASS] mtime不变
-\o   [PASS] 不增→清零
-\o   [PASS] mtime更新
-\o   [PASS] 不存在→不崩溃
-\o 
-\o ===== GLTf_menuUpdateCmdEntry =====
-\o Total: 7  Passed: 7  Failed: 0
-\o --- menuCmdCallback (good) ---
-\o   [PASS] 执行成功→计数+1
-\o   [PASS] log: CMD executed
-\o 
-\o ===== GLTf_menuCmdCallback(success) =====
+\o ===== GLTf_menuBuildCallbackString(edges) =====
 \o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] 有提醒→确认弹窗
-\o   [PASS] 确认→计数+1
+\o   [PASS] 2 items → 2 rendered
 \o 
-\o ===== GLTf_menuCmdCallback(withReminder_yes) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] 有提醒→确认弹窗
-\o   [PASS] 取消→计数不变
+\o ===== GLTf_menuBuildRenderableItems(item) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] item+sep+item → 3 rendered
 \o 
-\o ===== GLTf_menuCmdCallback(withReminder_no) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] 失败→warning
-\o   [PASS] warning含文件路径
-\o   [PASS] warning title=Cannot Load
-\o   [PASS] warning含错误详情
+\o ===== GLTf_menuBuildRenderableItems(separator) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] item+submenu → 2 at root (submenu is 1 slider)
 \o 
-\o ===== GLTf_menuCmdCallback(fail) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] 失败→warning
-\o   [PASS] warning含文件路径
-\o   [PASS] warning含符号错误详情
-\o 
-\o ===== GLTf_menuCmdCallback(failNonString) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] mtime 变化→count 清零→执行→count=1
-\o   [PASS] mtime 已更新为 new
-\o 
-\o ===== GLTf_menuCmdCallback(mtimeChange) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] mtime 不变→count 保留→执行→count=6
-\o   [PASS] mtime 不变
-\o 
-\o ===== GLTf_menuCmdCallback(mtimeNoChange) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o 
-\t t
+\o ===== GLTf_menuBuildRenderableItems(submenu) =====
+\o Total: 1  Passed: 1  Failed: 0
+\e *Error* errset: too many arguments (at most 2 expected, 3 given) - ((items = GLTf_menuBuildRenderableItems(nodes)) TB_assert(eq(length(items) 1) "empty submenu skipped → only item rendered") nil)
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [17:36:37.001448] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [17:36:37.016600] Feature usage summary:
-\# [17:36:37.242671]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:36:37.788
+\# [17:45:56.001456] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [17:45:56.016608] Feature usage summary:
+\# [17:45:56.242679]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:45:56.418
 \# Memory report: peak usage         284 MB, process size 2,033 MB
