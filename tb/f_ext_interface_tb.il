@@ -1021,7 +1021,7 @@ procedure(TB_test_stress()
   let((count) count = 25
     for(i 1 count
       GLT_addMenuItem(sprintf(nil "Item%d" i) nil 'item t "/Bulk/"))
-    let((children) children = GLTi_assocGet('children car(GLTi_assocGet('menuItems GLTv_registry)))
+    let((children) children = GLTi_assocGet('children cadr(GLTi_assocGet('menuItems GLTv_registry)))
       TB_assert(eq(length(children) count) sprintf(nil "%d items under /Bulk/" count))))
   ; 3. id conflict stress (same label many times → suffix climbing)
   let((lastId)
