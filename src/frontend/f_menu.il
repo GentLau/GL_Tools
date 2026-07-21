@@ -68,12 +68,14 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
             menuItems = append1(menuItems hiCreateSeparatorMenuItem(?name itemSym))
           )
           ((type == 'submenu)
-            let((subMenuSym subMenuItems subMenu)
-              subMenuSym = concat(strcat(id "_submenu"))
-              subMenuItems = GLTf_menuBuildRenderableItems(children)
-              subMenu = hiCreatePulldownMenu(subMenuSym "" subMenuItems)
-              menuItems = append1(menuItems
-                hiCreateSliderMenuItem(?name itemSym ?itemText label ?subMenu subMenu))
+            when(children  ; 空 children 跳过——hiCreatePulldownMenu 不接受空列表，返回 nil 会导致 hiCreateSliderMenuItem 报错
+              let((subMenuSym subMenuItems subMenu)
+                subMenuSym = concat(strcat(id "_submenu"))
+                subMenuItems = GLTf_menuBuildRenderableItems(children)
+                subMenu = hiCreatePulldownMenu(subMenuSym "" subMenuItems)
+                menuItems = append1(menuItems
+                  hiCreateSliderMenuItem(?name itemSym ?itemText label ?subMenu subMenu))
+              )
             )
           )
           (t

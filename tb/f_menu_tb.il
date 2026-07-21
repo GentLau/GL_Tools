@@ -53,7 +53,14 @@ procedure(TB_run_menu()
   printf("MENU_TB_BUILD 2026-06-08 15:05:00\n")
   printf("--- excellent ---\n")
   TB_test_menuBuildNode_good()
+  TB_test_menuBuildNode_edges()
   TB_test_menuBuildCallbackString_good()
+  TB_test_menuBuildCallbackString_edges()
+  TB_test_menuBuildRenderableItems_item()
+  TB_test_menuBuildRenderableItems_separator()
+  TB_test_menuBuildRenderableItems_submenu()
+  TB_test_menuBuildRenderableItems_empty_submenu()
+  TB_test_menuBuildRenderableItems_mixed()
   TB_test_registerBuiltinMenuItems_优()
   TB_test_menuFindCmdEntry_优()
   TB_test_menuUpdateCmdEntry_优()
@@ -85,6 +92,110 @@ procedure(TB_test_menuBuildNode_good()
     TB_assert(eq(GLTi_assocGet('enabled node) t) "node keeps enabled")
     TB_assert(eq(length(GLTi_assocGet('children node)) 1) "node keeps children")
     TB_report("GLTf_menuBuildNode(good)")
+  )
+)
+
+procedure(TB_test_menuBuildNode_edges()
+  let((node)
+    TB_reset()
+    ; nil callback + nil children
+    node = GLTf_menuBuildNode("e" "Edge" 'item nil t nil)
+    TB_assert(eq(GLTi_assocGet('callback node) nil) "nil callback kept")
+    TB_assert(eq(GLTi_assocGet('children node) nil) "nil children kept")
+    ; nil enabled
+    node = GLTf_menuBuildNode("e2" "Edge2" 'item 'cb nil nil)
+    TB_assert(eq(GLTi_assocGet('enabled node) nil) "nil enabled kept")
+    ; separator type
+    node = GLTf_menuBuildNode("sep" "" 'separator nil t nil)
+    TB_assert(eq(GLTi_assocGet('type node) 'separator) "separator type kept")
+    TB_report("GLTf_menuBuildNode(edges)")
+  )
+)
+
+procedure(TB_test_menuBuildCallbackString_edges()
+  let((s)
+    TB_reset()
+    ; nil callback
+    s = GLTf_menuBuildCallbackString(nil)
+    TB_assert(eq(s nil) "nil callback → nil")
+    ; empty list callback
+    s = GLTf_menuBuildCallbackString(list())
+    TB_assert(eq(s nil) "empty list → nil")
+    TB_report("GLTf_menuBuildCallbackString(edges)")
+  )
+)
+
+;; ===================================================================
+;; menuBuildRenderableItems — 渲染分支覆盖
+;; ===================================================================
+
+procedure(TB_test_menuBuildRenderableItems_item()
+  let((nodes items)
+    TB_reset()
+    nodes = list(
+      GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
+      GLTf_menuBuildNode("b" "Beta" 'item 'cb2 t nil))
+    items = GLTf_menuBuildRenderableItems(nodes)
+    TB_assert(eq(length(items) 2) "2 items → 2 rendered")
+    TB_report("GLTf_menuBuildRenderableItems(item)")
+  )
+)
+
+procedure(TB_test_menuBuildRenderableItems_separator()
+  let((nodes items)
+    TB_reset()
+    nodes = list(
+      GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+      GLTf_menuBuildNode("s" "" 'separator nil t nil)
+      GLTf_menuBuildNode("b" "B" 'item 'cb t nil))
+    items = GLTf_menuBuildRenderableItems(nodes)
+    TB_assert(eq(length(items) 3) "item+sep+item → 3 rendered")
+    TB_report("GLTf_menuBuildRenderableItems(separator)")
+  )
+)
+
+procedure(TB_test_menuBuildRenderableItems_submenu()
+  let((nodes items)
+    TB_reset()
+    nodes = list(
+      GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+      GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
+        list(
+          GLTf_menuBuildNode("x" "X" 'item 'cbX t nil)
+          GLTf_menuBuildNode("y" "Y" 'item 'cbY t nil))))
+    items = GLTf_menuBuildRenderableItems(nodes)
+    TB_assert(eq(length(items) 2) "item+submenu → 2 at root (submenu is 1 slider)")
+    TB_report("GLTf_menuBuildRenderableItems(submenu)")
+  )
+)
+
+procedure(TB_test_menuBuildRenderableItems_empty_submenu()
+  let((nodes items)
+    TB_reset()
+    ; submenu with nil children — fix: should be skipped, not crash
+    nodes = list(
+      GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+      GLTf_menuBuildNode("empty" "Empty" 'submenu nil t nil))
+    errset(
+      items = GLTf_menuBuildRenderableItems(nodes)
+      TB_assert(eq(length(items) 1) "empty submenu skipped → only item rendered")
+    nil)
+    TB_report("GLTf_menuBuildRenderableItems(empty_submenu)")
+  )
+)
+
+procedure(TB_test_menuBuildRenderableItems_mixed()
+  let((nodes items)
+    TB_reset()
+    nodes = list(
+      GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
+      GLTf_menuBuildNode("s" "" 'separator nil t nil)
+      GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
+        list(GLTf_menuBuildNode("x" "X" 'item 'cbX t nil)))
+      GLTf_menuBuildNode("b" "B" 'item 'cb t nil))
+    items = GLTf_menuBuildRenderableItems(nodes)
+    TB_assert(eq(length(items) 4) "item+sep+submenu+item → 4 at root")
+    TB_report("GLTf_menuBuildRenderableItems(mixed)")
   )
 )
 
