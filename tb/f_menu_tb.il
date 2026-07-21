@@ -176,10 +176,10 @@ procedure(TB_test_menuBuildRenderableItems_empty_submenu()
     nodes = list(
       GLTf_menuBuildNode("a" "A" 'item 'cb t nil)
       GLTf_menuBuildNode("empty" "Empty" 'submenu nil t nil))
-    errset(
+    errset(prog(()
       items = GLTf_menuBuildRenderableItems(nodes)
       TB_assert(eq(length(items) 1) "empty submenu skipped → only item rendered")
-    nil)
+    ) nil)
     TB_report("GLTf_menuBuildRenderableItems(empty_submenu)")
   )
 )

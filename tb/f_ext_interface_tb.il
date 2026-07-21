@@ -854,6 +854,8 @@ procedure(TB_test_removeMenuItem_last_child()
     ; 可以再往这个空 submenu 追加新项
     ret1 = GLT_addMenuItem("NewItem" nil 'item t "/Solo/")
     TB_assert(eq(car(ret1) t) "add to emptied submenu → success")
+    ; 重新获取 groupNode——addMenuItem 重建了注册表，旧引用已失效
+    groupNode = car(GLTi_assocGet('menuItems GLTv_registry))
     children = GLTi_assocGet('children groupNode)
     TB_assert(eq(length(children) 1) "child added back")
     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(children)) "NewItem") "label = NewItem")
