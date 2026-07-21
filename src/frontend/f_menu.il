@@ -136,9 +136,9 @@ procedure(GLTf_registerBuiltinMenuItems()
     ; 固定项：config
     items = append1(items
       GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil))
-    ; 固定分隔线
+    ; 固定分隔线（id 中 : 改为 _，符合 HI API ?name 仅允许 [A-Za-z0-9_?] 的约束）
     items = append1(items
-      GLTf_menuBuildNode("sep:cmd" "" 'separator nil t nil))
+      GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil))
     ; 动态 CMD 项
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     if(presets then
@@ -148,7 +148,7 @@ procedure(GLTf_registerBuiltinMenuItems()
             cmdName = nth(0 p)
             cmdPath = nth(1 p)
             items = append1(items
-              GLTf_menuBuildNode(sprintf(nil "cmd:%s" cmdName) cmdName 'item
+              GLTf_menuBuildNode(sprintf(nil "cmd_%s" cmdName) cmdName 'item
                 list('GLTf_menuCmdCallback cmdPath) t nil))
             GLTi_writeLog('DEBUG sprintf(nil "Registering CMD menu item: %s" cmdName))
           )
