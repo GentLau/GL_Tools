@@ -10,6 +10,7 @@
 ;;   GLTi_strStartsWith(text, prefix)  — 前缀判断
 ;;   GLTi_strEndsWith(text, suffix)    — 后缀判断
 ;;   GLTi_strIsValidName(name)         — 名称字符合法性检查
+;;   GLTi_strSplitBy(text separator)   — 按精确分隔符拆分字符串
 ;; ===================================================================
 
 ;; 输入：a, b — 两个待比较的值
@@ -113,6 +114,39 @@ procedure(GLTi_strIsValidName(name)
       nil
     else
       pcreMatchp("^[A-Za-z0-9_-]+$" str)
+    )
+  )
+)
+
+;; 输入：text     — 待拆分字符串
+;;       separator — 分隔符字符串（精确匹配）
+;; 输出：list(string, ...)，空字符串或非字符串输入返回 nil
+;; 功能：按分隔符精确拆分字符串，与 GLTi_strSplitLines 类似但支持任意分隔符。
+;;       不跳过空段（调用方按需处理）。
+procedure(GLTi_strSplitBy(text separator)
+  let((result current textStr sepStr textLen sepLen i)
+    result = nil
+    current = ""
+    textStr = if(stringp(text) then text else "")
+    sepStr = if(stringp(separator) then separator else "")
+    textLen = strlen(textStr)
+    sepLen = strlen(sepStr)
+    if(sepLen == 0 || textLen == 0 then
+      if(textLen > 0 then list(textStr) else nil)
+    else
+      i = 1
+      while(i <= textLen
+        if(i + sepLen - 1 <= textLen && GLTi_strEqual(substring(textStr i sepLen) sepStr) then
+          result = append1(result current)
+          current = ""
+          i = i + sepLen
+        else
+          current = strcat(current substring(textStr i 1))
+          i = i + 1
+        )
+      )
+      result = append1(result current)
+      result
     )
   )
 )

@@ -167,6 +167,76 @@ procedure(GLT_tb_test_strIsValidName()
   TB_report("GLT_tb_test_strIsValidName")
 )
 
+;; --- GLTi_strSplitBy 测试 ---
+
+procedure(GLT_tb_test_strSplitBy()
+  printf("=== GLTi_strSplitBy ===\n")
+  ; 基础拆分
+  let((r)
+    r = GLTi_strSplitBy("A/B/C" "/")
+    TB_assert(eq(length(r) 3) "split A/B/C → 3")
+    TB_assert(GLTi_strEqual(car(r) "A") "segment[0] = A")
+    TB_assert(GLTi_strEqual(cadr(r) "B") "segment[1] = B")
+    TB_assert(GLTi_strEqual(caddr(r) "C") "segment[2] = C")
+  )
+  ; 单段（无分隔符）
+  let((r)
+    r = GLTi_strSplitBy("hello" "/")
+    TB_assert(eq(length(r) 1) "no sep → 1 segment")
+    TB_assert(GLTi_strEqual(car(r) "hello") "segment = hello")
+  )
+  ; 多字符分隔符
+  let((r)
+    r = GLTi_strSplitBy("a::b::c" "::")
+    TB_assert(eq(length(r) 3) "multi-char sep → 3")
+    TB_assert(GLTi_strEqual(car(r) "a") "segment[0] = a")
+    TB_assert(GLTi_strEqual(cadr(r) "b") "segment[1] = b")
+    TB_assert(GLTi_strEqual(caddr(r) "c") "segment[2] = c")
+  )
+  ; 连续分隔符产生空段
+  let((r)
+    r = GLTi_strSplitBy("A//B" "/")
+    TB_assert(eq(length(r) 3) "double sep → 3 (含空段)")
+    TB_assert(GLTi_strEqual(car(r) "A") "segment[0] = A")
+    TB_assert(GLTi_strEqual(cadr(r) "") "segment[1] = ''")
+    TB_assert(GLTi_strEqual(caddr(r) "B") "segment[2] = B")
+  )
+  ; 尾部有分隔符
+  let((r)
+    r = GLTi_strSplitBy("A/B/" "/")
+    TB_assert(eq(length(r) 3) "trailing sep → 3")
+    TB_assert(GLTi_strEqual(caddr(r) "") "last segment = ''")
+  )
+  ; 首部有分隔符
+  let((r)
+    r = GLTi_strSplitBy("/A/B" "/")
+    TB_assert(eq(length(r) 3) "leading sep → 3")
+    TB_assert(GLTi_strEqual(car(r) "") "first segment = ''")
+  )
+  ; 空字符串
+  TB_assert(eq(GLTi_strSplitBy("" "/") nil) "empty text → nil")
+  ; nil 输入
+  TB_assert(eq(GLTi_strSplitBy(nil "/") nil) "nil text → nil")
+  ; 空分隔符 → 原样返回
+  let((r)
+    r = GLTi_strSplitBy("hello" "")
+    TB_assert(eq(length(r) 1) "empty sep → 1 segment")
+    TB_assert(GLTi_strEqual(car(r) "hello") "segment = hello")
+  )
+  ; 项目场景：parent 路径解析
+  let((r)
+    r = GLTi_strSplitBy("Tools" "/")
+    TB_assert(eq(length(r) 1) "single Tool → 1")
+    TB_assert(GLTi_strEqual(car(r) "Tools") "segment = Tools")
+  )
+  let((r)
+    r = GLTi_strSplitBy("Tools/Import/GDSII" "/")
+    TB_assert(eq(length(r) 3) "deep path → 3")
+    TB_assert(GLTi_strEqual(caddr(r) "GDSII") "last = GDSII")
+  )
+  TB_report("GLT_tb_test_strSplitBy")
+)
+
 ;; --- 主入口 ---
 
 procedure(GLT_tb_run_string()
@@ -176,6 +246,7 @@ procedure(GLT_tb_run_string()
   GLT_tb_test_strStartsWith()
   GLT_tb_test_strEndsWith()
   GLT_tb_test_strIsValidName()
+  GLT_tb_test_strSplitBy()
   TB_report("u_string")
 )
 
