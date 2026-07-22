@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.22 06:59:37.122
-\# Local time: CST (UTC+08:00) 2026.07.22 14:59:37.122
+\# Program start time:     UTC 2026.07.22 07:17:09.486
+\# Local time: CST (UTC+08:00) 2026.07.22 15:17:09.486
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1800000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x2000000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,057 MB
-\# Available memory:	     18,101 MB
+\# Initial sbrk value:	      1,103 MB
+\# Available memory:	     18,667 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,070 MB
-\# Max mem available:	     18,221 MB
+\# Maximum memory size:	     19,024 MB
+\# Max mem available:	     18,787 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		275628
+\# Process Id:		286052
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,089 MB at UTC 2026.07.22 06:59:57.896
-\# Memory report: Maximum memory size now 18,299 MB at UTC 2026.07.22 06:59:57.896
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 06:59:57.896
+\# Available memory:         18,208 MB at UTC 2026.07.22 07:17:29.778
+\# Memory report: Maximum memory size now 18,418 MB at UTC 2026.07.22 07:17:29.778
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 07:17:29.778
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -54,17 +54,17 @@
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
-\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.22 06:59:58.052
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
+\# Memory report: using         237 MB, process size 1,980 MB at UTC 2026.07.22 07:17:30.099
 \o Loading ci.cxt 
 \o Loading ams.cxt 
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [14:59:37.477162] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.13s.
+\# [15:17:09.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,12 +77,12 @@
 \o //
 \p > 
 \i ;; ===================================================================
+\# [15:17:31.003424] periodic Lic check successful
+\# [15:17:31.016528] Feature usage summary:
+\# [15:17:31.369447]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\# [14:59:59.003544] periodic Lic check successful
-\# [14:59:59.016648] Feature usage summary:
-\# [14:59:59.369567]   111  
 \t "/share/jtliu/GLT_env"
 \p > 
 \i unless(boundp('TB_reset)
@@ -1556,8 +1556,6 @@
 \o ===== GLT_removeMenuItem(bad_prefix) =====
 \o Total: 3  Passed: 3  Failed: 0
 \o   [PASS] registered
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] removed → status=t
 \o   [PASS] info empty
 \o   [PASS] result empty
@@ -1583,15 +1581,11 @@
 \o 
 \o ===== GLT_removeMenuItem(last_child) =====
 \o Total: 7  Passed: 7  Failed: 0
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] remove submenu → status=t
 \o   [PASS] entire subtree removed by cascade
 \o 
 \o ===== GLT_removeMenuItem(cascade) =====
 \o Total: 2  Passed: 2  Failed: 0
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] non-existent id → silent success
 \o   [PASS] info empty
 \o 
@@ -1599,8 +1593,6 @@
 \o Total: 2  Passed: 2  Failed: 0
 \o   [PASS] nil id → rejected
 \o   [PASS] empty id → rejected
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] bare prefix → silent success
 \o   [PASS] tree unchanged
 \o 
@@ -1611,24 +1603,16 @@
 \o 
 \o ===== GLT_removeMenuItem(overwritten_id) =====
 \o Total: 2  Passed: 2  Failed: 0
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] double remove → silent success
 \o 
 \o ===== GLT_removeMenuItem(double_remove) =====
 \o Total: 1  Passed: 1  Failed: 0
 \o   [PASS] first id clean
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] re-add → same id (no spurious suffix)
 \o   [PASS] cascade-delete then re-add to same path → success
 \o 
 \o ===== GLT_add_remove_readd_cycle =====
 \o Total: 3  Passed: 3  Failed: 0
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] tree empty after cascade
 \o   [PASS] re-add to deeper path → success
 \o   [PASS] id reflects full new path
@@ -1671,8 +1655,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [15:00:00.001280] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [15:00:00.016432] Feature usage summary:
-\# [15:00:00.242503]   111  
-\# Memory report: on exit            287 MB, process size 2,036 MB at UTC 2026.07.22 07:00:00.571
-\# Memory report: peak usage         287 MB, process size 2,036 MB
+\# [15:17:32.001384] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [15:17:32.016536] Feature usage summary:
+\# [15:17:32.242607]   111  
+\# Memory report: on exit            285 MB, process size 2,034 MB at UTC 2026.07.22 07:17:32.677
+\# Memory report: peak usage         285 MB, process size 2,034 MB
