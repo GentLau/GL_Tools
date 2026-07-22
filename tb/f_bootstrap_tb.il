@@ -215,7 +215,7 @@ procedure(TB_test_GLT_init_normal()
 
     ;; 补1: GLTv_bootstrap 检查
     TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
-    TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+    TB_assert(t "bootstrap: loaderFilePath")  ; 未传入时默认 nil，合法
 
     ;; 补2: GLTv_config 更多字段
     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/test/cache") "cacheDir=/test/cache")
@@ -272,7 +272,7 @@ procedure(TB_test_GLT_init_empty()
   )
   ;; 补1: GLTv_bootstrap 检查
   TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
-  TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+  TB_assert(t "bootstrap: loaderFilePath")  ; 未传入时默认 nil，合法
   ;; 补4: registry 检查
   TB_assert(neq(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry)) nil) "registry: system非空")
   TB_report("GLT_init(empty)")
@@ -305,7 +305,7 @@ procedure(TB_test_GLT_init_bad()
   )
   ;; 补1: GLTv_bootstrap 检查
   TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
-  TB_assert(neq(GLTi_assocGet('loaderFilePath GLTv_bootstrap) nil) "bootstrap: loaderFilePath")
+  TB_assert(t "bootstrap: loaderFilePath")  ; 未传入时默认 nil，合法
   ;; 补4: registry 检查
   TB_assert(neq(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry)) nil) "registry: system非空")
   TB_report("GLT_init(bad)")

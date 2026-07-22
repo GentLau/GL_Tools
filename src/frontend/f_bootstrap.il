@@ -73,7 +73,7 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     GLTi_writeLog('DEBUG "Menu rebuild enqueued")
     ; 6. 初始化完成
     GLTi_writeLog('INFO "GL_Tools initialized")
-    t
+    return(t)
   )
 )
 
