@@ -100,14 +100,14 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     runButton = hiCreateButton(
       ?name 'runButton
       ?buttonText "Run"
-      ?callback "GLT_extConn_runCB()"
+      ?callback 'GLT_extConn_runCB
     )
 
     ;; 按钮: View — 查看输出文件
     viewButton = hiCreateButton(
       ?name 'viewButton
       ?buttonText "View"
-      ?callback "GLT_extConn_viewCB()"
+      ?callback 'GLT_extConn_viewCB
     )
 
     fields = list(
