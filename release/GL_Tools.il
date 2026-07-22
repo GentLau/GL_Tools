@@ -4101,14 +4101,15 @@ procedure(GLTf_openConfigForm()
 ;; 以 newConfig 为底，mask 中的字段从 oldConfig 保留
 ;; mask 为 nil 或 oldConfig 为 nil 时直接返回 newConfig
 procedure(GLTf_configMerge(newConfig oldConfig mask)
-  let((merged)
-    merged = newConfig
-    when(oldConfig
-      foreach(key mask
-        merged = GLTi_assocSet(key GLTi_assocGet(key oldConfig) merged)
-      )
+  prog((merged)
+    unless(oldConfig
+      return(newConfig)
     )
-    merged
+    merged = newConfig
+    foreach(key mask
+      merged = GLTi_assocSet(key GLTi_assocGet(key oldConfig) merged)
+    )
+    return(merged)
   )
 )
 
