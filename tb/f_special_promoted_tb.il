@@ -149,6 +149,7 @@ procedure(TB_test_submitCB_good_success()
 
 procedure(TB_test_init_good()
   TB_resetPromotedState()
+  GLTv_bootstrap = nil  ; 首轮 init 不预设 bootstrap，避免触发 reload guard
   TB_writeFixtureConfig("/tmp/cache_init" "/tmp/cmd_init")
   GLT_init(TB_promoted_configPath TB_promoted_loaderPath)
   GLTf_rebuildMenu()  ; simulate hiEnqueueCmd deferred execution
