@@ -20,7 +20,7 @@
 ;;   5. 重建菜单对象并插入 CIW（异步，等 CIW 就绪）
 ;; 此为外部调用的唯一初始化入口
 procedure(GLT_init(configFilePath @optional loaderFilePath)
-  let((loadResult)
+  prog((loadResult)
     ; 0. 检查是否已初始化——bootstrap 中已有 configFilePath 则仅刷新菜单
     when(GLTv_bootstrap && GLTi_assocGet('configFilePath GLTv_bootstrap)
       GLTf_initSystemItems()

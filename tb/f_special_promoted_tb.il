@@ -143,7 +143,7 @@ procedure(TB_test_submitCB_good_success()
   TB_assert(TB_rebuildMenu_called "submit calls rebuildMenu")
   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
   TB_assert(neq(GLTi_loadConfig(TB_promoted_configPath) nil) "submit writes config file")
-  TB_assert(eq(length(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))) 2) "submit: system has 2 items")
+  TB_assert(eq(length(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))) 0) "submit: system not modified by submit")
   TB_report("GLTf_submitCB(good_success)")
 )
 
