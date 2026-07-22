@@ -319,6 +319,10 @@ procedure(GLTf_removeFromTree(nodes id)
 procedure(GLT_addMenuItem(label @optional callback type enabled parent)
   prog((actualType actualEnabled actualCallback segments defaultedParent
         menuItems id newNode ensureResult errorSeg)
+    ; --- 检查 GL_Tools 是否已初始化 ---
+    unless(boundp('GLTv_registry) && GLTv_registry
+      return(list(nil "GL_Tools not initialized — load GL_Tools before plugins" nil))
+    )
     ; --- 校验 label ---
     unless(stringp(label)
       return(list(nil "label must be a string" nil))

@@ -12,14 +12,22 @@
 ;; 输入：configFilePath — 配置文件绝对路径，loaderFilePath — 可选，不传则取 GLTv_bootstrap 预埋值
 ;; 输出：t / nil
 ;; 功能：系统初始化主流程：
-;;   1. 补齐 bootstrap 结构（loaderFilePath 由装配体尾部预埋或参数覆盖）
+;;   0. reload 检测（bootstrap 已有 configFilePath → 仅刷新菜单）
+;;   1. 补齐 bootstrap 结构
 ;;   2. 加载配置（失败用默认值）
-;;   3. 加载已启用脚本
-;;   4. 初始化菜单
-;;   5. 标记初始化完成
+;;   3. 初始化菜单注册表（先于脚本加载，保证内置项就位）
+;;   4. 加载已启用脚本（插件追加到已有注册表）
+;;   5. 重建菜单对象并插入 CIW（异步，等 CIW 就绪）
 ;; 此为外部调用的唯一初始化入口
 procedure(GLT_init(configFilePath @optional loaderFilePath)
   let((loadResult)
+    ; 0. 检查是否已初始化——bootstrap 中已有 configFilePath 则仅刷新菜单
+    when(GLTv_bootstrap && GLTi_assocGet('configFilePath GLTv_bootstrap)
+      GLTf_registerBuiltinMenuItems()
+      GLTf_rebuildMenu()
+      GLTi_writeLog('INFO "GL_Tools re-initialized (menu refreshed)")
+      return(t)
+    )
     ; loaderFilePath 默认取预埋值
     unless(loaderFilePath
       loaderFilePath = GLTi_assocGet('loaderFilePath GLTv_bootstrap)
@@ -45,7 +53,9 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
       GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
       GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using defaults" cadr(loadResult)))
     )
-    ; 3. 加载所有已启用脚本
+    ; 3. 初始化菜单注册表（先于脚本加载，保证内置项就位后插件再追加）
+    GLTf_registerBuiltinMenuItems()
+    ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
     let((loadResult2 updatedScripts)
       loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil)
       when(car(loadResult2)
@@ -56,8 +66,6 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
         GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(updatedScripts)))
       )
     )
-    ; 4. 初始化菜单注册表
-    GLTf_registerBuiltinMenuItems()
     ; 5. 重建菜单对象并插入 CIW
     hiEnqueueCmd("GLTf_rebuildMenu()")
     GLTi_writeLog('DEBUG "Menu rebuild enqueued")
