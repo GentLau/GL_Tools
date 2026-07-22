@@ -35,6 +35,7 @@ GLTv_logLineCount = nil
 
 ;; 8.6 Menu — 菜单控件
 GLTv_menu = nil
+
 ;; ========== utils/u_string.il ==========
 ;; ===================================================================
 ;; u_string.il — 字符串处理小接口
@@ -188,6 +189,7 @@ procedure(GLTi_strSplitBy(text separator)
     )
   )
 )
+
 ;; ========== utils/u_path.il ==========
 ;; ===================================================================
 ;; u_path.il — 路径处理小接口
@@ -298,6 +300,7 @@ procedure(GLTi_pathToAbsolute(path)
     path
   )
 )
+
 ;; ========== utils/u_list_assoc.il ==========
 ;; ===================================================================
 ;; u_list_assoc.il — 列表与关联表小接口
@@ -375,6 +378,7 @@ procedure(GLTi_assocSet(key value alist)
     )
   )
 )
+
 ;; ========== utils/u_validation.il ==========
 ;; ===================================================================
 ;; u_validation.il — 配置校验小接口
@@ -501,6 +505,7 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
 procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
   list(name path type t reminderEnabled 0 lastModifiedTime)
 )
+
 ;; ========== utils/u_persistence_codec.il ==========
 ;; ===================================================================
 ;; u_persistence_codec.il — 持久化编解码小接口
@@ -535,6 +540,7 @@ procedure(GLTi_encodeSkillScriptDiskEntry(memoryEntry)
     list(enabled name path)
   )
 )
+
 ;; ========== backend/b_file_io.il ==========
 ;; ===================================================================
 ;; b_file_io.il — 文件系统基础操作模块
@@ -713,6 +719,7 @@ procedure(GLTi_deleteCmdFile(path)
     )
   )
 )
+
 ;; ========== backend/b_log.il ==========
 ;; ===================================================================
 ;; b_log.il — 日志输出模块
@@ -848,6 +855,7 @@ procedure(GLTi_writeLog(level msg)
     return(list(t ""))
   )
 )
+
 ;; ========== backend/b_script.il ==========
 ;; ===================================================================
 ;; b_script.il — 脚本扫描与加载模块
@@ -985,6 +993,7 @@ procedure(GLTi_loadScripts(scriptList forceReload)
     )
   )
 )
+
 ;; ========== backend/b_persistence.il ==========
 ;; ===================================================================
 ;; b_persistence.il — 配置持久化模块
@@ -1899,6 +1908,7 @@ procedure(GLTf_cmdToggleAllButtonSetEnabled(flag label)
 procedure(GLTf_cmdTransferButtonSetEnabled(flag)
   GLTv_windowForm->configTab->tabPage_CMD_Management->cmdTransferButton->enabled = flag
 )
+
 ;; ========== frontend/f_basic_config.il ==========
 ;; ===================================================================
 ;; f_basic_config.il — Page1 Basic Config 控件模块
@@ -2085,6 +2095,7 @@ procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sou
 ;    )
 ;  )
 ;)
+
 ;; ========== frontend/f_skill_management.il ==========
 ;; ===================================================================
 ;; f_skill_management.il — Page2 Skill Management 控件模块
@@ -2550,6 +2561,7 @@ procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
     GLTv_config = GLTi_assocSet('skillScripts reverse(newScripts) GLTv_config)
   )
 )
+
 ;; ========== frontend/f_cmd_management.il ==========
 ;; ===================================================================
 ;; f_cmd_management.il — Page3 CMD Management 控件模块
@@ -3325,6 +3337,7 @@ procedure(GLTf_buildAddOpts(validateFileExistence action)
     list('action action)
   )
 )
+
 ;; ========== frontend/f_menu.il ==========
 ;; ===================================================================
 ;; f_menu.il — 菜单注册表与菜单运行时模块
@@ -3607,6 +3620,7 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
     GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
   )
 )
+
 ;; ========== frontend/f_ext_interface.il ==========
 ;; ===================================================================
 ;; f_ext_interface.il — GLT_* 第三方扩展接口
@@ -4033,6 +4047,7 @@ procedure(GLT_debug_state()
   printf("GLTv_logLineCount = %L\n" GLTv_logLineCount)
   printf("GLTv_menu         = %L\n" GLTv_menu)
 )
+
 ;; ========== frontend/f_window_lifecycle.il ==========
 ;; ===================================================================
 ;; f_window_lifecycle.il — 配置窗口生命周期与整窗流程模块
@@ -4453,6 +4468,7 @@ procedure(GLTf_defaultsCB(form)
     t
   )
 )
+
 ;; ========== frontend/f_bootstrap.il ==========
 ;; ===================================================================
 ;; f_bootstrap.il — 系统启动入口模块
@@ -4550,3 +4566,7 @@ procedure(GLTf_bootstrapBuildDefaults()
     list('cmdPresets nil)
   )
 )
+
+
+;; ========== bootstrap pre-embed ==========
+GLTv_bootstrap = list(list('loaderFilePath get_filename(piport)))

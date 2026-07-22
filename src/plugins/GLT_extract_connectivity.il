@@ -15,6 +15,8 @@
 
 ;; ---- 全局变量: 窗口句柄 ----
 GLT_extConn_form = nil
+;; ---- 版本号（全局常量，参照主程序 GLTv_version） ----
+GLT_extConn_version = "V1.0Alpha"
 
 ;; ==============================================================================
 ;; 窗口创建
@@ -27,21 +29,16 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
         defaultFilter defaultLibFilter defaultOutPath
         defaultLib defaultCell defaultView)
 
-    ;; 尝试获取当前 cellView 用于默认值
-    unless(cv
-      cv = geGetEditCellView()
-    )
-
-    ;; 默认值
+    ;; 默认值（cv 由调用方传入，nil 时使用空默认值）
     defaultLib  = if(cv then cv~>libName  else "")
     defaultCell = if(cv then cv~>cellName else "")
     defaultView = if(cv then cv~>viewName else "schematic")
     defaultFilter    = "VDD VSS VNW VPW"
     defaultLibFilter = "basic"
     defaultOutPath   = if(cv then
-      sprintf(nil "/share/jtliu/%s_netlist.txt" cv~>cellName)
+      sprintf(nil "/share/%s/%s_netlist.txt" getShellEnvVar("USER") cv~>cellName)
     else
-      "/share/jtliu/netlist.txt"
+      sprintf(nil "/share/%s/netlist.txt" getShellEnvVar("USER"))
     )
 
     ;; ---- 互动式 Library / Cell / View 三级联动 ----
@@ -57,6 +54,7 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
       ?prompt  "Cell"
       ?value   defaultCell
       ?defValue defaultCell
+      ?callback "GLT_extConn_cellChangedCB( GLT_extConn_form )"
     )
 
     viewField = ddHiCreateViewComboField(
@@ -111,22 +109,23 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     )
 
     fields = list(
-      list(libField        10:10  200:30  60)
-      list(cellField      10:50  200:30  60)
-      list(viewField      10:90  200:30  60)
-      list(filterField   220:10  300:30  140)
-      list(libFilterField 220:50  300:30  140)
-      list(outPathField  220:90  300:30  140)
-      list(runButton      10:140  80:30)
-      list(viewButton    100:140  80:30)
+      list(libField         20:20   700:30  210)
+      list(cellField        20:60   700:30  210)
+      list(viewField        20:100  700:30  210)
+      list(filterField      20:140  700:30  210)
+      list(libFilterField   20:180  700:30  210)
+      list(outPathField     20:220  700:30  210)
+      list(runButton        20:275   90:30)
+      list(viewButton      120:275   90:30)
     )
 
     GLT_extConn_form = hiCreateAppForm(
       ?name 'GLT_extConnForm
       ?formTitle "Extract Connectivity"
-      ?initialSize list(560 210)
+      ?initialSize list(760 340)
       ?dialogStyle 'modeless
       ?dontBlock t
+      ?buttonLayout 'Empty
       ?fields fields
     )
 
@@ -142,18 +141,59 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
 ;; ==============================================================================
 procedure(GLT_extConn_openForm()
   let((cv)
-    cv = geGetEditCellView()
-    ;; 每次打开都重建窗口以刷新默认值 (跟随当前编辑 cell)
-    GLT_extConn_createForm(cv)
+    ;; 安全获取当前 cellView（无 schematic 窗口时 errset 静默返回 nil）
+    cv = errset(geGetEditCellView())
+    cv = if(cv then car(cv) else nil)
 
-    ;; 窗口实例化后才能调用 ddHiLinkFields
-    GLT_extConn_form = hiDisplayForm(GLT_extConn_form)
+    if(GLT_extConn_form then
+      ;; 窗口已存在 → 复用，只刷新默认值
+      GLT_extConn_fillForm(cv)
+      hiDisplayForm(GLT_extConn_form)
+    else
+      ;; 首次创建 → 创建 → instantiate → link → display
+      GLT_extConn_createForm(cv)
+      hiInstantiateForm(GLT_extConn_form)
+      ddHiLinkFields(
+        GLT_extConn_form->libField
+        GLT_extConn_form->cellField
+        GLT_extConn_form->viewField
+      )
+      hiDisplayForm(GLT_extConn_form)
+    )
+  )
+)
 
-    ;; Library → Cell → View 三级联动
-    ddHiLinkFields(
-      GLT_extConn_form->libField
-      GLT_extConn_form->cellField
-      GLT_extConn_form->viewField
+;; ==============================================================================
+;; 表单回填：将当前 cellView 的默认值写入已有窗口字段
+;; ==============================================================================
+procedure(GLT_extConn_fillForm(cv)
+  let((defaultLib defaultCell defaultView defaultOutPath)
+    defaultLib  = if(cv then cv~>libName  else "")
+    defaultCell = if(cv then cv~>cellName else "")
+    defaultView = if(cv then cv~>viewName else "schematic")
+    defaultOutPath = if(cv then
+      sprintf(nil "/share/%s/%s_netlist.txt" getShellEnvVar("USER") cv~>cellName)
+    else
+      sprintf(nil "/share/%s/netlist.txt" getShellEnvVar("USER"))
+    )
+    GLT_extConn_form->libField->value     = defaultLib
+    GLT_extConn_form->cellField->value    = defaultCell
+    GLT_extConn_form->viewField->value    = defaultView
+    GLT_extConn_form->outPathField->value = defaultOutPath
+  )
+)
+
+;; ==============================================================================
+;; Cell 变更回调：Cell 切换时自动更新 Output File 路径
+;; 由 ddHiCreateCellComboField ?callback 以 string 形式注册：
+;;   "GLT_extConn_cellChangedCB( GLT_extConn_form )"
+;; ==============================================================================
+procedure(GLT_extConn_cellChangedCB(form)
+  let((cellName)
+    cellName = form->cellField->value
+    when(cellName && neq(cellName "")
+      form->outPathField->value = sprintf(nil "/share/%s/%s_netlist.txt"
+        getShellEnvVar("USER") cellName)
     )
   )
 )
@@ -161,7 +201,8 @@ procedure(GLT_extConn_openForm()
 ;; ==============================================================================
 ;; View 回调: 用 view() 打开当前输出路径中的文件
 ;; ==============================================================================
-procedure(GLT_extConn_viewCB()
+;; 签名遵循 hiCreateButton callback 规范: (o_field g_scope)
+procedure(GLT_extConn_viewCB(o_field g_scope)
   let((outPath)
     outPath = GLT_extConn_form->outPathField->value
     if(outPath && isFile(outPath) then
@@ -181,7 +222,8 @@ procedure(GLT_extConn_viewCB()
 ;; ==============================================================================
 ;; Run 回调: 读取窗口参数 → 打开 cellView → 执行提取
 ;; ==============================================================================
-procedure(GLT_extConn_runCB()
+;; 签名遵循 hiCreateButton callback 规范: (o_field g_scope)
+procedure(GLT_extConn_runCB(o_field g_scope)
   let((cv libName cellName viewName filterStr libFilterStr outPath
        filterList libFilterList
        outPort instTable pinTable
@@ -418,7 +460,7 @@ procedure(GLT_extConn_strInListNoCase(str lst)
 let((ret)
   ret = GLT_addMenuItem("connectivity" 'GLT_extConn_openForm 'item t "/Extract/")
   if(car(ret) then
-    printf("Loaded: GLT_extract_connectivity.il\n")
+    printf("Loaded: GLT_extract_connectivity.il  (%s)\n" GLT_extConn_version)
     printf("  Menu: Extract > connectivity  (id: %s)\n" caddr(ret))
   else
     printf("WARN: GLT_extract_connectivity menu registration failed: %s\n" cadr(ret))
