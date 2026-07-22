@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.22 10:10:07.418
-\# Local time: CST (UTC+08:00) 2026.07.22 18:10:07.418
+\# Program start time:     UTC 2026.07.22 10:39:46.324
+\# Local time: CST (UTC+08:00) 2026.07.22 18:39:46.324
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0xc00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x3400000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,544 MB
-\# Available memory:	     18,140 MB
+\# Initial sbrk value:	      1,102 MB
+\# Available memory:	     18,664 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,583 MB
-\# Max mem available:	     18,260 MB
+\# Maximum memory size:	     19,025 MB
+\# Max mem available:	     18,784 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		317915
+\# Process Id:		328414
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,130 MB at UTC 2026.07.22 10:10:27.831
-\# Memory report: Maximum memory size now 18,340 MB at UTC 2026.07.22 10:10:27.832
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 10:10:27.832
+\# Available memory:         18,204 MB at UTC 2026.07.22 10:40:06.860
+\# Memory report: Maximum memory size now 18,414 MB at UTC 2026.07.22 10:40:06.860
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 10:40:06.860
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -54,8 +54,8 @@
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
+\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.22 10:40:07.061
 \o Loading vhdl.cxt 
-\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.22 10:10:28.040
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
 \o Loading ams.cxt 
@@ -63,7 +63,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [18:10:07.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [18:39:46.477178] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -77,11 +77,11 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [18:10:29.003448] periodic Lic check successful
-\# [18:10:29.016552] Feature usage summary:
-\# [18:10:29.369471]   111  
 \i ;; f_window_lifecycle_tb.il - window lifecycle tests
 \i ;; 1 excellent + 4 good functions
+\# [18:40:09.003456] periodic Lic check successful
+\# [18:40:09.016560] Feature usage summary:
+\# [18:40:09.369479]   111  
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
 \t "/share/jtliu/GLT_env"
@@ -434,8 +434,10 @@
 \i   TB_test_cancelCB_good()
 \i   printf("\n--- configMerge ---\n")
 \i   TB_test_configMerge_preserve()
+\i   TB_test_configMerge_multiKey()
 \i   TB_test_configMerge_noOld()
 \i   TB_test_configMerge_noMask()
+\i   TB_test_configMerge_maskKeyNotInOld()
 \i   printf("\n")
 \i )
 \t TB_run_window_lifecycle
@@ -846,6 +848,49 @@
 \i )
 \t TB_test_configMerge_noMask
 \p > 
+\i procedure(TB_test_configMerge_multiKey()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i       list('cmdSavePath "/new_save")
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 0 "")
+\i       ))
+\i     )
+\i     oldCfg = list(
+\i       list('cacheDir "/old")
+\i       list('cmdSavePath "/old_save")
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 5 "")
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list('cmdPresets 'cmdSavePath))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multiKey: cacheDir from new")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multiKey: cmdSavePath from old")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multiKey: count from old")
+\i   )
+\i   TB_report("GLTf_configMerge(multiKey)")
+\i )
+\t TB_test_configMerge_multiKey
+\p > 
+\i procedure(TB_test_configMerge_maskKeyNotInOld()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i     )
+\i     oldCfg = list(
+\i       list('cacheDir "/old")
+\i     )
+\i     ; old 中没有 cmdPresets，mask 要求保留 → 应以 new 为准
+\i     result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "missingKey: cacheDir from new")
+\i   )
+\i   TB_report("GLTf_configMerge(mask key not in old)")
+\i )
+\t TB_test_configMerge_maskKeyNotInOld
+\p > 
 \i TB_run_window_lifecycle()
 \o 
 \o ########## f_window_lifecycle tests ##########
@@ -954,6 +999,12 @@
 \o 
 \o ===== GLTf_configMerge(preserve) =====
 \o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] multiKey: cacheDir from new
+\o   [PASS] multiKey: cmdSavePath from old
+\o   [PASS] multiKey: count from old
+\o 
+\o ===== GLTf_configMerge(multiKey) =====
+\o Total: 3  Passed: 3  Failed: 0
 \o   [PASS] merge nil old: returns new
 \o 
 \o ===== GLTf_configMerge(nil old) =====
@@ -962,14 +1013,18 @@
 \o 
 \o ===== GLTf_configMerge(nil mask) =====
 \o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] missingKey: cacheDir from new
+\o 
+\o ===== GLTf_configMerge(mask key not in old) =====
+\o Total: 1  Passed: 1  Failed: 0
 \o 
 \t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [18:10:30.001336] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [18:10:30.016488] Feature usage summary:
-\# [18:10:30.242559]   111  
-\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.22 10:10:30.489
-\# Memory report: peak usage         283 MB, process size 2,032 MB
+\# [18:40:10.001344] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [18:40:10.016496] Feature usage summary:
+\# [18:40:10.242567]   111  
+\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.07.22 10:40:10.396
+\# Memory report: peak usage         283 MB, process size 2,033 MB
