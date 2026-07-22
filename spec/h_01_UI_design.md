@@ -387,12 +387,13 @@ CIW 顶部菜单栏
     ├── <扩展项1>        (plugins 栏)
     ├── <扩展项2>
     ├── ...
+    ├── ──────────────  (plugins 栏非空时自动渲染的动态分隔线)
     ├── <CMD 动态项1>    (cmd 栏)
     ├── <CMD 动态项2>
     └── ...
 ```
 
-> 渲染拼接顺序：system → plugins → cmd。
+> 渲染拼接顺序：`system ++ plugins ++ [动态分隔线] ++ cmd`。其中动态分隔线仅在 `plugins` 非空时插入，不存储在注册表中。
 
 ### 5.2 设计原则
 
@@ -436,7 +437,7 @@ GLTv_registry.menuItems        ; 三栏注册表
 - **enabled**：nil 时显示为灰色
 - **children**：仅 type='submenu 时使用，结构同本栏节点。system 和 cmd 栏不使用 children
 
-渲染时拼接顺序：`system ++ plugins ++ cmd`。菜单外观与单树结构完全一致。
+渲染时拼接顺序：`system ++ plugins ++ [分隔线，plugins 非空时] ++ cmd`。菜单外观与单树结构完全一致。
 
 ### 5.4 system 栏 — 固定项
 
