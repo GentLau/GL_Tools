@@ -13,9 +13,9 @@
 ;; 打开配置窗口（若不存在则创建，存在则复用并从磁盘重载）
 procedure(GLTf_openConfigForm()
   let((loadResult)
+    loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
     if(GLTv_windowForm then
       ; 复用已有窗口：从磁盘重载配置
-      loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
       if(car(loadResult) && caddr(loadResult) then
         GLTv_config = caddr(loadResult)
         GLTi_writeLog('DEBUG "Config form reused, config reloaded from disk")
@@ -26,7 +26,6 @@ procedure(GLTf_openConfigForm()
       ; 首次打开：创建窗口
       GLTf_createConfigForm()
       GLTi_writeLog('DEBUG "Config form created")
-      loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
       if(car(loadResult) then
         if(caddr(loadResult) then
           GLTv_config = caddr(loadResult)
