@@ -196,7 +196,7 @@ procedure(TB_test_GLT_init_normal()
   printf("--- GLT_init 正常配置 ---\n")
   TB_reset()
   TB_boot_setup_log_env()
-  TB_boot_setup_bootstrap()
+  GLTv_bootstrap = nil  ; 首轮 init 不预设 bootstrap，避免触发 reload guard
 
   ;; 配置文件带完整字段：cacheDir/cmdSavePath/logConfig
   let((p normLogPath)
@@ -254,7 +254,7 @@ procedure(TB_test_GLT_init_empty()
   printf("--- GLT_init 配置缺失 ---\n")
   TB_reset()
   TB_boot_setup_log_env()
-  TB_boot_setup_bootstrap()
+  GLTv_bootstrap = nil  ; 首轮 init 不预设 bootstrap，避免触发 reload guard
 
   when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
   TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
@@ -284,7 +284,7 @@ procedure(TB_test_GLT_init_bad()
   printf("--- GLT_init 配置损坏 ---\n")
   TB_reset()
   TB_boot_setup_log_env()
-  TB_boot_setup_bootstrap()
+  GLTv_bootstrap = nil  ; 首轮 init 不预设 bootstrap，避免触发 reload guard
 
   let((p)
     p = outfile(GLT_tb_cfgPath "w")
