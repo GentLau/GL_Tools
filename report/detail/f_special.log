@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.21 09:53:23.476
-\# Local time: CST (UTC+08:00) 2026.07.21 17:53:23.476
+\# Program start time:     UTC 2026.07.22 06:35:12.583
+\# Local time: CST (UTC+08:00) 2026.07.22 14:35:12.583
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1a00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,473 MB
-\# Available memory:	     17,895 MB
+\# Initial sbrk value:	      1,238 MB
+\# Available memory:	     18,452 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,654 MB
-\# Max mem available:	     18,015 MB
+\# Maximum memory size:	     18,889 MB
+\# Max mem available:	     18,572 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		223934
+\# Process Id:		244906
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,10 +43,14 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         17,983 MB at UTC 2026.07.22 06:35:32.967
+\# Memory report: Maximum memory size now 18,193 MB at UTC 2026.07.22 06:35:32.967
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 06:35:32.967
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
 \o Loading selectSv.cxt 
+\# Memory report: using         227 MB, process size 1,969 MB at UTC 2026.07.22 06:35:33.027
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
@@ -59,9 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:53:23.477098] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.21 09:53:44.347
+\# [14:35:12.477058] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.20s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,11 +77,11 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [17:53:44.003472] periodic Lic check successful
-\# [17:53:44.016576] Feature usage summary:
-\# [17:53:44.369495]   111  
 \i ;; f_special_promoted_tb.il - promoted special-function testbench
 \i ;;
+\# [14:35:34.003440] periodic Lic check successful
+\# [14:35:34.016544] Feature usage summary:
+\# [14:35:34.369463]   111  
 \i ;; Coverage:
 \i ;;   - GLTf_cancelCB
 \i ;;   - GLTf_submitCB
@@ -152,7 +155,7 @@
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTf_registerBuiltinMenuItems)
+\i unless(boundp('GLTf_initSystemItems)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
 \i )
 \t t
@@ -225,7 +228,7 @@
 \i   GLTv_config = TB_promotedBuildDefaults()
 \i   GLTv_windowForm = 'TB_fakeForm
 \i   GLTv_doneInProgress = nil
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i )
 \t TB_resetPromotedState
 \p > 
@@ -267,7 +270,7 @@
 \i   TB_assert(TB_rebuildMenu_called "submit calls rebuildMenu")
 \i   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
 \i   TB_assert(neq(GLTi_loadConfig(TB_promoted_configPath) nil) "submit writes config file")
-\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 2) "submit rebuilds menu items")
+\i   TB_assert(eq(length(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))) 2) "submit: system has 2 items")
 \i   TB_report("GLTf_submitCB(good_success)")
 \i )
 \t TB_test_submitCB_good_success
@@ -279,7 +282,7 @@
 \i   GLTf_rebuildMenu()  ; simulate hiEnqueueCmd deferred execution
 \i   TB_assert(TB_rebuildMenu_called "init calls rebuildMenu")
 \i   TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/tmp/cache_init") "init loads config from file")
-\i   TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 2) "init initializes menu items")
+\i   TB_assert(eq(length(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))) 2) "init: system has 2 items")
 \i   TB_report("GLT_init(good)")
 \i )
 \t TB_test_init_good
@@ -291,14 +294,14 @@
 \i     ret = GLT_addMenuItem("Demo" 'TB_promotedDummyCB)
 \i     TB_assert(eq(car(ret) t) "addMenuItem returns success")
 \i     TB_assert(TB_rebuildMenu_called "addMenuItem calls rebuildMenu")
-\i     TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 1) "addMenuItem appends node")
+\i     TB_assert(eq(length(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))) 1) "addMenuItem appends to plugins")
 \i     id = caddr(ret)
 \i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_Demo") "addMenuItem returns generated id")
 \i     TB_resetSpecialMocks()
 \i     ret = GLT_removeMenuItem(id)
 \i     TB_assert(eq(car(ret) t) "removeMenuItem returns success")
 \i     TB_assert(TB_rebuildMenu_called "removeMenuItem calls rebuildMenu")
-\i     TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 0) "removeMenuItem removes node")
+\i     TB_assert(eq(length(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))) 0) "removeMenuItem removes from plugins")
 \i   )
 \i   TB_report("GLT_addMenuItem/GLT_removeMenuItem(good)")
 \i )
@@ -325,42 +328,23 @@
 \o 
 \o ===== GLTf_cancelCB(good) =====
 \o Total: 2  Passed: 2  Failed: 0
-\o [Jul 21 17:53:44 2026][INFO] Submit completed
+\o [Jul 22 14:35:34 2026][INFO] Submit completed
 \o   [PASS] submit calls rebuildMenu
 \o   [PASS] submit clears done flag
 \o   [PASS] submit writes config file
-\o   [PASS] submit rebuilds menu items
+\o   [FAIL] submit: system has 2 items
 \o 
 \o ===== GLTf_submitCB(good_success) =====
-\o Total: 4  Passed: 4  Failed: 0
+\o Total: 4  Passed: 3  Failed: 1
 \o   [PASS] fixture config saved
-\o [Jul 21 17:53:44 2026][INFO] Scripts loaded: 0
-\o [Jul 21 17:53:44 2026][INFO] GL_Tools initialized
-\o   [PASS] init calls rebuildMenu
-\o   [PASS] init loads config from file
-\o   [PASS] init initializes menu items
-\o 
-\o ===== GLT_init(good) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o [Jul 21 17:53:44 2026][INFO] Menu item added: GLT_Menu_ext_Demo (parent=/)
-\o   [PASS] addMenuItem returns success
-\o   [PASS] addMenuItem calls rebuildMenu
-\o   [PASS] addMenuItem appends node
-\o   [PASS] addMenuItem returns generated id
-\o [Jul 21 17:53:44 2026][INFO] Menu item removed: GLT_Menu_ext_Demo
-\o   [PASS] removeMenuItem returns success
-\o   [PASS] removeMenuItem calls rebuildMenu
-\o   [PASS] removeMenuItem removes node
-\o 
-\o ===== GLT_addMenuItem/GLT_removeMenuItem(good) =====
-\o Total: 7  Passed: 7  Failed: 0
-\t t
+\o [Jul 22 14:35:34 2026][INFO] GL_Tools re-initialized (menu refreshed)
+\e *Error* return: return can only be used within a prog
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [17:53:45.001432] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [17:53:45.016584] Feature usage summary:
-\# [17:53:45.242655]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.21 09:53:45.940
+\# [14:35:35.001400] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [14:35:35.016552] Feature usage summary:
+\# [14:35:35.242623]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.22 06:35:35.794
 \# Memory report: peak usage         284 MB, process size 2,033 MB

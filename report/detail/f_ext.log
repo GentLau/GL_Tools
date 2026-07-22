@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.21 09:53:23.507
-\# Local time: CST (UTC+08:00) 2026.07.21 17:53:23.507
+\# Program start time:     UTC 2026.07.22 06:35:12.591
+\# Local time: CST (UTC+08:00) 2026.07.22 14:35:12.591
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x2800000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        777 MB
-\# Available memory:	     17,895 MB
+\# Initial sbrk value:	      1,238 MB
+\# Available memory:	     18,454 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,350 MB
-\# Max mem available:	     18,015 MB
+\# Maximum memory size:	     18,889 MB
+\# Max mem available:	     18,573 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		223931
+\# Process Id:		244904
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         17,886 MB at UTC 2026.07.21 09:53:43.820
-\# Memory report: Maximum memory size now 18,096 MB at UTC 2026.07.21 09:53:43.820
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.21 09:53:43.820
+\# Available memory:         17,938 MB at UTC 2026.07.22 06:35:33.094
+\# Memory report: Maximum memory size now 18,148 MB at UTC 2026.07.22 06:35:33.094
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 06:35:33.094
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -57,14 +57,14 @@
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
-\# Memory report: using         244 MB, process size 1,986 MB at UTC 2026.07.21 09:53:44.033
 \o Loading ams.cxt 
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:53:23.477098] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.13s.
+\# [14:35:12.477058] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.24s.
+\# Memory report: using         270 MB, process size 2,019 MB at UTC 2026.07.22 06:35:34.039
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [17:53:45.003480] periodic Lic check successful
-\# [17:53:45.016584] Feature usage summary:
-\# [17:53:45.369503]   111  
+\# [14:35:34.003440] periodic Lic check successful
+\# [14:35:34.016544] Feature usage summary:
+\# [14:35:34.369463]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -448,11 +448,11 @@
 \i   TB_reset()
 \i   errset(GLTf_emptyCallback() nil)
 \i   TB_assert(t "emptyCallback called without error")
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret node) ret = GLT_addMenuItem("NoCB")
-\i     node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(eq(GLTi_assocGet('callback node) 'GLTf_emptyCallback) "no-callback item stores placeholder"))
 \i   TB_report("GLTf_emptyCallback")
 \i )
@@ -465,7 +465,7 @@
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
 \i   GLTv_logLineCount = nil
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug t) list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0))))
 \i   let((ret)
@@ -481,7 +481,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_bad_type()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret)
@@ -509,7 +509,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_bad_parent()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret)
@@ -524,7 +524,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_root_item()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret id items node)
@@ -535,7 +535,7 @@
 \i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_MyTool") "id starts with GLT_Menu_ext_")
 \i     TB_assert(GLTi_strEndsWith(id "MyTool") "id ends with label")
 \i     ; 验证注册表
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "1 item in menuItems")
 \i     node = car(items)
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
@@ -550,7 +550,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_root_separator()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret id items node)
@@ -558,7 +558,7 @@
 \i     TB_assert(eq(car(ret) t) "root separator → status=t")
 \i     id = caddr(ret)
 \i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_") "id has correct prefix")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     node = car(items)
 \i     TB_assert(eq(GLTi_assocGet('type node) 'separator) "type = separator")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "") "label empty")
@@ -569,7 +569,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_nested()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret id items toolsNode toolChild)
@@ -579,7 +579,7 @@
 \i     id = caddr(ret)
 \i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_Tools_Run") "id reflects path")
 \i     ; 验证注册表：根层级有一个 Tools submenu
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "1 item at root (Tools submenu)")
 \i     toolsNode = car(items)
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label toolsNode) "Tools") "root item = Tools")
@@ -599,7 +599,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_second_item()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 第一项 → 自动创建 submenu
@@ -609,7 +609,7 @@
 \i     ret = GLT_addMenuItem("Item2" nil 'item t "/Group/")
 \i     TB_assert(eq(car(ret) t) "second item → success")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_Group_Item2") "id for Item2")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "still 1 submenu at root")
 \i     groupNode = car(items)
 \i     TB_assert(eq(GLTi_assocGet('type groupNode) 'submenu) "Group is submenu")
@@ -624,21 +624,21 @@
 \p > 
 \i procedure(TB_test_addMenuItem_callback_types()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; string callback
 \i   let((ret node)
 \i     ret = GLT_addMenuItem("StrCB" "printf(\"hi\\n\")")
 \i     TB_assert(eq(car(ret) t) "string callback → success")
-\i     node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('callback node) "printf(\"hi\\n\")") "callback = string")
 \i   )
 \i   ; list callback
 \i   let((ret node cb)
 \i     ret = GLT_addMenuItem("ListCB" list('myFunc "arg1" 42))
 \i     TB_assert(eq(car(ret) t) "list callback → success")
-\i     node = cadr(GLTi_assocGet('menuItems GLTv_registry))
+\i     node = cadr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     cb = GLTi_assocGet('callback node)
 \i     TB_assert(listp(cb) "callback is a list")
 \i     TB_assert(eq(car(cb) 'myFunc) "cb[0] = myFunc")
@@ -651,7 +651,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_label_safety()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 含空格的 label → id 已清洗，显示文本保留空格
@@ -661,7 +661,7 @@
 \i     id = caddr(ret)
 \i     TB_assert(!index(id " ") "id contains no space")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_My_Tool") "id = GLT_Menu_ext_My_Tool")
-\i     node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "My Tool") "label keeps spaces for display")
 \i   )
 \i   ; 含特殊字符的 label → id 已清洗
@@ -675,7 +675,7 @@
 \i     ret = GLT_addMenuItem("Deep Item" 'cb nil t "/My Tools/")
 \i     TB_assert(eq(car(ret) t) "parent with spaces → success")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_My_Tools_Deep_Item") "id sanitized")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     subNode = caddr(items)  ; 第三项 = "My Tools" submenu（前两项已在 root 层）
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label subNode) "My Tools") "submenu label keeps spaces")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('id subNode) "GLT_Menu_ext_My_Tools") "submenu id sanitized")
@@ -688,7 +688,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_parent_root_equiv()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; "/"  → 根
@@ -707,7 +707,7 @@
 \i     id3 = caddr(r3)
 \i     TB_assert(GLTi_strStartsWith(id3 "GLT_Menu_ext_R3") "id from nil"))
 \i   ; 三者都在根层级
-\i   let((items) items = GLTi_assocGet('menuItems GLTv_registry)
+\i   let((items) items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 3) "all 3 at root level"))
 \i   TB_report("GLT_addMenuItem(parent_root_equiv)")
 \i )
@@ -715,7 +715,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_overwrite()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret1 id1 ret2 id2 items node)
@@ -729,7 +729,7 @@
 \i     TB_assert(eq(car(ret2) t) "second register OK (overwrite)")
 \i     TB_assert(!GLTi_strEqual(id1 id2) "ids are different")
 \i     ; 注册表只有 1 项
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "only 1 item after overwrite")
 \i     node = car(items)
 \i     TB_assert(eq(GLTi_assocGet('callback node) 'cb2) "callback = cb2 (new)")
@@ -741,7 +741,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_not_submenu()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 先注册一个普通 item "Import" 在根层级
@@ -759,7 +759,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_deep_nested()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 直接注册到深层路径 → 所有中间 submenu 自动创建
@@ -770,7 +770,7 @@
 \i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_A_B_C_DeepTool") "id reflects full path")
 \i     ; 验证树结构：A > B > C > DeepTool
 \i     let((items aNode bNode cNode aChildren bChildren cChildren)
-\i       items = GLTi_assocGet('menuItems GLTv_registry)
+\i       items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i       aNode = car(items)
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('label aNode) "A") "root = A")
 \i       TB_assert(eq(GLTi_assocGet('type aNode) 'submenu) "A is submenu")
@@ -792,14 +792,14 @@
 \p > 
 \i procedure(TB_test_addMenuItem_nested_overwrite()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   GLT_addMenuItem("X" 'cb1 nil t "/Group/")
 \i   let((ret items children)
 \i     ret = GLT_addMenuItem("X" 'cb2 nil t "/Group/")
 \i     TB_assert(eq(car(ret) t) "nested overwrite → success")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     children = GLTi_assocGet('children car(items))
 \i     TB_assert(eq(length(children) 1) "only 1 child after overwrite")
 \i     TB_assert(eq(GLTi_assocGet('callback car(children)) 'cb2) "callback = cb2")
@@ -810,14 +810,14 @@
 \p > 
 \i procedure(TB_test_addMenuItem_nested_separator()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   GLT_addMenuItem("Item1" nil 'item t "/Group/")
 \i   GLT_addMenuItem("" nil 'separator nil "/Group/")
 \i   GLT_addMenuItem("Item2" nil 'item t "/Group/")
 \i   let((children)
-\i     children = GLTi_assocGet('children car(GLTi_assocGet('menuItems GLTv_registry)))
+\i     children = GLTi_assocGet('children car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))))
 \i     TB_assert(eq(length(children) 3) "3 children: item, separator, item")
 \i     TB_assert(eq(GLTi_assocGet('type car(children)) 'item) "first = item")
 \i     TB_assert(eq(GLTi_assocGet('type cadr(children)) 'separator) "second = separator")
@@ -828,18 +828,18 @@
 \p > 
 \i procedure(TB_test_addMenuItem_overwrite_type_change()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; item → separator
 \i   GLT_addMenuItem("X" 'cb 'item)
 \i   GLT_addMenuItem("X" nil 'separator)
-\i   let((node) node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i   let((node) node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(eq(GLTi_assocGet('type node) 'separator) "item → separator type changed")
 \i     TB_assert(eq(GLTi_assocGet('callback node) 'GLTf_emptyCallback) "callback defaults to placeholder"))
 \i   ; separator → item
 \i   GLT_addMenuItem("X" 'newCb 'item)
-\i   let((node) node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i   let((node) node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(eq(GLTi_assocGet('type node) 'item) "separator → item type changed")
 \i     TB_assert(eq(GLTi_assocGet('callback node) 'newCb) "callback restored"))
 \i   TB_report("GLT_addMenuItem(overwrite_type_change)")
@@ -848,7 +848,7 @@
 \p > 
 \i procedure(TB_test_addMenuItem_submenu_to_item()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 先创建 Group submenu（通过注册子项）
@@ -857,7 +857,7 @@
 \i   let((ret items node)
 \i     ret = GLT_addMenuItem("Group" 'rootCb 'item)
 \i     TB_assert(eq(car(ret) t) "submenu overwritten by item → success")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "1 item at root")
 \i     node = car(items)
 \i     TB_assert(eq(GLTi_assocGet('type node) 'item) "now an item, not submenu")
@@ -868,21 +868,21 @@
 \p > 
 \i procedure(TB_test_addMenuItem_multi_subtree()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   GLT_addMenuItem("A1" 'cb nil t "/GroupA/")
 \i   GLT_addMenuItem("B1" 'cb nil t "/GroupB/")
-\i   let((items) items = GLTi_assocGet('menuItems GLTv_registry)
+\i   let((items) items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 2) "2 independent submenus at root")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(items)) "GroupA") "first = GroupA")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label cadr(items)) "GroupB") "second = GroupB"))
 \i   ; 删除 GroupA 子菜单（级联） → GroupB 不受影响
 \i   let((aId)
-\i     aId = GLTi_assocGet('id car(GLTi_assocGet('menuItems GLTv_registry)))
+\i     aId = GLTi_assocGet('id car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))))
 \i     GLT_removeMenuItem(aId)  ; 级联删除整个 GroupA 子树
 \i     let((items bChildren)
-\i       items = GLTi_assocGet('menuItems GLTv_registry)
+\i       items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i       TB_assert(eq(length(items) 1) "GroupA removed, only GroupB left")
 \i       bChildren = GLTi_assocGet('children car(items))
 \i       TB_assert(eq(length(bChildren) 1) "GroupB children untouched")))
@@ -897,7 +897,7 @@
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
 \i   GLTv_logLineCount = nil
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug t) list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0))))
 \i   let((ret)
@@ -906,7 +906,7 @@
 \i     TB_assert(index(cadr(ret) "GLT_Menu_ext_") "info mentions required prefix")
 \i   )
 \i   ; registry unchanged
-\i   TB_assert(eq(GLTi_assocGet('menuItems GLTv_registry) nil) "registry unchanged")
+\i   TB_assert(eq(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) nil) "registry unchanged")
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
 \i   TB_report("GLT_removeMenuItem(bad_prefix)")
 \i )
@@ -914,7 +914,7 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_root_item()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 先注册
@@ -928,7 +928,7 @@
 \i     TB_assert(GLTi_strEqual(cadr(ret) "") "info empty")
 \i     TB_assert(GLTi_strEqual(caddr(ret) "") "result empty")
 \i     ; 注册表为空
-\i     TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 0) "registry empty after removal")
+\i     TB_assert(eq(length(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))) 0) "registry empty after removal")
 \i   )
 \i   TB_report("GLT_removeMenuItem(root_item)")
 \i )
@@ -936,7 +936,7 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_nested()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 注册 2 项到同一路径
@@ -950,7 +950,7 @@
 \i       delRet = GLT_removeMenuItem(id1)
 \i       TB_assert(eq(car(delRet) t) "remove nested → status=t")
 \i       ; Group 仍在，但只剩 ItemB
-\i       items = GLTi_assocGet('menuItems GLTv_registry)
+\i       items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i       TB_assert(eq(length(items) 1) "Group still exists")
 \i       groupNode = car(items)
 \i       TB_assert(eq(GLTi_assocGet('type groupNode) 'submenu) "Group still submenu")
@@ -965,7 +965,7 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_last_child()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 注册一项到 submenu
@@ -975,7 +975,7 @@
 \i     ; 删除这唯一一项 → submenu 仍存在但 children 为空
 \i     ret2 = GLT_removeMenuItem(id1)
 \i     TB_assert(eq(car(ret2) t) "remove last child → success")
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "Solo submenu still exists")
 \i     groupNode = car(items)
 \i     TB_assert(eq(GLTi_assocGet('type groupNode) 'submenu) "still a submenu")
@@ -985,7 +985,7 @@
 \i     ret1 = GLT_addMenuItem("NewItem" nil 'item t "/Solo/")
 \i     TB_assert(eq(car(ret1) t) "add to emptied submenu → success")
 \i     ; 重新获取 groupNode——addMenuItem 重建了注册表，旧引用已失效
-\i     groupNode = car(GLTi_assocGet('menuItems GLTv_registry))
+\i     groupNode = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     children = GLTi_assocGet('children groupNode)
 \i     TB_assert(eq(length(children) 1) "child added back")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(children)) "NewItem") "label = NewItem")
@@ -996,21 +996,21 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_cascade()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 注册深层嵌套结构
 \i   GLT_addMenuItem("Tool" nil 'item t "/A/B/")
 \i   ; 找到中间 submenu 的 id 并删除
 \i   let((items aNode aId delRet)
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     aNode = car(items)
 \i     aId = GLTi_assocGet('id aNode)  ; "GLT_Menu_ext_A"
 \i     ; 删除 A → B 和 Tool 级联删除
 \i     delRet = GLT_removeMenuItem(aId)
 \i     TB_assert(eq(car(delRet) t) "remove submenu → status=t")
 \i     ; 注册表为空
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 0) "entire subtree removed by cascade")
 \i   )
 \i   TB_report("GLT_removeMenuItem(cascade)")
@@ -1019,7 +1019,7 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_nonexistent()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret)
@@ -1033,7 +1033,7 @@
 \p > 
 \i procedure(TB_test_removeMenuItem_edge_ids()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; nil id
@@ -1045,14 +1045,14 @@
 \i   ; bare prefix (no label part)
 \i   let((ret) ret = GLT_removeMenuItem("GLT_Menu_ext_")
 \i     TB_assert(eq(car(ret) t) "bare prefix → silent success")
-\i     TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 0) "tree unchanged"))
+\i     TB_assert(eq(length(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))) 0) "tree unchanged"))
 \i   TB_report("GLT_removeMenuItem(edge_ids)")
 \i )
 \t TB_test_removeMenuItem_edge_ids
 \p > 
 \i procedure(TB_test_remove_overwritten_id()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret1 id1 ret2 id2)
@@ -1064,7 +1064,7 @@
 \i     let((r) r = GLT_removeMenuItem(id1)
 \i       TB_assert(eq(car(r) t) "remove overwritten old id → silent success"))
 \i     ; 新 id 仍在
-\i     let((node) node = car(GLTi_assocGet('menuItems GLTv_registry))
+\i     let((node) node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('id node) id2) "new id still present")))
 \i   TB_report("GLT_removeMenuItem(overwritten_id)")
 \i )
@@ -1072,7 +1072,7 @@
 \p > 
 \i procedure(TB_test_double_remove()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret id)
@@ -1087,7 +1087,7 @@
 \p > 
 \i procedure(TB_test_add_remove_readd_cycle()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   let((ret1 id1 ret2 id2)
@@ -1100,7 +1100,7 @@
 \i     TB_assert(GLTi_strEqual(id1 id2) "re-add → same id (no spurious suffix)")
 \i     ; 嵌套路径周期
 \i     GLT_addMenuItem("Nested" nil 'item t "/Cycle/")
-\i     let((items subId) items = GLTi_assocGet('menuItems GLTv_registry)
+\i     let((items subId) items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i       subId = GLTi_assocGet('id car(items))
 \i       GLT_removeMenuItem(subId)  ; 级联删除
 \i       ret2 = GLT_addMenuItem("Fresh" nil 'item t "/Cycle/")
@@ -1111,22 +1111,22 @@
 \p > 
 \i procedure(TB_test_cascade_rebuild()
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 先建 /A/B/ → Tool，再级联删除 A，再建 /A/B/C/ → Deeper
 \i   GLT_addMenuItem("Tool" nil 'item t "/A/B/")
-\i   let((items aId) items = GLTi_assocGet('menuItems GLTv_registry)
+\i   let((items aId) items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     aId = GLTi_assocGet('id car(items))
 \i     GLT_removeMenuItem(aId)  ; 级联清空
-\i     TB_assert(eq(length(GLTi_assocGet('menuItems GLTv_registry)) 0) "tree empty after cascade"))
+\i     TB_assert(eq(length(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))) 0) "tree empty after cascade"))
 \i   ; 重新在更深路径注册
 \i   let((ret items aNode bNode cNode)
 \i     ret = GLT_addMenuItem("Deeper" nil 'item t "/A/B/C/")
 \i     TB_assert(eq(car(ret) t) "re-add to deeper path → success")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_A_B_C_Deeper") "id reflects full new path")
 \i     ; 验证完整重建
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     aNode = car(items)
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label aNode) "A") "A recreated")
 \i     bNode = car(GLTi_assocGet('children aNode))
@@ -1141,7 +1141,7 @@
 \i procedure(TB_test_stress()
 \i   printf("--- TB_test_stress ---\n")
 \i   TB_reset()
-\i   GLTv_registry = list(list('menuItems nil) list('loadedPaths nil))
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 \i   ; 1. Deep nesting 10 levels
@@ -1150,7 +1150,7 @@
 \i     TB_assert(eq(car(ret) t) "10-level deep → success")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_L1_L2_L3_L4_L5_L6_L7_L8_L9_L10_Leaf") "10-segment id")
 \i     ; 验证链路完整性
-\i     items = GLTi_assocGet('menuItems GLTv_registry)
+\i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     current = items
 \i     for(i 1 10
 \i       TB_assert(eq(length(current) 1) sprintf(nil "level %d has 1 node" i))
@@ -1160,7 +1160,7 @@
 \i   let((count) count = 25
 \i     for(i 1 count
 \i       GLT_addMenuItem(sprintf(nil "Item%d" i) nil 'item t "/Bulk/"))
-\i     let((children) children = GLTi_assocGet('children cadr(GLTi_assocGet('menuItems GLTv_registry)))
+\i     let((children) children = GLTi_assocGet('children cadr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))))
 \i       TB_assert(eq(length(children) count) sprintf(nil "%d items under /Bulk/" count))))
 \i   ; 3. id conflict stress (same label many times → suffix climbing)
 \i   let((lastId)
@@ -1573,8 +1573,6 @@
 \o 
 \o ===== GLT_removeMenuItem(nested) =====
 \o Total: 5  Passed: 5  Failed: 0
-\w *WARNING* hiCreatePulldownMenu: The menu must contain at least 1 entry
-\w *WARNING* hiInsertBannerMenu: menu must be a menu symbol or defstruct -- nil
 \o   [PASS] remove last child → success
 \o   [PASS] Solo submenu still exists
 \o   [PASS] still a submenu
@@ -1673,8 +1671,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:53:46.001440] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [17:53:46.016592] Feature usage summary:
-\# [17:53:46.242663]   111  
-\# Memory report: on exit            287 MB, process size 2,036 MB at UTC 2026.07.21 09:53:46.512
+\# [14:35:35.001400] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [14:35:35.016552] Feature usage summary:
+\# [14:35:35.242623]   111  
+\# Memory report: on exit            287 MB, process size 2,036 MB at UTC 2026.07.22 06:35:35.742
 \# Memory report: peak usage         287 MB, process size 2,036 MB
