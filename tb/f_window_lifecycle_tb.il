@@ -167,6 +167,11 @@ procedure(TB_run_window_lifecycle()
 
   printf("\n--- cancelCB ---\n")
   TB_test_cancelCB_good()
+
+  printf("\n--- configMerge ---\n")
+  TB_test_configMerge_preserve()
+  TB_test_configMerge_noOld()
+  TB_test_configMerge_noMask()
   printf("\n")
 )
 
@@ -511,6 +516,66 @@ procedure(TB_test_cancelCB_good()
   TB_assert(eq(GLTv_windowForm nil) "cancel clears window")
   TB_assert(eq(GLTv_doneInProgress nil) "cancel clears done flag")
   TB_report("GLTf_cancelCB(good)")
+)
+
+;; ===== GLTf_configMerge 单元测试 =====
+
+procedure(TB_test_configMerge_preserve()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+      ))
+    )
+    oldCfg = list(
+      list('cacheDir "/old")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge: cacheDir from new")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "merge: executionCount from old")
+  )
+  TB_report("GLTf_configMerge(preserve)")
+)
+
+procedure(TB_test_configMerge_noOld()
+  TB_reset()
+  let((newCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+      ))
+    )
+    result = GLTf_configMerge(newCfg nil list('cmdPresets))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge nil old: returns new")
+  )
+  TB_report("GLTf_configMerge(nil old)")
+)
+
+procedure(TB_test_configMerge_noMask()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+      ))
+    )
+    oldCfg = list(
+      list('cacheDir "/old")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg nil)
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "merge nil mask: count from new")
+  )
+  TB_report("GLTf_configMerge(nil mask)")
 )
 
 TB_run_window_lifecycle()

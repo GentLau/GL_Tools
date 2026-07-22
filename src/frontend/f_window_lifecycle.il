@@ -12,12 +12,13 @@
 
 ;; 打开配置窗口（若不存在则创建，存在则复用并从磁盘重载）
 procedure(GLTf_openConfigForm()
-  let((loadResult)
+  let((loadResult preserveMask)
     loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
+    preserveMask = list('cmdPresets)
     if(GLTv_windowForm then
-      ; 复用已有窗口：从磁盘重载配置
+      ; 复用已有窗口：从磁盘重载配置（保留内存中的 cmdPresets 计数）
       if(car(loadResult) && caddr(loadResult) then
-        GLTv_config = caddr(loadResult)
+        GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
         GLTi_writeLog('DEBUG "Config form reused, config reloaded from disk")
       else
         GLTi_writeLog('WARN "Config form reused, load failed, using cached")
@@ -28,7 +29,7 @@ procedure(GLTf_openConfigForm()
       GLTi_writeLog('DEBUG "Config form created")
       if(car(loadResult) then
         if(caddr(loadResult) then
-          GLTv_config = caddr(loadResult)
+          GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
           GLTi_writeLog('DEBUG "Config form created, config loaded fresh")
         else
           GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
@@ -45,6 +46,21 @@ procedure(GLTf_openConfigForm()
   )
 )
 
+
+;; 以 newConfig 为底，mask 中的字段从 oldConfig 保留
+;; mask 为 nil 或 oldConfig 为 nil 时直接返回 newConfig
+procedure(GLTf_configMerge(newConfig oldConfig mask)
+  let((merged)
+    unless(oldConfig
+      return(newConfig)
+    )
+    merged = newConfig
+    foreach(key mask
+      merged = GLTi_assocSet(key GLTi_assocGet(key oldConfig) merged)
+    )
+    merged
+  )
+)
 
 ;; 注意：各 StringField 的 ?callback（原 BlurCB）已移除。
 ;; 规避 modify→blur 联动 bug，改为 GLTf_submitCB 内手动触发。
