@@ -1,11 +1,12 @@
 ;; ===================================================================
 ;; f_menu.il — 菜单注册表与菜单运行时模块
 ;;
-;; 职责：菜单注册表维护、内置项与动态 CMD 项生成、菜单重建、cmd:* 运行时行为
+;; 职责：三栏注册表维护（system/cmd/plugins）、菜单重建、cmd_* 运行时行为
 ;; 依赖：u_string.il（GLTi_strEqual）, u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
 ;;       b_file_io.il（GLTi_getFileModifiedTime）, b_cmd.il（GLTi_executeFile）
 ;; 持有变量：GLTv_registry、GLTv_menu
 ;; 读取变量：GLTv_config.cmdPresets
+;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
 ;; ===================================================================
 
 ;; 内部：构造菜单节点
@@ -89,13 +90,21 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
   )
 )
 
-;; 输入：无（隐式读取 GLTv_registry.menuItems）
+;; 输入：无（隐式读取 GLTv_registry.menuItems 三栏）
 ;; 输出：t / nil
-;; 功能：销毁旧 GLTv_menu，按注册表有序列表逐项构建 SKILL menu 对象，
-;;       写入 GLTv_menu 并插入 CIW banner 末尾
+;; 功能：拼接 system → plugins → [动态分隔线] → cmd 三栏，传入渲染器构建 SKILL menu 对象，
+;;       销毁旧 GLTv_menu 后写入新对象并插入 CIW banner 末尾
 procedure(GLTf_rebuildMenu()
-  prog((menuItems ciwWindow bannerPos)
-    menuItems = GLTf_menuBuildRenderableItems(GLTi_assocGet('menuItems GLTv_registry))
+  prog((reg allItems menuItems ciwWindow bannerPos)
+    ; 拼接三栏：system ++ plugins ++ [plugins 非空时插入分隔线] ++ cmd
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))
+    when(GLTi_assocGet('plugins reg)
+      allItems = append1(allItems
+        GLTf_menuBuildNode("sep_plugins" "" 'separator nil t nil))
+    )
+    allItems = append(allItems GLTi_assocGet('cmd reg))
+    menuItems = GLTf_menuBuildRenderableItems(allItems)
     ; 销毁旧菜单
     when(GLTv_menu
       GLTi_writeLog('DEBUG "Destroying old menu")
@@ -125,40 +134,50 @@ procedure(GLTf_rebuildMenu()
   )
 )
 
+;; 输入：无
+;; 输出：t / nil
+;; 功能：向 menuItems.system 写入固定项 config + sep_cmd。幂等——system 栏已有内容则跳过。
+;;       由 GLT_init（init/reload）调用，不再操作 cmd 或 plugins 栏。
+procedure(GLTf_initSystemItems()
+  let((reg systemItems)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    systemItems = GLTi_assocGet('system reg)
+    unless(systemItems
+      systemItems = list(
+        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil)
+        GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
+      )
+      reg = GLTi_assocSet('system systemItems reg)
+      GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
+    )
+    t
+  )
+)
+
 ;; 输入：无（隐式读取 GLTv_config.cmdPresets）
 ;; 输出：t / nil
-;; 功能：向 GLTv_registry.menuItems 注册内置项——固定项 config 和分隔线 sep:cmd 始终存在；
-;;       遍历 cmdPresets 中 menuEnabled=t 的条目，分别注册 cmd:<name> 动态项
-procedure(GLTf_registerBuiltinMenuItems()
-  let((presets items)
-    ; 清空旧注册表
-    items = nil
-    ; 固定项：config
-    items = append1(items
-      GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil))
-    ; 固定分隔线（id 中 : 改为 _，符合 HI API ?name 仅允许 [A-Za-z0-9_?] 的约束）
-    items = append1(items
-      GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil))
-    ; 动态 CMD 项
+;; 功能：从 GLTv_config.cmdPresets 读 menuEnabled=t 的条目，全量重建 menuItems.cmd 栏。
+;;       不触及 system 和 plugins 栏。由 GLT_init 和 Submit 回调调用。
+procedure(GLTf_refreshCmdItems()
+  let((reg presets cmdItems)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
-    if(presets then
+    cmdItems = nil
+    when(presets
       foreach(p presets
         when(nth(3 p)  ; menuEnabled=t
           let((cmdName cmdPath)
             cmdName = nth(0 p)
             cmdPath = nth(1 p)
-            items = append1(items
+            cmdItems = append1(cmdItems
               GLTf_menuBuildNode(sprintf(nil "cmd_%s" cmdName) cmdName 'item
                 list('GLTf_menuCmdCallback cmdPath) t nil))
-            GLTi_writeLog('DEBUG sprintf(nil "Registering CMD menu item: %s" cmdName))
           )
         )
       )
-    else
-      GLTi_writeLog('DEBUG "No CMD presets to register")
     )
-    GLTv_registry = GLTi_assocSet('menuItems items GLTv_registry)
-    GLTi_writeLog('DEBUG sprintf(nil "Registered %d menu items" length(items)))
+    reg = GLTi_assocSet('cmd cmdItems reg)
+    GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     t
   )
 )

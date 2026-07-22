@@ -373,7 +373,7 @@ procedure(GLTf_submitCB(form)
         )
         GLTf_cmdSavePathHintLabelRefresh(GLTf_cmdSavePathFieldRead(), GLTi_assocGet('cmdSavePath config))
 
-        GLTf_registerBuiltinMenuItems()
+        GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
         GLTi_writeLog('INFO "Submit completed")
         return(t)

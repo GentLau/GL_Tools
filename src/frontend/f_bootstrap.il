@@ -5,7 +5,7 @@
 ;; 依赖：b_persistence.il（GLTi_loadConfig）
 ;;       b_script.il（GLTi_loadScripts）
 ;;       f_skill_management.il（GLTf_registerLoadedPaths, GLTf_rebuildSkillScriptStatusFromLoadedPaths）
-;;       f_menu.il（GLTf_registerBuiltinMenuItems, GLTf_rebuildMenu）
+;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 ;; ===================================================================
 
@@ -23,7 +23,8 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
   let((loadResult)
     ; 0. 检查是否已初始化——bootstrap 中已有 configFilePath 则仅刷新菜单
     when(GLTv_bootstrap && GLTi_assocGet('configFilePath GLTv_bootstrap)
-      GLTf_registerBuiltinMenuItems()
+      GLTf_initSystemItems()
+      GLTf_refreshCmdItems()
       GLTf_rebuildMenu()
       GLTi_writeLog('INFO "GL_Tools re-initialized (menu refreshed)")
       return(t)
@@ -53,8 +54,9 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
       GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
       GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using defaults" cadr(loadResult)))
     )
-    ; 3. 初始化菜单注册表（先于脚本加载，保证内置项就位后插件再追加）
-    GLTf_registerBuiltinMenuItems()
+    ; 3. 初始化 system + cmd 栏（先于脚本加载，保证内置项就位后插件再追加）
+    GLTf_initSystemItems()
+    GLTf_refreshCmdItems()
     ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
     let((loadResult2 updatedScripts)
       loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil)

@@ -313,7 +313,7 @@ procedure(GLTf_removeFromTree(nodes id)
 ;; 输出：list(t / nil, info, result)
 ;;       status=t → info=""，result=生成的 id
 ;;       status=nil → info=错误描述，result=nil
-;; 功能：向 GLTv_registry.menuItems 注册新菜单项。系统自动解析 parent 路径、
+;; 功能：向 GLTv_registry.menuItems.plugins 注册新菜单项。系统自动解析 parent 路径、
 ;;       创建缺失的中间 submenu 容器、生成唯一 id（冲突加后缀 _2, _3...）、
 ;;       处理同位置覆盖（同 parent + 同 label → 覆盖旧项），最后自动重建菜单。
 procedure(GLT_addMenuItem(label @optional callback type enabled parent)
@@ -341,8 +341,9 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
     if(segments == 'error then
       return(list(nil sprintf(nil "Invalid parent path: '%s'" defaultedParent) nil))
     )
-    ; --- 读取当前注册表 ---
-    menuItems = GLTi_assocGet('menuItems GLTv_registry)
+    ; --- 读取 plugins 栏 ---
+    let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
+      menuItems = GLTi_assocGet('plugins reg))
     ; --- 生成 id + 冲突处理 ---
     id = GLTf_generateId(segments label)
     id = GLTf_resolveIdConflict(menuItems id)
@@ -357,8 +358,10 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
         nil))
     )
     menuItems = car(ensureResult)
-    ; --- 写回注册表 + 重建菜单 ---
-    GLTv_registry = GLTi_assocSet('menuItems menuItems GLTv_registry)
+    ; --- 写回 plugins 栏 + 重建菜单 ---
+    let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
+      reg = GLTi_assocSet('plugins menuItems reg)
+      GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTf_rebuildMenu()
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id defaultedParent))
     return(list(t "" id))
@@ -372,14 +375,16 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
 ;;       其整个 children 子树自动级联清理。删除后自动重建菜单。
 procedure(GLT_removeMenuItem(id)
-  prog((menuItems newMenuItems)
+  prog((reg plugins newPlugins)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
       return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
     )
-    menuItems = GLTi_assocGet('menuItems GLTv_registry)
-    newMenuItems = GLTf_removeFromTree(menuItems id)
-    GLTv_registry = GLTi_assocSet('menuItems newMenuItems GLTv_registry)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    plugins = GLTi_assocGet('plugins reg)
+    newPlugins = GLTf_removeFromTree(plugins id)
+    reg = GLTi_assocSet('plugins newPlugins reg)
+    GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     GLTf_rebuildMenu()
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
     return(list(t "" ""))

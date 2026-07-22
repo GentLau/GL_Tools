@@ -21,7 +21,11 @@ GLTv_doneInProgress = nil
 
 ;; 8.4 Registry — 注册表（内存索引，不落盘）
 GLTv_registry = list(
-  list('menuItems   nil)
+  list('menuItems list(
+    list('system   nil)
+    list('cmd      nil)
+    list('plugins  nil)
+  ))
   list('loadedPaths nil)
 )
 
