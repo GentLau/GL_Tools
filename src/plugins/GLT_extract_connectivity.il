@@ -111,9 +111,9 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     )
 
     fields = list(
-      list(libField        10:10  200:30)
-      list(cellField      10:50  200:30)
-      list(viewField      10:90  200:30)
+      list(libField        10:10  200:30  60)
+      list(cellField      10:50  200:30  60)
+      list(viewField      10:90  200:30  60)
       list(filterField   220:10  220:30  140)
       list(libFilterField 220:50  220:30  140)
       list(outPathField  220:90  220:30  140)
