@@ -127,7 +127,10 @@ procedure(GLTf_registerLoadedPaths()
 procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
   t
 )
-procedure(GLTf_registerBuiltinMenuItems()
+procedure(GLTf_initSystemItems()
+  t
+)
+procedure(GLTf_refreshCmdItems()
   t
 )
 

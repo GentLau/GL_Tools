@@ -359,13 +359,16 @@ procedure(NT_test_registrySimulation()
     load(strcat(NT_root "src/frontend/f_menu.il"))
   )
 
-  ;; ==== 构造注册表数据 (模拟 GLTf_registerBuiltinMenuItems 输出) ====
+  ;; ==== 构造注册表数据（三栏结构，测试项放入 plugins 栏）====
   GLTv_registry = list(
     list('menuItems list(
+      list('system nil)
+      list('cmd nil)
+      list('plugins list(
       ;; 内置项: config
       GLTf_menuBuildNode("config" "config" 'item 'NT_sim_callback t nil)
       ;; 分隔线
-      GLTf_menuBuildNode("sep:cmd" "" 'separator nil t nil)
+      GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
       ;; ★ 一级子菜单: Tools (含 2 个 item)
       GLTf_menuBuildNode("toolsGroup" "Tools" 'submenu nil t
         list(
@@ -386,7 +389,7 @@ procedure(NT_test_registrySimulation()
           GLTf_menuBuildNode("standalone" "Standalone" 'item 'NT_sim_callback t nil)
         )
       )
-    ))
+    )))
     list('loadedPaths nil)
   )
 
@@ -396,7 +399,7 @@ procedure(NT_test_registrySimulation()
   ;; ==== 调用模拟的修复版渲染函数 ====
   let((renderableItems countItems countSliders countSeps)
     renderableItems = NT_simulateFixedBuildRenderable(
-      GLTi_assocGet('menuItems GLTv_registry)
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
     )
 
     ;; 统计
@@ -606,6 +609,9 @@ procedure(NT_test_currentVsExpected()
   ;; 构造注册表 (包含一个 submenu)
   GLTv_registry = list(
     list('menuItems list(
+      list('system nil)
+      list('cmd nil)
+      list('plugins list(
       GLTf_menuBuildNode("cfg" "config" 'item 'NT_cmp_callback t nil)
       GLTf_menuBuildNode("grp" "Group" 'submenu nil t
         list(
@@ -613,7 +619,7 @@ procedure(NT_test_currentVsExpected()
           GLTf_menuBuildNode("gB" "Item-B" 'item 'NT_cmp_callback t nil)
         )
       )
-    ))
+    ))))
     list('loadedPaths nil)
   )
 
@@ -622,7 +628,7 @@ procedure(NT_test_currentVsExpected()
   ;; === A. 当前行为: GLTf_menuBuildRenderableItems 扁平化 ===
   let((flatItems)
     flatItems = GLTf_menuBuildRenderableItems(
-      GLTi_assocGet('menuItems GLTv_registry)
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
     )
 
     ;; 当前扁平化: cfg + gA + gB = 3 个 item (Group 的 label 丢失, 层级消失)
@@ -687,7 +693,7 @@ procedure(NT_test_currentVsExpected()
 
   let((hierItems)
     hierItems = NT_simulateFixedBuildRenderable(
-      GLTi_assocGet('menuItems GLTv_registry)
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
     )
 
     NT_assert(eq(length(hierItems) 2)

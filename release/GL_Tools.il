@@ -22,7 +22,11 @@ GLTv_doneInProgress = nil
 
 ;; 8.4 Registry — 注册表（内存索引，不落盘）
 GLTv_registry = list(
-  list('menuItems   nil)
+  list('menuItems list(
+    list('system   nil)
+    list('cmd      nil)
+    list('plugins  nil)
+  ))
   list('loadedPaths nil)
 )
 
@@ -3325,11 +3329,12 @@ procedure(GLTf_buildAddOpts(validateFileExistence action)
 ;; ===================================================================
 ;; f_menu.il — 菜单注册表与菜单运行时模块
 ;;
-;; 职责：菜单注册表维护、内置项与动态 CMD 项生成、菜单重建、cmd:* 运行时行为
+;; 职责：三栏注册表维护（system/cmd/plugins）、菜单重建、cmd_* 运行时行为
 ;; 依赖：u_string.il（GLTi_strEqual）, u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
 ;;       b_file_io.il（GLTi_getFileModifiedTime）, b_cmd.il（GLTi_executeFile）
 ;; 持有变量：GLTv_registry、GLTv_menu
 ;; 读取变量：GLTv_config.cmdPresets
+;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
 ;; ===================================================================
 
 ;; 内部：构造菜单节点
@@ -3413,13 +3418,21 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
   )
 )
 
-;; 输入：无（隐式读取 GLTv_registry.menuItems）
+;; 输入：无（隐式读取 GLTv_registry.menuItems 三栏）
 ;; 输出：t / nil
-;; 功能：销毁旧 GLTv_menu，按注册表有序列表逐项构建 SKILL menu 对象，
-;;       写入 GLTv_menu 并插入 CIW banner 末尾
+;; 功能：拼接 system → plugins → [动态分隔线] → cmd 三栏，传入渲染器构建 SKILL menu 对象，
+;;       销毁旧 GLTv_menu 后写入新对象并插入 CIW banner 末尾
 procedure(GLTf_rebuildMenu()
-  prog((menuItems ciwWindow bannerPos)
-    menuItems = GLTf_menuBuildRenderableItems(GLTi_assocGet('menuItems GLTv_registry))
+  prog((reg allItems menuItems ciwWindow bannerPos)
+    ; 拼接三栏：system ++ plugins ++ [plugins 非空时插入分隔线] ++ cmd
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))
+    when(GLTi_assocGet('plugins reg)
+      allItems = append1(allItems
+        GLTf_menuBuildNode("sep_plugins" "" 'separator nil t nil))
+    )
+    allItems = append(allItems GLTi_assocGet('cmd reg))
+    menuItems = GLTf_menuBuildRenderableItems(allItems)
     ; 销毁旧菜单
     when(GLTv_menu
       GLTi_writeLog('DEBUG "Destroying old menu")
@@ -3449,40 +3462,50 @@ procedure(GLTf_rebuildMenu()
   )
 )
 
+;; 输入：无
+;; 输出：t / nil
+;; 功能：向 menuItems.system 写入固定项 config + sep_cmd。幂等——system 栏已有内容则跳过。
+;;       由 GLT_init（init/reload）调用，不再操作 cmd 或 plugins 栏。
+procedure(GLTf_initSystemItems()
+  let((reg systemItems)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    systemItems = GLTi_assocGet('system reg)
+    unless(systemItems
+      systemItems = list(
+        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil)
+        GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
+      )
+      reg = GLTi_assocSet('system systemItems reg)
+      GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
+    )
+    t
+  )
+)
+
 ;; 输入：无（隐式读取 GLTv_config.cmdPresets）
 ;; 输出：t / nil
-;; 功能：向 GLTv_registry.menuItems 注册内置项——固定项 config 和分隔线 sep:cmd 始终存在；
-;;       遍历 cmdPresets 中 menuEnabled=t 的条目，分别注册 cmd:<name> 动态项
-procedure(GLTf_registerBuiltinMenuItems()
-  let((presets items)
-    ; 清空旧注册表
-    items = nil
-    ; 固定项：config
-    items = append1(items
-      GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil))
-    ; 固定分隔线（id 中 : 改为 _，符合 HI API ?name 仅允许 [A-Za-z0-9_?] 的约束）
-    items = append1(items
-      GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil))
-    ; 动态 CMD 项
+;; 功能：从 GLTv_config.cmdPresets 读 menuEnabled=t 的条目，全量重建 menuItems.cmd 栏。
+;;       不触及 system 和 plugins 栏。由 GLT_init 和 Submit 回调调用。
+procedure(GLTf_refreshCmdItems()
+  let((reg presets cmdItems)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
-    if(presets then
+    cmdItems = nil
+    when(presets
       foreach(p presets
         when(nth(3 p)  ; menuEnabled=t
           let((cmdName cmdPath)
             cmdName = nth(0 p)
             cmdPath = nth(1 p)
-            items = append1(items
+            cmdItems = append1(cmdItems
               GLTf_menuBuildNode(sprintf(nil "cmd_%s" cmdName) cmdName 'item
                 list('GLTf_menuCmdCallback cmdPath) t nil))
-            GLTi_writeLog('DEBUG sprintf(nil "Registering CMD menu item: %s" cmdName))
           )
         )
       )
-    else
-      GLTi_writeLog('DEBUG "No CMD presets to register")
     )
-    GLTv_registry = GLTi_assocSet('menuItems items GLTv_registry)
-    GLTi_writeLog('DEBUG sprintf(nil "Registered %d menu items" length(items)))
+    reg = GLTi_assocSet('cmd cmdItems reg)
+    GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     t
   )
 )
@@ -3900,12 +3923,16 @@ procedure(GLTf_removeFromTree(nodes id)
 ;; 输出：list(t / nil, info, result)
 ;;       status=t → info=""，result=生成的 id
 ;;       status=nil → info=错误描述，result=nil
-;; 功能：向 GLTv_registry.menuItems 注册新菜单项。系统自动解析 parent 路径、
+;; 功能：向 GLTv_registry.menuItems.plugins 注册新菜单项。系统自动解析 parent 路径、
 ;;       创建缺失的中间 submenu 容器、生成唯一 id（冲突加后缀 _2, _3...）、
 ;;       处理同位置覆盖（同 parent + 同 label → 覆盖旧项），最后自动重建菜单。
 procedure(GLT_addMenuItem(label @optional callback type enabled parent)
   prog((actualType actualEnabled actualCallback segments defaultedParent
         menuItems id newNode ensureResult errorSeg)
+    ; --- 检查 GL_Tools 是否已初始化 ---
+    unless(boundp('GLTv_registry) && GLTv_registry
+      return(list(nil "GL_Tools not initialized — load GL_Tools before plugins" nil))
+    )
     ; --- 校验 label ---
     unless(stringp(label)
       return(list(nil "label must be a string" nil))
@@ -3924,8 +3951,9 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
     if(segments == 'error then
       return(list(nil sprintf(nil "Invalid parent path: '%s'" defaultedParent) nil))
     )
-    ; --- 读取当前注册表 ---
-    menuItems = GLTi_assocGet('menuItems GLTv_registry)
+    ; --- 读取 plugins 栏 ---
+    let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
+      menuItems = GLTi_assocGet('plugins reg))
     ; --- 生成 id + 冲突处理 ---
     id = GLTf_generateId(segments label)
     id = GLTf_resolveIdConflict(menuItems id)
@@ -3940,8 +3968,10 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
         nil))
     )
     menuItems = car(ensureResult)
-    ; --- 写回注册表 + 重建菜单 ---
-    GLTv_registry = GLTi_assocSet('menuItems menuItems GLTv_registry)
+    ; --- 写回 plugins 栏 + 重建菜单 ---
+    let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
+      reg = GLTi_assocSet('plugins menuItems reg)
+      GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTf_rebuildMenu()
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id defaultedParent))
     return(list(t "" id))
@@ -3955,14 +3985,16 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
 ;;       其整个 children 子树自动级联清理。删除后自动重建菜单。
 procedure(GLT_removeMenuItem(id)
-  prog((menuItems newMenuItems)
+  prog((reg plugins newPlugins)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
       return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
     )
-    menuItems = GLTi_assocGet('menuItems GLTv_registry)
-    newMenuItems = GLTf_removeFromTree(menuItems id)
-    GLTv_registry = GLTi_assocSet('menuItems newMenuItems GLTv_registry)
+    reg = GLTi_assocGet('menuItems GLTv_registry)
+    plugins = GLTi_assocGet('plugins reg)
+    newPlugins = GLTf_removeFromTree(plugins id)
+    reg = GLTi_assocSet('plugins newPlugins reg)
+    GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     GLTf_rebuildMenu()
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
     return(list(t "" ""))
@@ -4379,7 +4411,7 @@ procedure(GLTf_submitCB(form)
         )
         GLTf_cmdSavePathHintLabelRefresh(GLTf_cmdSavePathFieldRead(), GLTi_assocGet('cmdSavePath config))
 
-        GLTf_registerBuiltinMenuItems()
+        GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
         GLTi_writeLog('INFO "Submit completed")
         return(t)
@@ -4431,21 +4463,30 @@ procedure(GLTf_defaultsCB(form)
 ;; 依赖：b_persistence.il（GLTi_loadConfig）
 ;;       b_script.il（GLTi_loadScripts）
 ;;       f_skill_management.il（GLTf_registerLoadedPaths, GLTf_rebuildSkillScriptStatusFromLoadedPaths）
-;;       f_menu.il（GLTf_registerBuiltinMenuItems, GLTf_rebuildMenu）
+;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 ;; ===================================================================
 
 ;; 输入：configFilePath — 配置文件绝对路径，loaderFilePath — 可选，不传则取 GLTv_bootstrap 预埋值
 ;; 输出：t / nil
 ;; 功能：系统初始化主流程：
-;;   1. 补齐 bootstrap 结构（loaderFilePath 由装配体尾部预埋或参数覆盖）
+;;   0. reload 检测（bootstrap 已有 configFilePath → 仅刷新菜单）
+;;   1. 补齐 bootstrap 结构
 ;;   2. 加载配置（失败用默认值）
-;;   3. 加载已启用脚本
-;;   4. 初始化菜单
-;;   5. 标记初始化完成
+;;   3. 初始化菜单注册表（先于脚本加载，保证内置项就位）
+;;   4. 加载已启用脚本（插件追加到已有注册表）
+;;   5. 重建菜单对象并插入 CIW（异步，等 CIW 就绪）
 ;; 此为外部调用的唯一初始化入口
 procedure(GLT_init(configFilePath @optional loaderFilePath)
   let((loadResult)
+    ; 0. 检查是否已初始化——bootstrap 中已有 configFilePath 则仅刷新菜单
+    when(GLTv_bootstrap && GLTi_assocGet('configFilePath GLTv_bootstrap)
+      GLTf_initSystemItems()
+      GLTf_refreshCmdItems()
+      GLTf_rebuildMenu()
+      GLTi_writeLog('INFO "GL_Tools re-initialized (menu refreshed)")
+      return(t)
+    )
     ; loaderFilePath 默认取预埋值
     unless(loaderFilePath
       loaderFilePath = GLTi_assocGet('loaderFilePath GLTv_bootstrap)
@@ -4471,7 +4512,10 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
       GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
       GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using defaults" cadr(loadResult)))
     )
-    ; 3. 加载所有已启用脚本
+    ; 3. 初始化 system + cmd 栏（先于脚本加载，保证内置项就位后插件再追加）
+    GLTf_initSystemItems()
+    GLTf_refreshCmdItems()
+    ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
     let((loadResult2 updatedScripts)
       loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil)
       when(car(loadResult2)
@@ -4482,8 +4526,6 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
         GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(updatedScripts)))
       )
     )
-    ; 4. 初始化菜单注册表
-    GLTf_registerBuiltinMenuItems()
     ; 5. 重建菜单对象并插入 CIW
     hiEnqueueCmd("GLTf_rebuildMenu()")
     GLTi_writeLog('DEBUG "Menu rebuild enqueued")

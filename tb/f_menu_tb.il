@@ -25,7 +25,7 @@ unless(boundp('GLTf_configFileFieldFill)
 )
 load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 
-unless(boundp('GLTf_registerBuiltinMenuItems)
+unless(boundp('GLTf_initSystemItems)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
 )
 unless(boundp('GLTi_writeLog)
@@ -61,7 +61,8 @@ procedure(TB_run_menu()
   TB_test_menuBuildRenderableItems_submenu()
   TB_test_menuBuildRenderableItems_empty_submenu()
   TB_test_menuBuildRenderableItems_mixed()
-  TB_test_registerBuiltinMenuItems_优()
+  TB_test_initSystemItems_优()
+  TB_test_refreshCmdItems_优()
   TB_test_menuFindCmdEntry_优()
   TB_test_menuUpdateCmdEntry_优()
 
@@ -211,12 +212,32 @@ procedure(TB_test_menuBuildCallbackString_good()
 )
 
 ;; ===================================================================
-;; registerBuiltinMenuItems (优)
+;; initSystemItems (优)
 ;; ===================================================================
 
-procedure(TB_test_registerBuiltinMenuItems_优()
+procedure(TB_test_initSystemItems_优()
   TB_reset()
-  GLTv_registry = GLTi_assocSet('menuItems nil GLTv_registry)
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTf_initSystemItems()
+  let((items) items = GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))
+    TB_assert(eq(length(items) 2) "system 栏 2 项")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('id car(items)) "config") "首项=config")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "sep_cmd") "第二项=sep_cmd")
+  )
+  ; 幂等：再次调用不重复写入
+  GLTf_initSystemItems()
+  let((items) items = GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry))
+    TB_assert(eq(length(items) 2) "idempotent: still 2 items")
+  )
+  TB_report("GLTf_initSystemItems(优)")
+)
+
+;; refreshCmdItems (优)
+;; ===================================================================
+
+procedure(TB_test_refreshCmdItems_优()
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   GLTv_config = list(
     list('cmdPresets list(
       list("Cmd1" "/s/c1.il" 'cmd t nil 0 "")
@@ -224,15 +245,13 @@ procedure(TB_test_registerBuiltinMenuItems_优()
       list("Cmd3" "/s/c3.il" 'file t nil 0 "")))
     list('logConfig list(
       list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
-  GLTf_registerBuiltinMenuItems()
-  let((items) items = GLTi_assocGet('menuItems GLTv_registry)
-    TB_assert(GLTi_strEqual(GLTi_assocGet('id car(items)) "config") "首项=config")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "sep_cmd") "第二项=sep_cmd")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('id caddr(items)) "cmd_Cmd1") "第三项=cmd_Cmd1")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('id car(cdddr(items))) "cmd_Cmd3") "第四项=cmd_Cmd3")
-    TB_assert(eq(length(items) 4) "仅注册 menuEnabled=t 的 cmd 项")
+  GLTf_refreshCmdItems()
+  let((items) items = GLTi_assocGet('cmd GLTi_assocGet('menuItems GLTv_registry))
+    TB_assert(eq(length(items) 2) "仅注册 menuEnabled=t 的 cmd 项")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('id car(items)) "cmd_Cmd1") "cmd_Cmd1")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('id cadr(items)) "cmd_Cmd3") "cmd_Cmd3")
   )
-  TB_report("GLTf_registerBuiltinMenuItems(优)")
+  TB_report("GLTf_refreshCmdItems(优)")
 )
 
 ;; ===================================================================
