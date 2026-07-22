@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.22 10:04:40.798
-\# Local time: CST (UTC+08:00) 2026.07.22 18:04:40.798
+\# Program start time:     UTC 2026.07.22 10:10:07.556
+\# Local time: CST (UTC+08:00) 2026.07.22 18:10:07.556
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x3600000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x3400000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,101 MB
-\# Available memory:	     18,665 MB
+\# Initial sbrk value:	      1,253 MB
+\# Available memory:	     18,138 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,026 MB
-\# Max mem available:	     18,785 MB
+\# Maximum memory size:	     18,874 MB
+\# Max mem available:	     18,258 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		307704
+\# Process Id:		317916
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,15 +43,16 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,178 MB at UTC 2026.07.22 10:05:01.321
-\# Memory report: Maximum memory size now 18,388 MB at UTC 2026.07.22 10:05:01.321
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 10:05:01.321
+\# Available memory:         18,132 MB at UTC 2026.07.22 10:10:27.913
+\# Memory report: Maximum memory size now 18,342 MB at UTC 2026.07.22 10:10:27.913
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 10:10:27.913
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
 \o Loading selectSv.cxt 
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
+\# Memory report: using         229 MB, process size 1,971 MB at UTC 2026.07.22 10:10:28.031
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
 \o Loading vhdl.cxt 
@@ -62,9 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [18:04:40.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.30s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.22 10:05:02.100
+\# [18:10:07.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.10s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [18:05:02.003408] periodic Lic check successful
-\# [18:05:02.016512] Feature usage summary:
-\# [18:05:02.369431]   111  
+\# [18:10:29.003448] periodic Lic check successful
+\# [18:10:29.016552] Feature usage summary:
+\# [18:10:29.369471]   111  
 \i ;; f_bootstrap_tb.il — Bootstrap 测试
 \i ;; 覆盖：GLTf_bootstrapBuildDefaults / GLT_init(正常/空配/坏配) + 日志验证
 \i ;; ===================================================================
@@ -459,9 +459,9 @@
 \o ===== GLT_init(normal) =====
 \o Total: 15  Passed: 15  Failed: 0
 \o --- GLT_init 配置缺失 ---
-\o [Jul 22 18:05:02 2026][INFO] Config empty, using defaults
-\o [Jul 22 18:05:02 2026][INFO] Scripts loaded: 0
-\o [Jul 22 18:05:02 2026][INFO] GL_Tools initialized
+\o [Jul 22 18:10:29 2026][INFO] Config empty, using defaults
+\o [Jul 22 18:10:29 2026][INFO] Scripts loaded: 0
+\o [Jul 22 18:10:29 2026][INFO] GL_Tools initialized
 \o   [PASS] 返回t
 \o   [PASS] fallback to default version
 \o   [PASS] log: Config empty
@@ -475,9 +475,9 @@
 \o ===== GLT_init(empty) =====
 \o Total: 9  Passed: 9  Failed: 0
 \o --- GLT_init 配置损坏 ---
-\o [Jul 22 18:05:02 2026][WARN] Config load failed: config syntax error, using defaults
-\o [Jul 22 18:05:02 2026][INFO] Scripts loaded: 0
-\o [Jul 22 18:05:02 2026][INFO] GL_Tools initialized
+\o [Jul 22 18:10:29 2026][WARN] Config load failed: config syntax error, using defaults
+\o [Jul 22 18:10:29 2026][INFO] Scripts loaded: 0
+\o [Jul 22 18:10:29 2026][INFO] GL_Tools initialized
 \o   [PASS] 返回t
 \o   [PASS] bad cfg -> default version
 \o   [PASS] log: Config load failed
@@ -504,8 +504,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [18:05:03.001368] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [18:05:03.016520] Feature usage summary:
-\# [18:05:03.242591]   111  
-\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.07.22 10:05:03.640
-\# Memory report: peak usage         283 MB, process size 2,033 MB
+\# [18:10:30.001336] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [18:10:30.016488] Feature usage summary:
+\# [18:10:30.242559]   111  
+\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.22 10:10:30.410
+\# Memory report: peak usage         283 MB, process size 2,032 MB
