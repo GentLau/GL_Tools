@@ -100,23 +100,23 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     runButton = hiCreateButton(
       ?name 'runButton
       ?buttonText "Run"
-      ?callback 'GLT_extConn_runCB
+      ?callback "GLT_extConn_runCB()"
     )
 
     ;; 按钮: View — 查看输出文件
     viewButton = hiCreateButton(
       ?name 'viewButton
       ?buttonText "View"
-      ?callback 'GLT_extConn_viewCB
+      ?callback "GLT_extConn_viewCB()"
     )
 
     fields = list(
       list(libField        10:10  200:30  60)
       list(cellField      10:50  200:30  60)
       list(viewField      10:90  200:30  60)
-      list(filterField   220:10  220:30  140)
-      list(libFilterField 220:50  220:30  140)
-      list(outPathField  220:90  220:30  140)
+      list(filterField   220:10  300:30  140)
+      list(libFilterField 220:50  300:30  140)
+      list(outPathField  220:90  300:30  140)
       list(runButton      10:140  80:30)
       list(viewButton    100:140  80:30)
     )
@@ -124,7 +124,7 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     GLT_extConn_form = hiCreateAppForm(
       ?name 'GLT_extConnForm
       ?formTitle "Extract Connectivity"
-      ?initialSize list(460 210)
+      ?initialSize list(560 210)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?fields fields
