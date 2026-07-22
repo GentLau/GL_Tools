@@ -76,7 +76,7 @@
 2. 将前端硬编码的默认值常量结构体写入 `GLTv_bootstrap.defaults`（结构与 config 一致）
 3. 调后端从磁盘加载配置 → 若返回 nil 则用 `GLTv_bootstrap.defaults` 填入 `GLTv_config`；否则直接写入
 4. 调后端加载所有已启用脚本（跳过已 loaded），将返回的 status 写回 `GLTv_config`，并将 status="loaded" 的路径注册到 `GLTv_registry.loadedPaths`
-5. 向 `GLTv_registry.menuItems` 注册内置项（`"config"` / `"sep:cmd"` / 当前菜单启用的 `cmd:*` 项）→ 前端按 `GLTv_registry.menuItems` 顺序构建 SKILL menu 对象写入 `GLTv_menu` → 插入 CIW banner 末尾
+5. 向 `GLTv_registry.menuItems` 写入 system 栏（`"config"` + `"sep_cmd"`）→ 拼接三栏 → 构建 SKILL menu 对象写入 `GLTv_menu` → 插入 CIW banner 末尾
 6. 标记初始化完成
 
 ---
@@ -397,54 +397,66 @@ CIW 顶部菜单栏
 
 ### 5.2 设计原则
 
-菜单栏采用**统一注册表 + 接口管理**模式，所有菜单项（包括内置项和外部扩展项）通过同一套 add/remove 接口注册。这样保证：
+注册表按**来源**分为三栏，渲染时按 `system → cmd → plugins` 顺序拼接为统一列表。各栏独立维护、互不干扰：
 
-- 内部一致：config 项、CMD 动态项、第三方扩展项走同一条路径，没有特殊分支
-- 顺序灵活：注册时可指定插入位置，由调用方决定相对顺序
-- 样式可配置：每项自带样式参数（类型、可用性、子菜单等），菜单系统按描述渲染
+| 栏 | 内容 | 维护方式 |
+|----|------|---------|
+| `system` | `config` + `sep_cmd` | init 时写入，之后不变 |
+| `cmd` | `cmd_*` 动态项 | Submit 时全量刷新 |
+| `plugins` | `GLT_Menu_ext_*` 扩展项 | 仅通过 `GLT_addMenuItem` / `GLT_removeMenuItem` 操作 |
 
 ### 5.3 注册表数据结构
 
 ```
-GLTv_registry.menuItems        ; 菜单树根列表，按显示顺序排列
+GLTv_registry.menuItems        ; 三栏注册表
+  (
+    (system   list)            ; 固定项（有序）
+    (cmd      list)            ; CMD 动态项（有序）
+    (plugins  list)            ; 第三方扩展项（树形，有序）
+  )
+```
 
-每一项：
+每栏均为节点列表，节点结构统一：
+
+```
 (
   (id          string)
   (label       string)
   (type        'item / 'separator / 'submenu)
   (callback    string / nil)
   (enabled     t / nil)
-  (children    list / nil)
-  (tooltip     string / nil)
-  (accelerator string / nil)
+  (children    list / nil)      ; 仅 plugins 栏的 type='submenu 节点使用
 )
-
-约束：
-  id          全局唯一，如 "config" / "cmd:LoadEM" / "GLT_Menu:myTool"
-  label       type='separator 时忽略
-  callback    仅 type='item 时使用；必须是公开菜单 API 可接受的 callback string
-  enabled     nil 时显示为灰色
-  children    仅 type='submenu 时使用；其元素结构与 GLTv_registry.menuItems 完全相同
 ```
 
-说明：
+约束：
 
-- `GLTv_registry.menuItems` 的目标结构是**树形菜单注册表**，而不是仅能表达平铺项的四元组列表
-- submenu 必须通过 `children` 明确写出下属项，否则无法表达真实层级菜单
-- `type='submenu` 的节点本身不承担普通 item callback 语义；其行为由 `children` 对应的真实子菜单定义
+- **id**：`system` 栏使用 `"config"` / `"sep_cmd"`；`cmd` 栏使用 `"cmd_<name>"`；`plugins` 栏使用 `"GLT_Menu_ext_<path>_<label>"`。id 仅允许 `[A-Za-z0-9_]`，`:` 等特殊字符禁止
+- **label**：type='separator 时忽略
+- **callback**：仅 type='item 时使用
+- **enabled**：nil 时显示为灰色
+- **children**：仅 type='submenu 时使用，结构同本栏节点。system 和 cmd 栏不使用 children
 
-### 5.4 内置菜单项
+渲染时拼接顺序：`system ++ cmd ++ plugins`。菜单外观与单树结构完全一致。
 
-系统初始化时由前端按以下顺序注册内置项：
+### 5.4 system 栏 — 固定项
 
-| id | label | 行为 | 数据需求 | 后端需求 |
-|----|------|------|---------|---------|
-| `"config"` | "config" | 若窗口对象不存在则创建，存在则复用。调后端从磁盘重载配置 → 写回 `GLTv_config` → 从 `GLTv_*` 读取数据填入三页各控件 → 显示窗口 | 读 `GLTv_windowForm`<br>写 `GLTv_config` | 从磁盘加载配置 |
-| `"sep:cmd"` | — | 分隔线（type='separator）。固定保留，永不删除，与其前后是否有 CMD 项无关 | — | — |
-| `"cmd:<name>"` | CMD 名称 | 仅菜单启用的 CMD 出现。点击执行：<br>1. 调后端查询文件修改时间 → 立即更新 `lastModifiedTime`；有变化则清零计数<br>2. 查提醒标记和（更新后的）执行次数 → 若需提醒则弹窗确认<br>3. 调后端执行文件，返回成功/失败<br>4. 成功则计数 +1，失败不增加 | 读/写 `GLTv_config.cmdPresets[selected].executionCount`、`lastModifiedTime` | 查询文件修改时间；执行 CMD 文件并返回成功/失败 |
+系统初始化时写入 `menuItems.system`，之后不变：
 
-CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本表仅描述每项的运行时行为。
+| id | label | type | 行为 |
+|----|------|------|------|
+| `"config"` | "config" | item | 若窗口对象不存在则创建，存在则复用。调后端从磁盘重载配置 → 写回 `GLTv_config` → 填入各控件 → 显示窗口 |
+| `"sep_cmd"` | — | separator | 固定分隔线 |
+
+### 5.4.1 cmd 栏 — CMD 动态项
+
+`menuItems.cmd` 由 Submit 时全量刷新，从 `GLTv_config.cmdPresets` 中 `menuEnabled=t` 的条目生成：
+
+| id | label | type | 行为 |
+|----|------|------|------|
+| `"cmd_<name>"` | CMD 名称 | item | 点击执行：查修改时间 → 有变化清零计数 → 需提醒则弹窗 → 执行文件 → 成功计数+1 |
+
+CMD 项仅通过 Submit 刷新，CMD Add / Remove / 菜单启停操作**不更新 `menuItems.cmd`**。
 
 ### 5.5 菜单项字段语义
 
@@ -463,21 +475,22 @@ CMD 动态项的注册/移除由 §5.7 的菜单刷新时机统一驱动，本�
 
 ### 5.6 接口
 
-前端内部使用 `GLTf_*` 函数管理 `GLTv_registry.menuItems`、刷新 CIW 菜单，具体函数划分由实现自行决定，本文档不规定。
+前端内部使用 `GLTf_*` 函数管理各栏、拼接渲染、刷新 CIW 菜单。
 
-对外需提供一组 `GLT_*` 前缀的扩展接口，用于第三方注册/注销自己的菜单项。要求：
+对外提供 `GLT_*` 扩展接口，操作 `menuItems.plugins` 栏：
 
-- 至少包含"添加菜单项"和"移除菜单项"两个能力，参数语义与 §5.3 注册表结构一致
-- 第三方注册的项 id 须以 `GLT_Menu` 前缀开头，扩展接口内部应做防护，拒绝越权操作内置项（id 不带该前缀）
-- 调用扩展接口后菜单重建由接口内部自动完成，第三方无需手动触发
+- `GLT_addMenuItem`：写入 `plugins` 栏；id 由系统自动生成为 `GLT_Menu_ext_<path>_<label>`（仅含 `[A-Za-z0-9_]`，`:` 禁止）
+- `GLT_removeMenuItem`：从 `plugins` 栏按 id 删除；仅接受 `GLT_Menu_ext_` 前缀的 id
+- 调用后菜单重建由接口内部自动完成
 
 ### 5.7 菜单刷新时机
 
 | 时机 | 操作 |
 |------|------|
-| 系统初始化 | 注册内置项（config / sep:cmd / cmd:* 当前启用项）→ 触发菜单重建插入 CIW banner 末尾 |
-| OK / Apply | 写盘后，根据 `GLTv_config.cmdPresets` 中 `menuEnabled=t` 的条目重算 `cmd:*` 段 → 更新 `GLTv_registry.menuItems` → 菜单重建。第三方 `GLT_*` 增删由接口内部自动触发重建 |
-| CMD Add / Remove / 菜单启停 | **不更新 `GLTv_registry.menuItems`，不触发菜单重建**。仅更新 `GLTv_config.cmdPresets` |
+| 系统初始化 | system 栏写入 config + sep_cmd → 重建菜单 |
+| OK / Apply | cmd 栏全量重建（从 `GLTv_config.cmdPresets` 读 `menuEnabled=t` 条目） → 重建菜单。system 和 plugins 栏不动 |
+| `GLT_addMenuItem` / `GLT_removeMenuItem` | plugins 栏变更 → 接口内部自动触发重建 |
+| CMD Add / Remove / 菜单启停 | **不更新注册表，不触发重建**。仅更新 `GLTv_config.cmdPresets` |
 
 ---
 
@@ -588,50 +601,60 @@ GLTv_config =
 ```lisp
 GLTv_registry =
 '(
-  (menuItems     list)          ; 树形菜单注册表（数据源）。根层为有序列表；
-                                ; 每项为 assoc-list，至少包含 id / label / type /
-                                ; callback / enabled / children。
-                                ; 内置项、CMD 动态项、第三方扩展项统一挂在此树上。
-                                ; 每项详细结构见 §5.3 注册表数据结构
-  (loadedPaths   list)          ; 已成功 load 的脚本路径列表。
-                                ; 前端在每次调用 GLTi_loadScripts 后，
-                                ; 将返回中 status="loaded" 的路径注册到此表；不落盘。
-                                ; skillScripts[].status 的 loaded 判定以此表为准
+  (menuItems                                  ; 三栏注册表
+    (system   list)                           ; 固定项（config + sep_cmd）
+    (cmd      list)                           ; CMD 动态项
+    (plugins  list)                           ; 第三方扩展项（树形）
+  )
+  (loadedPaths   list)                        ; 已成功 load 的脚本路径列表
 )
 ```
 
-根层结构示例：
+示例：
 
 ```lisp
 GLTv_registry =
 '(
-  (menuItems list(
-    list(
-      list('id "config")
-      list('label "config")
-      list('type 'item)
-      list('callback GLTf_openConfigForm)
-      list('enabled t)
-      list('children nil)
-    )
-    list(
-      list('id "tools")
-      list('label "Tools")
-      list('type 'submenu)
-      list('callback nil)
-      list('enabled t)
-      list('children list(
-        list(
-          list('id "tools:modelValidation")
-          list('label "Model Validation")
-          list('type 'item)
-          list('callback GLTf_modelValidationCB)
-          list('enabled t)
-          list('children nil)
-        )
-      ))
-    )
-  ))
+  (menuItems
+    (system list(
+      list(
+        list('id "config")
+        list('label "config")
+        list('type 'item)
+        list('callback GLTf_openConfigForm)
+        list('enabled t)
+        list('children nil)
+      )
+      list(
+        list('id "sep_cmd")
+        list('label "")
+        list('type 'separator)
+        list('callback nil)
+        list('enabled t)
+        list('children nil)
+      )
+    ))
+    (cmd list(
+      list(
+        list('id "cmd_LoadEM")
+        list('label "LoadEM")
+        list('type 'item)
+        list('callback GLTf_menuCmdCallback "/skills/EM.il")
+        list('enabled t)
+        list('children nil)
+      )
+    ))
+    (plugins list(
+      list(
+        list('id "GLT_Menu_ext_Extract_connectivity")
+        list('label "connectivity")
+        list('type 'item)
+        list('callback GLT_extConn_openForm)
+        list('enabled t)
+        list('children nil)
+      )
+    ))
+  )
   (loadedPaths list("/path/to/loaded.il"))
 )
 ```
