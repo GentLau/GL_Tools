@@ -101,6 +101,47 @@ procedure(GLT_debugTools_createForm()
 )
 
 ;; ==============================================================================
+;; 递归格式化 — 缩进嵌套结构，每行一条
+;; ==============================================================================
+
+procedure(GLT_debugTools_pprint(data @optional (indent 0))
+  let((pad result)
+    pad = GLT_debugTools_mkPad(indent)
+    cond(
+      (eq(data nil)
+        "nil"
+      )
+      (listp(data) && eq(length(data) 0)
+        "()"
+      )
+      (listp(data)
+        result = ""
+        foreach(item data
+          if(listp(item) && length(item) == 2 && symbolp(car(item)) then
+            result = strcat(result
+              sprintf(nil "%s(%s %s)\n" pad
+                car(item) GLT_debugTools_pprint(cadr(item) indent + 1)))
+          else
+            result = strcat(result
+              sprintf(nil "%s%s\n" pad GLT_debugTools_pprint(item indent + 1)))
+          )
+        )
+        result
+      )
+      (t sprintf(nil "%L" data))
+    )
+  )
+)
+
+procedure(GLT_debugTools_mkPad(n)
+  let((s i)
+    s = ""
+    for(i 0 n - 1 s = strcat(s "  "))
+    s
+  )
+)
+
+;; ==============================================================================
 ;; 表单回填
 ;; ==============================================================================
 
@@ -114,11 +155,11 @@ procedure(GLT_debugTools_refreshForm()
     form->doneField->value  = if(boundp('GLTv_doneInProgress) then
       sprintf(nil "%L" GLTv_doneInProgress) else "-")
     form->bootField->value  = if(boundp('GLTv_bootstrap) then
-      sprintf(nil "%L" GLTv_bootstrap) else "nil")
+      GLT_debugTools_pprint(GLTv_bootstrap) else "nil")
     form->cfgField->value   = if(boundp('GLTv_config) then
-      sprintf(nil "%L" GLTv_config) else "nil")
+      GLT_debugTools_pprint(GLTv_config) else "nil")
     form->regField->value   = if(boundp('GLTv_registry) then
-      sprintf(nil "%L" GLTv_registry) else "nil")
+      GLT_debugTools_pprint(GLTv_registry) else "nil")
     form->plugField->value  = GLT_debugTools_listPlugins()
   )
 )
