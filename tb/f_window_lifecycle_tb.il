@@ -169,11 +169,13 @@ procedure(TB_run_window_lifecycle()
   TB_test_cancelCB_good()
 
   printf("\n--- configMerge ---\n")
-  TB_test_configMerge_preserve()
-  TB_test_configMerge_multiKey()
+  TB_test_configMerge_colAllRows()
+  TB_test_configMerge_row()
+  TB_test_configMerge_cell()
+  TB_test_configMerge_wholeField()
+  TB_test_configMerge_multiMask()
   TB_test_configMerge_noOld()
   TB_test_configMerge_noMask()
-  TB_test_configMerge_maskKeyNotInOld()
   printf("\n")
 )
 
@@ -522,65 +524,99 @@ procedure(TB_test_cancelCB_good()
 
 ;; ===== GLTf_configMerge 单元测试 =====
 
-procedure(TB_test_configMerge_preserve()
+;; (field 0 col) — 所有行第col列从old保留
+procedure(TB_test_configMerge_colAllRows()
   TB_reset()
   let((newCfg oldCfg result)
     newCfg = list(
       list('cacheDir "/new")
       list('cmdPresets list(
-        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+        list("CmdA" "/a.il" "cmd" t nil 0 "m1")
+        list("CmdB" "/b.il" "cmd" t nil 0 "m2")
       ))
     )
     oldCfg = list(
       list('cacheDir "/old")
       list('cmdPresets list(
-        list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
+        list("CmdA" "/a.il" "cmd" t nil 3 "m1")
+        list("CmdB" "/b.il" "cmd" t nil 7 "m2")
       ))
     )
-    result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
-    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge: cacheDir from new")
-    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "merge: executionCount from old")
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "col0: cacheDir from new")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "col0: CmdA count=3 from old")
+    TB_assert(eq(nth(5 cadr(GLTi_assocGet('cmdPresets result))) 7) "col0: CmdB count=7 from old")
   )
-  TB_report("GLTf_configMerge(preserve)")
+  TB_report("GLTf_configMerge(col all rows)")
 )
 
-procedure(TB_test_configMerge_noOld()
+;; (field row 0) — 第row行全部列从old保留
+procedure(TB_test_configMerge_row()
   TB_reset()
-  let((newCfg result)
+  let((newCfg oldCfg result)
     newCfg = list(
-      list('cacheDir "/new")
       list('cmdPresets list(
-        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+        list("CmdA_NEW" "/a.il" "cmd" t nil 0)
+        list("CmdB"     "/b.il" "cmd" t nil 0)
       ))
     )
-    result = GLTf_configMerge(newCfg nil list('cmdPresets))
-    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge nil old: returns new")
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA_OLD" "/old_a.il" "file" nil t 5)
+        list("CmdB"     "/b.il"     "cmd"   t   nil 7)
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 0)))
+    TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA_OLD") "row: name from old")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "row: count from old")
+    ; 第2行不变
+    TB_assert(GLTi_strEqual(nth(0 cadr(GLTi_assocGet('cmdPresets result))) "CmdB") "row: row2 from new")
   )
-  TB_report("GLTf_configMerge(nil old)")
+  TB_report("GLTf_configMerge(row)")
 )
 
-procedure(TB_test_configMerge_noMask()
+;; (field row col) — 第row行第col列从old保留
+procedure(TB_test_configMerge_cell()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0)
+      ))
+    )
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 5)
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 6)))
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "cell: count from old")
+    TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA") "cell: name from new")
+  )
+  TB_report("GLTf_configMerge(cell)")
+)
+
+;; (field 0 0) — 整字段替换
+procedure(TB_test_configMerge_wholeField()
   TB_reset()
   let((newCfg oldCfg result)
     newCfg = list(
       list('cacheDir "/new")
-      list('cmdPresets list(
-        list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
-      ))
+      list('cmdPresets list(list("NEW" "/n.il" "cmd" t nil 0))
     )
     oldCfg = list(
       list('cacheDir "/old")
-      list('cmdPresets list(
-        list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
-      ))
+      list('cmdPresets list(list("OLD" "/o.il" "file" nil t 5))
     )
-    result = GLTf_configMerge(newCfg oldCfg nil)
-    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "merge nil mask: count from new")
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 0)))
+    TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "OLD") "whole: name from old")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "whole: count from old")
   )
-  TB_report("GLTf_configMerge(nil mask)")
+  TB_report("GLTf_configMerge(whole field)")
 )
 
-procedure(TB_test_configMerge_multiKey()
+;; 多个三元组
+procedure(TB_test_configMerge_multiMask()
   TB_reset()
   let((newCfg oldCfg result)
     newCfg = list(
@@ -597,28 +633,42 @@ procedure(TB_test_configMerge_multiKey()
         list("CmdA" "/a.il" "cmd" t nil 5 "")
       ))
     )
-    result = GLTf_configMerge(newCfg oldCfg list('cmdPresets 'cmdSavePath))
-    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multiKey: cacheDir from new")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multiKey: cmdSavePath from old")
-    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multiKey: count from old")
+    result = GLTf_configMerge(newCfg oldCfg
+      list(list('cmdSavePath 0 0) list('cmdPresets 0 6)))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multi: cacheDir from new")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multi: cmdSavePath from old")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multi: count from old")
   )
-  TB_report("GLTf_configMerge(multiKey)")
+  TB_report("GLTf_configMerge(multiMask)")
 )
 
-procedure(TB_test_configMerge_maskKeyNotInOld()
+procedure(TB_test_configMerge_noOld()
+  TB_reset()
+  let((newCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 ""))
+    )
+    result = GLTf_configMerge(newCfg nil list(list('cmdPresets 0 6)))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "nil old: returns new")
+  )
+  TB_report("GLTf_configMerge(nil old)")
+)
+
+procedure(TB_test_configMerge_noMask()
   TB_reset()
   let((newCfg oldCfg result)
     newCfg = list(
       list('cacheDir "/new")
+      list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 ""))
     )
     oldCfg = list(
-      list('cacheDir "/old")
+      list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 5 ""))
     )
-    ; old 中没有 cmdPresets，mask 要求保留 → 应以 new 为准
-    result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
-    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "missingKey: cacheDir from new")
+    result = GLTf_configMerge(newCfg oldCfg nil)
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "nil mask: count from new")
   )
-  TB_report("GLTf_configMerge(mask key not in old)")
+  TB_report("GLTf_configMerge(nil mask)")
 )
 
 TB_run_window_lifecycle()
