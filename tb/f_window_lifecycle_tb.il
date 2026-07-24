@@ -180,6 +180,7 @@ procedure(TB_run_window_lifecycle()
   TB_test_configMerge_oldLonger()
   TB_test_configMerge_fieldNotInOld()
   TB_test_configMerge_rowOutOfRange()
+  TB_test_configMerge_colOutOfRange()
   printf("\n")
 )
 
@@ -761,6 +762,26 @@ procedure(TB_test_configMerge_rowOutOfRange()
     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "outRange: count from new")
   )
   TB_report("GLTf_configMerge(row out of range)")
+)
+
+;; col 超出 newRow 长度 → replaceCell 返回 nil，覆盖后该列为 nil
+procedure(TB_test_configMerge_colOutOfRange()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0 "m1")
+      ))
+    )
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 5 "m2")
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 99)))
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "colOOB: still 1 entry")
+  )
+  TB_report("GLTf_configMerge(col out of range)")
 )
 
 TB_run_window_lifecycle()
