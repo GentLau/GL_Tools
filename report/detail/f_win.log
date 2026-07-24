@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.22 10:39:46.324
-\# Local time: CST (UTC+08:00) 2026.07.22 18:39:46.324
+\# Program start time:     UTC 2026.07.24 10:05:17.227
+\# Local time: CST (UTC+08:00) 2026.07.24 18:05:17.227
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x3400000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x5000000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,102 MB
-\# Available memory:	     18,664 MB
+\# Initial sbrk value:	      1,248 MB
+\# Available memory:	     18,570 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,025 MB
-\# Max mem available:	     18,784 MB
+\# Maximum memory size:	     18,879 MB
+\# Max mem available:	     18,690 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		328414
+\# Process Id:		893
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,204 MB at UTC 2026.07.22 10:40:06.860
-\# Memory report: Maximum memory size now 18,414 MB at UTC 2026.07.22 10:40:06.860
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.22 10:40:06.860
+\# Available memory:         17,847 MB at UTC 2026.07.24 10:05:35.767
+\# Memory report: Maximum memory size now 18,057 MB at UTC 2026.07.24 10:05:35.767
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.24 10:05:35.767
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -54,7 +54,6 @@
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
-\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.22 10:40:07.061
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
@@ -62,9 +61,10 @@
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
+\# Memory report: using         252 MB, process size 1,994 MB at UTC 2026.07.24 10:05:36.082
 \o Loading lp.cxt 
-\# [18:39:46.477178] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
+\# [18:05:17.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.22s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,11 +77,11 @@
 \o //
 \p > 
 \i ;; ===================================================================
+\# [18:05:37.003472] periodic Lic check successful
+\# [18:05:37.016576] Feature usage summary:
+\# [18:05:37.369495]   111  
 \i ;; f_window_lifecycle_tb.il - window lifecycle tests
 \i ;; 1 excellent + 4 good functions
-\# [18:40:09.003456] periodic Lic check successful
-\# [18:40:09.016560] Feature usage summary:
-\# [18:40:09.369479]   111  
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
 \t "/share/jtliu/GLT_env"
@@ -433,11 +433,17 @@
 \i   printf("\n--- cancelCB ---\n")
 \i   TB_test_cancelCB_good()
 \i   printf("\n--- configMerge ---\n")
-\i   TB_test_configMerge_preserve()
-\i   TB_test_configMerge_multiKey()
+\i   TB_test_configMerge_colAllRows()
+\i   TB_test_configMerge_row()
+\i   TB_test_configMerge_cell()
+\i   TB_test_configMerge_wholeField()
+\i   TB_test_configMerge_multiMask()
 \i   TB_test_configMerge_noOld()
 \i   TB_test_configMerge_noMask()
-\i   TB_test_configMerge_maskKeyNotInOld()
+\i   TB_test_configMerge_oldShorter()
+\i   TB_test_configMerge_oldLonger()
+\i   TB_test_configMerge_fieldNotInOld()
+\i   TB_test_configMerge_rowOutOfRange()
 \i   printf("\n")
 \i )
 \t TB_run_window_lifecycle
@@ -787,68 +793,103 @@
 \t TB_test_cancelCB_good
 \p > 
 \i ;; ===== GLTf_configMerge 单元测试 =====
-\i procedure(TB_test_configMerge_preserve()
+\i ;; (field 0 col) — 所有行第col列从old保留
+\i procedure(TB_test_configMerge_colAllRows()
 \i   TB_reset()
 \i   let((newCfg oldCfg result)
 \i     newCfg = list(
 \i       list('cacheDir "/new")
 \i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+\i         list("CmdA" "/a.il" "cmd" t nil 0 "m1")
+\i         list("CmdB" "/b.il" "cmd" t nil 0 "m2")
 \i       ))
 \i     )
 \i     oldCfg = list(
 \i       list('cacheDir "/old")
 \i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
+\i         list("CmdA" "/a.il" "cmd" t nil 3 "m1")
+\i         list("CmdB" "/b.il" "cmd" t nil 7 "m2")
 \i       ))
 \i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge: cacheDir from new")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "merge: executionCount from old")
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "col0: cacheDir from new")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "col0: CmdA count=3 from old")
+\i     TB_assert(eq(nth(5 cadr(GLTi_assocGet('cmdPresets result))) 7) "col0: CmdB count=7 from old")
 \i   )
-\i   TB_report("GLTf_configMerge(preserve)")
+\i   TB_report("GLTf_configMerge(col all rows)")
 \i )
-\t TB_test_configMerge_preserve
+\t TB_test_configMerge_colAllRows
 \p > 
-\i procedure(TB_test_configMerge_noOld()
+\i ;; (field row 0) — 第row行全部列从old保留
+\i procedure(TB_test_configMerge_row()
 \i   TB_reset()
-\i   let((newCfg result)
+\i   let((newCfg oldCfg result)
 \i     newCfg = list(
-\i       list('cacheDir "/new")
 \i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
+\i         list("CmdA_NEW" "/a.il" "cmd" t nil 0)
+\i         list("CmdB"     "/b.il" "cmd" t nil 0)
 \i       ))
 \i     )
-\i     result = GLTf_configMerge(newCfg nil list('cmdPresets))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "merge nil old: returns new")
+\i     oldCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA_OLD" "/old_a.il" "file" nil t 5)
+\i         list("CmdB"     "/b.il"     "cmd"   t   nil 7)
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 0)))
+\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA_OLD") "row: name from old")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "row: count from old")
+\i     ; 第2行不变
+\i     TB_assert(GLTi_strEqual(nth(0 cadr(GLTi_assocGet('cmdPresets result))) "CmdB") "row: row2 from new")
 \i   )
-\i   TB_report("GLTf_configMerge(nil old)")
+\i   TB_report("GLTf_configMerge(row)")
 \i )
-\t TB_test_configMerge_noOld
+\t TB_test_configMerge_row
 \p > 
-\i procedure(TB_test_configMerge_noMask()
+\i ;; (field row col) — 第row行第col列从old保留
+\i procedure(TB_test_configMerge_cell()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 0)
+\i       ))
+\i     )
+\i     oldCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 5)
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 6)))
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "cell: count from old")
+\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA") "cell: name from new")
+\i   )
+\i   TB_report("GLTf_configMerge(cell)")
+\i )
+\t TB_test_configMerge_cell
+\p > 
+\i ;; (field 0 0) — 整字段替换
+\i procedure(TB_test_configMerge_wholeField()
 \i   TB_reset()
 \i   let((newCfg oldCfg result)
 \i     newCfg = list(
 \i       list('cacheDir "/new")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
-\i       ))
+\i       list('cmdPresets list(list("NEW" "/n.il" "cmd" t nil 0)))
 \i     )
 \i     oldCfg = list(
 \i       list('cacheDir "/old")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5 "2026-01-01")
-\i       ))
+\i       list('cmdPresets list(list("OLD" "/o.il" "file" nil t 5)))
 \i     )
-\i     result = GLTf_configMerge(newCfg oldCfg nil)
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "merge nil mask: count from new")
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 0)))
+\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "OLD") "whole: name from old")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "whole: count from old")
 \i   )
-\i   TB_report("GLTf_configMerge(nil mask)")
+\i   TB_report("GLTf_configMerge(whole field)")
 \i )
-\t TB_test_configMerge_noMask
+\t TB_test_configMerge_wholeField
 \p > 
-\i procedure(TB_test_configMerge_multiKey()
+\i ;; 多个三元组
+\i procedure(TB_test_configMerge_multiMask()
 \i   TB_reset()
 \i   let((newCfg oldCfg result)
 \i     newCfg = list(
@@ -865,31 +906,137 @@
 \i         list("CmdA" "/a.il" "cmd" t nil 5 "")
 \i       ))
 \i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list('cmdPresets 'cmdSavePath))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multiKey: cacheDir from new")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multiKey: cmdSavePath from old")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multiKey: count from old")
+\i     result = GLTf_configMerge(newCfg oldCfg
+\i       list(list('cmdSavePath 0 0) list('cmdPresets 0 6)))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multi: cacheDir from new")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multi: cmdSavePath from old")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multi: count from old")
 \i   )
-\i   TB_report("GLTf_configMerge(multiKey)")
+\i   TB_report("GLTf_configMerge(multiMask)")
 \i )
-\t TB_test_configMerge_multiKey
+\t TB_test_configMerge_multiMask
 \p > 
-\i procedure(TB_test_configMerge_maskKeyNotInOld()
+\i procedure(TB_test_configMerge_noOld()
+\i   TB_reset()
+\i   let((newCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 "")))
+\i     )
+\i     result = GLTf_configMerge(newCfg nil list(list('cmdPresets 0 6)))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "nil old: returns new")
+\i   )
+\i   TB_report("GLTf_configMerge(nil old)")
+\i )
+\t TB_test_configMerge_noOld
+\p > 
+\i procedure(TB_test_configMerge_noMask()
 \i   TB_reset()
 \i   let((newCfg oldCfg result)
 \i     newCfg = list(
 \i       list('cacheDir "/new")
+\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 "")))
+\i     )
+\i     oldCfg = list(
+\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 5 "")))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg nil)
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "nil mask: count from new")
+\i   )
+\i   TB_report("GLTf_configMerge(nil mask)")
+\i )
+\t TB_test_configMerge_noMask
+\p > 
+\i ;; colAllRows: old list 比 new 短（另一 session 新增 CMD）→ 超出部分取 new
+\i procedure(TB_test_configMerge_oldShorter()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 0)
+\i         list("CmdB" "/b.il" "cmd" t nil 0)
+\i         list("CmdC" "/c.il" "cmd" t nil 0)  ; 新增
+\i       ))
+\i     )
+\i     oldCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 3)
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 3) "shortOld: 3 entries from new")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "shortOld: CmdA count=3 from old")
+\i     TB_assert(eq(nth(5 nth(1 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdB count=0 from new")
+\i     TB_assert(eq(nth(5 nth(2 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdC count=0 from new")
+\i   )
+\i   TB_report("GLTf_configMerge(old shorter)")
+\i )
+\t TB_test_configMerge_oldShorter
+\p > 
+\i ;; colAllRows: old list 比 new 长（另一 session 删除 CMD）→ 多余 old 忽略
+\i procedure(TB_test_configMerge_oldLonger()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 0)
+\i       ))
+\i     )
+\i     oldCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 3)
+\i         list("CmdB" "/b.il" "cmd" t nil 5)  ; 已删除
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "longerOld: 1 entry from new")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "longerOld: CmdA count=3 from old")
+\i   )
+\i   TB_report("GLTf_configMerge(old longer)")
+\i )
+\t TB_test_configMerge_oldLonger
+\p > 
+\i ;; mask 的 field 在 old 中不存在 → new 不变
+\i procedure(TB_test_configMerge_fieldNotInOld()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cacheDir "/new")
+\i       list('other list(list("a" "b" "c")))
 \i     )
 \i     oldCfg = list(
 \i       list('cacheDir "/old")
 \i     )
-\i     ; old 中没有 cmdPresets，mask 要求保留 → 应以 new 为准
-\i     result = GLTf_configMerge(newCfg oldCfg list('cmdPresets))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "missingKey: cacheDir from new")
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('other 0 2)))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "noOldField: cacheDir from new")
 \i   )
-\i   TB_report("GLTf_configMerge(mask key not in old)")
+\i   TB_report("GLTf_configMerge(field not in old)")
 \i )
-\t TB_test_configMerge_maskKeyNotInOld
+\t TB_test_configMerge_fieldNotInOld
+\p > 
+\i ;; row 索引超出 new list 范围 → new 不变
+\i procedure(TB_test_configMerge_rowOutOfRange()
+\i   TB_reset()
+\i   let((newCfg oldCfg result)
+\i     newCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 0)
+\i       ))
+\i     )
+\i     oldCfg = list(
+\i       list('cmdPresets list(
+\i         list("CmdA" "/a.il" "cmd" t nil 5)
+\i       ))
+\i     )
+\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 99 0)))
+\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "outRange: 1 entry")
+\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "outRange: count from new")
+\i   )
+\i   TB_report("GLTf_configMerge(row out of range)")
+\i )
+\t TB_test_configMerge_rowOutOfRange
 \p > 
 \i TB_run_window_lifecycle()
 \o 
@@ -994,37 +1141,71 @@
 \o Total: 2  Passed: 2  Failed: 0
 \o 
 \o --- configMerge ---
-\o   [PASS] merge: cacheDir from new
-\o   [PASS] merge: executionCount from old
+\o   [PASS] col0: cacheDir from new
+\o   [PASS] col0: CmdA count=3 from old
+\o   [PASS] col0: CmdB count=7 from old
 \o 
-\o ===== GLTf_configMerge(preserve) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] multiKey: cacheDir from new
-\o   [PASS] multiKey: cmdSavePath from old
-\o   [PASS] multiKey: count from old
-\o 
-\o ===== GLTf_configMerge(multiKey) =====
+\o ===== GLTf_configMerge(col all rows) =====
 \o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] merge nil old: returns new
+\o   [PASS] row: name from old
+\o   [PASS] row: count from old
+\o   [PASS] row: row2 from new
+\o 
+\o ===== GLTf_configMerge(row) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] cell: count from old
+\o   [PASS] cell: name from new
+\o 
+\o ===== GLTf_configMerge(cell) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] whole: name from old
+\o   [PASS] whole: count from old
+\o 
+\o ===== GLTf_configMerge(whole field) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] multi: cacheDir from new
+\o   [PASS] multi: cmdSavePath from old
+\o   [PASS] multi: count from old
+\o 
+\o ===== GLTf_configMerge(multiMask) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] nil old: returns new
 \o 
 \o ===== GLTf_configMerge(nil old) =====
 \o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] merge nil mask: count from new
+\o   [PASS] nil mask: count from new
 \o 
 \o ===== GLTf_configMerge(nil mask) =====
 \o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] missingKey: cacheDir from new
+\o   [PASS] shortOld: 3 entries from new
+\o   [PASS] shortOld: CmdA count=3 from old
+\o   [PASS] shortOld: CmdB count=0 from new
+\o   [PASS] shortOld: CmdC count=0 from new
 \o 
-\o ===== GLTf_configMerge(mask key not in old) =====
+\o ===== GLTf_configMerge(old shorter) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] longerOld: 1 entry from new
+\o   [PASS] longerOld: CmdA count=3 from old
+\o 
+\o ===== GLTf_configMerge(old longer) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] noOldField: cacheDir from new
+\o 
+\o ===== GLTf_configMerge(field not in old) =====
 \o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] outRange: 1 entry
+\o   [PASS] outRange: count from new
+\o 
+\o ===== GLTf_configMerge(row out of range) =====
+\o Total: 2  Passed: 2  Failed: 0
 \o 
 \t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [18:40:10.001344] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [18:40:10.016496] Feature usage summary:
-\# [18:40:10.242567]   111  
-\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.07.22 10:40:10.396
-\# Memory report: peak usage         283 MB, process size 2,033 MB
+\# [18:05:38.001432] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [18:05:38.016584] Feature usage summary:
+\# [18:05:38.242655]   111  
+\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.24 10:05:38.467
+\# Memory report: peak usage         283 MB, process size 2,032 MB
