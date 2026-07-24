@@ -91,9 +91,9 @@ procedure(GLT_debugTools_createForm()
     cFW = colW - 20
     cFH = boxH - 20
     fields = append1(fields list(bootFrame   L:y   colW:boxH   16))
-    fields = append1(fields list(bootField   bFX:bFY  bFW:bFH))
+    fields = append1(fields list(bootField   bFX:bFY  bFW:bFH  120))
     fields = append1(fields list(cfgFrame    R:y   colW:boxH   16))
-    fields = append1(fields list(cfgField    cFX:cFY  cFW:cFH))
+    fields = append1(fields list(cfgField    cFX:cFY  cFW:cFH  120))
 
     ; row 3: registry + plugins
     y = y + boxH + 20
@@ -106,9 +106,9 @@ procedure(GLT_debugTools_createForm()
     pFW = colW - 20
     pfH = boxH - 20
     fields = append1(fields list(regFrame    L:y   colW:boxH   16))
-    fields = append1(fields list(regField    rFX:rFY  rFW:rFH))
+    fields = append1(fields list(regField    rFX:rFY  rFW:rFH  120))
     fields = append1(fields list(plugFrame   R:y   colW:boxH   16))
-    fields = append1(fields list(plugField   pFX:pFY  pFW:pfH))
+    fields = append1(fields list(plugField   pFX:pFY  pFW:pfH  120))
 
     GLT_debugTools_form = hiCreateAppForm(
       ?name 'GLT_debugToolsForm
