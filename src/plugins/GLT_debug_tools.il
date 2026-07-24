@@ -1,13 +1,11 @@
 ;; ==============================================================================
-;; GLT_debug_tools.il — GL_Tools 插件：全局变量查看器
+;; GLT_debug_tools.il — GL_Tools 插件：全局变量查看器 + Debug开关
 ;;
-;; 菜单路径: debug
-;; 功能: 展示所有 GLTv_* 全局变量 + 刷新按钮 + Debug开关（立即生效）
+;; 菜单路径: debug panel
 ;; 依赖: GL_Tools 已加载
 ;; 用法: load "GLT_debug_tools.il"
 ;; ==============================================================================
 
-;; ---- 全局变量 ----
 GLT_debugTools_form = nil
 GLT_debugTools_version = "V1.0Alpha"
 
@@ -16,49 +14,88 @@ GLT_debugTools_version = "V1.0Alpha"
 ;; ==============================================================================
 
 procedure(GLT_debugTools_createForm()
-  let((fields refreshBtn debugCheck labelFields)
+  let((x1 x2 y fields
+        debugCheck refreshBtn
+        verField lineField doneField
+        bootFrame bootField
+        cfgFrame  cfgField
+        regFrame  regField
+        plugFrame plugField)
 
-    ;; 状态文本区（只读多行）
-    stateField = hiCreateMLTextField(
-      ?name 'stateField
-      ?prompt "Global Variables:"
-      ?value ""
-      ?editable nil
-      ?enabled t
+    x1 = 20   ; 左列
+    x2 = 280  ; 右列
+
+    ;; ---- 顶部工具栏 ----
+    debugCheck = hiCreateBooleanButton(
+      ?name 'debugCheck
+      ?buttonText "Debug Logging"
+      ?value GLT_debugTools_readDebugState()
+      ?callback 'GLT_debugTools_debugToggleCB
     )
-
-    ;; 刷新按钮
     refreshBtn = hiCreateButton(
       ?name 'refreshBtn
       ?buttonText "Refresh"
       ?callback 'GLT_debugTools_refreshCB
     )
 
-    ;; Debug开关（checkbox，立即生效）
-    debugCheck = hiCreateBooleanButton(
-      ?name 'debugCheck
-      ?buttonText "Enable Debug Logging"
-      ?value GLT_debugTools_readDebugState()
-      ?callback 'GLT_debugTools_debugToggleCB
-    )
+    ;; ---- 简单值: 一行三个只读字段 ----
+    verField = hiCreateStringField(
+      ?name 'verField ?prompt "Version:" ?value "" ?editable nil ?enabled t)
+    lineField = hiCreateStringField(
+      ?name 'lineField ?prompt "Log Lines:" ?value "" ?editable nil ?enabled t)
+    doneField = hiCreateStringField(
+      ?name 'doneField ?prompt "Done:" ?value "" ?editable nil ?enabled t)
 
+    ;; ---- 复杂数据: MLTextField（只读，独立滚动） ----
+    bootFrame = hiCreateFrameField(?name 'bootFrame ?labelText "Bootstrap")
+    bootField  = hiCreateMLTextField(
+      ?name 'bootField ?prompt "" ?value "" ?editable nil ?enabled t)
+
+    cfgFrame = hiCreateFrameField(?name 'cfgFrame ?labelText "Config")
+    cfgField  = hiCreateMLTextField(
+      ?name 'cfgField ?prompt "" ?value "" ?editable nil ?enabled t)
+
+    regFrame = hiCreateFrameField(?name 'regFrame ?labelText "Registry (menuItems)")
+    regField  = hiCreateMLTextField(
+      ?name 'regField ?prompt "" ?value "" ?editable nil ?enabled t)
+
+    plugFrame = hiCreateFrameField(?name 'plugFrame ?labelText "Plugins")
+    plugField  = hiCreateMLTextField(
+      ?name 'plugField ?prompt "" ?value "" ?editable nil ?enabled t)
+
+    ;; ---- 布局 ----
+    y = 20
     fields = list(
-      list(stateField   20:20  720:400  120)
-      list(refreshBtn   20:440  90:30)
-      list(debugCheck  130:440  220:30)
+      list(debugCheck  x1:y  220:30)
+      list(refreshBtn  x2:y   90:30)
     )
+    y = y + 45
+    fields = append1(fields list(verField    x1:y  240:30  70))
+    fields = append1(fields list(lineField   x2:y  240:30  70))
+    fields = append1(fields list(doneField   520:y 200:30  50))
+    y = y + 45
+    fields = append1(fields list(bootFrame   10:y  740:120  16))
+    fields = append1(fields list(bootField    x1:y  720:120))
+    y = y + 140
+    fields = append1(fields list(cfgFrame    10:y  740:120  16))
+    fields = append1(fields list(cfgField     x1:y  720:120))
+    y = y + 140
+    fields = append1(fields list(regFrame    10:y  740:120  16))
+    fields = append1(fields list(regField     x1:y  720:120))
+    y = y + 140
+    fields = append1(fields list(plugFrame   10:y  740:80  16))
+    fields = append1(fields list(plugField    x1:y  720:80))
 
     GLT_debugTools_form = hiCreateAppForm(
       ?name 'GLT_debugToolsForm
       ?formTitle "GL_Tools Debug Panel"
-      ?initialSize list(760 510)
+      ?initialSize list(760 y + 110)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?buttonLayout 'Empty
       ?fields fields
     )
 
-    ;; 初态填充
     GLT_debugTools_refreshForm()
   )
 )
@@ -68,43 +105,43 @@ procedure(GLT_debugTools_createForm()
 ;; ==============================================================================
 
 procedure(GLT_debugTools_refreshForm()
-  GLT_debugTools_form->stateField->value = GLT_debugTools_buildState()
-  GLT_debugTools_form->debugCheck->value = GLT_debugTools_readDebugState()
+  let((form)
+    form = GLT_debugTools_form
+    form->debugCheck->value = GLT_debugTools_readDebugState()
+    form->verField->value   = GLTv_version
+    form->lineField->value  = if(boundp('GLTv_logLineCount) then
+      sprintf(nil "%L" GLTv_logLineCount) else "-")
+    form->doneField->value  = if(boundp('GLTv_doneInProgress) then
+      sprintf(nil "%L" GLTv_doneInProgress) else "-")
+    form->bootField->value  = if(boundp('GLTv_bootstrap) then
+      sprintf(nil "%L" GLTv_bootstrap) else "nil")
+    form->cfgField->value   = if(boundp('GLTv_config) then
+      sprintf(nil "%L" GLTv_config) else "nil")
+    form->regField->value   = if(boundp('GLTv_registry) then
+      sprintf(nil "%L" GLTv_registry) else "nil")
+    form->plugField->value  = GLT_debugTools_listPlugins()
+  )
 )
 
 ;; ==============================================================================
-;; 构造状态字符串
+;; 插件列表
 ;; ==============================================================================
 
-procedure(GLT_debugTools_buildState()
+procedure(GLT_debugTools_listPlugins()
   let((lines)
     lines = ""
-    lines = strcat(lines sprintf(nil "GLTv_version       = %L\n" GLTv_version))
-    lines = strcat(lines sprintf(nil "GLTv_logLineCount  = %L\n" GLTv_logLineCount))
-    lines = strcat(lines sprintf(nil "GLTv_doneInProgress = %L\n" GLTv_doneInProgress))
-    lines = strcat(lines sprintf(nil "GLTv_menu          = %L\n"
-      if(boundp('GLTv_menu) && GLTv_menu then "<menu object>" else "nil")))
-    lines = strcat(lines "---\n")
-    lines = strcat(lines sprintf(nil "GLTv_bootstrap     = %L\n" GLTv_bootstrap))
-    lines = strcat(lines sprintf(nil "GLTv_config        = %L\n" GLTv_config))
-    lines = strcat(lines sprintf(nil "GLTv_registry      = %L\n" GLTv_registry))
-    lines = strcat(lines sprintf(nil "GLTv_windowForm    = %L\n" GLTv_windowForm))
-    lines = strcat(lines "---\n")
-    when(boundp('GLT_extConn_form)
-      lines = strcat(lines sprintf(nil "GLT_extConn_form     = %L\n" GLT_extConn_form))
-    )
     when(boundp('GLT_extConn_version)
-      lines = strcat(lines sprintf(nil "GLT_extConn_version  = %L\n" GLT_extConn_version))
+      lines = strcat(lines sprintf(nil "extract_connectivity  %s  form=%L\n"
+        GLT_extConn_version GLT_extConn_form))
     )
-    when(boundp('GLT_debugTools_version)
-      lines = strcat(lines sprintf(nil "GLT_debugTools_version = %L\n" GLT_debugTools_version))
-    )
+    lines = strcat(lines sprintf(nil "debug_tools          %s  form=%L\n"
+      GLT_debugTools_version GLT_debugTools_form))
     lines
   )
 )
 
 ;; ==============================================================================
-;; Debug状态读写
+;; Debug 状态
 ;; ==============================================================================
 
 procedure(GLT_debugTools_readDebugState()
@@ -118,7 +155,6 @@ procedure(GLT_debugTools_readDebugState()
 ;; 回调
 ;; ==============================================================================
 
-;; 菜单回调
 procedure(GLT_debugTools_openForm()
   if(GLT_debugTools_form then
     GLT_debugTools_refreshForm()
@@ -129,19 +165,13 @@ procedure(GLT_debugTools_openForm()
   )
 )
 
-;; 刷新按钮回调
 procedure(GLT_debugTools_refreshCB(o_field g_scope)
   GLT_debugTools_refreshForm()
 )
 
-;; Debug开关回调 — hiCreateBooleanButton symbol回调仅收一个参数(t/nil)
-;; ref/skuiref/chap8: "only passes one argument, t or nil"
+;; hiCreateBooleanButton symbol回调仅收 t/nil (ref/skuiref/chap8:6923)
 procedure(GLT_debugTools_debugToggleCB(value)
-  if(value then
-    GLT_debugOn()
-  else
-    GLT_debugOff()
-  )
+  if(value then GLT_debugOn() else GLT_debugOff())
 )
 
 ;; ==============================================================================
