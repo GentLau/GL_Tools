@@ -134,9 +134,10 @@ procedure(GLT_debugTools_refreshCB(o_field g_scope)
   GLT_debugTools_refreshForm()
 )
 
-;; Debug开关回调（调用主程序接口，立即生效）
-procedure(GLT_debugTools_debugToggleCB(o_field g_scope)
-  if(o_field->value then
+;; Debug开关回调 — hiCreateBooleanButton symbol回调仅收一个参数(t/nil)
+;; ref/skuiref/chap8: "only passes one argument, t or nil"
+procedure(GLT_debugTools_debugToggleCB(value)
+  if(value then
     GLT_debugOn()
   else
     GLT_debugOff()
