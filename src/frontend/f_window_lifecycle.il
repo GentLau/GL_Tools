@@ -59,7 +59,7 @@ procedure(GLTf_configMerge(newConfig oldConfig mask)
       field = nth(0 entry)
       row   = nth(1 entry)
       col   = nth(2 entry)
-      newList = GLTi_assocGet(field newConfig)
+      newList = GLTi_assocGet(field merged)   ; 读累积结果,非原始new,保证多mask累加
       oldList = GLTi_assocGet(field oldConfig)
       cond(
         ; (field 0 0) 整字段替换
