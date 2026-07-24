@@ -14,7 +14,7 @@ GLT_debugTools_version = "V1.0Alpha"
 ;; ==============================================================================
 
 procedure(GLT_debugTools_createForm()
-  let((x1 x2 y fields
+  let((L R colW boxH y fields
         debugCheck refreshBtn
         verField lineField doneField
         bootFrame bootField
@@ -22,23 +22,25 @@ procedure(GLT_debugTools_createForm()
         regFrame  regField
         plugFrame plugField)
 
-    x1 = 20   ; 左列
-    x2 = 280  ; 右列
+    L = 20        ; 左列x
+    R = 390       ; 右列x
+    colW = 350    ; 列宽
+    boxH = 180    ; 文本框高
 
     ;; ---- 顶部工具栏 ----
     debugCheck = hiCreateBooleanButton(
       ?name 'debugCheck
       ?buttonText "Debug Logging"
+      ?buttonLocation 'left
       ?value GLT_debugTools_readDebugState()
       ?callback 'GLT_debugTools_debugToggleCB
     )
     refreshBtn = hiCreateButton(
-      ?name 'refreshBtn
-      ?buttonText "Refresh"
+      ?name 'refreshBtn ?buttonText "Refresh"
       ?callback 'GLT_debugTools_refreshCB
     )
 
-    ;; ---- 简单值: 一行三个只读字段 ----
+    ;; ---- 简单值 ----
     verField = hiCreateStringField(
       ?name 'verField ?prompt "Version:" ?value "" ?editable nil ?enabled t)
     lineField = hiCreateStringField(
@@ -46,45 +48,47 @@ procedure(GLT_debugTools_createForm()
     doneField = hiCreateStringField(
       ?name 'doneField ?prompt "Done:" ?value "" ?editable nil ?enabled t)
 
-    ;; ---- 复杂数据: MLTextField（只读，独立滚动） ----
+    ;; ---- 2x2 数据区 ----
     bootFrame = hiCreateFrameField(?name 'bootFrame ?labelText "Bootstrap")
     bootField  = hiCreateMLTextField(
-      ?name 'bootField ?prompt "" ?value "" ?editable nil ?enabled t)
+      ?name 'bootField ?prompt "GLTv_bootstrap" ?value "" ?editable nil ?enabled t)
 
     cfgFrame = hiCreateFrameField(?name 'cfgFrame ?labelText "Config")
     cfgField  = hiCreateMLTextField(
-      ?name 'cfgField ?prompt "" ?value "" ?editable nil ?enabled t)
+      ?name 'cfgField ?prompt "GLTv_config" ?value "" ?editable nil ?enabled t)
 
-    regFrame = hiCreateFrameField(?name 'regFrame ?labelText "Registry (menuItems)")
+    regFrame = hiCreateFrameField(?name 'regFrame ?labelText "Registry")
     regField  = hiCreateMLTextField(
-      ?name 'regField ?prompt "" ?value "" ?editable nil ?enabled t)
+      ?name 'regField ?prompt "GLTv_registry" ?value "" ?editable nil ?enabled t)
 
     plugFrame = hiCreateFrameField(?name 'plugFrame ?labelText "Plugins")
     plugField  = hiCreateMLTextField(
-      ?name 'plugField ?prompt "" ?value "" ?editable nil ?enabled t)
+      ?name 'plugField ?prompt "Plugin Globals" ?value "" ?editable nil ?enabled t)
 
     ;; ---- 布局 ----
     y = 20
     fields = list(
-      list(debugCheck  x1:y  220:30)
-      list(refreshBtn  x2:y   90:30)
+      list(debugCheck  L:y  180:30)
+      list(refreshBtn  R:y   90:30)
     )
     y = y + 45
-    fields = append1(fields list(verField    x1:y  240:30  70))
-    fields = append1(fields list(lineField   x2:y  240:30  70))
-    fields = append1(fields list(doneField   520:y 200:30  50))
-    y = y + 45
-    fields = append1(fields list(bootFrame   10:y  740:120  16))
-    fields = append1(fields list(bootField    x1:y  720:120))
-    y = y + 140
-    fields = append1(fields list(cfgFrame    10:y  740:120  16))
-    fields = append1(fields list(cfgField     x1:y  720:120))
-    y = y + 140
-    fields = append1(fields list(regFrame    10:y  740:120  16))
-    fields = append1(fields list(regField     x1:y  720:120))
-    y = y + 140
-    fields = append1(fields list(plugFrame   10:y  740:80  16))
-    fields = append1(fields list(plugField    x1:y  720:80))
+    fields = append1(fields list(verField    L:y  200:30  70))
+    fields = append1(fields list(lineField   R:y  170:30  70))
+    fields = append1(fields list(doneField   580:y 140:30  50))
+
+    ;; 2x2: 第一行
+    y = y + 50
+    fields = append1(fields list(bootFrame    L:y  colW:boxH  16))
+    fields = append1(fields list(bootField     (L+10):(y+10)  (colW-20):(boxH-20)))
+    fields = append1(fields list(cfgFrame     R:y  colW:boxH  16))
+    fields = append1(fields list(cfgField      (R+10):(y+10)  (colW-20):(boxH-20)))
+
+    ;; 2x2: 第二行
+    y = y + boxH + 20
+    fields = append1(fields list(regFrame     L:y  colW:boxH  16))
+    fields = append1(fields list(regField      (L+10):(y+10)  (colW-20):(boxH-20)))
+    fields = append1(fields list(plugFrame    R:y  colW:boxH  16))
+    fields = append1(fields list(plugField     (R+10):(y+10)  (colW-20):(boxH-20)))
 
     GLT_debugTools_form = hiCreateAppForm(
       ?name 'GLT_debugToolsForm
