@@ -49,7 +49,7 @@ procedure(GLTf_openConfigForm()
 
 ;; 以 newConfig 为底，mask 指定的行列从 oldConfig 保留
 ;; mask: list of (field row col) — row/col 均为 1-based, 0=全部
-;;   (field 0 0) → 整字段替换; (field 0 N) → 所有行第N列; (field N 0) → 第N行; (field N M) → 第N行第M列
+;;   (field 0 0) → 整字段; (field 0 N) → 所有行第N列; (field N 0) → 第N行; (field N M) → 第N行第M列
 ;; mask = nil 或 oldConfig = nil 时直接返回 newConfig
 procedure(GLTf_configMerge(newConfig oldConfig mask)
   prog((merged field row col newList oldList mergedList i)
@@ -59,38 +59,44 @@ procedure(GLTf_configMerge(newConfig oldConfig mask)
       field = nth(0 entry)
       row   = nth(1 entry)
       col   = nth(2 entry)
-      if(eq(row 0) && eq(col 0) then
-        ; (field 0 0) — 整字段替换
-        merged = GLTi_assocSet(field GLTi_assocGet(field oldConfig) merged)
-      else
-        newList = GLTi_assocGet(field newConfig)
-        oldList = GLTi_assocGet(field oldConfig)
-        when(newList && oldList
+      newList = GLTi_assocGet(field newConfig)
+      oldList = GLTi_assocGet(field oldConfig)
+      cond(
+        ; (field 0 0) 整字段替换
+        (eq(row 0) && eq(col 0)
+          merged = GLTi_assocSet(field GLTi_assocGet(field oldConfig) merged)
+        )
+        ; (field 0 col) 所有行第col列
+        (eq(row 0) && newList && oldList
           mergedList = nil
           for(i 0 length(newList) - 1
-            if(eq(row 0) then
-              ; (field 0 col) — 所有行替换第col列
-              mergedList = append1(mergedList
-                if(i < length(oldList) then
-                  GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-                else nth(i newList))
-              )
-            else
-              if(eq(i + 1 row) then
-                ; (field row col/0) — 指定行
-                if(eq(col 0) then
-                  mergedList = append1(mergedList
-                    if(i < length(oldList) then nth(i oldList) else nth(i newList))
-                else
-                  mergedList = append1(mergedList
-                    if(i < length(oldList) then
-                      GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-                    else nth(i newList))
-                )
-              )
-              else
-                mergedList = append1(mergedList nth(i newList))
-              )
+            mergedList = append1(mergedList
+              if(i < length(oldList) then
+                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
+              else nth(i newList))
+            )
+          )
+          merged = GLTi_assocSet(field mergedList merged)
+        )
+        ; (field row 0) 第row行全部
+        (eq(col 0) && newList && oldList
+          mergedList = nil
+          for(i 0 length(newList) - 1
+            mergedList = append1(mergedList
+              if(eq(i + 1 row) && i < length(oldList) then nth(i oldList)
+              else nth(i newList))
+            )
+          )
+          merged = GLTi_assocSet(field mergedList merged)
+        )
+        ; (field row col) 第row行第col列
+        (newList && oldList
+          mergedList = nil
+          for(i 0 length(newList) - 1
+            mergedList = append1(mergedList
+              if(eq(i + 1 row) && i < length(oldList) then
+                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
+              else nth(i newList))
             )
           )
           merged = GLTi_assocSet(field mergedList merged)
