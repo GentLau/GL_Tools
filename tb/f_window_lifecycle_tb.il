@@ -176,6 +176,10 @@ procedure(TB_run_window_lifecycle()
   TB_test_configMerge_multiMask()
   TB_test_configMerge_noOld()
   TB_test_configMerge_noMask()
+  TB_test_configMerge_oldShorter()
+  TB_test_configMerge_oldLonger()
+  TB_test_configMerge_fieldNotInOld()
+  TB_test_configMerge_rowOutOfRange()
   printf("\n")
 )
 
@@ -669,6 +673,93 @@ procedure(TB_test_configMerge_noMask()
     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "nil mask: count from new")
   )
   TB_report("GLTf_configMerge(nil mask)")
+)
+
+;; colAllRows: old list 比 new 短（另一 session 新增 CMD）→ 超出部分取 new
+procedure(TB_test_configMerge_oldShorter()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0)
+        list("CmdB" "/b.il" "cmd" t nil 0)
+        list("CmdC" "/c.il" "cmd" t nil 0)  ; 新增
+      ))
+    )
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 3)
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 3) "shortOld: 3 entries from new")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "shortOld: CmdA count=3 from old")
+    TB_assert(eq(nth(5 nth(1 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdB count=0 from new")
+    TB_assert(eq(nth(5 nth(2 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdC count=0 from new")
+  )
+  TB_report("GLTf_configMerge(old shorter)")
+)
+
+;; colAllRows: old list 比 new 长（另一 session 删除 CMD）→ 多余 old 忽略
+procedure(TB_test_configMerge_oldLonger()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0)
+      ))
+    )
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 3)
+        list("CmdB" "/b.il" "cmd" t nil 5)  ; 已删除
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "longerOld: 1 entry from new")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "longerOld: CmdA count=3 from old")
+  )
+  TB_report("GLTf_configMerge(old longer)")
+)
+
+;; mask 的 field 在 old 中不存在 → new 不变
+procedure(TB_test_configMerge_fieldNotInOld()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cacheDir "/new")
+      list('other list(list("a" "b" "c"))
+    )
+    oldCfg = list(
+      list('cacheDir "/old")
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('other 0 2)))
+    TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "noOldField: cacheDir from new")
+  )
+  TB_report("GLTf_configMerge(field not in old)")
+)
+
+;; row 索引超出 new list 范围 → new 不变
+procedure(TB_test_configMerge_rowOutOfRange()
+  TB_reset()
+  let((newCfg oldCfg result)
+    newCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 0)
+      ))
+    )
+    oldCfg = list(
+      list('cmdPresets list(
+        list("CmdA" "/a.il" "cmd" t nil 5)
+      ))
+    )
+    result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 99 0)))
+    TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "outRange: 1 entry")
+    TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "outRange: count from new")
+  )
+  TB_report("GLTf_configMerge(row out of range)")
 )
 
 TB_run_window_lifecycle()

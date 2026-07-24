@@ -67,29 +67,29 @@ procedure(GLTf_configMerge(newConfig oldConfig mask)
         oldList = GLTi_assocGet(field oldConfig)
         when(newList && oldList
           mergedList = nil
-          i = 0
-          for(i length(newList) - 1 0
+          for(i 0 length(newList) - 1
             if(eq(row 0) then
               ; (field 0 col) — 所有行替换第col列
-              mergedList = cons(
+              mergedList = append1(mergedList
                 if(i < length(oldList) then
                   GLTf_replaceCell(nth(i newList) nth(i oldList) col)
                 else nth(i newList))
-                mergedList)
+              )
             else
               if(eq(i + 1 row) then
                 ; (field row col/0) — 指定行
                 if(eq(col 0) then
-                  mergedList = cons(if(i < length(oldList) then nth(i oldList) else nth(i newList)) mergedList)
+                  mergedList = append1(mergedList
+                    if(i < length(oldList) then nth(i oldList) else nth(i newList))
                 else
-                  mergedList = cons(
+                  mergedList = append1(mergedList
                     if(i < length(oldList) then
                       GLTf_replaceCell(nth(i newList) nth(i oldList) col)
                     else nth(i newList))
-                    mergedList)
                 )
+              )
               else
-                mergedList = cons(nth(i newList) mergedList)
+                mergedList = append1(mergedList nth(i newList))
               )
             )
           )
