@@ -15,6 +15,8 @@ GLT_debugTools_version = "V1.0Alpha"
 
 procedure(GLT_debugTools_createForm()
   let((L R colW boxH y fields
+        bFX bFY bFW bFH cFX cFY cFW cFH
+        rFX rFY rFW rFH pFX pFY pFW pfH
         debugCheck refreshBtn
         verField lineField doneField
         bootFrame bootField
@@ -65,30 +67,48 @@ procedure(GLT_debugTools_createForm()
     plugField  = hiCreateMLTextField(
       ?name 'plugField ?prompt "Plugin Globals" ?value "" ?editable nil ?enabled t)
 
-    ;; ---- 布局 ----
+    ;; ---- 布局（所有坐标预计算完再嵌 2D 属性） ----
+    ; row 0: toolbar
     y = 20
     fields = list(
       list(debugCheck  L:y  180:30)
-      list(refreshBtn  R:y   90:30)
+      list(refreshBtn  R:y  90:30)
     )
+    ; row 1: simple values
     y = y + 45
-    fields = append1(fields list(verField    L:y  200:30  70))
-    fields = append1(fields list(lineField   R:y  170:30  70))
+    fields = append1(fields list(verField    L:y   200:30  70))
+    fields = append1(fields list(lineField   R:y   170:30  70))
     fields = append1(fields list(doneField   580:y 140:30  50))
 
-    ;; 2x2: 第一行
+    ; row 2: bootstrap + config
     y = y + 50
-    fields = append1(fields list(bootFrame    L:y  colW:boxH  16))
-    fields = append1(fields list(bootField     (L+10):(y+10)  (colW-20):(boxH-20)))
-    fields = append1(fields list(cfgFrame     R:y  colW:boxH  16))
-    fields = append1(fields list(cfgField      (R+10):(y+10)  (colW-20):(boxH-20)))
+    bFX = L + 10
+    bFY = y + 10
+    bFW = colW - 20
+    bFH = boxH - 20
+    cFX = R + 10
+    cFY = y + 10
+    cFW = colW - 20
+    cFH = boxH - 20
+    fields = append1(fields list(bootFrame   L:y   colW:boxH   16))
+    fields = append1(fields list(bootField   bFX:bFY  bFW:bFH))
+    fields = append1(fields list(cfgFrame    R:y   colW:boxH   16))
+    fields = append1(fields list(cfgField    cFX:cFY  cFW:cFH))
 
-    ;; 2x2: 第二行
+    ; row 3: registry + plugins
     y = y + boxH + 20
-    fields = append1(fields list(regFrame     L:y  colW:boxH  16))
-    fields = append1(fields list(regField      (L+10):(y+10)  (colW-20):(boxH-20)))
-    fields = append1(fields list(plugFrame    R:y  colW:boxH  16))
-    fields = append1(fields list(plugField     (R+10):(y+10)  (colW-20):(boxH-20)))
+    rFX = L + 10
+    rFY = y + 10
+    rFW = colW - 20
+    rFH = boxH - 20
+    pFX = R + 10
+    pFY = y + 10
+    pFW = colW - 20
+    pfH = boxH - 20
+    fields = append1(fields list(regFrame    L:y   colW:boxH   16))
+    fields = append1(fields list(regField    rFX:rFY  rFW:rFH))
+    fields = append1(fields list(plugFrame   R:y   colW:boxH   16))
+    fields = append1(fields list(plugField   pFX:pFY  pFW:pfH))
 
     GLT_debugTools_form = hiCreateAppForm(
       ?name 'GLT_debugToolsForm
