@@ -4065,7 +4065,7 @@ procedure(GLT_debug_state()
 procedure(GLTf_openConfigForm()
   let((loadResult preserveMask)
     loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
-    preserveMask = list(list('cmdPresets 0 6))   ; 所有行第6列(executionCount)从old保留
+    preserveMask = list(list('cmdPresets 0 6) list('cmdPresets 0 7))   ; 保留executionCount + mtime
     if(GLTv_windowForm then
       ; 复用已有窗口：从磁盘重载配置（保留内存中的 cmdPresets 计数）
       if(car(loadResult) && caddr(loadResult) then
