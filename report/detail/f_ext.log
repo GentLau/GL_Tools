@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.27 12:18:27.613
-\# Local time: CST (UTC+08:00) 2026.07.27 20:18:27.613
+\# Program start time:     UTC 2026.07.27 12:24:55.900
+\# Local time: CST (UTC+08:00) 2026.07.27 20:24:55.900
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x3000000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x2200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,214 MB
-\# Available memory:	     18,541 MB
+\# Initial sbrk value:	      1,550 MB
+\# Available memory:	     17,678 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,913 MB
-\# Max mem available:	     18,661 MB
+\# Maximum memory size:	     18,577 MB
+\# Max mem available:	     17,798 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		896
+\# Process Id:		11943
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         17,912 MB at UTC 2026.07.27 12:18:48.267
-\# Memory report: Maximum memory size now 18,121 MB at UTC 2026.07.27 12:18:48.267
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.27 12:18:48.267
+\# Available memory:         17,641 MB at UTC 2026.07.27 12:25:16.453
+\# Memory report: Maximum memory size now 17,851 MB at UTC 2026.07.27 12:25:16.453
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.27 12:25:16.453
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,9 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [20:18:27.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.26s.
-\# Memory report: using         267 MB, process size 2,018 MB at UTC 2026.07.27 12:18:49.319
+\# [20:24:55.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.28s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.27 12:25:17.205
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [20:18:49.003472] periodic Lic check successful
-\# [20:18:49.016576] Feature usage summary:
-\# [20:18:49.369495]   111  
+\# [20:25:17.003416] periodic Lic check successful
+\# [20:25:17.016520] Feature usage summary:
+\# [20:25:17.369439]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -1690,13 +1690,129 @@
 \o   [PASS] OrderB = separator
 \o   [PASS] disabled item → success
 \o   [PASS] enabled = nil
-\e *Error* fprintf/sprintf: format spec. incompatible with data - "Format is 'Menu item added: %s (parent=%s)', argument #2 is nil"
+\o   [PASS] parent=nil → root
+\o   [PASS] id shows root level
+\o   [PASS] parent='' → root
+\o   [PASS] id shows root level
+\o   [PASS] all keywords → success
+\o   [PASS] custom id used
+\o   [PASS] submenu created
+\o   [PASS] callback = myCb
+\o   [PASS] id = custom id
+\o   [PASS] separator with disabled → success
+\o   [PASS] type = separator
+\o   [PASS] enabled = nil
+\o 
+\o ===== GLT_addMenuItem(keyword_behavior) =====
+\o Total: 18  Passed: 18  Failed: 0
+\o   [PASS] id without GLT_Menu_ext_ prefix → rejected
+\o   [PASS] info mentions required prefix
+\o   [PASS] registry unchanged
+\o 
+\o ===== GLT_removeMenuItem(bad_prefix) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] registered
+\o   [PASS] removed → status=t
+\o   [PASS] info empty
+\o   [PASS] result empty
+\o   [PASS] registry empty after removal
+\o 
+\o ===== GLT_removeMenuItem(root_item) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] remove nested → status=t
+\o   [PASS] Group still exists
+\o   [PASS] Group still submenu
+\o   [PASS] 1 child remains
+\o   [PASS] ItemB remains
+\o 
+\o ===== GLT_removeMenuItem(nested) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] remove last child → success
+\o   [PASS] Solo submenu still exists
+\o   [PASS] still a submenu
+\o   [PASS] children is empty
+\o   [PASS] add to emptied submenu → success
+\o   [PASS] child added back
+\o   [PASS] label = NewItem
+\o 
+\o ===== GLT_removeMenuItem(last_child) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] remove submenu → status=t
+\o   [PASS] entire subtree removed by cascade
+\o 
+\o ===== GLT_removeMenuItem(cascade) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] non-existent id → silent success
+\o   [PASS] info empty
+\o 
+\o ===== GLT_removeMenuItem(nonexistent) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] nil id → rejected
+\o   [PASS] empty id → rejected
+\o   [PASS] bare prefix → silent success
+\o   [PASS] tree unchanged
+\o 
+\o ===== GLT_removeMenuItem(edge_ids) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] remove overwritten old id → silent success
+\o   [PASS] new id still present
+\o 
+\o ===== GLT_removeMenuItem(overwritten_id) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] double remove → silent success
+\o 
+\o ===== GLT_removeMenuItem(double_remove) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] first id clean
+\o   [PASS] re-add → same id (no spurious suffix)
+\o   [PASS] cascade-delete then re-add to same path → success
+\o 
+\o ===== GLT_add_remove_readd_cycle =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] tree empty after cascade
+\o   [PASS] re-add to deeper path → success
+\o   [PASS] id reflects full new path
+\o   [PASS] A recreated
+\o   [PASS] B recreated
+\o   [PASS] C recreated
+\o   [PASS] leaf = Deeper
+\o 
+\o ===== GLT_cascade_rebuild =====
+\o Total: 7  Passed: 7  Failed: 0
+\o --- TB_test_stress ---
+\o   [PASS] 10-level deep → success
+\o   [PASS] 10-segment id
+\o   [PASS] level 1 has 1 node
+\o   [PASS] level 2 has 1 node
+\o   [PASS] level 3 has 1 node
+\o   [PASS] level 4 has 1 node
+\o   [PASS] level 5 has 1 node
+\o   [PASS] level 6 has 1 node
+\o   [PASS] level 7 has 1 node
+\o   [PASS] level 8 has 1 node
+\o   [PASS] level 9 has 1 node
+\o   [PASS] level 10 has 1 node
+\o   [PASS] leaf at depth 10
+\o   [PASS] 25 items under /Bulk/
+\o   [PASS] all Dups got unique ids
+\o 
+\o ===== stress =====
+\o Total: 15  Passed: 15  Failed: 0
+\o   [PASS] debugOn returns t
+\o   [PASS] debugOn sets debug=t
+\o   [PASS] debugOff returns t
+\o   [PASS] debugOff sets debug=nil
+\o 
+\o ===== GLT_debugOn/GLT_debugOff =====
+\o Total: 4  Passed: 4  Failed: 0
+\o 
+\t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [20:18:50.001360] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [20:18:50.016512] Feature usage summary:
-\# [20:18:50.242583]   111  
-\# Memory report: on exit            283 MB, process size 2,034 MB at UTC 2026.07.27 12:18:50.962
-\# Memory report: peak usage         283 MB, process size 2,034 MB
+\# [20:25:18.001376] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:25:18.016528] Feature usage summary:
+\# [20:25:18.242599]   111  
+\# Memory report: on exit            285 MB, process size 2,034 MB at UTC 2026.07.27 12:25:18.663
+\# Memory report: peak usage         285 MB, process size 2,034 MB
