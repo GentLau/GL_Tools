@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.24 10:10:27.714
-\# Local time: CST (UTC+08:00) 2026.07.24 18:10:27.714
+\# Program start time:     UTC 2026.07.27 12:18:27.580
+\# Local time: CST (UTC+08:00) 2026.07.27 20:18:27.580
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x4c00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        915 MB
-\# Available memory:	     17,654 MB
+\# Initial sbrk value:	        618 MB
+\# Available memory:	     18,597 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,212 MB
-\# Max mem available:	     17,774 MB
+\# Maximum memory size:	     19,509 MB
+\# Max mem available:	     18,717 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		22285
+\# Process Id:		890
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         17,630 MB at UTC 2026.07.24 10:10:48.156
-\# Memory report: Maximum memory size now 17,840 MB at UTC 2026.07.24 10:10:48.157
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.24 10:10:48.157
+\# Available memory:         17,924 MB at UTC 2026.07.27 12:18:48.174
+\# Memory report: Maximum memory size now 18,134 MB at UTC 2026.07.27 12:18:48.174
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.27 12:18:48.174
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,9 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [18:10:27.477082] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.14s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.24 10:10:49.152
+\# [20:18:27.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.27 12:18:49.319
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,11 +77,11 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [18:10:49.003464] periodic Lic check successful
-\# [18:10:49.016568] Feature usage summary:
-\# [18:10:49.369487]   111  
 \i ;; f_basic_config_tb.il - Page1 tests (10 good functions)
 \i ;; ===================================================================
+\# [20:18:49.003472] periodic Lic check successful
+\# [20:18:49.016576] Feature usage summary:
+\# [20:18:49.369495]   111  
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
 \t "/share/jtliu/GLT_env"
 \p > 
@@ -666,8 +666,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [18:10:50.001352] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [18:10:50.016504] Feature usage summary:
-\# [18:10:50.242575]   111  
-\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.07.24 10:10:50.791
-\# Memory report: peak usage         283 MB, process size 2,032 MB
+\# [20:18:50.001360] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:18:50.016512] Feature usage summary:
+\# [20:18:50.242583]   111  
+\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.07.27 12:18:50.956
+\# Memory report: peak usage         283 MB, process size 2,033 MB
