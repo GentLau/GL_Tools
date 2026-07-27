@@ -319,6 +319,8 @@ procedure(GLTf_removeFromTree(nodes id)
 ;;       若外部传入 id，跳过自动生成，直接使用传入 id；若与已有 id 冲突则拒绝。
 procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
   prog((segments menuItems newNode ensureResult errorSeg)
+    ; --- 归一化 parent：nil / "" / "/" 均为根层级 ---
+    parent = if(parent then parent else "/")
     ; --- 检查 GL_Tools 是否已初始化 ---
     unless(boundp('GLTv_registry) && GLTv_registry
       return(list(nil "GL_Tools not initialized — load GL_Tools before plugins" nil))
