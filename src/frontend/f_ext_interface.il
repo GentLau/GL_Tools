@@ -305,20 +305,20 @@ procedure(GLTf_removeFromTree(nodes id)
 ;; ===== 公共 API =====
 
 ;; 输入：label    — 菜单栏显示文本（必须，string）
-;;       callback — 回调（可选，symbol / string / list / nil，nil 则绑定占位回调）
-;;       type     — 菜单项类型（可选，'item 默认 / 'separator；'submenu 不对外暴露）
-;;       enabled  — 启用状态（预留，当前 @optional 无法区分"未传"和"传 nil"，始终取默认值 t）
-;;                  用法：传 t 或省略即可；若需禁用项请在 Virtuoso 会话中通过 HI API 单独设置。
-;;       parent   — 挂载路径（可选，"/A/B/" 格式；"/" / "" / nil = 根层级）
+;;       callback — 回调（@key，默认 GLTf_emptyCallback）
+;;       type     — 菜单项类型（@key，默认 'item；'submenu 不对外暴露）
+;;       enabled  — 启用状态（@key，默认 t）
+;;       parent   — 挂载路径（@key，默认 "/"，"/A/B/" 格式）
+;;       id       — 强制指定 id（@key，默认 nil；nil 则自动生成）
 ;; 输出：list(t / nil, info, result)
 ;;       status=t → info=""，result=生成的 id
 ;;       status=nil → info=错误描述，result=nil
 ;; 功能：向 GLTv_registry.menuItems.plugins 注册新菜单项。系统自动解析 parent 路径、
 ;;       创建缺失的中间 submenu 容器、生成唯一 id（冲突加后缀 _2, _3...）、
 ;;       处理同位置覆盖（同 parent + 同 label → 覆盖旧项），最后自动重建菜单。
-procedure(GLT_addMenuItem(label @optional callback type enabled parent)
-  prog((actualType actualEnabled actualCallback segments defaultedParent
-        menuItems id newNode ensureResult errorSeg)
+;;       若外部传入 id，跳过自动生成，直接使用传入 id；若与已有 id 冲突则拒绝。
+procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+  prog((segments menuItems newNode ensureResult errorSeg)
     ; --- 检查 GL_Tools 是否已初始化 ---
     unless(boundp('GLTv_registry) && GLTv_registry
       return(list(nil "GL_Tools not initialized — load GL_Tools before plugins" nil))
@@ -327,34 +327,36 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
     unless(stringp(label)
       return(list(nil "label must be a string" nil))
     )
-    ; --- 默认值 ---
-    actualType = if(type then type else 'item)
-    actualEnabled = if(enabled then enabled else t)
-    actualCallback = if(callback then callback else 'GLTf_emptyCallback)
-    defaultedParent = if(parent then parent else "/")
     ; --- 校验 type ---
-    unless(actualType == 'item || actualType == 'separator
-      return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" actualType) nil))
+    unless(type == 'item || type == 'separator
+      return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
     ; --- 解析 parent 路径 ---
-    segments = GLTf_parseParentPath(defaultedParent)
+    segments = GLTf_parseParentPath(parent)
     if(segments == 'error then
-      return(list(nil sprintf(nil "Invalid parent path: '%s'" defaultedParent) nil))
+      return(list(nil sprintf(nil "Invalid parent path: '%s'" parent) nil))
     )
     ; --- 读取 plugins 栏 ---
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       menuItems = GLTi_assocGet('plugins reg))
-    ; --- 生成 id + 冲突处理 ---
-    id = GLTf_generateId(segments label)
-    id = GLTf_resolveIdConflict(menuItems id)
+    ; --- id：外部传入则直接使用，否则自动生成 ---
+    if(id then
+      ; 外部 id → 冲突检查
+      when(GLTf_idExistsInTree(menuItems id)
+        return(list(nil sprintf(nil "id already exists: %s" id) nil))
+      )
+    else
+      id = GLTf_generateId(segments label)
+      id = GLTf_resolveIdConflict(menuItems id)
+    )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label actualType actualCallback actualEnabled nil)
+    newNode = GLTf_menuBuildNode(id label type callback enabled nil)
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
       errorSeg = caddr(ensureResult)
       return(list(nil
-        sprintf(nil "Cannot mount under '%s': '%s' is not a submenu" defaultedParent errorSeg)
+        sprintf(nil "Cannot mount under '%s': '%s' is not a submenu" parent errorSeg)
         nil))
     )
     menuItems = car(ensureResult)
@@ -362,7 +364,7 @@ procedure(GLT_addMenuItem(label @optional callback type enabled parent)
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       reg = GLTi_assocSet('plugins menuItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
-    GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id defaultedParent))
+    GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id parent))
     return(list(t "" id))
   )
 )

@@ -244,7 +244,7 @@ procedure(GLT_debugTools_debugToggleCB(value)
 ;; ==============================================================================
 
 let((ret)
-  ret = GLT_addMenuItem("debug panel" 'GLT_debugTools_openForm 'item t "/")
+  ret = GLT_addMenuItem("debug panel" ?callback 'GLT_debugTools_openForm)
   if(car(ret) then
     printf("Loaded: GLT_debug_tools.il  (%s)\n" GLT_debugTools_version)
     printf("  Menu: GL_Tools > debug panel  (id: %s)\n" caddr(ret))

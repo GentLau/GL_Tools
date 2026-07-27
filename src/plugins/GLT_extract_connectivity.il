@@ -458,7 +458,7 @@ procedure(GLT_extConn_strInListNoCase(str lst)
 ;; 向 GL_Tools 注册菜单 (Extract > connectivity)
 ;; ==============================================================================
 let((ret)
-  ret = GLT_addMenuItem("connectivity" 'GLT_extConn_openForm 'item t "/Extract/")
+  ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
   if(car(ret) then
     printf("Loaded: GLT_extract_connectivity.il  (%s)\n" GLT_extConn_version)
     printf("  Menu: Extract > connectivity  (id: %s)\n" caddr(ret))
