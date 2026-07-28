@@ -206,7 +206,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
 ;; ==============================================================================
 
 procedure(GLTf_litePluginCB(id)
-  let((node spec form)
+  prog((node spec form)
     node = GLTf_litePlugin_findNodeById(
       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
     unless(node
@@ -267,7 +267,7 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 ;; ==============================================================================
 
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
-  let((segments id menuItems newNode ensureResult)
+  prog((segments id menuItems newNode ensureResult)
     unless(stringp(label)
       printf("ERROR: label must be a string\n")
       return(nil)
