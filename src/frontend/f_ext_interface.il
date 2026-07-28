@@ -59,10 +59,12 @@ procedure(GLTf_idExistsInTree(nodes id)
         if(GLTi_strEqual(GLTi_assocGet('id node) id) then
           found = t
         else
-          let((children)
-            children = GLTi_assocGet('children node)
-            when(children
-              found = GLTf_idExistsInTree(children id)
+          when(GLTi_assocGet('type node) == 'submenu
+            let((children)
+              children = GLTi_assocGet('children node)
+              when(children
+                found = GLTf_idExistsInTree(children id)
+              )
             )
           )
         )
@@ -270,30 +272,34 @@ procedure(GLTf_ensurePathExists(menuItems segments newNode)
 ;; 内部：递归遍历菜单树，按 id 精确删除节点
 ;; 输入：nodes — 当前层级节点列表，id — 待删除的菜单项 id
 ;; 输出：删除后的新节点列表（不修改原列表）
-;; 功能：id 匹配的节点被跳过（级联删除子树）；不匹配的节点递归处理其 children
+;; 功能：id 匹配的节点被跳过（级联删除子树）；不匹配的 submenu 递归清理 children，非 submenu 原样保留
 procedure(GLTf_removeFromTree(nodes id)
   let((result)
     result = nil
     foreach(node nodes
       unless(GLTi_strEqual(GLTi_assocGet('id node) id)
-        ; 保留此节点，递归清理其 children
-        let((children newChildren)
-          children = GLTi_assocGet('children node)
-          if(children then
-            newChildren = GLTf_removeFromTree(children id)
-            result = append1(result
-              GLTf_menuBuildNode(
-                GLTi_assocGet('id node)
-                GLTi_assocGet('label node)
-                GLTi_assocGet('type node)
-                GLTi_assocGet('callback node)
-                GLTi_assocGet('enabled node)
-                newChildren
+        ; 保留此节点；仅 submenu 递归清理 children，非 submenu 直接原样保留
+        if(GLTi_assocGet('type node) == 'submenu then
+          let((children newChildren)
+            children = GLTi_assocGet('children node)
+            if(children then
+              newChildren = GLTf_removeFromTree(children id)
+              result = append1(result
+                GLTf_menuBuildNode(
+                  GLTi_assocGet('id node)
+                  GLTi_assocGet('label node)
+                  GLTi_assocGet('type node)
+                  GLTi_assocGet('callback node)
+                  GLTi_assocGet('enabled node)
+                  newChildren
+                )
               )
+            else
+              result = append1(result node)
             )
-          else
-            result = append1(result node)
           )
+        else
+          result = append1(result node)
         )
       )
       ; id 匹配 → 跳过此节点（整个子树被级联删除）
