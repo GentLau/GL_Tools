@@ -65,6 +65,29 @@ procedure(GLTf_litePlugin_parseSpec(node)
 )
 
 ;; ==============================================================================
+;; 内部：当 default 未指定时（nil），按类型计算自动默认值
+;; ==============================================================================
+
+procedure(GLTf_litePlugin_getDefault(psType label)
+  let((cv)
+    case(psType
+      ('libName
+        cv = errset(geGetEditCellView())
+        if(cv && car(cv) then car(cv)~>libName else "")
+      )
+      ('cellName
+        cv = errset(geGetEditCellView())
+        if(cv && car(cv) then car(cv)~>cellName else "")
+      )
+      ('viewName  "schematic")
+      ('file  sprintf(nil "/share/%s/%s" getShellEnvVar("USER") GLTf_sanitizeName(label)))
+      ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
+      (t      "")
+    )
+  )
+)
+
+;; ==============================================================================
 ;; 字段类型 → HI 控件
 ;; ==============================================================================
 
@@ -140,7 +163,8 @@ procedure(GLTf_litePlugin_createForm(id spec)
       let((psLabel psType psDefault fieldSym promptWidth)
         psLabel  = nth(0 ps)
         psType   = nth(1 ps)
-        psDefault = if(nth(2 ps) then nth(2 ps) else "")
+        psDefault = if(nth(2 ps) then nth(2 ps)
+                     else GLTf_litePlugin_getDefault(psType label))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
         promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
         fields = append1(fields
