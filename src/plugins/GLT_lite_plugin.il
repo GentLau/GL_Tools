@@ -3,31 +3,73 @@
 ;;
 ;; 菜单路径: 无（本身不注册菜单，提供 GLT_litePlugin 函数供第三方调用）
 ;; 功能: 将函数 + 参数描述自动包装为菜单项和图形化表单
-;; 依赖: GL_Tools 已加载 (提供 GLT_addMenuItem)
+;; 依赖: GL_Tools 已加载 (提供 f_ext_interface 内部函数)
 ;; 用法: load("GLT_lite_plugin.il")
 ;;       GLT_litePlugin("My Tool" 'myfunc paramSpecs)
 ;;       → 菜单 GL_Tools > My Tool → 表单 → Run → myfunc(args...)
+;;
+;; 设计: spec 存放在 registry node 的 children 字段中（无外部表），
+;;       格式: list(list('funcName 'myfunc) list('paramSpecs paramSpecs))
+;;       type='litePlugin 无 children 递归风险——
+;;       idExistsInTree / removeFromTree 均有 type=='submenu guard。
 ;; ==============================================================================
 
 ;; ---- 全局变量 ----
 GLT_litePlugin_version = "V1.0Alpha"
 
-;; 插件规格注册表 — key = id
-unless(boundp('GLTv_litePlugins)
-  GLTv_litePlugins = makeTable("litePlugins" nil)
-)
-
-;; form 复用表 — key = id
+;; form 复用表 — key = id（form 是运行时 HI 对象，不适宜存 registry）
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
+)
+
+;; ==============================================================================
+;; 内部：在 plugins 树中按 id 递归查找节点
+;; ==============================================================================
+
+procedure(GLTf_litePlugin_findNodeById(nodes id)
+  let((result)
+    result = nil
+    foreach(node nodes
+      when(!result
+        if(GLTi_strEqual(GLTi_assocGet('id node) id) then
+          result = node
+        else
+          when(GLTi_assocGet('type node) == 'submenu
+            let((children)
+              children = GLTi_assocGet('children node)
+              when(children
+                result = GLTf_litePlugin_findNodeById(children id)
+              )
+            )
+          )
+        )
+      )
+    )
+    result
+  )
+)
+
+;; ==============================================================================
+;; 内部：从 node 的 children 提取 spec — (label funcName paramSpecs)
+;; ==============================================================================
+
+procedure(GLTf_litePlugin_parseSpec(node)
+  let((children)
+    children = GLTi_assocGet('children node)
+    list(
+      GLTi_assocGet('label node)
+      GLTi_assocGet('funcName children)
+      GLTi_assocGet('paramSpecs children)
+    )
+  )
 )
 
 ;; ==============================================================================
 ;; 字段类型 → HI 控件
 ;; ==============================================================================
 
-procedure(GLTf_litePlugin_buildField(label psType default fieldSym)
-  case(psType
+procedure(GLTf_litePlugin_buildField(label type default fieldSym)
+  case(type
     ('string
       hiCreateStringField(?name fieldSym ?prompt label ?value default ?editable t ?enabled t)
     )
@@ -140,12 +182,14 @@ procedure(GLTf_litePlugin_createForm(id spec)
 ;; ==============================================================================
 
 procedure(GLTf_litePluginCB(id)
-  let((spec form)
-    spec = GLTv_litePlugins[id]
-    unless(spec
-      printf("ERROR: Lite plugin spec not found for id '%s'\n" id)
+  let((node spec form)
+    node = GLTf_litePlugin_findNodeById(
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
+    unless(node
+      printf("ERROR: Lite plugin node not found for id '%s'\n" id)
       return(nil)
     )
+    spec = GLTf_litePlugin_parseSpec(node)
     form = GLTv_litePluginForms[id]
     if(form then
       hiDisplayForm(form)
@@ -195,11 +239,11 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 )
 
 ;; ==============================================================================
-;; 主函数：GLT_litePlugin
+;; 主函数：GLT_litePlugin — 不依赖 GLT_addMenuItem，直接操作 registry
 ;; ==============================================================================
 
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
-  let((segments id ret)
+  let((segments id menuItems newNode ensureResult)
     unless(stringp(label)
       printf("ERROR: label must be a string\n")
       return(nil)
@@ -211,25 +255,41 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
       return(nil)
     )
 
-    ;; 预生成唯一 id
-    let((menuItems)
-      menuItems = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
-      id = GLTf_resolveIdConflict(menuItems GLTf_generateId(segments label)))
+    ;; 读 plugins 栏 → 预生成唯一 id
+    menuItems = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+    id = GLTf_resolveIdConflict(menuItems GLTf_generateId(segments label))
 
-    ;; 存储 spec（先于注册，供回调查表）
-    GLTv_litePlugins[id] = list(label funcName paramSpecs)
+    ;; 构造 litePlugin node — spec 存入 children
+    newNode = list(
+      list('id id)
+      list('label label)
+      list('type 'litePlugin)
+      list('callback list('GLTf_litePluginCB id))
+      list('enabled t)
+      list('children list(
+        list('funcName funcName)
+        list('paramSpecs paramSpecs)
+      ))
+    )
 
-    ;; 注册菜单 — @key 语法，?id 强制传入预生成 id
-    ret = GLT_addMenuItem(label ?callback list('GLTf_litePluginCB id) ?id id ?parent parent)
-    unless(car(ret)
-      GLTv_litePlugins[id] = nil          ;; 注册失败，清理 spec
-      printf("Lite plugin build failed: %s — %s\n" label cadr(ret))
-      return(ret))
+    ;; 路径确保 + 插入
+    ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
+    unless(cadr(ensureResult)
+      printf("ERROR: Cannot mount under '%s': '%s' is not a submenu\n"
+        parent caddr(ensureResult))
+      return(nil)
+    )
+
+    ;; 写回 plugins 栏
+    GLTv_registry = GLTi_assocSet('menuItems
+      GLTi_assocSet('plugins car(ensureResult)
+        GLTi_assocGet('menuItems GLTv_registry))
+      GLTv_registry)
 
     printf("Lite plugin built: %s -> %s(" label funcName)
     foreach(ps paramSpecs printf " %s" nth(0 ps))
     printf(" )  (id: %s)\n" id)
-    ret
+    list(t "" id)
   )
 )
 
