@@ -18,6 +18,9 @@ unless(boundp('GLTi_assocGet)
 unless(boundp('GLTi_pathToAbsolute)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
 )
+unless(boundp('GLTi_writeLog)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+)
 
 loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
 unless(boundp('GLTf_menuBuildNode)
@@ -189,7 +192,7 @@ procedure(TB_test_litePlugin_all_types()
     TB_assert(eq(nth(2 nth(1 ps)) 42) "I default")
 
     TB_assert(eq(nth(1 nth(2 ps)) 'float) "F type")
-    TB_assert(eq(nth(2 nth(2 ps)) 3.14) "F default")
+    TB_assert(lessp(abs(nth(2 nth(2 ps)) - 3.14) 0.001) "F default")
 
     TB_assert(eq(nth(1 nth(3 ps)) 'boolean) "B type")
     TB_assert(eq(nth(2 nth(3 ps)) t) "B default")
