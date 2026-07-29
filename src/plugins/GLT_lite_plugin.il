@@ -50,21 +50,6 @@ procedure(GLTf_litePlugin_findNodeById(nodes id)
 )
 
 ;; ==============================================================================
-;; 内部：从 node 的 children 提取 spec — (label funcName paramSpecs)
-;; ==============================================================================
-
-procedure(GLTf_litePlugin_parseSpec(node)
-  let((children)
-    children = GLTi_assocGet('children node)
-    list(
-      GLTi_assocGet('label node)
-      GLTi_assocGet('funcName children)
-      GLTi_assocGet('paramSpecs children)
-    )
-  )
-)
-
-;; ==============================================================================
 ;; 内部：当 default 未指定时（nil），按类型计算自动默认值
 ;; ==============================================================================
 
@@ -213,7 +198,10 @@ procedure(GLTf_litePluginCB(id)
       printf("ERROR: Lite plugin node not found for id '%s'\n" id)
       return(nil)
     )
-    spec = GLTf_litePlugin_parseSpec(node)
+    spec = let((children) children = GLTi_assocGet('children node)
+      list(GLTi_assocGet('label node)
+        GLTi_assocGet('funcName children)
+        GLTi_assocGet('paramSpecs children))
     form = GLTv_litePluginForms[id]
     if(form then
       hiDisplayForm(form)
