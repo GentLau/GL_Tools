@@ -65,7 +65,7 @@ procedure(TB_test_litePlugin_root_item()
     TB_assert(eq(GLTi_assocGet('type node) 'litePlugin) "type = litePlugin")
     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
     TB_assert(eq(GLTi_assocGet('enabled node) t) "enabled = t")
-    TB_assert(eq(GLTi_assocGet('children node) nil) "children = nil (empty spec? no—children should hold spec)")
+    TB_assert(neq(GLTi_assocGet('children node) nil) "children not nil (holds spec)")
 
     ;; 重新获取正确的 node（上面用的是 car(plugins) 直接拿）
     node = GLTf_findNodeById(plugins id)

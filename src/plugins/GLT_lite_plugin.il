@@ -262,7 +262,7 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
     printf("Lite plugin built: %s -> %s(" label funcName)
     foreach(ps paramSpecs printf(" %s" nth(0 ps)))
     printf(" )  (id: %s)\n" id)
-    list(t "" id)
+    return(list(t "" id))
   )
 )
 
