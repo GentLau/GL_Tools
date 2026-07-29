@@ -1,0 +1,547 @@
+\# Program start time:     UTC 2026.07.29 12:29:37.619
+\# Local time: CST (UTC+08:00) 2026.07.29 20:29:37.619
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
+\o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay nanotest_lite_plugin.il -log /share/jtliu/logs_v20/nanotest_lite_plugin.log
+\# Host name (type):	GLIS-DESKTOP (x86_64)
+\# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:0 (2560x1440)
+\# Available geometry:			TL(0:0) BR(2559:1439)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12401006)
+\# X resource pool:	base 0x800000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,051 MB
+\# Available memory:	     18,193 MB
+\# System memory:	     20,007 MB
+\# Maximum memory size:	     19,076 MB
+\# Max mem available:	     18,313 MB
+\# Initial memory used:	        120 MB
+\#        process size:	      1,715 MB
+\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		Gent
+\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb/nanotest
+\# Process Id:		89675
+\o 
+\o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         18,198 MB at UTC 2026.07.29 12:29:57.760
+\# Memory report: Maximum memory size now 18,408 MB at UTC 2026.07.29 12:29:57.760
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.29 12:29:57.760
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [20:29:37.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
+\# Memory report: using         270 MB, process size 2,019 MB at UTC 2026.07.29 12:29:58.209
+\o //
+\o //  Calibre Skill Interface * (v2025.1_16.10) *
+\o //
+\o //                         Copyright Siemens 1996-2020     
+\o //                             All Rights Reserved.
+\o //         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+\o //            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+\o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+\o //
+\o //
+\p > 
+\i ;; ===================================================================
+\# [20:29:58.003488] periodic Lic check successful
+\# [20:29:58.016592] Feature usage summary:
+\# [20:29:58.369511]   111  
+\i ;; nanotest_lite_plugin.il — GLT_litePlugin 轻量插件测试
+\i ;;
+\i ;; 覆盖: registration/spec/node-structure/callback/removal/error-paths/auto-default
+\i ;; 依赖: GL_Tools tb 环境
+\i ;; ===================================================================
+\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
+\t "/share/jtliu/GLT_env"
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\t t
+\p > 
+\i unless(boundp('GLTi_strEqual)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_assocGet)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_pathToAbsolute)
+\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\t t
+\p > 
+\i unless(boundp('GLTf_menuBuildNode)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_findNodeById)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_ext_interface.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLT_litePlugin)
+\i   loadi(strcat(GLT_tb_envRoot "/src/plugins/GLT_lite_plugin.il"))
+\i )
+\o Loaded: GLT_lite_plugin.il  (V1.0Alpha)
+\o   Usage: GLT_litePlugin(label funcName paramSpecs [parent])
+\t t
+\p > 
+\i ;; ===== 测试回调桩 =====
+\i procedure(TB_lp_dummyCb(name count @optional flag)
+\i   printf("TB_lp_dummyCb called: %L %L %L\n" name count flag)
+\i )
+\t TB_lp_dummyCb
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 1: 基础注册 — 根层级
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_root_item()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret id plugins node children ps)
+\i     ret = GLT_litePlugin("MyTool" 'TB_lp_dummyCb
+\i       list(list("Name" 'string "hello") list("Count" 'int 10)))
+\i     ;; 返回值
+\i     TB_assert(eq(car(ret) t) "status=t")
+\i     TB_assert(GLTi_strEqual(cadr(ret) "") "info empty")
+\i     id = caddr(ret)
+\i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_MyTool") "id starts with prefix")
+\i     TB_assert(GLTi_strEndsWith(id "MyTool") "id ends with label")
+\i     ;; node 在 plugins 中
+\i     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i     TB_assert(eq(length(plugins) 1) "1 item in plugins")
+\i     node = car(plugins)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id node) id) "node id matches")
+\i     TB_assert(eq(GLTi_assocGet('type node) 'litePlugin) "type = litePlugin")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
+\i     TB_assert(eq(GLTi_assocGet('enabled node) t) "enabled = t")
+\i     TB_assert(eq(GLTi_assocGet('children node) nil) "children = nil (empty spec? no—children should hold spec)")
+\i     ;; 重新获取正确的 node（上面用的是 car(plugins) 直接拿）
+\i     node = GLTf_findNodeById(plugins id)
+\i     TB_assert(neq(node nil) "findNodeById returns node")
+\i     children = GLTi_assocGet('children node)
+\i     TB_assert(neq(children nil) "children not nil (holds spec)")
+\i     TB_assert(eq(GLTi_assocGet('funcName children) 'TB_lp_dummyCb) "funcName = TB_lp_dummyCb")
+\i     ps = GLTi_assocGet('paramSpecs children)
+\i     TB_assert(eq(length(ps) 2) "2 params")
+\i     TB_assert(GLTi_strEqual(nth(0 car(ps)) "Name") "param[0].label = Name")
+\i     TB_assert(eq(nth(1 car(ps)) 'string) "param[0].type = string")
+\i     TB_assert(GLTi_strEqual(nth(2 car(ps)) "hello") "param[0].default = hello")
+\i     TB_assert(GLTi_strEqual(nth(0 cadr(ps)) "Count") "param[1].label = Count")
+\i     TB_assert(eq(nth(1 cadr(ps)) 'int) "param[1].type = int")
+\i     TB_assert(eq(nth(2 cadr(ps)) 10) "param[1].default = 10")
+\i   )
+\i   TB_report("GLT_litePlugin(root_item)")
+\i )
+\t TB_test_litePlugin_root_item
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 2: 嵌套路径 — 自动创建中间 submenu
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_nested()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret id plugins aNode bNode leaf)
+\i     ret = GLT_litePlugin("DeepTool" 'TB_lp_dummyCb
+\i       list(list("Input" 'string ""))
+\i       "/A/B/")
+\i     TB_assert(eq(car(ret) t) "nest → success")
+\i     id = caddr(ret)
+\i     TB_assert(GLTi_strStartsWith(id "GLT_Menu_ext_A_B_DeepTool") "id reflects path")
+\i     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i     TB_assert(eq(length(plugins) 1) "1 submenu at root")
+\i     aNode = car(plugins)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('label aNode) "A") "A label")
+\i     TB_assert(eq(GLTi_assocGet('type aNode) 'submenu) "A type = submenu")
+\i     bNode = car(GLTi_assocGet('children aNode))
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('label bNode) "B") "B label")
+\i     TB_assert(eq(GLTi_assocGet('type bNode) 'submenu) "B type = submenu")
+\i     leaf = car(GLTi_assocGet('children bNode))
+\i     TB_assert(eq(GLTi_assocGet('type leaf) 'litePlugin) "leaf type = litePlugin")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('id leaf) id) "leaf id matches")
+\i   )
+\i   TB_report("GLT_litePlugin(nested)")
+\i )
+\t TB_test_litePlugin_nested
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 3: 多个 plugin 共存 — label 相同、parent 不同
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_multi_coexist()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((r1 id1 r2 id2 plugins)
+\i     r1 = GLT_litePlugin("Export" 'TB_lp_dummyCb
+\i       list(list("Name" 'string "t"))
+\i       "/Tools/")
+\i     r2 = GLT_litePlugin("Export" 'TB_lp_dummyCb
+\i       list(list("Path" 'string "i"))
+\i       "/Import/")
+\i     TB_assert(eq(car(r1) t) "A under Tools → success")
+\i     TB_assert(eq(car(r2) t) "B under Import → success")
+\i     id1 = caddr(r1)
+\i     id2 = caddr(r2)
+\i     TB_assert(!GLTi_strEqual(id1 id2) "ids differ")
+\i     TB_assert(index(id1 "Tools_Export") "id1 contains Tools_Export")
+\i     TB_assert(index(id2 "Import_Export") "id2 contains Import_Export")
+\i     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i     TB_assert(eq(length(plugins) 2) "2 submenus at root")
+\i   )
+\i   TB_report("GLT_litePlugin(multi_coexist)")
+\i )
+\t TB_test_litePlugin_multi_coexist
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 4: 所有 9 种 type 的 spec 正确存储
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_all_types()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret id node ps)
+\i     ret = GLT_litePlugin("AllTypes" 'TB_lp_dummyCb
+\i       list(
+\i         list("S" 'string   "a")
+\i         list("I" 'int      42)
+\i         list("F" 'float    3.14)
+\i         list("B" 'boolean  t)
+\i         list("LN" 'libName "basic")
+\i         list("CN" 'cellName "nand2")
+\i         list("VN" 'viewName "layout")
+\i         list("Fi" 'file    "/share/user/a.il")
+\i         list("Di" 'dir     "/share/user/")))
+\i     TB_assert(eq(car(ret) t) "all types → success")
+\i     node = GLTf_findNodeById(
+\i       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) caddr(ret))
+\i     ps = GLTi_assocGet('paramSpecs GLTi_assocGet('children node))
+\i     TB_assert(eq(length(ps) 9) "9 params")
+\i     TB_assert(GLTi_strEqual(nth(0 car(ps)) "S") "S label")
+\i     TB_assert(eq(nth(1 car(ps)) 'string) "S type")
+\i     TB_assert(GLTi_strEqual(nth(2 car(ps)) "a") "S default")
+\i     TB_assert(eq(nth(1 nth(1 ps)) 'int) "I type")
+\i     TB_assert(eq(nth(2 nth(1 ps)) 42) "I default")
+\i     TB_assert(eq(nth(1 nth(2 ps)) 'float) "F type")
+\i     TB_assert(eq(nth(2 nth(2 ps)) 3.14) "F default" 0.01)
+\i     TB_assert(eq(nth(1 nth(3 ps)) 'boolean) "B type")
+\i     TB_assert(eq(nth(2 nth(3 ps)) t) "B default")
+\i     TB_assert(eq(nth(1 nth(4 ps)) 'libName) "LN type")
+\i     TB_assert(GLTi_strEqual(nth(2 nth(4 ps)) "basic") "LN default")
+\i     TB_assert(eq(nth(1 nth(5 ps)) 'cellName) "CN type")
+\i     TB_assert(GLTi_strEqual(nth(2 nth(5 ps)) "nand2") "CN default")
+\i     TB_assert(eq(nth(1 nth(6 ps)) 'viewName) "VN type")
+\i     TB_assert(GLTi_strEqual(nth(2 nth(6 ps)) "layout") "VN default")
+\i     TB_assert(eq(nth(1 nth(7 ps)) 'file) "Fi type")
+\i     TB_assert(GLTi_strEndsWith(nth(2 nth(7 ps)) "a.il") "Fi default ends with a.il")
+\i     TB_assert(eq(nth(1 nth(8 ps)) 'dir) "Di type")
+\i     TB_assert(GLTi_strEndsWith(nth(2 nth(8 ps)) "/") "Di default ends with /")
+\i   )
+\i   TB_report("GLT_litePlugin(all_types)")
+\i )
+\t TB_test_litePlugin_all_types
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 5: default=nil 时 spec 只含 2 个元素（无 default 字段）
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_nil_defaults()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret node ps)
+\i     ret = GLT_litePlugin("NilDefaults" 'TB_lp_dummyCb
+\i       list(
+\i         list("Str"  'string)
+\i         list("Num"  'int)
+\i         list("Fl"   'float)
+\i         list("Bool" 'boolean)
+\i         list("Lib"  'libName)
+\i         list("Cell" 'cellName)
+\i         list("View" 'viewName)
+\i         list("File" 'file)
+\i         list("Dir"  'dir)))
+\i     TB_assert(eq(car(ret) t) "nil defaults → success")
+\i     node = GLTf_findNodeById(
+\i       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) caddr(ret))
+\i     ps = GLTi_assocGet('paramSpecs GLTi_assocGet('children node))
+\i     TB_assert(eq(length(ps) 9) "9 params")
+\i     ;; 所有 paramSpec 只有 2 个元素（label + type），无 default
+\i     foreach(p ps
+\i       TB_assert(eq(length(p) 2) sprintf(nil "%s has 2 elems (nil default)" nth(0 p)))
+\i     TB_assert(eq(nth(1 nth(0 ps)) 'string)  "Str type")
+\i     TB_assert(eq(nth(1 nth(1 ps)) 'int)     "Num type")
+\i     TB_assert(eq(nth(1 nth(2 ps)) 'float)   "Fl type")
+\i     TB_assert(eq(nth(1 nth(3 ps)) 'boolean) "Bool type")
+\i     TB_assert(eq(nth(1 nth(4 ps)) 'libName) "Lib type")
+\i     TB_assert(eq(nth(1 nth(5 ps)) 'cellName) "Cell type")
+\i     TB_assert(eq(nth(1 nth(6 ps)) 'viewName) "View type")
+\i     TB_assert(eq(nth(1 nth(7 ps)) 'file)    "File type")
+\i     TB_assert(eq(nth(1 nth(8 ps)) 'dir)     "Dir type")
+\i     )
+\i   )
+\i   TB_report("GLT_litePlugin(nil_defaults)")
+\i )
+\t TB_test_litePlugin_nil_defaults
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 6: 错误路径
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_errors()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; nil label
+\i   let((ret)
+\i     ret = GLT_litePlugin(nil 'myFunc list())
+\i     TB_assert(eq(ret nil) "nil label → nil"))
+\i   ;; non-string label
+\i   let((ret)
+\i     ret = GLT_litePlugin(42 'myFunc list())
+\i     TB_assert(eq(ret nil) "integer label → nil"))
+\i   ;; illegal parent format — GLTf_parseParentPath returns 'error
+\i   let((ret)
+\i     ret = GLT_litePlugin("Test" 'myFunc list() "bad")
+\i     TB_assert(eq(ret nil) "bad parent → nil"))
+\i   ;; non-submenu parent — ensurePathExists returns nil status
+\i   let((regBefore)
+\i     regBefore = GLTv_registry)
+\i   ;; register an item to block the path
+\i   ;; we need GLT_addMenuItem loaded
+\i   let((addRet)
+\i     addRet = GLT_addMenuItem("Block" ?callback 'ignore))
+\i   let((ret)
+\i     ret = GLT_litePlugin("Kid" 'myFunc list() "/Block/")
+\i     TB_assert(eq(ret nil) "blocked by item → nil"))
+\i   TB_report("GLT_litePlugin(errors)")
+\i )
+\t TB_test_litePlugin_errors
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 7: Callback 格式 — list 格式正确，可转为 string
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_callback_format()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret id node cb cbStr)
+\i     ret = GLT_litePlugin("CbTest" 'myCb list(list("X" 'string "y")))
+\i     id = caddr(ret)
+\i     node = GLTf_findNodeById(
+\i       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
+\i     cb = GLTi_assocGet('callback node)
+\i     TB_assert(listp(cb) "callback is list")
+\i     TB_assert(eq(car(cb) 'GLTf_litePluginCB) "cb[0]=GLTf_litePluginCB")
+\i     TB_assert(GLTi_strEqual(cadr(cb) id) "cb[1]=id")
+\i     cbStr = GLTf_menuBuildCallbackString(cb)
+\i     TB_assert(stringp(cbStr) "callbackStr is string")
+\i     TB_assert(index(cbStr sprintf(nil "%L" 'GLTf_litePluginCB)) "contains func")
+\i     TB_assert(index(cbStr id) "contains id")
+\i   )
+\i   TB_report("GLT_litePlugin(callback_format)")
+\i )
+\t TB_test_litePlugin_callback_format
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 8: GLT_removeMenuItem 可删除 litePlugin node
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_removal()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((ret id)
+\i     ret = GLT_litePlugin("Removable" 'myFunc list(list("X" 'string "x")))
+\i     id = caddr(ret)
+\i     ;; 删除前 node 存在
+\i     let((node plugins)
+\i       plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i       node = GLTf_findNodeById(plugins id)
+\i       TB_assert(neq(node nil) "pre-remove: node found"))
+\i     let((delRet)
+\i       delRet = GLT_removeMenuItem(id)
+\i       TB_assert(eq(car(delRet) t) "removal → success"))
+\i     ;; 删除后 node 不存在
+\i     let((node plugins)
+\i       plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i       node = GLTf_findNodeById(plugins id)
+\i       TB_assert(eq(node nil) "post-remove: node gone"))
+\i   )
+\i   TB_report("GLT_litePlugin(removal)")
+\i )
+\t TB_test_litePlugin_removal
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 9: litePlugin 共存于已有 item 和 separator 的同级
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_mixed_siblings()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; /Group/ 下混排: item + separator + litePlugin
+\i   GLT_addMenuItem("Item1" ?parent "/Group/")
+\i   GLT_addMenuItem("" ?type 'separator ?parent "/Group/")
+\i   let((ret)
+\i     ret = GLT_litePlugin("LiteItem" 'myFunc list(list("X" 'string "x")) "/Group/")
+\i     TB_assert(eq(car(ret) t) "lite side by side → success"))
+\i   ;; 验证排序: item1, separator, liteItem
+\i   let((children)
+\i     children = GLTi_assocGet('children car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))))
+\i     TB_assert(eq(length(children) 3) "3 children under Group")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(children)) "Item1") "first=Item1")
+\i     TB_assert(eq(GLTi_assocGet('type cadr(children)) 'separator) "second=separator")
+\i     TB_assert(eq(GLTi_assocGet('type caddr(children)) 'litePlugin) "third=litePlugin"))
+\i   TB_report("GLT_litePlugin(mixed_siblings)")
+\i )
+\t TB_test_litePlugin_mixed_siblings
+\p > 
+\i ;; ===================================================================
+\i ;; 测试 10: parent 等价 — nil, "", "/" 均为根层级
+\i ;; ===================================================================
+\i procedure(TB_test_litePlugin_parent_equiv()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   let((r1 r2 r3)
+\i     r1 = GLT_litePlugin("P1" 'myFunc list() "/")
+\i     r2 = GLT_litePlugin("P2" 'myFunc list() "")
+\i     r3 = GLT_litePlugin("P3" 'myFunc list())
+\i     TB_assert(eq(car(r1) t) "/ → root")
+\i     TB_assert(eq(car(r2) t) "\"\" → root")
+\i     TB_assert(eq(car(r3) t) "nil → root")
+\i     TB_assert(GLTi_strStartsWith(caddr(r1) "GLT_Menu_ext_P1") "id from /")
+\i     TB_assert(GLTi_strStartsWith(caddr(r2) "GLT_Menu_ext_P2") "id from \"\"")
+\i     TB_assert(GLTi_strStartsWith(caddr(r3) "GLT_Menu_ext_P3") "id from nil")
+\i     ;; 三者同在根层级
+\i     let((plugins)
+\i       plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i       TB_assert(eq(length(plugins) 3) "3 at root"))
+\i   )
+\i   TB_report("GLT_litePlugin(parent_equiv)")
+\i )
+\t TB_test_litePlugin_parent_equiv
+\p > 
+\i ;; ===================================================================
+\i ;; 主入口
+\i ;; ===================================================================
+\i procedure(TB_run_lite_plugin()
+\i   printf("\n########## GLT_litePlugin 测试 ##########\n")
+\i   TB_test_litePlugin_root_item()
+\i   TB_test_litePlugin_nested()
+\i   TB_test_litePlugin_multi_coexist()
+\i   TB_test_litePlugin_all_types()
+\i   TB_test_litePlugin_nil_defaults()
+\i   TB_test_litePlugin_errors()
+\i   TB_test_litePlugin_callback_format()
+\i   TB_test_litePlugin_removal()
+\i   TB_test_litePlugin_mixed_siblings()
+\i   TB_test_litePlugin_parent_equiv()
+\i   printf("\n")
+\i )
+\t TB_run_lite_plugin
+\p > 
+\i TB_run_lite_plugin()
+\o 
+\o ########## GLT_litePlugin 测试 ##########
+\o Lite plugin built: MyTool -> TB_lp_dummyCb( Name Count )  (id: GLT_Menu_ext_MyTool)
+\o   [FAIL] status=t
+\o   [PASS] info empty
+\o   [FAIL] id starts with prefix
+\o   [FAIL] id ends with label
+\o   [PASS] 1 item in plugins
+\o   [FAIL] node id matches
+\o   [PASS] type = litePlugin
+\o   [PASS] label = MyTool
+\o   [PASS] enabled = t
+\o   [FAIL] children = nil (empty spec? no—children should hold spec)
+\o   [FAIL] findNodeById returns node
+\o   [FAIL] children not nil (holds spec)
+\o   [FAIL] funcName = TB_lp_dummyCb
+\o   [FAIL] 2 params
+\o   [FAIL] param[0].label = Name
+\o   [FAIL] param[0].type = string
+\o   [FAIL] param[0].default = hello
+\o   [FAIL] param[1].label = Count
+\o   [FAIL] param[1].type = int
+\o   [FAIL] param[1].default = 10
+\o 
+\o ===== GLT_litePlugin(root_item) =====
+\o Total: 20  Passed: 5  Failed: 15
+\o Lite plugin built: DeepTool -> TB_lp_dummyCb( Input )  (id: GLT_Menu_ext_A_B_DeepTool)
+\o   [FAIL] nest → success
+\o   [FAIL] id reflects path
+\o   [PASS] 1 submenu at root
+\o   [PASS] A label
+\o   [PASS] A type = submenu
+\o   [PASS] B label
+\o   [PASS] B type = submenu
+\o   [PASS] leaf type = litePlugin
+\o   [FAIL] leaf id matches
+\o 
+\o ===== GLT_litePlugin(nested) =====
+\o Total: 9  Passed: 6  Failed: 3
+\o Lite plugin built: Export -> TB_lp_dummyCb( Name )  (id: GLT_Menu_ext_Tools_Export)
+\o Lite plugin built: Export -> TB_lp_dummyCb( Path )  (id: GLT_Menu_ext_Import_Export)
+\o   [FAIL] A under Tools → success
+\o   [FAIL] B under Import → success
+\o   [FAIL] ids differ
+\e *Error* index: argument #1 should be a string (type template = "tS") - nil
+\p > 
+\a exit
+\o 
+\# Lic Summary:
+\# [20:29:59.001448] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:29:59.016600] Feature usage summary:
+\# [20:29:59.242671]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.29 12:29:59.507
+\# Memory report: peak usage         284 MB, process size 2,033 MB
