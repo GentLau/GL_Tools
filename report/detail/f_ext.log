@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.28 11:30:24.469
-\# Local time: CST (UTC+08:00) 2026.07.28 19:30:24.469
+\# Program start time:     UTC 2026.07.29 12:25:12.153
+\# Local time: CST (UTC+08:00) 2026.07.29 20:25:12.153
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x4000000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x2200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        762 MB
-\# Available memory:	     19,074 MB
+\# Initial sbrk value:	      1,319 MB
+\# Available memory:	     19,004 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,365 MB
-\# Max mem available:	     19,194 MB
+\# Maximum memory size:	     18,808 MB
+\# Max mem available:	     18,808 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		55758
+\# Process Id:		78580
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,385 MB at UTC 2026.07.28 11:30:44.947
-\# Memory report: Maximum memory size now 18,595 MB at UTC 2026.07.28 11:30:44.947
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.28 11:30:44.947
+\# Available memory:         18,322 MB at UTC 2026.07.29 12:25:32.988
+\# Memory report: Maximum memory size now 18,532 MB at UTC 2026.07.29 12:25:32.988
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.29 12:25:32.988
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -53,8 +53,8 @@
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
+\# Memory report: using         232 MB, process size 1,974 MB at UTC 2026.07.29 12:25:33.105
 \o Loading auCore.cxt 
-\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.07.28 11:30:45.065
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
@@ -63,8 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:30:24.477082] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.12s.
+\# [20:25:12.477026] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [19:30:46.003464] periodic Lic check successful
-\# [19:30:46.016568] Feature usage summary:
-\# [19:30:46.369487]   111  
+\# [20:25:34.003408] periodic Lic check successful
+\# [20:25:34.016512] Feature usage summary:
+\# [20:25:34.369431]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -299,24 +299,24 @@
 \i )
 \t TB_test_resolveIdConflict
 \p > 
-\i procedure(TB_test_idExistsInTree()
-\i   printf("--- TB_test_idExistsInTree ---\n")
+\i procedure(TB_test_findNodeById()
+\i   printf("--- TB_test_findNodeById ---\n")
 \i   TB_reset()
-\i   let((nodes)
+\i   let((nodes node)
 \i     nodes = list(
 \i       GLTf_menuBuildNode("A" "Alpha" 'item 'cb t nil)
 \i       GLTf_menuBuildNode("B" "Beta" 'submenu nil t
 \i         list(
 \i           GLTf_menuBuildNode("B1" "Beta-1" 'item 'cb t nil))))
-\i     TB_assert(eq(GLTf_idExistsInTree(nodes "A") t) "found at root")
-\i     TB_assert(eq(GLTf_idExistsInTree(nodes "B1") t) "found in deep children")
-\i     TB_assert(eq(GLTf_idExistsInTree(nodes "noexist") nil) "not found")
-\i     TB_assert(eq(GLTf_idExistsInTree(nil "anything") nil) "empty tree → nil")
-\i     TB_assert(eq(GLTf_idExistsInTree(nodes nil) nil) "nil id → nil")
+\i     TB_assert(neq(GLTf_findNodeById(nodes "A") nil) "found at root")
+\i     TB_assert(neq(GLTf_findNodeById(nodes "B1") nil) "found in deep children")
+\i     TB_assert(eq(GLTf_findNodeById(nodes "noexist") nil) "not found")
+\i     TB_assert(eq(GLTf_findNodeById(nil "anything") nil) "empty tree → nil")
+\i     TB_assert(eq(GLTf_findNodeById(nodes nil) nil) "nil id → nil")
 \i   )
-\i   TB_report("GLTf_idExistsInTree")
+\i   TB_report("GLTf_findNodeById")
 \i )
-\t TB_test_idExistsInTree
+\t TB_test_findNodeById
 \p > 
 \i procedure(TB_test_removeNodeByLabel()
 \i   printf("--- TB_test_removeNodeByLabel ---\n")
@@ -1318,7 +1318,7 @@
 \i   TB_test_findNodeAtLevel()
 \i   TB_test_findNodeByPath()
 \i   TB_test_resolveIdConflict()
-\i   TB_test_idExistsInTree()
+\i   TB_test_findNodeById()
 \i   TB_test_removeNodeByLabel()
 \i   TB_test_replaceNodeChildren()
 \i   TB_test_ensurePathExists_direct()
@@ -1441,14 +1441,14 @@
 \o 
 \o ===== GLTf_resolveIdConflict =====
 \o Total: 4  Passed: 4  Failed: 0
-\o --- TB_test_idExistsInTree ---
+\o --- TB_test_findNodeById ---
 \o   [PASS] found at root
 \o   [PASS] found in deep children
 \o   [PASS] not found
 \o   [PASS] empty tree → nil
 \o   [PASS] nil id → nil
 \o 
-\o ===== GLTf_idExistsInTree =====
+\o ===== GLTf_findNodeById =====
 \o Total: 5  Passed: 5  Failed: 0
 \o --- TB_test_removeNodeByLabel ---
 \o   [PASS] remove mid → 2 remain
@@ -1811,8 +1811,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [19:30:47.001424] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [19:30:47.016576] Feature usage summary:
-\# [19:30:47.242647]   111  
-\# Memory report: on exit            285 MB, process size 2,034 MB at UTC 2026.07.28 11:30:47.498
+\# [20:25:35.001368] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:25:35.016520] Feature usage summary:
+\# [20:25:35.242591]   111  
+\# Memory report: on exit            285 MB, process size 2,034 MB at UTC 2026.07.29 12:25:35.642
 \# Memory report: peak usage         285 MB, process size 2,034 MB
