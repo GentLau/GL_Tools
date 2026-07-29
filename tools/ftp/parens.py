@@ -19,6 +19,14 @@ class Issue:
     message: str
 
 
+@dataclass
+class ProcedureIssue:
+    proc_name: str
+    start_line: int
+    end_line: int
+    issues: list[Issue]
+
+
 def _strip_strings_and_comments(text: str) -> str:
     out: list[str] = []
     in_string = False
@@ -157,6 +165,101 @@ def analyze_text(text: str) -> list[Issue]:
     return issues
 
 
+_PROC_RE = re.compile(r"^\s*procedure\(\s*([A-Za-z_][A-Za-z0-9_]*)\b")
+
+
+def _find_procedure_boundaries(text: str) -> list[tuple[int, str]]:
+    """返回 [(行号, procedure_name), ...] 列表，行号从 1 开始。"""
+    boundaries: list[tuple[int, str]] = []
+    for line_num, raw_line in enumerate(text.split("\n"), start=1):
+        m = _PROC_RE.match(raw_line)
+        if m:
+            boundaries.append((line_num, m.group(1)))
+    return boundaries
+
+
+def _parens_in_segment(text: str, line_offset: int = 0) -> list[Issue]:
+    """对一段文本做独立的括号平衡检查（不累积跨 segment 的栈）。
+    line_offset 用于将段内行号修正为文件绝对行号。
+    """
+    issues: list[Issue] = []
+    stack: list[tuple[int, int]] = []
+    in_string = False
+    escape = False
+    line = 1 + line_offset
+    column = 0
+    i = 0
+    n = len(text)
+
+    while i < n:
+        ch = text[i]
+        column += 1
+
+        if ch == "\n":
+            if in_string and not escape:
+                pass
+            line += 1
+            column = 0
+            escape = False
+            i += 1
+            continue
+
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            i += 1
+            continue
+
+        if ch == ";":
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+
+        if ch == '"':
+            in_string = True
+            escape = False
+            i += 1
+            continue
+
+        if ch == "(":
+            stack.append((line, column))
+        elif ch == ")":
+            if stack:
+                stack.pop()
+            else:
+                issues.append(Issue("extra_close", line, column, "多余的右括号"))
+
+        i += 1
+
+    for open_line, open_col in stack:
+        issues.append(Issue("unclosed_open", open_line, open_col, "左括号未闭合"))
+    return issues
+
+
+def analyze_by_procedure(text: str) -> list[ProcedureIssue]:
+    boundaries = _find_procedure_boundaries(text)
+    if not boundaries:
+        return []
+
+    lines = text.split("\n")
+    result: list[ProcedureIssue] = []
+
+    for i, (start, name) in enumerate(boundaries):
+        end = boundaries[i + 1][0] - 1 if i + 1 < len(boundaries) else len(lines)
+        segment = "\n".join(lines[start - 1 : end])
+        segment_issues = _parens_in_segment(segment, line_offset=start - 1)
+        if segment_issues:
+            result.append(
+                ProcedureIssue(name, start, end, segment_issues)
+            )
+
+    return result
+
+
 def scan_file(path: Path) -> list[Issue]:
     text = path.read_text(encoding="utf-8", errors="replace")
     return analyze_text(text)
@@ -182,7 +285,53 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="*",
         help="要扫描的目录或单个 .il 文件；不传时默认扫描 GL_Tools/src 和 GL_Tools/tb",
     )
+    parser.add_argument(
+        "--by-procedure",
+        action="store_true",
+        help="以 procedure 为分割报告：哪行的 procedure 到哪行之间括号不闭合",
+    )
     return parser
+
+
+def _run_default(files: list[Path]) -> int:
+    total_issues = 0
+    bad_files = 0
+    for path in files:
+        issues = scan_file(path)
+        rel = format_path(path)
+        if not issues:
+            print(f"[OK] {rel}")
+            continue
+        bad_files += 1
+        total_issues += len(issues)
+        print(f"[FAIL] {rel}")
+        for issue in issues:
+            print(f"  line {issue.line}, col {issue.column}: {issue.message}")
+    return (bad_files, total_issues)
+
+
+def _run_by_procedure(files: list[Path]) -> tuple[int, int]:
+    bad_files = 0
+    total_issues = 0
+    for path in files:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        proc_issues = analyze_by_procedure(text)
+        rel = format_path(path)
+        if not proc_issues:
+            print(f"[OK] {rel}")
+            continue
+        bad_files += 1
+        n = sum(len(pi.issues) for pi in proc_issues)
+        total_issues += n
+        print(f"[FAIL] {rel}")
+        for pi in proc_issues:
+            print(
+                f"  {pi.proc_name}  line {pi.start_line} → line {pi.end_line}"
+                f"  ({len(pi.issues)} issue(s))"
+            )
+            for issue in pi.issues:
+                print(f"    line {issue.line}, col {issue.column}: {issue.message}")
+    return (bad_files, total_issues)
 
 
 def main() -> int:
@@ -200,21 +349,10 @@ def main() -> int:
         print("未找到 .il 文件")
         return 0
 
-    total_issues = 0
-    bad_files = 0
-
-    for path in files:
-        issues = scan_file(path)
-        rel = format_path(path)
-        if not issues:
-            print(f"[OK] {rel}")
-            continue
-
-        bad_files += 1
-        total_issues += len(issues)
-        print(f"[FAIL] {rel}")
-        for issue in issues:
-            print(f"  line {issue.line}, col {issue.column}: {issue.message}")
+    if args.by_procedure:
+        bad_files, total_issues = _run_by_procedure(files)
+    else:
+        bad_files, total_issues = _run_default(files)
 
     print()
     print("扫描范围:")

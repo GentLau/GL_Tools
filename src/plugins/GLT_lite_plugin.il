@@ -201,7 +201,7 @@ procedure(GLTf_litePluginCB(id)
     spec = let((children) children = GLTi_assocGet('children node)
       list(GLTi_assocGet('label node)
         GLTi_assocGet('funcName children)
-        GLTi_assocGet('paramSpecs children))
+        GLTi_assocGet('paramSpecs children)))
     form = GLTv_litePluginForms[id]
     if(form then
       hiDisplayForm(form)
