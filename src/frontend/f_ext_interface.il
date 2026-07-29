@@ -49,21 +49,21 @@ procedure(GLTf_generateId(segments label)
 )
 
 ;; 输入：nodes — 菜单节点列表，id — 待查找的 id 字符串
-;; 输出：t 或 nil
-;; 功能：递归遍历菜单树，检查 id 是否已存在于任意层级的节点中
-procedure(GLTf_idExistsInTree(nodes id)
+;; 输出：node 或 nil
+;; 功能：递归遍历菜单树，按 id 查找节点。仅 submenu 递归 children。
+procedure(GLTf_findNodeById(nodes id)
   let((found)
     found = nil
     foreach(node nodes
       when(!found
         if(GLTi_strEqual(GLTi_assocGet('id node) id) then
-          found = t
+          found = node
         else
           when(GLTi_assocGet('type node) == 'submenu
             let((children)
               children = GLTi_assocGet('children node)
               when(children
-                found = GLTf_idExistsInTree(children id)
+                found = GLTf_findNodeById(children id)
               )
             )
           )
@@ -81,7 +81,7 @@ procedure(GLTf_resolveIdConflict(menuItems id)
   let((candidate suffix)
     candidate = id
     suffix = 2
-    while(GLTf_idExistsInTree(menuItems candidate)
+    while(GLTf_findNodeById(menuItems candidate)
       candidate = strcat(id "_" sprintf(nil "%d" suffix))
       suffix = suffix + 1
     )
@@ -350,7 +350,7 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
     ; --- id：外部传入则直接使用，否则自动生成 ---
     if(id then
       ; 外部 id → 冲突检查
-      when(GLTf_idExistsInTree(menuItems id)
+      when(GLTf_findNodeById(menuItems id)
         return(list(nil sprintf(nil "id already exists: %s" id) nil))
       )
     else

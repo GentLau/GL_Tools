@@ -290,7 +290,23 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="以 procedure 为分割报告：哪行的 procedure 到哪行之间括号不闭合",
     )
+    parser.add_argument(
+        "--lines",
+        type=str,
+        default=None,
+        metavar="START-END",
+        help="只检查指定行范围（含两端），如 --lines 104-179",
+    )
     return parser
+
+
+def _run_lines(path: Path, start: int, end: int) -> list[Issue]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    all_lines = text.split("\n")
+    if start < 1 or end > len(all_lines) or start > end:
+        raise SystemExit(f"行范围非法: {start}-{end}（文件共 {len(all_lines)} 行）")
+    segment = "\n".join(all_lines[start - 1 : end])
+    return _parens_in_segment(segment, line_offset=start - 1)
 
 
 def _run_default(files: list[Path]) -> int:
@@ -345,6 +361,28 @@ def main() -> int:
             return 2
 
     files = list(dict.fromkeys(path for root in roots for path in iter_il_files(root)))
+
+    if args.lines:
+        if not files:
+            print("请指定要检查的 .il 文件", file=sys.stderr)
+            return 2
+        parts = args.lines.split("-")
+        if len(parts) != 2:
+            print("--lines 格式应为 START-END，如 104-179", file=sys.stderr)
+            return 2
+        start, end = int(parts[0]), int(parts[1])
+        for path in files:
+            rel = format_path(path)
+            issues = _run_lines(path, start, end)
+            if not issues:
+                print(f"[OK] {rel} lines {start}-{end}")
+            else:
+                print(f"[FAIL] {rel} lines {start}-{end}")
+                for iss in issues:
+                    print(f"  line {iss.line}, col {iss.column}: {iss.message}")
+                return 1
+        return 0
+
     if not files:
         print("未找到 .il 文件")
         return 0

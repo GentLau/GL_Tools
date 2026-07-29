@@ -23,55 +23,6 @@ unless(boundp('GLTv_litePluginForms)
 )
 
 ;; ==============================================================================
-;; 内部：在 plugins 树中按 id 递归查找节点
-;; ==============================================================================
-
-procedure(GLTf_litePlugin_findNodeById(nodes id)
-  let((result)
-    result = nil
-    foreach(node nodes
-      when(!result
-        if(GLTi_strEqual(GLTi_assocGet('id node) id) then
-          result = node
-        else
-          when(GLTi_assocGet('type node) == 'submenu
-            let((children)
-              children = GLTi_assocGet('children node)
-              when(children
-                result = GLTf_litePlugin_findNodeById(children id)
-              )
-            )
-          )
-        )
-      )
-    )
-    result
-  )
-)
-
-;; ==============================================================================
-;; 内部：当 default 未指定时（nil），按类型计算自动默认值
-;; ==============================================================================
-
-procedure(GLTf_litePlugin_getDefault(psType label)
-  let((cv)
-    case(psType
-      ('libName
-        cv = errset(geGetEditCellView())
-        if(cv && car(cv) then car(cv)~>libName else "")
-      )
-      ('cellName
-        cv = errset(geGetEditCellView())
-        if(cv && car(cv) then car(cv)~>cellName else "")
-      )
-      ('viewName  "schematic")
-      ('file  sprintf(nil "/share/%s/%s" getShellEnvVar("USER") GLTf_sanitizeName(label)))
-      ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
-      (t      "")
-    )
-  )
-)
-
 ;; ==============================================================================
 ;; 字段类型 → HI 控件
 ;; ==============================================================================
@@ -125,10 +76,14 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym)
 ;; ==============================================================================
 
 procedure(GLTf_litePlugin_createForm(id spec)
-  let((label funcName paramSpecs fields y idx fieldSyms runBtn form)
+  let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form)
     label      = nth(0 spec)
     funcName   = nth(1 spec)
     paramSpecs = nth(2 spec)
+
+    ;; 获取当前 cellView（一次 errset，供 default 自动取值复用）
+    cv = errset(geGetEditCellView())
+    cv = if(cv then car(cv) else nil)
 
     fields = nil
     y = 20
@@ -149,7 +104,13 @@ procedure(GLTf_litePlugin_createForm(id spec)
         psLabel  = nth(0 ps)
         psType   = nth(1 ps)
         psDefault = if(nth(2 ps) then nth(2 ps)
-                     else GLTf_litePlugin_getDefault(psType label))
+                     else case(psType
+                       ('libName   if(cv then cv~>libName else ""))
+                       ('cellName  if(cv then cv~>cellName else ""))
+                       ('viewName  "schematic")
+                       ('file  sprintf(nil "/share/%s/%s" getShellEnvVar("USER") GLTf_sanitizeName(label)))
+                       ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
+                       (t      "")))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
         promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
         fields = append1(fields
@@ -192,7 +153,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
 
 procedure(GLTf_litePluginCB(id)
   prog((node spec form)
-    node = GLTf_litePlugin_findNodeById(
+    node = GLTf_findNodeById(
       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
     unless(node
       printf("ERROR: Lite plugin node not found for id '%s'\n" id)
