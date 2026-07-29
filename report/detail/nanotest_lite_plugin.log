@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.29 12:29:37.619
-\# Local time: CST (UTC+08:00) 2026.07.29 20:29:37.619
+\# Program start time:     UTC 2026.07.29 12:40:01.443
+\# Local time: CST (UTC+08:00) 2026.07.29 20:40:01.443
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -18,11 +18,11 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,051 MB
-\# Available memory:	     18,193 MB
+\# Initial sbrk value:	      1,093 MB
+\# Available memory:	     19,308 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,076 MB
-\# Max mem available:	     18,313 MB
+\# Maximum memory size:	     19,034 MB
+\# Max mem available:	     19,034 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb/nanotest
-\# Process Id:		89675
+\# Process Id:		90302
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,6 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,198 MB at UTC 2026.07.29 12:29:57.760
-\# Memory report: Maximum memory size now 18,408 MB at UTC 2026.07.29 12:29:57.760
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.29 12:29:57.760
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,9 +59,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [20:29:37.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:40:01.476986] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
-\# Memory report: using         270 MB, process size 2,019 MB at UTC 2026.07.29 12:29:58.209
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.29 12:40:22.307
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +74,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [20:29:58.003488] periodic Lic check successful
-\# [20:29:58.016592] Feature usage summary:
-\# [20:29:58.369511]   111  
+\# [20:40:22.003360] periodic Lic check successful
+\# [20:40:22.016464] Feature usage summary:
+\# [20:40:22.369383]   111  
 \i ;; nanotest_lite_plugin.il — GLT_litePlugin 轻量插件测试
 \i ;;
 \i ;; 覆盖: registration/spec/node-structure/callback/removal/error-paths/auto-default
@@ -158,7 +155,7 @@
 \i     TB_assert(eq(GLTi_assocGet('type node) 'litePlugin) "type = litePlugin")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
 \i     TB_assert(eq(GLTi_assocGet('enabled node) t) "enabled = t")
-\i     TB_assert(eq(GLTi_assocGet('children node) nil) "children = nil (empty spec? no—children should hold spec)")
+\i     TB_assert(neq(GLTi_assocGet('children node) nil) "children not nil (holds spec)")
 \i     ;; 重新获取正确的 node（上面用的是 car(plugins) 直接拿）
 \i     node = GLTf_findNodeById(plugins id)
 \i     TB_assert(neq(node nil) "findNodeById returns node")
@@ -494,54 +491,69 @@
 \o 
 \o ########## GLT_litePlugin 测试 ##########
 \o Lite plugin built: MyTool -> TB_lp_dummyCb( Name Count )  (id: GLT_Menu_ext_MyTool)
-\o   [FAIL] status=t
+\o   [PASS] status=t
 \o   [PASS] info empty
-\o   [FAIL] id starts with prefix
-\o   [FAIL] id ends with label
+\o   [PASS] id starts with prefix
+\o   [PASS] id ends with label
 \o   [PASS] 1 item in plugins
-\o   [FAIL] node id matches
+\o   [PASS] node id matches
 \o   [PASS] type = litePlugin
 \o   [PASS] label = MyTool
 \o   [PASS] enabled = t
-\o   [FAIL] children = nil (empty spec? no—children should hold spec)
-\o   [FAIL] findNodeById returns node
-\o   [FAIL] children not nil (holds spec)
-\o   [FAIL] funcName = TB_lp_dummyCb
-\o   [FAIL] 2 params
-\o   [FAIL] param[0].label = Name
-\o   [FAIL] param[0].type = string
-\o   [FAIL] param[0].default = hello
-\o   [FAIL] param[1].label = Count
-\o   [FAIL] param[1].type = int
-\o   [FAIL] param[1].default = 10
+\o   [PASS] children not nil (holds spec)
+\o   [PASS] findNodeById returns node
+\o   [PASS] children not nil (holds spec)
+\o   [PASS] funcName = TB_lp_dummyCb
+\o   [PASS] 2 params
+\o   [PASS] param[0].label = Name
+\o   [PASS] param[0].type = string
+\o   [PASS] param[0].default = hello
+\o   [PASS] param[1].label = Count
+\o   [PASS] param[1].type = int
+\o   [PASS] param[1].default = 10
 \o 
 \o ===== GLT_litePlugin(root_item) =====
-\o Total: 20  Passed: 5  Failed: 15
+\o Total: 20  Passed: 20  Failed: 0
 \o Lite plugin built: DeepTool -> TB_lp_dummyCb( Input )  (id: GLT_Menu_ext_A_B_DeepTool)
-\o   [FAIL] nest → success
-\o   [FAIL] id reflects path
+\o   [PASS] nest → success
+\o   [PASS] id reflects path
 \o   [PASS] 1 submenu at root
 \o   [PASS] A label
 \o   [PASS] A type = submenu
 \o   [PASS] B label
 \o   [PASS] B type = submenu
 \o   [PASS] leaf type = litePlugin
-\o   [FAIL] leaf id matches
+\o   [PASS] leaf id matches
 \o 
 \o ===== GLT_litePlugin(nested) =====
-\o Total: 9  Passed: 6  Failed: 3
+\o Total: 9  Passed: 9  Failed: 0
 \o Lite plugin built: Export -> TB_lp_dummyCb( Name )  (id: GLT_Menu_ext_Tools_Export)
 \o Lite plugin built: Export -> TB_lp_dummyCb( Path )  (id: GLT_Menu_ext_Import_Export)
-\o   [FAIL] A under Tools → success
-\o   [FAIL] B under Import → success
-\o   [FAIL] ids differ
-\e *Error* index: argument #1 should be a string (type template = "tS") - nil
+\o   [PASS] A under Tools → success
+\o   [PASS] B under Import → success
+\o   [PASS] ids differ
+\o   [PASS] id1 contains Tools_Export
+\o   [PASS] id2 contains Import_Export
+\o   [PASS] 2 submenus at root
+\o 
+\o ===== GLT_litePlugin(multi_coexist) =====
+\o Total: 6  Passed: 6  Failed: 0
+\o Lite plugin built: AllTypes -> TB_lp_dummyCb( S I F B LN CN VN Fi Di )  (id: GLT_Menu_ext_AllTypes)
+\o   [PASS] all types → success
+\o   [PASS] 9 params
+\o   [PASS] S label
+\o   [PASS] S type
+\o   [PASS] S default
+\o   [PASS] I type
+\o   [PASS] I default
+\o   [PASS] F type
+\e *Error* TB_assert: too many arguments (2 expected, 3 given) - (nil "F default" 0.01)
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [20:29:59.001448] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [20:29:59.016600] Feature usage summary:
-\# [20:29:59.242671]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.29 12:29:59.507
+\# [20:40:23.001320] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:40:23.016472] Feature usage summary:
+\# [20:40:23.242543]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.29 12:40:23.633
 \# Memory report: peak usage         284 MB, process size 2,033 MB
