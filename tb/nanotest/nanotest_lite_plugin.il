@@ -189,7 +189,7 @@ procedure(TB_test_litePlugin_all_types()
     TB_assert(eq(nth(2 nth(1 ps)) 42) "I default")
 
     TB_assert(eq(nth(1 nth(2 ps)) 'float) "F type")
-    TB_assert(eq(nth(2 nth(2 ps)) 3.14) "F default" 0.01)
+    TB_assert(eq(nth(2 nth(2 ps)) 3.14) "F default")
 
     TB_assert(eq(nth(1 nth(3 ps)) 'boolean) "B type")
     TB_assert(eq(nth(2 nth(3 ps)) t) "B default")
