@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.29 12:41:56.382
-\# Local time: CST (UTC+08:00) 2026.07.29 20:41:56.382
+\# Program start time:     UTC 2026.07.29 12:43:54.006
+\# Local time: CST (UTC+08:00) 2026.07.29 20:43:54.006
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -18,11 +18,11 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,078 MB
-\# Available memory:	     19,316 MB
+\# Initial sbrk value:	        731 MB
+\# Available memory:	     19,314 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,049 MB
-\# Max mem available:	     19,049 MB
+\# Maximum memory size:	     19,396 MB
+\# Max mem available:	     19,396 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb/nanotest
-\# Process Id:		90866
+\# Process Id:		91409
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,6 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
+\# Available memory:         18,665 MB at UTC 2026.07.29 12:44:14.667
+\# Memory report: Maximum memory size now 18,875 MB at UTC 2026.07.29 12:44:14.667
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.29 12:44:14.667
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -59,9 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [20:41:56.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.29 12:42:17.253
+\# [20:43:54.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.29 12:44:15.276
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [20:42:17.003408] periodic Lic check successful
-\# [20:42:17.016512] Feature usage summary:
-\# [20:42:17.369431]   111  
+\# [20:44:15.003408] periodic Lic check successful
+\# [20:44:15.016512] Feature usage summary:
+\# [20:44:15.369431]   111  
 \i ;; nanotest_lite_plugin.il — GLT_litePlugin 轻量插件测试
 \i ;;
 \i ;; 覆盖: registration/spec/node-structure/callback/removal/error-paths/auto-default
@@ -101,6 +104,11 @@
 \p > 
 \i unless(boundp('GLTi_pathToAbsolute)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
 \i )
 \t t
 \p > 
@@ -266,7 +274,7 @@
 \i     TB_assert(eq(nth(1 nth(1 ps)) 'int) "I type")
 \i     TB_assert(eq(nth(2 nth(1 ps)) 42) "I default")
 \i     TB_assert(eq(nth(1 nth(2 ps)) 'float) "F type")
-\i     TB_assert(eq(nth(2 nth(2 ps)) 3.14) "F default")
+\i     TB_assert(lessp(abs(nth(2 nth(2 ps)) - 3.14) 0.001) "F default")
 \i     TB_assert(eq(nth(1 nth(3 ps)) 'boolean) "B type")
 \i     TB_assert(eq(nth(2 nth(3 ps)) t) "B default")
 \i     TB_assert(eq(nth(1 nth(4 ps)) 'libName) "LN type")
@@ -547,7 +555,7 @@
 \o   [PASS] I type
 \o   [PASS] I default
 \o   [PASS] F type
-\o   [FAIL] F default
+\o   [PASS] F default
 \o   [PASS] B type
 \o   [PASS] B default
 \o   [PASS] LN type
@@ -562,7 +570,7 @@
 \o   [PASS] Di default ends with /
 \o 
 \o ===== GLT_litePlugin(all_types) =====
-\o Total: 21  Passed: 20  Failed: 1
+\o Total: 21  Passed: 21  Failed: 0
 \o Lite plugin built: NilDefaults -> TB_lp_dummyCb( Str Num Fl Bool Lib Cell View File Dir )  (id: GLT_Menu_ext_NilDefaults)
 \o   [PASS] nil defaults → success
 \o   [PASS] 9 params
@@ -663,13 +671,60 @@
 \o   [PASS] nil label → nil
 \o ERROR: label must be a string
 \o   [PASS] integer label → nil
-\e *Error* eval: undefined function - GLTi_writeLog
+\o ERROR: Invalid parent path 'bad'
+\o   [PASS] bad parent → nil
+\o ERROR: Cannot mount under '/Block/': 'Block' is not a submenu
+\o   [PASS] blocked by item → nil
+\o 
+\o ===== GLT_litePlugin(errors) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o Lite plugin built: CbTest -> myCb( X )  (id: GLT_Menu_ext_CbTest)
+\o   [PASS] callback is list
+\o   [PASS] cb[0]=GLTf_litePluginCB
+\o   [PASS] cb[1]=id
+\o   [PASS] callbackStr is string
+\o   [PASS] contains func
+\o   [PASS] contains id
+\o 
+\o ===== GLT_litePlugin(callback_format) =====
+\o Total: 6  Passed: 6  Failed: 0
+\o Lite plugin built: Removable -> myFunc( X )  (id: GLT_Menu_ext_Removable)
+\o   [PASS] pre-remove: node found
+\o   [PASS] removal → success
+\o   [PASS] post-remove: node gone
+\o 
+\o ===== GLT_litePlugin(removal) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o Lite plugin built: LiteItem -> myFunc( X )  (id: GLT_Menu_ext_Group_LiteItem)
+\o   [PASS] lite side by side → success
+\o   [PASS] 3 children under Group
+\o   [PASS] first=Item1
+\o   [PASS] second=separator
+\o   [PASS] third=litePlugin
+\o 
+\o ===== GLT_litePlugin(mixed_siblings) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o Lite plugin built: P1 -> myFunc( )  (id: GLT_Menu_ext_P1)
+\o Lite plugin built: P2 -> myFunc( )  (id: GLT_Menu_ext_P2)
+\o Lite plugin built: P3 -> myFunc( )  (id: GLT_Menu_ext_P3)
+\o   [PASS] / → root
+\o   [PASS] "" → root
+\o   [PASS] nil → root
+\o   [PASS] id from /
+\o   [PASS] id from ""
+\o   [PASS] id from nil
+\o   [PASS] 3 at root
+\o 
+\o ===== GLT_litePlugin(parent_equiv) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o 
+\t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [20:42:18.001368] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [20:42:18.016520] Feature usage summary:
-\# [20:42:18.242591]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.29 12:42:18.576
-\# Memory report: peak usage         284 MB, process size 2,033 MB
+\# [20:44:16.001368] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:44:16.016520] Feature usage summary:
+\# [20:44:16.242591]   111  
+\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.07.29 12:44:16.604
+\# Memory report: peak usage         283 MB, process size 2,033 MB
