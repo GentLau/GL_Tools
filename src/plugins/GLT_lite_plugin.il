@@ -219,13 +219,13 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
   prog((segments id menuItems newNode ensureResult)
     unless(stringp(label)
       GLTi_writeLog('ERROR "GLT_litePlugin: label must be a string")
-      return(nil)
+      return(list(nil "label must be a string" nil))
     )
     parent = if(parent then parent else "/")
     segments = GLTf_parseParentPath(parent)
     if(segments == 'error then
       GLTi_writeLog('ERROR sprintf(nil "GLT_litePlugin: Invalid parent path '%s'" parent))
-      return(nil)
+      return(list(nil sprintf(nil "Invalid parent path: '%s'" parent) nil))
     )
 
     ;; 读 plugins 栏 → 预生成唯一 id
@@ -243,7 +243,10 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
       GLTi_writeLog('ERROR sprintf(nil
         "GLT_litePlugin: Cannot mount under '%s': '%s' is not a submenu"
         parent caddr(ensureResult)))
-      return(nil)
+      return(list(nil
+        sprintf(nil "Cannot mount under '%s': '%s' is not a submenu"
+          parent caddr(ensureResult))
+        nil))
     )
 
     ;; 写回 plugins 栏

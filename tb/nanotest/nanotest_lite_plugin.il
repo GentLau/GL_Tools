@@ -277,17 +277,17 @@ procedure(TB_test_litePlugin_errors()
   ;; nil label
   let((ret)
     ret = GLT_litePlugin(nil 'myFunc list())
-    TB_assert(eq(ret nil) "nil label → nil"))
+    TB_assert(eq(car(ret) nil) "nil label → nil"))
 
   ;; non-string label
   let((ret)
     ret = GLT_litePlugin(42 'myFunc list())
-    TB_assert(eq(ret nil) "integer label → nil"))
+    TB_assert(eq(car(ret) nil) "integer label → nil"))
 
   ;; illegal parent format — GLTf_parseParentPath returns 'error
   let((ret)
     ret = GLT_litePlugin("Test" 'myFunc list() "bad")
-    TB_assert(eq(ret nil) "bad parent → nil"))
+    TB_assert(eq(car(ret) nil) "bad parent → nil"))
 
   ;; non-submenu parent — ensurePathExists returns nil status
   let((regBefore)
@@ -298,7 +298,7 @@ procedure(TB_test_litePlugin_errors()
     addRet = GLT_addMenuItem("Block" ?callback 'ignore))
   let((ret)
     ret = GLT_litePlugin("Kid" 'myFunc list() "/Block/")
-    TB_assert(eq(ret nil) "blocked by item → nil"))
+    TB_assert(eq(car(ret) nil) "blocked by item → nil"))
 
   TB_report("GLT_litePlugin(errors)")
 )
