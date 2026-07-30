@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.29 12:25:12.153
-\# Local time: CST (UTC+08:00) 2026.07.29 20:25:12.153
+\# Program start time:     UTC 2026.07.30 12:02:22.424
+\# Local time: CST (UTC+08:00) 2026.07.30 20:02:22.424
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x2200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x3400000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,319 MB
-\# Available memory:	     19,004 MB
+\# Initial sbrk value:	      1,160 MB
+\# Available memory:	     19,010 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,808 MB
-\# Max mem available:	     18,808 MB
+\# Maximum memory size:	     18,967 MB
+\# Max mem available:	     18,967 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		78580
+\# Process Id:		103813
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,17 +43,17 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,322 MB at UTC 2026.07.29 12:25:32.988
-\# Memory report: Maximum memory size now 18,532 MB at UTC 2026.07.29 12:25:32.988
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.29 12:25:32.988
+\# Available memory:         18,334 MB at UTC 2026.07.30 12:02:42.993
+\# Memory report: Maximum memory size now 18,544 MB at UTC 2026.07.30 12:02:42.993
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.30 12:02:42.993
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
+\# Memory report: using         223 MB, process size 1,965 MB at UTC 2026.07.30 12:02:43.016
 \o Loading schView.cxt 
 \o Loading selectSv.cxt 
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
-\# Memory report: using         232 MB, process size 1,974 MB at UTC 2026.07.29 12:25:33.105
 \o Loading auCore.cxt 
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
@@ -63,8 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [20:25:12.477026] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
+\# [20:02:22.476994] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [20:25:34.003408] periodic Lic check successful
-\# [20:25:34.016512] Feature usage summary:
-\# [20:25:34.369431]   111  
+\# [20:02:44.003376] periodic Lic check successful
+\# [20:02:44.016480] Feature usage summary:
+\# [20:02:44.369399]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -1504,315 +1504,13 @@
 \o --- TB_test_emptyCallback ---
 \o GL_Tools: This menu item has no callback bound.
 \o   [PASS] emptyCallback called without error
-\o   [PASS] no-callback item stores placeholder
-\o 
-\o ===== GLTf_emptyCallback =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] nil label → status=nil
-\o   [PASS] info mentions label
-\o   [PASS] result is nil on failure
-\o 
-\o ===== GLT_addMenuItem(bad_label) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] type='submenu rejected
-\o   [PASS] info mentions invalid type
-\o   [PASS] result is nil on failure
-\o   [PASS] bad symbol type rejected
-\o   [PASS] result is nil on failure
-\o   [PASS] integer type rejected
-\o   [PASS] result is nil on failure
-\o   [PASS] registry unchanged after error
-\o 
-\o ===== GLT_addMenuItem(bad_type) =====
-\o Total: 8  Passed: 8  Failed: 0
-\o   [PASS] bad parent format → rejected
-\o   [PASS] info mentions parent path
-\o   [PASS] result is nil on failure
-\o 
-\o ===== GLT_addMenuItem(bad_parent) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] root item → status=t
-\o   [PASS] info empty on success
-\o   [PASS] id starts with GLT_Menu_ext_
-\o   [PASS] id ends with label
-\o   [PASS] 1 item in menuItems
-\o   [PASS] label = MyTool
-\o   [PASS] type = item
-\o   [PASS] callback = placeholder
-\o   [PASS] enabled = t
-\o   [PASS] no children
-\o 
-\o ===== GLT_addMenuItem(root_item) =====
-\o Total: 10  Passed: 10  Failed: 0
-\o   [PASS] root separator → status=t
-\o   [PASS] id has correct prefix
-\o   [PASS] type = separator
-\o   [PASS] label empty
-\o 
-\o ===== GLT_addMenuItem(root_separator) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] nested item → status=t
-\o   [PASS] id reflects path
-\o   [PASS] 1 item at root (Tools submenu)
-\o   [PASS] root item = Tools
-\o   [PASS] Tools is submenu
-\o   [PASS] 1 child under Tools
-\o   [PASS] child = Run
-\o   [PASS] child id matches returned id
-\o 
-\o ===== GLT_addMenuItem(nested) =====
-\o Total: 8  Passed: 8  Failed: 0
-\o   [PASS] second item → success
-\o   [PASS] id for Item2
-\o   [PASS] still 1 submenu at root
-\o   [PASS] Group is submenu
-\o   [PASS] 2 children under Group
-\o   [PASS] first = Item1
-\o   [PASS] second = Item2
-\o 
-\o ===== GLT_addMenuItem(second_item) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] string callback → success
-\o   [PASS] callback = string
-\o   [PASS] list callback → success
-\o   [PASS] callback is a list
-\o   [PASS] cb[0] = myFunc
-\o   [PASS] cb[1] = arg1
-\o   [PASS] cb[2] = 42
-\o 
-\o ===== GLT_addMenuItem(callback_types) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] label with spaces → success
-\o   [PASS] id contains no space
-\o   [PASS] id = GLT_Menu_ext_My_Tool
-\o   [PASS] label keeps spaces for display
-\o   [PASS] label with / → success
-\o   [PASS] id sanitized from /
-\o   [PASS] parent with spaces → success
-\o   [PASS] id sanitized
-\o   [PASS] submenu label keeps spaces
-\o   [PASS] submenu id sanitized
-\o   [PASS] child label keeps spaces
-\o 
-\o ===== GLT_addMenuItem(label_safety) =====
-\o Total: 11  Passed: 11  Failed: 0
-\o   [PASS] parent='/' → root
-\o   [PASS] id from /
-\o   [PASS] parent='' → root
-\o   [PASS] id from empty string
-\o   [PASS] parent=nil → root
-\o   [PASS] id from nil
-\o   [PASS] all 3 at root level
-\o 
-\o ===== GLT_addMenuItem(parent_root_equiv) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] first register OK
-\o   [PASS] second register OK (overwrite)
-\o   [PASS] ids are different
-\o   [PASS] only 1 item after overwrite
-\o   [PASS] callback = cb2 (new)
-\o   [PASS] id = new id
-\o 
-\o ===== GLT_addMenuItem(overwrite) =====
-\o Total: 6  Passed: 6  Failed: 0
-\o   [PASS] mount under non-submenu → rejected
-\o   [PASS] error mentions not a submenu
-\o   [PASS] error mentions segment name
-\o 
-\o ===== GLT_addMenuItem(not_submenu) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] deep nested → status=t
-\o   [PASS] id reflects full path
-\o   [PASS] root = A
-\o   [PASS] A is submenu
-\o   [PASS] child = B
-\o   [PASS] B is submenu
-\o   [PASS] child = C
-\o   [PASS] C is submenu
-\o   [PASS] leaf = DeepTool
-\o 
-\o ===== GLT_addMenuItem(deep_nested) =====
-\o Total: 9  Passed: 9  Failed: 0
-\o   [PASS] nested overwrite → success
-\o   [PASS] only 1 child after overwrite
-\o   [PASS] callback = cb2
-\o   [PASS] id = returned id
-\o 
-\o ===== GLT_addMenuItem(nested_overwrite) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] 3 children: item, separator, item
-\o   [PASS] first = item
-\o   [PASS] second = separator
-\o   [PASS] third = item
-\o 
-\o ===== GLT_addMenuItem(nested_separator) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] item → separator type changed
-\o   [PASS] callback defaults to placeholder
-\o   [PASS] separator → item type changed
-\o   [PASS] callback restored
-\o 
-\o ===== GLT_addMenuItem(overwrite_type_change) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] submenu overwritten by item → success
-\o   [PASS] 1 item at root
-\o   [PASS] now an item, not submenu
-\o   [PASS] children gone (cascade)
-\o 
-\o ===== GLT_addMenuItem(submenu_to_item) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] 2 independent submenus at root
-\o   [PASS] first = GroupA
-\o   [PASS] second = GroupB
-\o   [PASS] GroupA removed, only GroupB left
-\o   [PASS] GroupB children untouched
-\o 
-\o ===== GLT_addMenuItem(multi_subtree) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] explicit id → success
-\o   [PASS] returned id matches input
-\o   [PASS] stored id matches
-\o   [PASS] label = IdTest
-\o   [PASS] duplicate id → rejected
-\o   [PASS] error mentions already exists
-\o   [PASS] error mentions the id
-\o   [PASS] id conflict across tree → rejected
-\o   [PASS] no id → auto-generated
-\o   [PASS] auto id has correct prefix
-\o   [PASS] explicit nil id → auto-generated
-\o   [PASS] auto id from explicit nil
-\o 
-\o ===== GLT_addMenuItem(explicit_id) =====
-\o Total: 12  Passed: 12  Failed: 0
-\o   [PASS] reordered keyword → success
-\o   [PASS] another reorder → success
-\o   [PASS] OrderA = separator
-\o   [PASS] OrderB = separator
-\o   [PASS] disabled item → success
-\o   [PASS] enabled = nil
-\o   [PASS] parent=nil → root
-\o   [PASS] id shows root level
-\o   [PASS] parent='' → root
-\o   [PASS] id shows root level
-\o   [PASS] all keywords → success
-\o   [PASS] custom id used
-\o   [PASS] submenu created
-\o   [PASS] callback = myCb
-\o   [PASS] id = custom id
-\o   [PASS] separator with disabled → success
-\o   [PASS] type = separator
-\o   [PASS] enabled = nil
-\o 
-\o ===== GLT_addMenuItem(keyword_behavior) =====
-\o Total: 18  Passed: 18  Failed: 0
-\o   [PASS] id without GLT_Menu_ext_ prefix → rejected
-\o   [PASS] info mentions required prefix
-\o   [PASS] registry unchanged
-\o 
-\o ===== GLT_removeMenuItem(bad_prefix) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] registered
-\o   [PASS] removed → status=t
-\o   [PASS] info empty
-\o   [PASS] result empty
-\o   [PASS] registry empty after removal
-\o 
-\o ===== GLT_removeMenuItem(root_item) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] remove nested → status=t
-\o   [PASS] Group still exists
-\o   [PASS] Group still submenu
-\o   [PASS] 1 child remains
-\o   [PASS] ItemB remains
-\o 
-\o ===== GLT_removeMenuItem(nested) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] remove last child → success
-\o   [PASS] Solo submenu still exists
-\o   [PASS] still a submenu
-\o   [PASS] children is empty
-\o   [PASS] add to emptied submenu → success
-\o   [PASS] child added back
-\o   [PASS] label = NewItem
-\o 
-\o ===== GLT_removeMenuItem(last_child) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] remove submenu → status=t
-\o   [PASS] entire subtree removed by cascade
-\o 
-\o ===== GLT_removeMenuItem(cascade) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] non-existent id → silent success
-\o   [PASS] info empty
-\o 
-\o ===== GLT_removeMenuItem(nonexistent) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] nil id → rejected
-\o   [PASS] empty id → rejected
-\o   [PASS] bare prefix → silent success
-\o   [PASS] tree unchanged
-\o 
-\o ===== GLT_removeMenuItem(edge_ids) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] remove overwritten old id → silent success
-\o   [PASS] new id still present
-\o 
-\o ===== GLT_removeMenuItem(overwritten_id) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] double remove → silent success
-\o 
-\o ===== GLT_removeMenuItem(double_remove) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] first id clean
-\o   [PASS] re-add → same id (no spurious suffix)
-\o   [PASS] cascade-delete then re-add to same path → success
-\o 
-\o ===== GLT_add_remove_readd_cycle =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] tree empty after cascade
-\o   [PASS] re-add to deeper path → success
-\o   [PASS] id reflects full new path
-\o   [PASS] A recreated
-\o   [PASS] B recreated
-\o   [PASS] C recreated
-\o   [PASS] leaf = Deeper
-\o 
-\o ===== GLT_cascade_rebuild =====
-\o Total: 7  Passed: 7  Failed: 0
-\o --- TB_test_stress ---
-\o   [PASS] 10-level deep → success
-\o   [PASS] 10-segment id
-\o   [PASS] level 1 has 1 node
-\o   [PASS] level 2 has 1 node
-\o   [PASS] level 3 has 1 node
-\o   [PASS] level 4 has 1 node
-\o   [PASS] level 5 has 1 node
-\o   [PASS] level 6 has 1 node
-\o   [PASS] level 7 has 1 node
-\o   [PASS] level 8 has 1 node
-\o   [PASS] level 9 has 1 node
-\o   [PASS] level 10 has 1 node
-\o   [PASS] leaf at depth 10
-\o   [PASS] 25 items under /Bulk/
-\o   [PASS] all Dups got unique ids
-\o 
-\o ===== stress =====
-\o Total: 15  Passed: 15  Failed: 0
-\o   [PASS] debugOn returns t
-\o   [PASS] debugOn sets debug=t
-\o   [PASS] debugOff returns t
-\o   [PASS] debugOff sets debug=nil
-\o 
-\o ===== GLT_debugOn/GLT_debugOff =====
-\o Total: 4  Passed: 4  Failed: 0
-\o 
-\t t
+\e *Error* return: return can only be used within a prog
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [20:25:35.001368] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [20:25:35.016520] Feature usage summary:
-\# [20:25:35.242591]   111  
-\# Memory report: on exit            285 MB, process size 2,034 MB at UTC 2026.07.29 12:25:35.642
-\# Memory report: peak usage         285 MB, process size 2,034 MB
+\# [20:02:45.001336] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [20:02:45.016488] Feature usage summary:
+\# [20:02:45.242559]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.30 12:02:45.656
+\# Memory report: peak usage         284 MB, process size 2,033 MB
