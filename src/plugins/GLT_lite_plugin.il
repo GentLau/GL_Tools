@@ -212,51 +212,24 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 )
 
 ;; ==============================================================================
-;; 主函数：GLT_litePlugin — 不依赖 GLT_addMenuItem，直接操作 registry
+;; 主函数：GLT_litePlugin — 委托 GLTf_registerNode 注册，仅做 id 预生成
 ;; ==============================================================================
 
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
-  prog((segments id menuItems newNode ensureResult)
-    unless(stringp(label)
-      GLTi_writeLog('ERROR "GLT_litePlugin: label must be a string")
-      return(list(nil "label must be a string" nil))
-    )
+  prog((segments id)
+    ;; 预生成 id（回调 list('GLTf_litePluginCB id) 需要）
     parent = if(parent then parent else "/")
     segments = GLTf_parseParentPath(parent)
     if(segments == 'error then
-      GLTi_writeLog('ERROR sprintf(nil "GLT_litePlugin: Invalid parent path '%s'" parent))
       return(list(nil sprintf(nil "Invalid parent path: '%s'" parent) nil))
     )
+    id = GLTf_resolveIdConflict(
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+      GLTf_generateId(segments label))
 
-    ;; 读 plugins 栏 → 预生成唯一 id
-    menuItems = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
-    id = GLTf_resolveIdConflict(menuItems GLTf_generateId(segments label))
-
-    ;; 构造 litePlugin node — spec 存入 children
-    newNode = GLTf_menuBuildNode(id label 'litePlugin
-      list('GLTf_litePluginCB id) t
-      list(list('funcName funcName) list('paramSpecs paramSpecs)))
-
-    ;; 路径确保 + 插入
-    ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
-    unless(cadr(ensureResult)
-      GLTi_writeLog('ERROR sprintf(nil
-        "GLT_litePlugin: Cannot mount under '%s': '%s' is not a submenu"
-        parent caddr(ensureResult)))
-      return(list(nil
-        sprintf(nil "Cannot mount under '%s': '%s' is not a submenu"
-          parent caddr(ensureResult))
-        nil))
-    )
-
-    ;; 写回 plugins 栏
-    GLTv_registry = GLTi_assocSet('menuItems
-      GLTi_assocSet('plugins car(ensureResult)
-        GLTi_assocGet('menuItems GLTv_registry))
-      GLTv_registry)
-
-    GLTi_writeLog('INFO sprintf(nil "Lite plugin built: %s (id=%s)" label id))
-    return(list(t "" id))
+    return(GLTf_registerNode(label 'litePlugin
+      list('GLTf_litePluginCB id) t parent id
+      list(list('funcName funcName) list('paramSpecs paramSpecs))))
   )
 )
 

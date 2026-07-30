@@ -308,24 +308,13 @@ procedure(GLTf_removeFromTree(nodes id)
   )
 )
 
-;; ===== 公共 API =====
+;; ===== 内部：统一注册节点 =====
+;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
+;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
 
-;; 输入：label    — 菜单栏显示文本（必须，string）
-;;       callback — 回调（@key，默认 GLTf_emptyCallback）
-;;       type     — 菜单项类型（@key，默认 'item；'submenu 不对外暴露）
-;;       enabled  — 启用状态（@key，默认 t）
-;;       parent   — 挂载路径（@key，默认 "/"，"/A/B/" 格式）
-;;       id       — 强制指定 id（@key，默认 nil；nil 则自动生成）
-;; 输出：list(t / nil, info, result)
-;;       status=t → info=""，result=生成的 id
-;;       status=nil → info=错误描述，result=nil
-;; 功能：向 GLTv_registry.menuItems.plugins 注册新菜单项。系统自动解析 parent 路径、
-;;       创建缺失的中间 submenu 容器、生成唯一 id（冲突加后缀 _2, _3...）、
-;;       处理同位置覆盖（同 parent + 同 label → 覆盖旧项），最后自动重建菜单。
-;;       若外部传入 id，跳过自动生成，直接使用传入 id；若与已有 id 冲突则拒绝。
-procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+procedure(GLTf_registerNode(label type callback enabled parent id children)
   prog((segments menuItems newNode ensureResult errorSeg)
-    ; --- 归一化 parent：nil / "" / "/" 均为根层级 ---
+    ; --- 归一化 parent ---
     parent = if(parent then parent else "/")
     ; --- 检查 GL_Tools 是否已初始化 ---
     unless(boundp('GLTv_registry) && GLTv_registry
@@ -336,7 +325,7 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       return(list(nil "label must be a string" nil))
     )
     ; --- 校验 type ---
-    unless(type == 'item || type == 'separator
+    unless(type == 'item || type == 'separator || type == 'litePlugin
       return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
     ; --- 解析 parent 路径 ---
@@ -349,7 +338,6 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       menuItems = GLTi_assocGet('plugins reg))
     ; --- id：外部传入则直接使用，否则自动生成 ---
     if(id then
-      ; 外部 id → 冲突检查
       when(GLTf_findNodeById(menuItems id)
         return(list(nil sprintf(nil "id already exists: %s" id) nil))
       )
@@ -358,7 +346,7 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       id = GLTf_resolveIdConflict(menuItems id)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled nil)
+    newNode = GLTf_menuBuildNode(id label type callback enabled children)
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
@@ -368,13 +356,23 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
         nil))
     )
     menuItems = car(ensureResult)
-    ; --- 写回 plugins 栏（重建由系统在确定性时机统一触发） ---
+    ; --- 写回 plugins 栏 ---
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       reg = GLTi_assocSet('plugins menuItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id parent))
     return(list(t "" id))
   )
+)
+
+;; ===== 公共 API =====
+
+;; GLT_addMenuItem — 第三方菜单注册。item / separator 类型。
+;; GLT_litePlugin   — 轻量插件注册。type='litePlugin，children 存 spec。
+;; 两者均委托 GLTf_registerNode 完成实际注册。
+
+procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+  return(GLTf_registerNode(label type callback enabled parent id nil))
 )
 
 ;; 输入：id — 待移除菜单项的唯一标识（必须以 "GLT_Menu_ext_" 开头）
