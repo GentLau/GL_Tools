@@ -34,3 +34,9 @@ GLTv_logLineCount = nil
 
 ;; 8.6 Menu — 菜单控件
 GLTv_menu = nil
+
+;; 8.7 LitePlugin — 轻量插件
+GLT_litePlugin_version = "V1.0Alpha"
+unless(boundp('GLTv_litePluginForms)
+  GLTv_litePluginForms = makeTable("litePluginForms" nil)
+)
