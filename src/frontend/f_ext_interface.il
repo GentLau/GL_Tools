@@ -580,7 +580,12 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
 ;; ===================================================================
 
 procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
-  return(GLTf_registerNode(label type callback enabled parent id nil))
+  prog(()
+    unless(type == 'item || type == 'separator
+      return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
+    )
+    return(GLTf_registerNode(label type callback enabled parent id nil))
+  )
 )
 
 ;; 输入：id — 待移除菜单项的唯一标识（必须以 "GLT_Menu_ext_" 开头）
