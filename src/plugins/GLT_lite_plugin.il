@@ -233,17 +233,9 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
     id = GLTf_resolveIdConflict(menuItems GLTf_generateId(segments label))
 
     ;; 构造 litePlugin node — spec 存入 children
-    newNode = list(
-      list('id id)
-      list('label label)
-      list('type 'litePlugin)
-      list('callback list('GLTf_litePluginCB id))
-      list('enabled t)
-      list('children list(
-        list('funcName funcName)
-        list('paramSpecs paramSpecs)
-      ))
-    )
+    newNode = GLTf_menuBuildNode(id label 'litePlugin
+      list('GLTf_litePluginCB id) t
+      list(list('funcName funcName) list('paramSpecs paramSpecs)))
 
     ;; 路径确保 + 插入
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
