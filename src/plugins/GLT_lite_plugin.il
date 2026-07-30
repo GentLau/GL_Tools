@@ -156,7 +156,7 @@ procedure(GLTf_litePluginCB(id)
     node = GLTf_findNodeById(
       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
     unless(node
-      printf("ERROR: Lite plugin node not found for id '%s'\n" id)
+      GLTi_writeLog('ERROR sprintf(nil "GLTf_litePluginCB: node not found for id '%s'" id))
       return(nil)
     )
     spec = let((children) children = GLTi_assocGet('children node)
@@ -218,13 +218,13 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
   prog((segments id menuItems newNode ensureResult)
     unless(stringp(label)
-      printf("ERROR: label must be a string\n")
+      GLTi_writeLog('ERROR "GLT_litePlugin: label must be a string")
       return(nil)
     )
     parent = if(parent then parent else "/")
     segments = GLTf_parseParentPath(parent)
     if(segments == 'error then
-      printf("ERROR: Invalid parent path '%s'\n" parent)
+      GLTi_writeLog('ERROR sprintf(nil "GLT_litePlugin: Invalid parent path '%s'" parent))
       return(nil)
     )
 
@@ -240,8 +240,9 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
     ;; 路径确保 + 插入
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
-      printf("ERROR: Cannot mount under '%s': '%s' is not a submenu\n"
-        parent caddr(ensureResult))
+      GLTi_writeLog('ERROR sprintf(nil
+        "GLT_litePlugin: Cannot mount under '%s': '%s' is not a submenu"
+        parent caddr(ensureResult)))
       return(nil)
     )
 
@@ -251,9 +252,7 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
         GLTi_assocGet('menuItems GLTv_registry))
       GLTv_registry)
 
-    printf("Lite plugin built: %s -> %s(" label funcName)
-    foreach(ps paramSpecs printf(" %s" nth(0 ps)))
-    printf(" )  (id: %s)\n" id)
+    GLTi_writeLog('INFO sprintf(nil "Lite plugin built: %s (id=%s)" label id))
     return(list(t "" id))
   )
 )
