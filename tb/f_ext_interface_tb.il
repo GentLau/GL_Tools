@@ -1189,7 +1189,7 @@ procedure(TB_test_addMenuItem_callback_execution()
     TB_assert(index(cbStr "TB_cb_marker") "string contains func name")
     ; 模拟 HI 点击 — HI eval(cbStr)
     evalstring(cbStr)
-    TB_assert(eq(TB_cb_marker_value 'list_ok) "list callback executed via menuBuildCallbackString + evalstring")
+    TB_assert(GLTi_strEqual(TB_cb_marker_value "list_ok") "list callback executed via menuBuildCallbackString + evalstring")
   )
 
   ;; 3. Symbol callback — 模拟 HI eval("funcName()")
