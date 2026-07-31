@@ -346,7 +346,8 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
       id = GLTf_resolveIdConflict(menuItems id)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled children)
+    newNode = GLTf_menuBuildNode(id label type callback enabled 87说8
+      )
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
@@ -424,7 +425,9 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym)
 ;; 表单创建
 
 procedure(GLTf_litePlugin_createForm(id spec)
-  let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form)
+  let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form
+       hasLibName hasCellName hasViewName needsAutoLib needsAutoCell
+       libFieldSym cellFieldSym)
     label      = nth(0 spec)
     funcName   = nth(1 spec)
     paramSpecs = nth(2 spec)
@@ -433,8 +436,24 @@ procedure(GLTf_litePlugin_createForm(id spec)
     cv = errset(geGetEditCellView())
     cv = if(cv then car(cv) else nil)
 
+    ;; 预扫描：检测是否需要自动插入 lib/cell 筛选项
+    hasLibName = nil
+    hasCellName = nil
+    hasViewName = nil
+    foreach(ps paramSpecs
+      case(nth(1 ps)
+        ('libName   hasLibName = t)
+        ('cellName  hasCellName = t)
+        ('viewName  hasViewName = t)
+      )
+    )
+    needsAutoLib  = (hasCellName || hasViewName) && !hasLibName
+    needsAutoCell = hasViewName && !hasCellName
+
     fields = nil
     y = 20
+    libFieldSym = nil
+    cellFieldSym = nil
 
     ;; 第1行：func 字段（只读，显示目标函数名）
     fields = append1(fields
@@ -444,11 +463,32 @@ procedure(GLTf_litePlugin_createForm(id spec)
         20:y 700:30 60))
     y = y + 40
 
+    ;; 自动插入 libName（仅筛选，非回调参数）
+    when(needsAutoLib
+      libFieldSym = 'GLT_lp_lib_auto
+      fields = append1(fields
+        list(ddHiCreateLibraryComboField(?name libFieldSym ?prompt "Library"
+               ?value if(cv then cv~>libName else "") ?defValue "")
+             20:y 700:30 60))
+      y = y + 40
+    )
+
+    ;; 自动插入 cellName（仅筛选，非回调参数；联动 libName）
+    when(needsAutoCell
+      cellFieldSym = 'GLT_lp_cell_auto
+      fields = append1(fields
+        list(ddHiCreateCellComboField(?name cellFieldSym ?prompt "Cell"
+               ?value if(cv then cv~>cellName else "") ?defValue ""
+               ?libName libFieldSym)
+             20:y 700:30 60))
+      y = y + 40
+    )
+
     ;; 遍历 paramSpecs，每个参数一个 HI 字段
     idx = 0
     fieldSyms = nil
     foreach(ps paramSpecs
-      let((psLabel psType psDefault fieldSym promptWidth)
+      let((psLabel psType psDefault fieldSym promptWidth field)
         psLabel  = nth(0 ps)
         psType   = nth(1 ps)
         psDefault = if(nth(2 ps) then nth(2 ps)
@@ -461,8 +501,24 @@ procedure(GLTf_litePlugin_createForm(id spec)
                        (t      "")))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
         promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
-        fields = append1(fields
-          list(GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym) 20:y 700:30 promptWidth))
+        ;; libName/cellName/viewName 带联动参数，不走 buildField
+        field = case(psType
+          ('libName
+            libFieldSym = fieldSym  ;; 记录为首个 libName 字段，供后续联动
+            ddHiCreateLibraryComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault))
+          ('cellName
+            cellFieldSym = fieldSym  ;; 记录为首个 cellName 字段，供 viewName 联动
+            ddHiCreateCellComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault ?libName libFieldSym))
+          ('viewName
+            ddHiCreateViewComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault
+              ?libName libFieldSym ?cellName cellFieldSym ?viewTypes '("schematic")))
+          (t
+            GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym))
+        )
+        fields = append1(fields list(field 20:y 700:30 promptWidth))
         fieldSyms = append1(fieldSyms fieldSym)
         y = y + 40
         idx = idx + 1
