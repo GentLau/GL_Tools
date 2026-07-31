@@ -1179,7 +1179,7 @@ procedure(TB_test_addMenuItem_callback_execution()
   ;; 2. List callback — 模拟 HI eval(GLTf_menuBuildCallbackString(callback))
   let((ret node cbStr)
     TB_cb_marker_value = nil
-    ret = GLT_addMenuItem("ListCb" ?callback list('TB_cb_marker 'list_ok))
+    ret = GLT_addMenuItem("ListCb" ?callback list('TB_cb_marker "list_ok"))
     TB_assert(eq(car(ret) t) "list callback registered")
     node = cadr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
     TB_assert(listp(GLTi_assocGet('callback node)) "stored callback is list")
