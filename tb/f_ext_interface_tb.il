@@ -1152,11 +1152,78 @@ procedure(TB_test_addMenuItem_keyword_behavior()
 )
 
 ;; ===================================================================
+;; callback 联动测试 — 模拟 HI 点击触发回调
+;; ===================================================================
+
+procedure(TB_test_addMenuItem_callback_execution()
+  printf("--- TB_test_addMenuItem_callback_execution ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(
+    list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. String callback — 模拟 HI eval(callbackString)
+  let((ret node cbStr)
+    TB_cb_marker_value = nil
+    ret = GLT_addMenuItem("StringCb" ?callback "TB_cb_marker_value = 'string_ok")
+    TB_assert(eq(car(ret) t) "string callback registered")
+    node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+    cbStr = GLTi_assocGet('callback node)
+    TB_assert(stringp(cbStr) "stored callback is string")
+    TB_assert(GLTi_strEqual(cbStr "TB_cb_marker_value = 'string_ok") "string callback content matches")
+    ; 模拟 HI 点击 — HI 直接 eval(callbackString)
+    evalstring(cbStr)
+    TB_assert(eq(TB_cb_marker_value 'string_ok) "string callback executed via evalstring")
+  )
+
+  ;; 2. List callback — 模拟 HI eval(GLTf_menuBuildCallbackString(callback))
+  let((ret node cbStr)
+    TB_cb_marker_value = nil
+    ret = GLT_addMenuItem("ListCb" ?callback list('TB_cb_marker 'list_ok))
+    TB_assert(eq(car(ret) t) "list callback registered")
+    node = cadr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+    TB_assert(listp(GLTi_assocGet('callback node)) "stored callback is list")
+    ; 转换 (menuBuild 在渲染时做的事)
+    cbStr = GLTf_menuBuildCallbackString(GLTi_assocGet('callback node))
+    TB_assert(stringp(cbStr) "list callback → string")
+    TB_assert(index(cbStr "TB_cb_marker") "string contains func name")
+    ; 模拟 HI 点击 — HI eval(cbStr)
+    evalstring(cbStr)
+    TB_assert(eq(TB_cb_marker_value 'list_ok) "list callback executed via menuBuildCallbackString + evalstring")
+  )
+
+  ;; 3. Symbol callback — 模拟 HI eval("funcName()")
+  let((ret node cbStr)
+    TB_cb_marker_value = nil
+    ret = GLT_addMenuItem("SymCb" ?callback 'TB_cb_marker_sym)
+    TB_assert(eq(car(ret) t) "symbol callback registered")
+    node = caddr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+    TB_assert(symbolp(GLTi_assocGet('callback node)) "stored callback is symbol")
+    cbStr = GLTf_menuBuildCallbackString(GLTi_assocGet('callback node))
+    TB_assert(stringp(cbStr) "symbol callback → string")
+    TB_assert(GLTi_strEqual(cbStr "TB_cb_marker_sym()") "symbol → funcName()")
+    evalstring(cbStr)
+    TB_assert(eq(TB_cb_marker_value 'sym_ok) "symbol callback executed")
+  )
+
+  TB_report("GLT_addMenuItem(callback_execution)")
+)
+
+;; ===================================================================
 ;; GLT_litePlugin 测试
 ;; ===================================================================
 
 procedure(TB_lp_dummyCb(name count @optional flag)
   printf("TB_lp_dummyCb called: %L %L %L\n" name count flag)
+)
+
+;; Helper for callback execution tests — 设置 flag 以验证回调被触发
+procedure(TB_cb_marker(val)
+  TB_cb_marker_value = val
+)
+
+procedure(TB_cb_marker_sym()
+  TB_cb_marker_value = 'sym_ok
 )
 
 procedure(TB_test_litePlugin_root_item()
@@ -1344,6 +1411,53 @@ procedure(TB_test_litePlugin_parent_equiv()
   TB_report("GLT_litePlugin(parent_equiv)")
 )
 
+;; litePlugin 联动测试 — 模拟菜单点击触发 GLTf_litePluginCB
+procedure(TB_test_litePlugin_callback_click()
+  printf("--- TB_test_litePlugin_callback_click ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ; 使用简单 string 参数，最小化 HI 依赖（hiCreateStringField 兼容性最好）
+  let((ret id node cb cbStr form)
+    ret = GLT_litePlugin("ClickTest" 'myFunc list(list("Name" 'string "hello")))
+    TB_assert(eq(car(ret) t) "registered")
+    id = caddr(ret)
+    node = GLTf_findNodeById(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
+    TB_assert(neq(node nil) "node found in registry")
+
+    ; 验证 forms table 初始为空
+    TB_assert(eq(GLTv_litePluginForms[id] nil) "form not yet cached before click")
+
+    ; 模拟 HI 完整点击链：
+    ;   callback = list('GLTf_litePluginCB id)
+    ;   → GLTf_menuBuildCallbackString(callback) → "GLTf_litePluginCB(\"id\")"
+    ;   → HI evalstring(that) → GLTf_litePluginCB(id)
+    ; errset 保护：hiDisplayForm 在 headless 模式下可能不可用
+    cb = GLTi_assocGet('callback node)
+    TB_assert(listp(cb) "litePlugin callback is list")
+    TB_assert(eq(car(cb) 'GLTf_litePluginCB) "litePlugin cb[0]=GLTf_litePluginCB")
+    cbStr = GLTf_menuBuildCallbackString(cb)
+    TB_assert(stringp(cbStr) "callback → string")
+    TB_assert(index(cbStr "GLTf_litePluginCB") "string contains GLTf_litePluginCB")
+    TB_assert(index(cbStr id) "string contains node id")
+    errset(evalstring(cbStr))
+
+    ; 验证表单是否已缓存（hiCreateAppForm + hiDisplayForm 在 headless 可能失败）
+    form = GLTv_litePluginForms[id]
+    if(form then
+      TB_assert(neq(form nil) "form cached after first click")
+      ; 第二次点击 → 应复用缓存表单
+      errset(evalstring(cbStr))
+      TB_assert(eq(GLTv_litePluginForms[id] form) "second click reuses cached form")
+    else
+      printf("NOTE: form creation unavailable (headless?) — cache reuse test skipped\n")
+    )
+  )
+
+  TB_report("GLT_litePlugin(callback_click)")
+)
+
 ;; ===================================================================
 ;; 调试开关（保留）
 ;; ===================================================================
@@ -1400,6 +1514,7 @@ procedure(TB_run_ext_interface()
   TB_test_addMenuItem_multi_subtree()
   TB_test_addMenuItem_explicit_id()
   TB_test_addMenuItem_keyword_behavior()
+  TB_test_addMenuItem_callback_execution()
   ;; 公共 API — GLT_litePlugin
   TB_test_litePlugin_root_item()
   TB_test_litePlugin_nested()
@@ -1411,6 +1526,7 @@ procedure(TB_run_ext_interface()
   TB_test_litePlugin_removal()
   TB_test_litePlugin_mixed_siblings()
   TB_test_litePlugin_parent_equiv()
+  TB_test_litePlugin_callback_click()
   ;; 公共 API — GLT_removeMenuItem
   TB_test_removeMenuItem_bad_prefix()
   TB_test_removeMenuItem_root_item()
