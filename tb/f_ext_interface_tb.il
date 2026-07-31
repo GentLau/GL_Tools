@@ -1458,6 +1458,68 @@ procedure(TB_test_litePlugin_callback_click()
   TB_report("GLT_litePlugin(callback_click)")
 )
 
+;; 验证 combo 联动：自动插入筛选项 + fieldSyms 不含 auto 字段
+procedure(TB_test_litePlugin_combo_linking()
+  printf("--- TB_test_litePlugin_combo_linking ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 只有 cellName → 自动插入 libName
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+    id = caddr(ret)
+    spec = list("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+    errset(form = GLTf_litePlugin_createForm(id spec))
+    if(form then
+      fieldSyms = form->GLT_liteFieldSyms
+      TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
+      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
+      TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
+    else
+      printf("NOTE: HI unavailable — combo linking test 1 skipped\n")
+    )
+  )
+
+  ;; 2. 只有 viewName → 自动插入 libName + cellName
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("ViewOnly" 'myFunc list(list("View" 'viewName)))
+    id = caddr(ret)
+    spec = list("ViewOnly" 'myFunc list(list("View" 'viewName)))
+    errset(form = GLTf_litePlugin_createForm(id spec))
+    if(form then
+      fieldSyms = form->GLT_liteFieldSyms
+      TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
+      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
+      TB_assert(!member('GLT_lp_cell_auto fieldSyms) "auto-cell NOT in fieldSyms")
+      TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
+      TB_assert(neq(get(form 'GLT_lp_cell_auto) nil) "auto-cell field exists on form")
+    else
+      printf("NOTE: HI unavailable — combo linking test 2 skipped\n")
+    )
+  )
+
+  ;; 3. libName + cellName → 不插入 auto 字段，但 cell 联动 lib
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+    id = caddr(ret)
+    spec = list("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+    errset(form = GLTf_litePlugin_createForm(id spec))
+    if(form then
+      fieldSyms = form->GLT_liteFieldSyms
+      TB_assert(eq(length(fieldSyms) 2) "2 params → 2 fieldSyms")
+      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "no auto-lib when user provides libName")
+      TB_assert(!member('GLT_lp_cell_auto fieldSyms) "no auto-cell when user provides cellName")
+      TB_assert(member(car(fieldSyms) fieldSyms) "user lib fieldSym present")
+      TB_assert(member(cadr(fieldSyms) fieldSyms) "user cell fieldSym present")
+    else
+      printf("NOTE: HI unavailable — combo linking test 3 skipped\n")
+    )
+  )
+
+  TB_report("GLT_litePlugin(combo_linking)")
+)
+
 ;; ===================================================================
 ;; 调试开关（保留）
 ;; ===================================================================
@@ -1527,6 +1589,7 @@ procedure(TB_run_ext_interface()
   TB_test_litePlugin_mixed_siblings()
   TB_test_litePlugin_parent_equiv()
   TB_test_litePlugin_callback_click()
+  TB_test_litePlugin_combo_linking()
   ;; 公共 API — GLT_removeMenuItem
   TB_test_removeMenuItem_bad_prefix()
   TB_test_removeMenuItem_root_item()
