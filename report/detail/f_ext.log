@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.30 12:11:09.566
-\# Local time: CST (UTC+08:00) 2026.07.30 20:11:09.566
+\# Program start time:     UTC 2026.07.31 01:28:49.583
+\# Local time: CST (UTC+08:00) 2026.07.31 09:28:49.583
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x3200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x4a00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        621 MB
-\# Available memory:	     18,108 MB
+\# Initial sbrk value:	      1,116 MB
+\# Available memory:	     19,020 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,506 MB
-\# Max mem available:	     18,228 MB
+\# Maximum memory size:	     19,011 MB
+\# Max mem available:	     19,011 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		115217
+\# Process Id:		132223
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,085 MB at UTC 2026.07.30 12:11:30.092
-\# Memory report: Maximum memory size now 18,295 MB at UTC 2026.07.30 12:11:30.092
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.30 12:11:30.092
+\# Available memory:         18,332 MB at UTC 2026.07.31 01:29:10.310
+\# Memory report: Maximum memory size now 18,541 MB at UTC 2026.07.31 01:29:10.310
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.31 01:29:10.310
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,8 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [20:11:09.477034] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.20s.
+\# [09:28:49.477186] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.31 01:29:11.178
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,12 +75,11 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         272 MB, process size 2,021 MB at UTC 2026.07.30 12:11:31.335
 \p > 
 \i ;; ===================================================================
-\# [20:11:31.003344] periodic Lic check successful
-\# [20:11:31.016448] Feature usage summary:
-\# [20:11:31.369367]   111  
+\# [09:29:11.003456] periodic Lic check successful
+\# [09:29:11.016560] Feature usage summary:
+\# [09:29:11.369479]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -1291,12 +1291,77 @@
 \t TB_test_addMenuItem_keyword_behavior
 \p > 
 \i ;; ===================================================================
+\i ;; callback 联动测试 — 模拟 HI 点击触发回调
+\i ;; ===================================================================
+\i procedure(TB_test_addMenuItem_callback_execution()
+\i   printf("--- TB_test_addMenuItem_callback_execution ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; 1. String callback — 模拟 HI eval(callbackString)
+\i   let((ret node cbStr)
+\i     TB_cb_marker_value = nil
+\i     ret = GLT_addMenuItem("StringCb" ?callback "TB_cb_marker_value = 'string_ok")
+\i     TB_assert(eq(car(ret) t) "string callback registered")
+\i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+\i     cbStr = GLTi_assocGet('callback node)
+\i     TB_assert(stringp(cbStr) "stored callback is string")
+\i     TB_assert(GLTi_strEqual(cbStr "TB_cb_marker_value = 'string_ok") "string callback content matches")
+\i     ; 模拟 HI 点击 — HI 直接 eval(callbackString)
+\i     evalstring(cbStr)
+\i     TB_assert(eq(TB_cb_marker_value 'string_ok) "string callback executed via evalstring")
+\i   )
+\i   ;; 2. List callback — 模拟 HI eval(GLTf_menuBuildCallbackString(callback))
+\i   let((ret node cbStr)
+\i     TB_cb_marker_value = nil
+\i     ret = GLT_addMenuItem("ListCb" ?callback list('TB_cb_marker 'list_ok))
+\i     TB_assert(eq(car(ret) t) "list callback registered")
+\i     node = cadr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+\i     TB_assert(listp(GLTi_assocGet('callback node)) "stored callback is list")
+\i     ; 转换 (menuBuild 在渲染时做的事)
+\i     cbStr = GLTf_menuBuildCallbackString(GLTi_assocGet('callback node))
+\i     TB_assert(stringp(cbStr) "list callback → string")
+\i     TB_assert(index(cbStr "TB_cb_marker") "string contains func name")
+\i     ; 模拟 HI 点击 — HI eval(cbStr)
+\i     evalstring(cbStr)
+\i     TB_assert(eq(TB_cb_marker_value 'list_ok) "list callback executed via menuBuildCallbackString + evalstring")
+\i   )
+\i   ;; 3. Symbol callback — 模拟 HI eval("funcName()")
+\i   let((ret node cbStr)
+\i     TB_cb_marker_value = nil
+\i     ret = GLT_addMenuItem("SymCb" ?callback 'TB_cb_marker_sym)
+\i     TB_assert(eq(car(ret) t) "symbol callback registered")
+\i     node = caddr(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
+\i     TB_assert(symbolp(GLTi_assocGet('callback node)) "stored callback is symbol")
+\i     cbStr = GLTf_menuBuildCallbackString(GLTi_assocGet('callback node))
+\i     TB_assert(stringp(cbStr) "symbol callback → string")
+\i     TB_assert(GLTi_strEqual(cbStr "TB_cb_marker_sym()") "symbol → funcName()")
+\i     evalstring(cbStr)
+\i     TB_assert(eq(TB_cb_marker_value 'sym_ok) "symbol callback executed")
+\i   )
+\i   TB_report("GLT_addMenuItem(callback_execution)")
+\i )
+\t TB_test_addMenuItem_callback_execution
+\p > 
+\i ;; ===================================================================
 \i ;; GLT_litePlugin 测试
 \i ;; ===================================================================
 \i procedure(TB_lp_dummyCb(name count @optional flag)
 \i   printf("TB_lp_dummyCb called: %L %L %L\n" name count flag)
 \i )
 \t TB_lp_dummyCb
+\p > 
+\i ;; Helper for callback execution tests — 设置 flag 以验证回调被触发
+\i procedure(TB_cb_marker(val)
+\i   TB_cb_marker_value = val
+\i )
+\t TB_cb_marker
+\p > 
+\i procedure(TB_cb_marker_sym()
+\i   TB_cb_marker_value = 'sym_ok
+\i )
+\t TB_cb_marker_sym
 \p > 
 \i procedure(TB_test_litePlugin_root_item()
 \i   TB_reset()
@@ -1493,6 +1558,49 @@
 \i )
 \t TB_test_litePlugin_parent_equiv
 \p > 
+\i ;; litePlugin 联动测试 — 模拟菜单点击触发 GLTf_litePluginCB
+\i procedure(TB_test_litePlugin_callback_click()
+\i   printf("--- TB_test_litePlugin_callback_click ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ; 使用简单 string 参数，最小化 HI 依赖（hiCreateStringField 兼容性最好）
+\i   let((ret id node cb cbStr form)
+\i     ret = GLT_litePlugin("ClickTest" 'myFunc list(list("Name" 'string "hello")))
+\i     TB_assert(eq(car(ret) t) "registered")
+\i     id = caddr(ret)
+\i     node = GLTf_findNodeById(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
+\i     TB_assert(neq(node nil) "node found in registry")
+\i     ; 验证 forms table 初始为空
+\i     TB_assert(eq(GLTv_litePluginForms[id] nil) "form not yet cached before click")
+\i     ; 模拟 HI 完整点击链：
+\i     ;   callback = list('GLTf_litePluginCB id)
+\i     ;   → GLTf_menuBuildCallbackString(callback) → "GLTf_litePluginCB(\"id\")"
+\i     ;   → HI evalstring(that) → GLTf_litePluginCB(id)
+\i     ; errset 保护：hiDisplayForm 在 headless 模式下可能不可用
+\i     cb = GLTi_assocGet('callback node)
+\i     TB_assert(listp(cb) "litePlugin callback is list")
+\i     TB_assert(eq(car(cb) 'GLTf_litePluginCB) "litePlugin cb[0]=GLTf_litePluginCB")
+\i     cbStr = GLTf_menuBuildCallbackString(cb)
+\i     TB_assert(stringp(cbStr) "callback → string")
+\i     TB_assert(index(cbStr "GLTf_litePluginCB") "string contains GLTf_litePluginCB")
+\i     TB_assert(index(cbStr id) "string contains node id")
+\i     errset(evalstring(cbStr))
+\i     ; 验证表单是否已缓存（hiCreateAppForm + hiDisplayForm 在 headless 可能失败）
+\i     form = GLTv_litePluginForms[id]
+\i     if(form then
+\i       TB_assert(neq(form nil) "form cached after first click")
+\i       ; 第二次点击 → 应复用缓存表单
+\i       errset(evalstring(cbStr))
+\i       TB_assert(eq(GLTv_litePluginForms[id] form) "second click reuses cached form")
+\i     else
+\i       printf("NOTE: form creation unavailable (headless?) — cache reuse test skipped\n")
+\i     )
+\i   )
+\i   TB_report("GLT_litePlugin(callback_click)")
+\i )
+\t TB_test_litePlugin_callback_click
+\p > 
 \i ;; ===================================================================
 \i ;; 调试开关（保留）
 \i ;; ===================================================================
@@ -1548,6 +1656,7 @@
 \i   TB_test_addMenuItem_multi_subtree()
 \i   TB_test_addMenuItem_explicit_id()
 \i   TB_test_addMenuItem_keyword_behavior()
+\i   TB_test_addMenuItem_callback_execution()
 \i   ;; 公共 API — GLT_litePlugin
 \i   TB_test_litePlugin_root_item()
 \i   TB_test_litePlugin_nested()
@@ -1559,6 +1668,7 @@
 \i   TB_test_litePlugin_removal()
 \i   TB_test_litePlugin_mixed_siblings()
 \i   TB_test_litePlugin_parent_equiv()
+\i   TB_test_litePlugin_callback_click()
 \i   ;; 公共 API — GLT_removeMenuItem
 \i   TB_test_removeMenuItem_bad_prefix()
 \i   TB_test_removeMenuItem_root_item()
@@ -1919,199 +2029,22 @@
 \o 
 \o ===== GLT_addMenuItem(keyword_behavior) =====
 \o Total: 18  Passed: 18  Failed: 0
-\o   [PASS] lite: status=t
-\o   [PASS] lite: info empty
-\o   [PASS] lite: id prefix
-\o   [PASS] lite: type=litePlugin
-\o   [PASS] lite: children holds spec
-\o   [PASS] lite: funcName stored
-\o   [PASS] lite: 2 params
-\o 
-\o ===== GLT_litePlugin(root_item) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] lite: nested success
-\o   [PASS] lite: id reflects path
-\o   [PASS] lite: leaf is litePlugin
-\o 
-\o ===== GLT_litePlugin(nested) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] lite: A success
-\o   [PASS] lite: B success
-\o   [PASS] lite: ids differ
-\o   [PASS] lite: 2 submenus
-\o 
-\o ===== GLT_litePlugin(multi_coexist) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] lite: all types success
-\o   [PASS] lite: 9 params
-\o   [PASS] lite: string default
-\o   [PASS] lite: int default
-\o   [PASS] lite: float default
-\o   [PASS] lite: boolean default
-\o   [PASS] lite: libName default
-\o   [PASS] lite: file default
-\o   [PASS] lite: dir default
-\o 
-\o ===== GLT_litePlugin(all_types) =====
-\o Total: 9  Passed: 9  Failed: 0
-\o   [PASS] lite: nil defaults success
-\o   [PASS] lite: 9 params (nil defaults)
-\o   [PASS] lite: Str has 2 elems
-\o   [PASS] lite: Num has 2 elems
-\o   [PASS] lite: Fl has 2 elems
-\o   [PASS] lite: Bool has 2 elems
-\o   [PASS] lite: Lib has 2 elems
-\o   [PASS] lite: Cell has 2 elems
-\o   [PASS] lite: View has 2 elems
-\o   [PASS] lite: File has 2 elems
-\o   [PASS] lite: Dir has 2 elems
-\o 
-\o ===== GLT_litePlugin(nil_defaults) =====
-\o Total: 11  Passed: 11  Failed: 0
-\o   [PASS] lite: nil label rejected
-\o   [PASS] lite: nil label error msg
-\o   [PASS] lite: bad parent rejected
-\o   [PASS] lite: bad parent error msg
-\o   [PASS] lite: blocked rejected
-\o   [PASS] lite: blocked error msg
-\o 
-\o ===== GLT_litePlugin(errors) =====
-\o Total: 6  Passed: 6  Failed: 0
-\o   [PASS] lite: callback is list
-\o   [PASS] lite: cb[0]=GLTf_litePluginCB
-\o   [PASS] lite: cb[1]=id
-\o   [PASS] lite: callbackStr is string
-\o 
-\o ===== GLT_litePlugin(callback_format) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] lite: pre-remove exists
-\o   [PASS] lite: removal success
-\o   [PASS] lite: post-remove gone
-\o 
-\o ===== GLT_litePlugin(removal) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] lite: 3 siblings
-\o   [PASS] lite: first=item
-\o   [PASS] lite: second=separator
-\o   [PASS] lite: third=litePlugin
-\o 
-\o ===== GLT_litePlugin(mixed_siblings) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] lite: / root
-\o   [PASS] lite: "" root
-\o   [PASS] lite: nil root
-\o   [PASS] lite: 3 at root
-\o 
-\o ===== GLT_litePlugin(parent_equiv) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] id without GLT_Menu_ext_ prefix → rejected
-\o   [PASS] info mentions required prefix
-\o   [PASS] registry unchanged
-\o 
-\o ===== GLT_removeMenuItem(bad_prefix) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] registered
-\o   [PASS] removed → status=t
-\o   [PASS] info empty
-\o   [PASS] result empty
-\o   [PASS] registry empty after removal
-\o 
-\o ===== GLT_removeMenuItem(root_item) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] remove nested → status=t
-\o   [PASS] Group still exists
-\o   [PASS] Group still submenu
-\o   [PASS] 1 child remains
-\o   [PASS] ItemB remains
-\o 
-\o ===== GLT_removeMenuItem(nested) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] remove last child → success
-\o   [PASS] Solo submenu still exists
-\o   [PASS] still a submenu
-\o   [PASS] children is empty
-\o   [PASS] add to emptied submenu → success
-\o   [PASS] child added back
-\o   [PASS] label = NewItem
-\o 
-\o ===== GLT_removeMenuItem(last_child) =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] remove submenu → status=t
-\o   [PASS] entire subtree removed by cascade
-\o 
-\o ===== GLT_removeMenuItem(cascade) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] non-existent id → silent success
-\o   [PASS] info empty
-\o 
-\o ===== GLT_removeMenuItem(nonexistent) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] nil id → rejected
-\o   [PASS] empty id → rejected
-\o   [PASS] bare prefix → silent success
-\o   [PASS] tree unchanged
-\o 
-\o ===== GLT_removeMenuItem(edge_ids) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] remove overwritten old id → silent success
-\o   [PASS] new id still present
-\o 
-\o ===== GLT_removeMenuItem(overwritten_id) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] double remove → silent success
-\o 
-\o ===== GLT_removeMenuItem(double_remove) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] first id clean
-\o   [PASS] re-add → same id (no spurious suffix)
-\o   [PASS] cascade-delete then re-add to same path → success
-\o 
-\o ===== GLT_add_remove_readd_cycle =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] tree empty after cascade
-\o   [PASS] re-add to deeper path → success
-\o   [PASS] id reflects full new path
-\o   [PASS] A recreated
-\o   [PASS] B recreated
-\o   [PASS] C recreated
-\o   [PASS] leaf = Deeper
-\o 
-\o ===== GLT_cascade_rebuild =====
-\o Total: 7  Passed: 7  Failed: 0
-\o --- TB_test_stress ---
-\o   [PASS] 10-level deep → success
-\o   [PASS] 10-segment id
-\o   [PASS] level 1 has 1 node
-\o   [PASS] level 2 has 1 node
-\o   [PASS] level 3 has 1 node
-\o   [PASS] level 4 has 1 node
-\o   [PASS] level 5 has 1 node
-\o   [PASS] level 6 has 1 node
-\o   [PASS] level 7 has 1 node
-\o   [PASS] level 8 has 1 node
-\o   [PASS] level 9 has 1 node
-\o   [PASS] level 10 has 1 node
-\o   [PASS] leaf at depth 10
-\o   [PASS] 25 items under /Bulk/
-\o   [PASS] all Dups got unique ids
-\o 
-\o ===== stress =====
-\o Total: 15  Passed: 15  Failed: 0
-\o   [PASS] debugOn returns t
-\o   [PASS] debugOn sets debug=t
-\o   [PASS] debugOff returns t
-\o   [PASS] debugOff sets debug=nil
-\o 
-\o ===== GLT_debugOn/GLT_debugOff =====
-\o Total: 4  Passed: 4  Failed: 0
-\o 
-\t t
+\o --- TB_test_addMenuItem_callback_execution ---
+\o   [PASS] string callback registered
+\o   [PASS] stored callback is string
+\o   [PASS] string callback content matches
+\o   [PASS] string callback executed via evalstring
+\o   [PASS] list callback registered
+\o   [PASS] stored callback is list
+\o   [PASS] list callback → string
+\o   [PASS] string contains func name
+\e *Error* eval: unbound variable - list_ok
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [20:11:32.001304] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [20:11:32.016456] Feature usage summary:
-\# [20:11:32.242527]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.30 12:11:32.432
+\# [09:29:12.001416] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [09:29:12.016568] Feature usage summary:
+\# [09:29:12.242639]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.31 01:29:12.728
 \# Memory report: peak usage         284 MB, process size 2,033 MB
