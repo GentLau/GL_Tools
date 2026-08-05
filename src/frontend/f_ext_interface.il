@@ -346,8 +346,7 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
       id = GLTf_resolveIdConflict(menuItems id)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled 87说8
-      )
+    newNode = GLTf_menuBuildNode(id label type callback enabled children)
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
