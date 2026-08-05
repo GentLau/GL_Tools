@@ -659,7 +659,7 @@ procedure(TB_test_addMenuItem_overwrite()
     ret2 = GLT_addMenuItem("Test" ?callback 'cb2)
     id2 = caddr(ret2)
     TB_assert(eq(car(ret2) t) "second register OK (overwrite)")
-    TB_assert(!GLTi_strEqual(id1 id2) "ids are different")
+    TB_assert(GLTi_strEqual(id1 id2) sprintf(nil "reload same position → id unchanged (%s)" id1))
     ; 注册表只有 1 项
     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
     TB_assert(eq(length(items) 1) "only 1 item after overwrite")
@@ -978,12 +978,14 @@ procedure(TB_test_remove_overwritten_id()
     id1 = caddr(ret1)
     ret2 = GLT_addMenuItem("X" ?callback 'cb2)
     id2 = caddr(ret2)
-    ; 删除已被覆盖的旧 id → 静默成功
+    ;; reload 后 id 不变（同位置同 label）
+    TB_assert(GLTi_strEqual(id1 id2) sprintf(nil "reload same id (id1=%s id2=%s)" id1 id2))
+    ;; 删除仍生效
     let((r) r = GLT_removeMenuItem(id1)
-      TB_assert(eq(car(r) t) "remove overwritten old id → silent success"))
-    ; 新 id 仍在
-    let((node) node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
-      TB_assert(GLTi_strEqual(GLTi_assocGet('id node) id2) "new id still present")))
+      TB_assert(eq(car(r) t) "remove id → silent success"))
+    ;; 删除后注册表为空
+    let((plugins) plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+      TB_assert(eq(length(plugins) 0) "registry empty after remove")))
   TB_report("GLT_removeMenuItem(overwritten_id)")
 )
 
@@ -1315,17 +1317,17 @@ procedure(TB_test_addMenuItem_true_conflict()
   GLTv_config = list(list('logConfig list(
     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 
-  ;; 在 /A/ 下注册 → id=GLT_Menu_ext_A_Tool
-  ;; 在 /B/ 下显式指定相同 id → 真冲突，得 _2
+  ;; 路径碰撞："/A/"+"B_C" → "GLT_Menu_ext_A_B_C" vs "/A_B/"+"C" → "GLT_Menu_ext_A_B_C"
+  ;; sanitize 后 path 段拼接相同 → 真冲突，resolveIdConflict 自动 _2
   let((r1 id1 r2 id2 plugins)
-    r1 = GLT_addMenuItem("Tool" ?parent "/A/")
+    r1 = GLT_addMenuItem("B_C" ?parent "/A/")
+    TB_assert(eq(car(r1) t) sprintf(nil "first register OK (%s)" caddr(r1)))
     id1 = caddr(r1)
-    TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_A_Tool") "first id = GLT_Menu_ext_A_Tool")
-    r2 = GLT_addMenuItem("Tool" ?parent "/B/" ?id "GLT_Menu_ext_A_Tool")
+    TB_assert(GLTi_strEqual(id1 "GLT_Menu_ext_A_B_C") sprintf(nil "id1 = GLT_Menu_ext_A_B_C (got %s)" id1))
+    r2 = GLT_addMenuItem("C" ?parent "/A_B/")
     id2 = caddr(r2)
-    TB_assert(eq(car(r2) t) "true conflict register OK")
-    TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_Tool_2") "true conflict → _2")
-    ;; 两个节点共存
+    TB_assert(eq(car(r2) t) sprintf(nil "true conflict register OK (got: %s)" sprintf(nil "%L" r2)))
+    TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_B_C_2") sprintf(nil "true conflict → _2 (id1=%s id2=%s)" id1 id2))
     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
     TB_assert(eq(length(plugins) 2) "two paths coexist")
   )
@@ -1668,6 +1670,7 @@ procedure(TB_test_litePlugin_reload_id_stable()
     TB_assert(eq(car(r1) t) "first register OK")
     r2 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "b")))
     id2 = caddr(r2)
+    printf("reload return: car=%L cadr=%L caddr=%L (id1=%s)\n" car(r2) cadr(r2) caddr(r2) id1)
     TB_assert(eq(car(r2) t) "reload OK")
     TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload root → id unchanged")
   )
