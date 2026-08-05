@@ -8,7 +8,7 @@
 ;; ===================================================================
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
-GLTv_version = "V0.92Beta"
+GLTv_version = "V0.93Beta"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
@@ -35,6 +35,12 @@ GLTv_logLineCount = nil
 
 ;; 8.6 Menu — 菜单控件
 GLTv_menu = nil
+
+;; 8.7 LitePlugin — 轻量插件
+GLT_litePlugin_version = "V1.0Alpha"
+unless(boundp('GLTv_litePluginForms)
+  GLTv_litePluginForms = makeTable("litePluginForms" nil)
+)
 
 ;; ========== utils/u_string.il ==========
 ;; ===================================================================
@@ -3623,18 +3629,18 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
 
 ;; ========== frontend/f_ext_interface.il ==========
 ;; ===================================================================
-;; f_ext_interface.il — GLT_* 第三方扩展接口
+;; f_ext_interface.il — GLT_* 第三方扩展接口 + 轻量插件
 ;;
-;; 职责：提供第三方工具注册/注销菜单项的能力
-;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith, GLTi_strSplitBy）
-;;       u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
-;;       f_menu.il（GLTf_menuBuildNode, GLTf_menuBuildCallbackString, GLTf_rebuildMenu）
-;; 持有变量：GLTv_registry（通过 f_menu.il 间接操作）
+;; 职责：菜单注册/注销 + 轻量化插件构建（自动生成 HI 表单）
+;; 依赖：u_string.il、u_list_assoc.il、f_menu.il
+;; 持有变量：GLTv_registry、GLTv_litePluginForms
 ;;
 ;; 公共 API：
-;;   GLT_addMenuItem(label [?callback] [?type] [?enabled] [?parent])
+;;   GLT_addMenuItem(label [?callback] [?type] [?enabled] [?parent] [?id])
 ;;     => list(t/nil, info, result)
 ;;   GLT_removeMenuItem(id)
+;;     => list(t/nil, info, result)
+;;   GLT_litePlugin(label funcName paramSpecs [parent])
 ;;     => list(t/nil, info, result)
 ;; ===================================================================
 
@@ -3673,21 +3679,21 @@ procedure(GLTf_generateId(segments label)
 )
 
 ;; 输入：nodes — 菜单节点列表，id — 待查找的 id 字符串
-;; 输出：t 或 nil
-;; 功能：递归遍历菜单树，检查 id 是否已存在于任意层级的节点中
-procedure(GLTf_idExistsInTree(nodes id)
+;; 输出：node 或 nil
+;; 功能：递归遍历菜单树，按 id 查找节点。仅 submenu 递归 children。
+procedure(GLTf_findNodeById(nodes id)
   let((found)
     found = nil
     foreach(node nodes
       when(!found
         if(GLTi_strEqual(GLTi_assocGet('id node) id) then
-          found = t
+          found = node
         else
           when(GLTi_assocGet('type node) == 'submenu
             let((children)
               children = GLTi_assocGet('children node)
               when(children
-                found = GLTf_idExistsInTree(children id)
+                found = GLTf_findNodeById(children id)
               )
             )
           )
@@ -3705,7 +3711,7 @@ procedure(GLTf_resolveIdConflict(menuItems id)
   let((candidate suffix)
     candidate = id
     suffix = 2
-    while(GLTf_idExistsInTree(menuItems candidate)
+    while(GLTf_findNodeById(menuItems candidate)
       candidate = strcat(id "_" sprintf(nil "%d" suffix))
       suffix = suffix + 1
     )
@@ -3932,24 +3938,13 @@ procedure(GLTf_removeFromTree(nodes id)
   )
 )
 
-;; ===== 公共 API =====
+;; ===== 内部：统一注册节点 =====
+;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
+;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
 
-;; 输入：label    — 菜单栏显示文本（必须，string）
-;;       callback — 回调（@key，默认 GLTf_emptyCallback）
-;;       type     — 菜单项类型（@key，默认 'item；'submenu 不对外暴露）
-;;       enabled  — 启用状态（@key，默认 t）
-;;       parent   — 挂载路径（@key，默认 "/"，"/A/B/" 格式）
-;;       id       — 强制指定 id（@key，默认 nil；nil 则自动生成）
-;; 输出：list(t / nil, info, result)
-;;       status=t → info=""，result=生成的 id
-;;       status=nil → info=错误描述，result=nil
-;; 功能：向 GLTv_registry.menuItems.plugins 注册新菜单项。系统自动解析 parent 路径、
-;;       创建缺失的中间 submenu 容器、生成唯一 id（冲突加后缀 _2, _3...）、
-;;       处理同位置覆盖（同 parent + 同 label → 覆盖旧项），最后自动重建菜单。
-;;       若外部传入 id，跳过自动生成，直接使用传入 id；若与已有 id 冲突则拒绝。
-procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+procedure(GLTf_registerNode(label type callback enabled parent id children)
   prog((segments menuItems newNode ensureResult errorSeg)
-    ; --- 归一化 parent：nil / "" / "/" 均为根层级 ---
+    ; --- 归一化 parent ---
     parent = if(parent then parent else "/")
     ; --- 检查 GL_Tools 是否已初始化 ---
     unless(boundp('GLTv_registry) && GLTv_registry
@@ -3960,7 +3955,7 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       return(list(nil "label must be a string" nil))
     )
     ; --- 校验 type ---
-    unless(type == 'item || type == 'separator
+    unless(type == 'item || type == 'separator || type == 'litePlugin
       return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
     ; --- 解析 parent 路径 ---
@@ -3973,8 +3968,7 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       menuItems = GLTi_assocGet('plugins reg))
     ; --- id：外部传入则直接使用，否则自动生成 ---
     if(id then
-      ; 外部 id → 冲突检查
-      when(GLTf_idExistsInTree(menuItems id)
+      when(GLTf_findNodeById(menuItems id)
         return(list(nil sprintf(nil "id already exists: %s" id) nil))
       )
     else
@@ -3982,7 +3976,8 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
       id = GLTf_resolveIdConflict(menuItems id)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled nil)
+    newNode = GLTf_menuBuildNode(id label type callback enabled 87说8
+      )
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
@@ -3992,12 +3987,290 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
         nil))
     )
     menuItems = car(ensureResult)
-    ; --- 写回 plugins 栏（重建由系统在确定性时机统一触发） ---
+    ; --- 写回 plugins 栏 ---
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       reg = GLTi_assocSet('plugins menuItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id parent))
     return(list(t "" id))
+  )
+)
+
+;; ===== 公共 API =====
+
+;; GLT_addMenuItem — 第三方菜单注册。item / separator 类型。
+;; GLT_litePlugin   — 轻量插件注册。type='litePlugin，children 存 spec。
+;; 两者均委托 GLTf_registerNode 完成实际注册。
+
+;; ===================================================================
+;; litePlugin 内部函数
+;; ===================================================================
+
+;; 字段类型 → HI 控件
+
+procedure(GLTf_litePlugin_buildField(label type default fieldSym)
+  case(type
+    ('string
+      hiCreateStringField(?name fieldSym ?prompt label ?value default ?editable t ?enabled t)
+    )
+    ('int
+      hiCreateStringField(?name fieldSym ?prompt label
+        ?value if(default then sprintf(nil "%d" default) else "")
+        ?editable t ?enabled t)
+    )
+    ('float
+      hiCreateStringField(?name fieldSym ?prompt label
+        ?value if(default then sprintf(nil "%f" default) else "")
+        ?editable t ?enabled t)
+    )
+    ('libName
+      ddHiCreateLibraryComboField(?name fieldSym ?prompt label
+        ?value default ?defValue default)
+    )
+    ('cellName
+      ddHiCreateCellComboField(?name fieldSym ?prompt label
+        ?value default ?defValue default)
+    )
+    ('viewName
+      ddHiCreateViewComboField(?name fieldSym ?prompt label
+        ?value default ?defValue default ?viewTypes '("schematic"))
+    )
+    ('file
+      hiCreateFileSelectorField(?name fieldSym ?mode 'anyFile ?prompt label
+        ?value default ?editable t ?enabled t)
+    )
+    ('dir
+      hiCreateFileSelectorField(?name fieldSym ?mode 'directoryOnly ?prompt label
+        ?value default ?editable t ?enabled t)
+    )
+    ('boolean
+      hiCreateBooleanButton(?name fieldSym ?buttonText label ?value default)
+    )
+    (t
+      hiCreateStringField(?name fieldSym ?prompt label ?value "" ?editable t ?enabled t)
+    )
+  )
+)
+
+;; 表单创建
+
+procedure(GLTf_litePlugin_createForm(id spec)
+  let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form
+       hasLibName hasCellName hasViewName needsAutoLib needsAutoCell
+       libFieldSym cellFieldSym)
+    label      = nth(0 spec)
+    funcName   = nth(1 spec)
+    paramSpecs = nth(2 spec)
+
+    ;; 获取当前 cellView（一次 errset，供 default 自动取值复用）
+    cv = errset(geGetEditCellView())
+    cv = if(cv then car(cv) else nil)
+
+    ;; 预扫描：检测是否需要自动插入 lib/cell 筛选项
+    hasLibName = nil
+    hasCellName = nil
+    hasViewName = nil
+    foreach(ps paramSpecs
+      case(nth(1 ps)
+        ('libName   hasLibName = t)
+        ('cellName  hasCellName = t)
+        ('viewName  hasViewName = t)
+      )
+    )
+    needsAutoLib  = (hasCellName || hasViewName) && !hasLibName
+    needsAutoCell = hasViewName && !hasCellName
+
+    fields = nil
+    y = 20
+    libFieldSym = nil
+    cellFieldSym = nil
+
+    ;; 第1行：func 字段（只读，显示目标函数名）
+    fields = append1(fields
+      list(hiCreateStringField(
+        ?name 'funcField ?prompt "func:"
+        ?value sprintf(nil "%L" funcName) ?editable nil ?enabled t)
+        20:y 700:30 60))
+    y = y + 40
+
+    ;; 自动插入 libName（仅筛选，非回调参数）
+    when(needsAutoLib
+      libFieldSym = 'GLT_lp_lib_auto
+      fields = append1(fields
+        list(ddHiCreateLibraryComboField(?name libFieldSym ?prompt "Library"
+               ?value if(cv then cv~>libName else "") ?defValue "")
+             20:y 700:30 60))
+      y = y + 40
+    )
+
+    ;; 自动插入 cellName（仅筛选，非回调参数；联动 libName）
+    when(needsAutoCell
+      cellFieldSym = 'GLT_lp_cell_auto
+      fields = append1(fields
+        list(ddHiCreateCellComboField(?name cellFieldSym ?prompt "Cell"
+               ?value if(cv then cv~>cellName else "") ?defValue ""
+               ?libName libFieldSym)
+             20:y 700:30 60))
+      y = y + 40
+    )
+
+    ;; 遍历 paramSpecs，每个参数一个 HI 字段
+    idx = 0
+    fieldSyms = nil
+    foreach(ps paramSpecs
+      let((psLabel psType psDefault fieldSym promptWidth field)
+        psLabel  = nth(0 ps)
+        psType   = nth(1 ps)
+        psDefault = if(nth(2 ps) then nth(2 ps)
+                     else case(psType
+                       ('libName   if(cv then cv~>libName else ""))
+                       ('cellName  if(cv then cv~>cellName else ""))
+                       ('viewName  "schematic")
+                       ('file  sprintf(nil "/share/%s/%s" getShellEnvVar("USER") GLTf_sanitizeName(label)))
+                       ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
+                       (t      "")))
+        fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
+        promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
+        ;; libName/cellName/viewName 带联动参数，不走 buildField
+        field = case(psType
+          ('libName
+            libFieldSym = fieldSym  ;; 记录为首个 libName 字段，供后续联动
+            ddHiCreateLibraryComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault))
+          ('cellName
+            cellFieldSym = fieldSym  ;; 记录为首个 cellName 字段，供 viewName 联动
+            ddHiCreateCellComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault ?libName libFieldSym))
+          ('viewName
+            ddHiCreateViewComboField(?name fieldSym ?prompt psLabel
+              ?value psDefault ?defValue psDefault
+              ?libName libFieldSym ?cellName cellFieldSym ?viewTypes '("schematic")))
+          (t
+            GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym))
+        )
+        fields = append1(fields list(field 20:y 700:30 promptWidth))
+        fieldSyms = append1(fieldSyms fieldSym)
+        y = y + 40
+        idx = idx + 1
+      )
+    )
+
+    ;; Run 按钮（最末行）
+    runBtn = hiCreateButton(?name 'runBtn ?buttonText "Run"
+      ?callback 'GLTf_litePluginRunCB)
+    fields = append1(fields list(runBtn 20:y 80:30))
+
+    form = hiCreateAppForm(
+      ?name concat(id)
+      ?formTitle label
+      ?initialSize list(760 y + 80)
+      ?dialogStyle 'modeless
+      ?dontBlock t
+      ?buttonLayout 'Empty
+      ?fields fields
+    )
+
+    ;; 暂存 spec 和字段名到 form defstruct，供 Run 按钮读取
+    form->GLT_liteSpec = spec
+    form->GLT_liteFieldSyms = fieldSyms
+
+    ;; 记入复用表
+    GLTv_litePluginForms[id] = form
+
+    form
+  )
+)
+
+;; 菜单回调：打开表单（统一入口）
+
+procedure(GLTf_litePluginCB(id)
+  prog((node spec form)
+    node = GLTf_findNodeById(
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) id)
+    unless(node
+      GLTi_writeLog('ERROR sprintf(nil "GLTf_litePluginCB: node not found for id '%s'" id))
+      return(nil)
+    )
+    spec = let((children) children = GLTi_assocGet('children node)
+      list(GLTi_assocGet('label node)
+        GLTi_assocGet('funcName children)
+        GLTi_assocGet('paramSpecs children)))
+    form = GLTv_litePluginForms[id]
+    if(form then
+      hiDisplayForm(form)
+    else
+      form = GLTf_litePlugin_createForm(id spec)
+      hiDisplayForm(form)
+    )
+  )
+)
+
+;; Run 按钮回调：收集参数 → 类型转换 → apply(funcName args)
+
+procedure(GLTf_litePluginRunCB(o_field g_scope)
+  let((form spec funcName paramSpecs args idx fieldSym raw)
+    form = hiGetCurrentForm()
+    spec = form->GLT_liteSpec
+    funcName   = nth(1 spec)
+    paramSpecs = nth(2 spec)
+
+    args = nil
+    idx = 0
+    foreach(ps paramSpecs
+      let((psType)
+        psType   = nth(1 ps)
+        fieldSym = nth(idx form->GLT_liteFieldSyms)
+        raw = get(form fieldSym)->value
+        args = append1(args
+          case(psType
+            ('int     if(stringp(raw) then atoi(raw) else raw))
+            ('float   if(stringp(raw) then atof(raw) else raw))
+            ('boolean if(raw then t else nil))
+            (t        raw)  ;; string / libName / cellName / viewName / file / dir
+          )
+        )
+        idx = idx + 1
+      )
+    )
+
+    printf("Calling: %s(" funcName)
+    foreach(a args printf(" %L" a))
+    printf(" )\n")
+    apply(funcName args)
+    printf("DONE: %s executed.\n" funcName)
+  )
+)
+
+;; 主函数：GLT_litePlugin — 委托 GLTf_registerNode 注册，仅做 id 预生成
+
+procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
+  prog((segments id)
+    ;; 预生成 id（回调 list('GLTf_litePluginCB id) 需要）
+    parent = if(parent then parent else "/")
+    segments = GLTf_parseParentPath(parent)
+    if(segments == 'error then
+      return(list(nil sprintf(nil "Invalid parent path: '%s'" parent) nil))
+    )
+    id = GLTf_resolveIdConflict(
+      GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+      GLTf_generateId(segments label))
+
+    return(GLTf_registerNode(label 'litePlugin
+      list('GLTf_litePluginCB id) t parent id
+      list(list('funcName funcName) list('paramSpecs paramSpecs))))
+  )
+)
+
+;; ===================================================================
+;; 公共 API
+;; ===================================================================
+
+procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+  prog(()
+    unless(type == 'item || type == 'separator
+      return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
+    )
+    return(GLTf_registerNode(label type callback enabled parent id nil))
   )
 )
 
@@ -4652,9 +4925,5 @@ procedure(GLTf_bootstrapBuildDefaults()
 )
 
 
-;; ===================================================================
-;; 预埋 loaderFilePath 到 bootstrap，configFilePath 由 GLT_init 补入
-;; ===================================================================
-GLTv_bootstrap = list(
-  list('loaderFilePath simplifyFilename(get_filename(piport)))
-)
+;; ========== bootstrap pre-embed ==========
+GLTv_bootstrap = list(list('loaderFilePath get_filename(piport)))

@@ -20,7 +20,7 @@ import subprocess
 from ftplib import FTP
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WS_ROOT = os.path.dirname(os.path.dirname(BASE))
+WS_ROOT = BASE
 
 GLOBALS_FILE = os.path.join(BASE, "src", "frontend", "f_globals.il")
 TB_UTIL_FILE = os.path.join(BASE, "tb", "tb_util.il")
