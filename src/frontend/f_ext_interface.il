@@ -446,7 +446,7 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym)
         ?value default ?editable t ?enabled t)
     )
     ('boolean
-      hiCreateBooleanButton(?name fieldSym ?buttonText label ?value default)
+      hiCreateBooleanButton(?name fieldSym ?buttonText label ?value default ?buttonLocation 'left)
     )
     (t
       hiCreateStringField(?name fieldSym ?prompt label ?value "" ?editable t ?enabled t)
@@ -565,7 +565,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
     form = hiCreateAppForm(
       ?name concat(id)
       ?formTitle label
-      ?initialSize list(760 y + 80)
+      ?initialSize list(760 y + 120)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?buttonLayout 'Empty
