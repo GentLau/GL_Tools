@@ -3705,17 +3705,38 @@ procedure(GLTf_findNodeById(nodes id)
 )
 
 ;; 输入：menuItems — 根层级菜单节点列表，id — 候选 id 字符串
+;;       parent — 挂载路径字符串（如 "/Tools/"），label — 菜单项文本
 ;; 输出：无冲突的 id 字符串（可能与输入相同，也可能加 _2、_3 后缀）
-;; 功能：检查 id 是否已在注册表树中存在；若存在则递增数字后缀直到不冲突
-procedure(GLTf_resolveIdConflict(menuItems id)
-  let((candidate suffix)
+;; 功能：检查 id 是否已在注册表树中存在；若冲突节点与目标位置同 label，则为 reload（不漂移）
+procedure(GLTf_resolveIdConflict(menuItems id parent label)
+  prog((candidate suffix conflictNode segments parentNode)
     candidate = id
     suffix = 2
-    while(GLTf_findNodeById(menuItems candidate)
+    while(conflictNode = GLTf_findNodeById(menuItems candidate)
+      ;; 检查冲突节点是否就在目标位置（reload 检测）
+      when(parent
+        segments = GLTf_parseParentPath(parent)
+        if(segments then
+          parentNode = GLTf_findNodeByPath(menuItems segments)
+          when(parentNode
+            when(GLTi_strEqual(
+              GLTi_assocGet('id GLTf_findNodeAtLevel(GLTi_assocGet('children parentNode) label))
+              candidate)
+              return(candidate))
+          )
+        else
+          ;; 根层级：直接在 menuItems 中找同 label 节点
+          when(GLTi_strEqual(
+            GLTi_assocGet('id GLTf_findNodeAtLevel(menuItems label))
+            candidate)
+            return(candidate))
+        )
+      )
+      ;; 真冲突（不同位置）— 加后缀
       candidate = strcat(id "_" sprintf(nil "%d" suffix))
       suffix = suffix + 1
     )
-    candidate
+    return(candidate)
   )
 )
 
@@ -3875,7 +3896,7 @@ procedure(GLTf_ensurePathRecur(nodes segments pathPrefix newNode rootMenuItems)
     else
       ; 节点不存在 → 创建 type='submenu 中间容器节点
       subId = GLTf_generateId(pathPrefix carSeg)
-      subId = GLTf_resolveIdConflict(rootMenuItems subId)
+      subId = GLTf_resolveIdConflict(rootMenuItems subId nil nil)
       subNode = GLTf_menuBuildNode(subId carSeg 'submenu nil t nil)
       newNodes = append1(nodes subNode)
       recResult = GLTf_ensurePathRecur(newNodes segments pathPrefix newNode rootMenuItems)
@@ -3973,7 +3994,7 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
       )
     else
       id = GLTf_generateId(segments label)
-      id = GLTf_resolveIdConflict(menuItems id)
+      id = GLTf_resolveIdConflict(menuItems id parent label)
     )
     ; --- 构造新节点 ---
     newNode = GLTf_menuBuildNode(id label type callback enabled children)
@@ -4252,7 +4273,7 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
     )
     id = GLTf_resolveIdConflict(
       GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
-      GLTf_generateId(segments label))
+      GLTf_generateId(segments label) parent label)
 
     return(GLTf_registerNode(label 'litePlugin
       list('GLTf_litePluginCB id) t parent id
