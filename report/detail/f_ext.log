@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.07.31 02:33:50.262
-\# Local time: CST (UTC+08:00) 2026.07.31 10:33:50.262
+\# Program start time:     UTC 2026.08.05 04:20:26.404
+\# Local time: CST (UTC+08:00) 2026.08.05 12:20:26.404
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -18,11 +18,11 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,035 MB
-\# Available memory:	     19,222 MB
+\# Initial sbrk value:	      1,343 MB
+\# Available memory:	     18,980 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,092 MB
-\# Max mem available:	     19,092 MB
+\# Maximum memory size:	     18,784 MB
+\# Max mem available:	     18,784 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		162970
+\# Process Id:		234025
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,13 +43,14 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,541 MB at UTC 2026.07.31 02:34:11.049
-\# Memory report: Maximum memory size now 18,751 MB at UTC 2026.07.31 02:34:11.049
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.07.31 02:34:11.049
+\# Available memory:         18,305 MB at UTC 2026.08.05 04:20:46.991
+\# Memory report: Maximum memory size now 18,515 MB at UTC 2026.08.05 04:20:46.991
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.05 04:20:46.991
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
 \o Loading selectSv.cxt 
+\# Memory report: using         227 MB, process size 1,969 MB at UTC 2026.08.05 04:20:47.096
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
@@ -62,9 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [10:33:50.477026] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.12s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.07.31 02:34:12.062
+\# [12:20:26.477034] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.10s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [10:34:12.003368] periodic Lic check successful
-\# [10:34:12.016472] Feature usage summary:
-\# [10:34:12.369391]   111  
+\# [12:20:48.003416] periodic Lic check successful
+\# [12:20:48.016520] Feature usage summary:
+\# [12:20:48.369439]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -107,32 +107,6 @@
 \i unless(boundp('GLT_debugOn)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_ext_interface.il"))
 \i )
-\e 
-\e     newNode = GLTf_menuBuildNode(id label type callback enabled 87说8
-\e                                                                   ^^^^
-\e SYNTAX ERROR found at line 349 column 67 of file /share/jtliu/GLT_env/src/frontend/f_ext_interface.il
-\e *Error* lineread/read: syntax error encountered in input
-\w 
-\w       )
-\w ^^^^^^^
-\w PARSER WARNING at line 350 column 1 of file /share/jtliu/GLT_env/src/frontend/f_ext_interface.il
-\w *WARNING* (Parser): extra ')' ignored
-\e *Error* eval: unbound variable - menuItems
-\e *Error* eval: unbound variable - ensureResult
-\e *Error* eval: unbound variable - ensureResult
-\e *Error* eval: unbound variable - menuItems
-\e *Error* eval: undefined function - GLTi_writeLog
-\e *Error* eval: unbound variable - id
-\w 
-\w   )
-\w ^^^
-\w PARSER WARNING at line 366 column 1 of file /share/jtliu/GLT_env/src/frontend/f_ext_interface.il
-\w *WARNING* (Parser): extra ')' ignored
-\w 
-\w )
-\w ^
-\w PARSER WARNING at line 367 column 1 of file /share/jtliu/GLT_env/src/frontend/f_ext_interface.il
-\w *WARNING* (Parser): extra ')' ignored
 \t t
 \p > 
 \i unless(boundp('GLTi_pathToAbsolute)
@@ -297,29 +271,74 @@
 \i procedure(TB_test_resolveIdConflict()
 \i   printf("--- TB_test_resolveIdConflict ---\n")
 \i   TB_reset()
+\i   ;; === 分支 A2: parent=nil（reload 检测关闭，行为同旧版）===
 \i   let((nodes id)
 \i     nodes = list(
 \i       GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb t nil))
-\i     ; 无冲突
-\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other")
-\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "no conflict → unchanged")
-\i     ; 有冲突
-\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test")
-\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "first conflict → _2")
-\i     ; 多重冲突
+\i     ; A2-1: 无冲突 → 返回原始 id
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other" nil nil)
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "parent=nil: no conflict → unchanged")
+\i     ; A2-2: 有冲突 → _2
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "parent=nil: conflict → _2")
+\i     ; A2-3: 多重冲突 → _3
 \i     nodes = append1(nodes
 \i       GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb t nil))
-\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test")
-\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "double conflict → _3")
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "parent=nil: double conflict → _3")
 \i   )
-\i   ; 递归冲突检查（深层次查找）
+\i   ; A2-4: 深层冲突 → _2
 \i   let((nodes id)
 \i     nodes = list(
 \i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
 \i         list(
 \i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb t nil))))
-\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep")
-\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "deep tree conflict → _2")
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep" nil nil)
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "parent=nil: deep tree conflict → _2")
+\i   )
+\i   ;; === 分支 D2a: 根层级 reload（parent="/"）===
+\i   let((nodes id)
+\i     nodes = list(
+\i       GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb t nil))
+\i     ; 目标位置同 label 同 id → reload（返回原始 id，不漂移）
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_MyTool" "/" "MyTool")
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_MyTool") "root: same label+id → reload (no suffix)")
+\i   )
+\i   ;; === 分支 D2b: 根层级真冲突（同 parent、不同 label）===
+\i   let((nodes id)
+\i     nodes = list(
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb t nil))
+\i     ; 目标位置 label="Beta" ≠ "Alpha"，不匹配 → 真冲突 → _2
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Alpha" "/" "Beta")
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Alpha_2") "root: diff label → true conflict _2")
+\i   )
+\i   ;; === 分支 D1a: 嵌套 reload（parent="/Group/"）===
+\i   let((nodes id)
+\i     nodes = list(
+\i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
+\i         list(
+\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb t nil))))
+\i     ; 目标位置同 label 同 id → reload
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Child" "/Group/" "Child")
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Child") "nested: same label+id → reload (no suffix)")
+\i   )
+\i   ;; === 分支 D1b: 嵌套真冲突（parent 存在、不同 label）===
+\i   let((nodes id)
+\i     nodes = list(
+\i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
+\i         list(
+\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb t nil))))
+\i     ; 目标位置 label="Other" ≠ "Item" → 真冲突 → _2
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Item" "/Group/" "Other")
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Item_2") "nested: diff label → true conflict _2")
+\i   )
+\i   ;; === 分支 C2: 嵌套路径不存在、但有 id 冲突 ===
+\i   let((nodes id)
+\i     nodes = list(
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb t nil))
+\i     ; "/NoExist/" 路径不存在 → findNodeByPath → nil → 跳过 reload 检测 → _2
+\i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Remote" "/NoExist/" "Remote")
+\i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Remote_2") "nested: path missing → true conflict _2")
 \i   )
 \i   TB_report("GLTf_resolveIdConflict")
 \i )
@@ -1371,6 +1390,82 @@
 \t TB_test_addMenuItem_callback_execution
 \p > 
 \i ;; ===================================================================
+\i ;; reload 防重载 — id 稳定性验证
+\i ;; ===================================================================
+\i procedure(TB_test_addMenuItem_reload_id_stable()
+\i   printf("--- TB_test_addMenuItem_reload_id_stable ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; 1. 根层级 reload：两次注册同 label → id 不变（不漂移）
+\i   let((r1 id1 r2 id2)
+\i     r1 = GLT_addMenuItem("Stable")
+\i     id1 = caddr(r1)
+\i     TB_assert(eq(car(r1) t) "first register OK")
+\i     TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_Stable") "first id base")
+\i     r2 = GLT_addMenuItem("Stable")
+\i     id2 = caddr(r2)
+\i     TB_assert(eq(car(r2) t) "second register OK (reload)")
+\i     TB_assert(GLTi_strEqual(id1 id2) "reload root → id unchanged")
+\i   )
+\i   ;; 2. 嵌套 reload："/Group/" 下两次注册同 label → id 不变
+\i   let((r1 id1 r2 id2)
+\i     r1 = GLT_addMenuItem("Nested" ?parent "/Group/")
+\i     id1 = caddr(r1)
+\i     TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_Group_Nested") "first id path-based")
+\i     r2 = GLT_addMenuItem("Nested" ?parent "/Group/")
+\i     id2 = caddr(r2)
+\i     TB_assert(GLTi_strEqual(id1 id2) "reload nested → id unchanged")
+\i   )
+\i   ;; 3. 多次 reload → id 始终不变
+\i   let((r1 id1 r3 id3)
+\i     r1 = GLT_addMenuItem("Multi")
+\i     id1 = caddr(r1)
+\i     GLT_addMenuItem("Multi")
+\i     r3 = GLT_addMenuItem("Multi")
+\i     id3 = caddr(r3)
+\i     TB_assert(GLTi_strEqual(id1 id3) "3x reload → id still unchanged")
+\i   )
+\i   TB_report("GLT_addMenuItem(reload_id_stable)")
+\i )
+\t TB_test_addMenuItem_reload_id_stable
+\p > 
+\i ;; 真冲突：不同路径、相同 id（使用显式 id 制造碰撞）
+\i procedure(TB_test_addMenuItem_true_conflict()
+\i   printf("--- TB_test_addMenuItem_true_conflict ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; 在 /A/ 下注册 → id=GLT_Menu_ext_A_Tool
+\i   ;; 在 /B/ 下显式指定相同 id → 真冲突，得 _2
+\i   let((r1 id1 r2 id2 plugins)
+\i     r1 = GLT_addMenuItem("Tool" ?parent "/A/")
+\i     id1 = caddr(r1)
+\i     TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_A_Tool") "first id = GLT_Menu_ext_A_Tool")
+\i     r2 = GLT_addMenuItem("Tool" ?parent "/B/" ?id "GLT_Menu_ext_A_Tool")
+\i     id2 = caddr(r2)
+\i     TB_assert(eq(car(r2) t) "true conflict register OK")
+\i     TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_Tool_2") "true conflict → _2")
+\i     ;; 两个节点共存
+\i     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i     TB_assert(eq(length(plugins) 2) "two paths coexist")
+\i   )
+\i   ;; 不同路径、自动生成 id 也不冲突（path 不同 id 不同）
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   let((r1 id1 r2 id2)
+\i     r1 = GLT_addMenuItem("Item" ?parent "/PathA/")
+\i     id1 = caddr(r1)
+\i     r2 = GLT_addMenuItem("Item" ?parent "/PathB/")
+\i     id2 = caddr(r2)
+\i     TB_assert(!GLTi_strEqual(id1 id2) "different paths → different ids")
+\i   )
+\i   TB_report("GLT_addMenuItem(true_conflict)")
+\i )
+\t TB_test_addMenuItem_true_conflict
+\p > 
+\i ;; ===================================================================
 \i ;; GLT_litePlugin 测试
 \i ;; ===================================================================
 \i procedure(TB_lp_dummyCb(name count @optional flag)
@@ -1686,6 +1781,43 @@
 \i )
 \t TB_test_litePlugin_combo_linking
 \p > 
+\i ;; litePlugin reload — id 稳定 + 表单缓存清理
+\i procedure(TB_test_litePlugin_reload_id_stable()
+\i   printf("--- TB_test_litePlugin_reload_id_stable ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   ;; 1. 根层级 reload → id 不变
+\i   let((r1 id1 r2 id2)
+\i     r1 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "a")))
+\i     id1 = caddr(r1)
+\i     TB_assert(eq(car(r1) t) "first register OK")
+\i     r2 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "b")))
+\i     id2 = caddr(r2)
+\i     TB_assert(eq(car(r2) t) "reload OK")
+\i     TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload root → id unchanged")
+\i   )
+\i   ;; 2. 嵌套 reload → id 不变
+\i   let((r1 id1 r2 id2)
+\i     r1 = GLT_litePlugin("NestedLP" 'myFunc list(list("Y" 'string)) "/Group/")
+\i     id1 = caddr(r1)
+\i     r2 = GLT_litePlugin("NestedLP" 'myFunc list(list("Y" 'string "c")) "/Group/")
+\i     id2 = caddr(r2)
+\i     TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload nested → id unchanged")
+\i   )
+\i   ;; 3. 多次 reload → id 始终不变
+\i   let((r1 id1 r3 id3)
+\i     r1 = GLT_litePlugin("MultiLP" 'myFunc list())
+\i     id1 = caddr(r1)
+\i     GLT_litePlugin("MultiLP" 'myFunc list(list("A" 'string)))
+\i     r3 = GLT_litePlugin("MultiLP" 'myFunc list(list("B" 'int 1)))
+\i     id3 = caddr(r3)
+\i     TB_assert(GLTi_strEqual(id1 id3) "litePlugin 3x reload → id still unchanged")
+\i   )
+\i   TB_report("GLT_litePlugin(reload_id_stable)")
+\i )
+\t TB_test_litePlugin_reload_id_stable
+\p > 
 \i ;; ===================================================================
 \i ;; 调试开关（保留）
 \i ;; ===================================================================
@@ -1742,6 +1874,8 @@
 \i   TB_test_addMenuItem_explicit_id()
 \i   TB_test_addMenuItem_keyword_behavior()
 \i   TB_test_addMenuItem_callback_execution()
+\i   TB_test_addMenuItem_reload_id_stable()
+\i   TB_test_addMenuItem_true_conflict()
 \i   ;; 公共 API — GLT_litePlugin
 \i   TB_test_litePlugin_root_item()
 \i   TB_test_litePlugin_nested()
@@ -1755,6 +1889,7 @@
 \i   TB_test_litePlugin_parent_equiv()
 \i   TB_test_litePlugin_callback_click()
 \i   TB_test_litePlugin_combo_linking()
+\i   TB_test_litePlugin_reload_id_stable()
 \i   ;; 公共 API — GLT_removeMenuItem
 \i   TB_test_removeMenuItem_bad_prefix()
 \i   TB_test_removeMenuItem_root_item()
@@ -1844,13 +1979,18 @@
 \o ===== GLTf_findNodeByPath =====
 \o Total: 7  Passed: 7  Failed: 0
 \o --- TB_test_resolveIdConflict ---
-\o   [PASS] no conflict → unchanged
-\o   [PASS] first conflict → _2
-\o   [PASS] double conflict → _3
-\o   [PASS] deep tree conflict → _2
+\o   [PASS] parent=nil: no conflict → unchanged
+\o   [PASS] parent=nil: conflict → _2
+\o   [PASS] parent=nil: double conflict → _3
+\o   [PASS] parent=nil: deep tree conflict → _2
+\o   [PASS] root: same label+id → reload (no suffix)
+\o   [PASS] root: diff label → true conflict _2
+\o   [PASS] nested: same label+id → reload (no suffix)
+\o   [PASS] nested: diff label → true conflict _2
+\o   [PASS] nested: path missing → true conflict _2
 \o 
 \o ===== GLTf_resolveIdConflict =====
-\o Total: 4  Passed: 4  Failed: 0
+\o Total: 9  Passed: 9  Failed: 0
 \o --- TB_test_findNodeById ---
 \o   [PASS] found at root
 \o   [PASS] found in deep children
@@ -1914,13 +2054,468 @@
 \o --- TB_test_emptyCallback ---
 \o GL_Tools: This menu item has no callback bound.
 \o   [PASS] emptyCallback called without error
-\e *Error* eval: undefined function - GLTf_registerNode
+\o   [PASS] no-callback item stores placeholder
+\o 
+\o ===== GLTf_emptyCallback =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] nil label → status=nil
+\o   [PASS] info mentions label
+\o   [PASS] result is nil on failure
+\o 
+\o ===== GLT_addMenuItem(bad_label) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] type='submenu rejected
+\o   [PASS] info mentions invalid type
+\o   [PASS] result is nil on failure
+\o   [PASS] bad symbol type rejected
+\o   [PASS] result is nil on failure
+\o   [PASS] integer type rejected
+\o   [PASS] result is nil on failure
+\o   [PASS] registry unchanged after error
+\o 
+\o ===== GLT_addMenuItem(bad_type) =====
+\o Total: 8  Passed: 8  Failed: 0
+\o   [PASS] bad parent format → rejected
+\o   [PASS] info mentions parent path
+\o   [PASS] result is nil on failure
+\o 
+\o ===== GLT_addMenuItem(bad_parent) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] root item → status=t
+\o   [PASS] info empty on success
+\o   [PASS] id starts with GLT_Menu_ext_
+\o   [PASS] id ends with label
+\o   [PASS] 1 item in menuItems
+\o   [PASS] label = MyTool
+\o   [PASS] type = item
+\o   [PASS] callback = placeholder
+\o   [PASS] enabled = t
+\o   [PASS] no children
+\o 
+\o ===== GLT_addMenuItem(root_item) =====
+\o Total: 10  Passed: 10  Failed: 0
+\o   [PASS] root separator → status=t
+\o   [PASS] id has correct prefix
+\o   [PASS] type = separator
+\o   [PASS] label empty
+\o 
+\o ===== GLT_addMenuItem(root_separator) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] nested item → status=t
+\o   [PASS] id reflects path
+\o   [PASS] 1 item at root (Tools submenu)
+\o   [PASS] root item = Tools
+\o   [PASS] Tools is submenu
+\o   [PASS] 1 child under Tools
+\o   [PASS] child = Run
+\o   [PASS] child id matches returned id
+\o 
+\o ===== GLT_addMenuItem(nested) =====
+\o Total: 8  Passed: 8  Failed: 0
+\o   [PASS] second item → success
+\o   [PASS] id for Item2
+\o   [PASS] still 1 submenu at root
+\o   [PASS] Group is submenu
+\o   [PASS] 2 children under Group
+\o   [PASS] first = Item1
+\o   [PASS] second = Item2
+\o 
+\o ===== GLT_addMenuItem(second_item) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] string callback → success
+\o   [PASS] callback = string
+\o   [PASS] list callback → success
+\o   [PASS] callback is a list
+\o   [PASS] cb[0] = myFunc
+\o   [PASS] cb[1] = arg1
+\o   [PASS] cb[2] = 42
+\o 
+\o ===== GLT_addMenuItem(callback_types) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] label with spaces → success
+\o   [PASS] id contains no space
+\o   [PASS] id = GLT_Menu_ext_My_Tool
+\o   [PASS] label keeps spaces for display
+\o   [PASS] label with / → success
+\o   [PASS] id sanitized from /
+\o   [PASS] parent with spaces → success
+\o   [PASS] id sanitized
+\o   [PASS] submenu label keeps spaces
+\o   [PASS] submenu id sanitized
+\o   [PASS] child label keeps spaces
+\o 
+\o ===== GLT_addMenuItem(label_safety) =====
+\o Total: 11  Passed: 11  Failed: 0
+\o   [PASS] parent='/' → root
+\o   [PASS] id from /
+\o   [PASS] parent='' → root
+\o   [PASS] id from empty string
+\o   [PASS] parent=nil → root
+\o   [PASS] id from nil
+\o   [PASS] all 3 at root level
+\o 
+\o ===== GLT_addMenuItem(parent_root_equiv) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] first register OK
+\o   [PASS] second register OK (overwrite)
+\o   [FAIL] ids are different
+\o   [PASS] only 1 item after overwrite
+\o   [PASS] callback = cb2 (new)
+\o   [PASS] id = new id
+\o 
+\o ===== GLT_addMenuItem(overwrite) =====
+\o Total: 6  Passed: 5  Failed: 1
+\o   [PASS] mount under non-submenu → rejected
+\o   [PASS] error mentions not a submenu
+\o   [PASS] error mentions segment name
+\o 
+\o ===== GLT_addMenuItem(not_submenu) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] deep nested → status=t
+\o   [PASS] id reflects full path
+\o   [PASS] root = A
+\o   [PASS] A is submenu
+\o   [PASS] child = B
+\o   [PASS] B is submenu
+\o   [PASS] child = C
+\o   [PASS] C is submenu
+\o   [PASS] leaf = DeepTool
+\o 
+\o ===== GLT_addMenuItem(deep_nested) =====
+\o Total: 9  Passed: 9  Failed: 0
+\o   [PASS] nested overwrite → success
+\o   [PASS] only 1 child after overwrite
+\o   [PASS] callback = cb2
+\o   [PASS] id = returned id
+\o 
+\o ===== GLT_addMenuItem(nested_overwrite) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] 3 children: item, separator, item
+\o   [PASS] first = item
+\o   [PASS] second = separator
+\o   [PASS] third = item
+\o 
+\o ===== GLT_addMenuItem(nested_separator) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] item → separator type changed
+\o   [PASS] callback defaults to placeholder
+\o   [PASS] separator → item type changed
+\o   [PASS] callback restored
+\o 
+\o ===== GLT_addMenuItem(overwrite_type_change) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] submenu overwritten by item → success
+\o   [PASS] 1 item at root
+\o   [PASS] now an item, not submenu
+\o   [PASS] children gone (cascade)
+\o 
+\o ===== GLT_addMenuItem(submenu_to_item) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] 2 independent submenus at root
+\o   [PASS] first = GroupA
+\o   [PASS] second = GroupB
+\o   [PASS] GroupA removed, only GroupB left
+\o   [PASS] GroupB children untouched
+\o 
+\o ===== GLT_addMenuItem(multi_subtree) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] explicit id → success
+\o   [PASS] returned id matches input
+\o   [PASS] stored id matches
+\o   [PASS] label = IdTest
+\o   [PASS] duplicate id → rejected
+\o   [PASS] error mentions already exists
+\o   [PASS] error mentions the id
+\o   [PASS] id conflict across tree → rejected
+\o   [PASS] no id → auto-generated
+\o   [PASS] auto id has correct prefix
+\o   [PASS] explicit nil id → auto-generated
+\o   [PASS] auto id from explicit nil
+\o 
+\o ===== GLT_addMenuItem(explicit_id) =====
+\o Total: 12  Passed: 12  Failed: 0
+\o   [PASS] reordered keyword → success
+\o   [PASS] another reorder → success
+\o   [PASS] OrderA = separator
+\o   [PASS] OrderB = separator
+\o   [PASS] disabled item → success
+\o   [PASS] enabled = nil
+\o   [PASS] parent=nil → root
+\o   [PASS] id shows root level
+\o   [PASS] parent='' → root
+\o   [PASS] id shows root level
+\o   [PASS] all keywords → success
+\o   [PASS] custom id used
+\o   [PASS] submenu created
+\o   [PASS] callback = myCb
+\o   [PASS] id = custom id
+\o   [PASS] separator with disabled → success
+\o   [PASS] type = separator
+\o   [PASS] enabled = nil
+\o 
+\o ===== GLT_addMenuItem(keyword_behavior) =====
+\o Total: 18  Passed: 18  Failed: 0
+\o --- TB_test_addMenuItem_callback_execution ---
+\o   [PASS] string callback registered
+\o   [PASS] stored callback is string
+\o   [PASS] string callback content matches
+\o   [PASS] string callback executed via evalstring
+\o   [PASS] list callback registered
+\o   [PASS] stored callback is list
+\o   [PASS] list callback → string
+\o   [PASS] string contains func name
+\o   [PASS] list callback executed via menuBuildCallbackString + evalstring
+\o   [PASS] symbol callback registered
+\o   [PASS] stored callback is symbol
+\o   [PASS] symbol callback → string
+\o   [PASS] symbol → funcName()
+\o   [PASS] symbol callback executed
+\o 
+\o ===== GLT_addMenuItem(callback_execution) =====
+\o Total: 14  Passed: 14  Failed: 0
+\o --- TB_test_addMenuItem_reload_id_stable ---
+\o   [PASS] first register OK
+\o   [PASS] first id base
+\o   [PASS] second register OK (reload)
+\o   [PASS] reload root → id unchanged
+\o   [PASS] first id path-based
+\o   [PASS] reload nested → id unchanged
+\o   [PASS] 3x reload → id still unchanged
+\o 
+\o ===== GLT_addMenuItem(reload_id_stable) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o --- TB_test_addMenuItem_true_conflict ---
+\o   [PASS] first id = GLT_Menu_ext_A_Tool
+\o   [FAIL] true conflict register OK
+\o   [FAIL] true conflict → _2
+\o   [FAIL] two paths coexist
+\o   [PASS] different paths → different ids
+\o 
+\o ===== GLT_addMenuItem(true_conflict) =====
+\o Total: 5  Passed: 2  Failed: 3
+\o   [PASS] lite: status=t
+\o   [PASS] lite: info empty
+\o   [PASS] lite: id prefix
+\o   [PASS] lite: type=litePlugin
+\o   [PASS] lite: children holds spec
+\o   [PASS] lite: funcName stored
+\o   [PASS] lite: 2 params
+\o 
+\o ===== GLT_litePlugin(root_item) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] lite: nested success
+\o   [PASS] lite: id reflects path
+\o   [PASS] lite: leaf is litePlugin
+\o 
+\o ===== GLT_litePlugin(nested) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] lite: A success
+\o   [PASS] lite: B success
+\o   [PASS] lite: ids differ
+\o   [PASS] lite: 2 submenus
+\o 
+\o ===== GLT_litePlugin(multi_coexist) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] lite: all types success
+\o   [PASS] lite: 9 params
+\o   [PASS] lite: string default
+\o   [PASS] lite: int default
+\o   [PASS] lite: float default
+\o   [PASS] lite: boolean default
+\o   [PASS] lite: libName default
+\o   [PASS] lite: file default
+\o   [PASS] lite: dir default
+\o 
+\o ===== GLT_litePlugin(all_types) =====
+\o Total: 9  Passed: 9  Failed: 0
+\o   [PASS] lite: nil defaults success
+\o   [PASS] lite: 9 params (nil defaults)
+\o   [PASS] lite: Str has 2 elems
+\o   [PASS] lite: Num has 2 elems
+\o   [PASS] lite: Fl has 2 elems
+\o   [PASS] lite: Bool has 2 elems
+\o   [PASS] lite: Lib has 2 elems
+\o   [PASS] lite: Cell has 2 elems
+\o   [PASS] lite: View has 2 elems
+\o   [PASS] lite: File has 2 elems
+\o   [PASS] lite: Dir has 2 elems
+\o 
+\o ===== GLT_litePlugin(nil_defaults) =====
+\o Total: 11  Passed: 11  Failed: 0
+\o   [PASS] lite: nil label rejected
+\o   [PASS] lite: nil label error msg
+\o   [PASS] lite: bad parent rejected
+\o   [PASS] lite: bad parent error msg
+\o   [PASS] lite: blocked rejected
+\o   [PASS] lite: blocked error msg
+\o 
+\o ===== GLT_litePlugin(errors) =====
+\o Total: 6  Passed: 6  Failed: 0
+\o   [PASS] lite: callback is list
+\o   [PASS] lite: cb[0]=GLTf_litePluginCB
+\o   [PASS] lite: cb[1]=id
+\o   [PASS] lite: callbackStr is string
+\o 
+\o ===== GLT_litePlugin(callback_format) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] lite: pre-remove exists
+\o   [PASS] lite: removal success
+\o   [PASS] lite: post-remove gone
+\o 
+\o ===== GLT_litePlugin(removal) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] lite: 3 siblings
+\o   [PASS] lite: first=item
+\o   [PASS] lite: second=separator
+\o   [PASS] lite: third=litePlugin
+\o 
+\o ===== GLT_litePlugin(mixed_siblings) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] lite: / root
+\o   [PASS] lite: "" root
+\o   [PASS] lite: nil root
+\o   [PASS] lite: 3 at root
+\o 
+\o ===== GLT_litePlugin(parent_equiv) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o --- TB_test_litePlugin_callback_click ---
+\o   [PASS] registered
+\o   [PASS] node found in registry
+\o   [PASS] form not yet cached before click
+\o   [PASS] litePlugin callback is list
+\o   [PASS] litePlugin cb[0]=GLTf_litePluginCB
+\o   [PASS] callback → string
+\o   [PASS] string contains GLTf_litePluginCB
+\o   [PASS] string contains node id
+\o   [PASS] form cached after first click
+\o   [PASS] second click reuses cached form
+\o 
+\o ===== GLT_litePlugin(callback_click) =====
+\o Total: 10  Passed: 10  Failed: 0
+\o --- TB_test_litePlugin_combo_linking ---
+\o NOTE: HI unavailable — combo linking test 1 skipped
+\o NOTE: HI unavailable — combo linking test 2 skipped
+\o NOTE: HI unavailable — combo linking test 3 skipped
+\o 
+\o ===== GLT_litePlugin(combo_linking) =====
+\o Total: 0  Passed: 0  Failed: 0
+\o --- TB_test_litePlugin_reload_id_stable ---
+\o   [PASS] first register OK
+\o   [FAIL] reload OK
+\o   [FAIL] litePlugin reload root → id unchanged
+\o   [FAIL] litePlugin reload nested → id unchanged
+\o   [FAIL] litePlugin 3x reload → id still unchanged
+\o 
+\o ===== GLT_litePlugin(reload_id_stable) =====
+\o Total: 5  Passed: 1  Failed: 4
+\o   [PASS] id without GLT_Menu_ext_ prefix → rejected
+\o   [PASS] info mentions required prefix
+\o   [PASS] registry unchanged
+\o 
+\o ===== GLT_removeMenuItem(bad_prefix) =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] registered
+\o   [PASS] removed → status=t
+\o   [PASS] info empty
+\o   [PASS] result empty
+\o   [PASS] registry empty after removal
+\o 
+\o ===== GLT_removeMenuItem(root_item) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] remove nested → status=t
+\o   [PASS] Group still exists
+\o   [PASS] Group still submenu
+\o   [PASS] 1 child remains
+\o   [PASS] ItemB remains
+\o 
+\o ===== GLT_removeMenuItem(nested) =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] remove last child → success
+\o   [PASS] Solo submenu still exists
+\o   [PASS] still a submenu
+\o   [PASS] children is empty
+\o   [PASS] add to emptied submenu → success
+\o   [PASS] child added back
+\o   [PASS] label = NewItem
+\o 
+\o ===== GLT_removeMenuItem(last_child) =====
+\o Total: 7  Passed: 7  Failed: 0
+\o   [PASS] remove submenu → status=t
+\o   [PASS] entire subtree removed by cascade
+\o 
+\o ===== GLT_removeMenuItem(cascade) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] non-existent id → silent success
+\o   [PASS] info empty
+\o 
+\o ===== GLT_removeMenuItem(nonexistent) =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] nil id → rejected
+\o   [PASS] empty id → rejected
+\o   [PASS] bare prefix → silent success
+\o   [PASS] tree unchanged
+\o 
+\o ===== GLT_removeMenuItem(edge_ids) =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] remove overwritten old id → silent success
+\o   [FAIL] new id still present
+\o 
+\o ===== GLT_removeMenuItem(overwritten_id) =====
+\o Total: 2  Passed: 1  Failed: 1
+\o   [PASS] double remove → silent success
+\o 
+\o ===== GLT_removeMenuItem(double_remove) =====
+\o Total: 1  Passed: 1  Failed: 0
+\o   [PASS] first id clean
+\o   [PASS] re-add → same id (no spurious suffix)
+\o   [PASS] cascade-delete then re-add to same path → success
+\o 
+\o ===== GLT_add_remove_readd_cycle =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] tree empty after cascade
+\o   [PASS] re-add to deeper path → success
+\o   [PASS] id reflects full new path
+\o   [PASS] A recreated
+\o   [PASS] B recreated
+\o   [PASS] C recreated
+\o   [PASS] leaf = Deeper
+\o 
+\o ===== GLT_cascade_rebuild =====
+\o Total: 7  Passed: 7  Failed: 0
+\o --- TB_test_stress ---
+\o   [PASS] 10-level deep → success
+\o   [PASS] 10-segment id
+\o   [PASS] level 1 has 1 node
+\o   [PASS] level 2 has 1 node
+\o   [PASS] level 3 has 1 node
+\o   [PASS] level 4 has 1 node
+\o   [PASS] level 5 has 1 node
+\o   [PASS] level 6 has 1 node
+\o   [PASS] level 7 has 1 node
+\o   [PASS] level 8 has 1 node
+\o   [PASS] level 9 has 1 node
+\o   [PASS] level 10 has 1 node
+\o   [PASS] leaf at depth 10
+\o   [PASS] 25 items under /Bulk/
+\o   [PASS] all Dups got unique ids
+\o 
+\o ===== stress =====
+\o Total: 15  Passed: 15  Failed: 0
+\o   [PASS] debugOn returns t
+\o   [PASS] debugOn sets debug=t
+\o   [PASS] debugOff returns t
+\o   [PASS] debugOff sets debug=nil
+\o 
+\o ===== GLT_debugOn/GLT_debugOff =====
+\o Total: 4  Passed: 4  Failed: 0
+\o 
+\t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [10:34:13.001328] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [10:34:13.016480] Feature usage summary:
-\# [10:34:13.242551]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.07.31 02:34:13.720
+\# [12:20:49.001376] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [12:20:49.016528] Feature usage summary:
+\# [12:20:49.242599]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.08.05 04:20:49.923
 \# Memory report: peak usage         284 MB, process size 2,033 MB
