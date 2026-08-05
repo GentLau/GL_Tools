@@ -167,30 +167,82 @@ procedure(TB_test_findNodeByPath()
 procedure(TB_test_resolveIdConflict()
   printf("--- TB_test_resolveIdConflict ---\n")
   TB_reset()
+
+  ;; === 分支 A2: parent=nil（reload 检测关闭，行为同旧版）===
   let((nodes id)
     nodes = list(
       GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb t nil))
-    ; 无冲突
-    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other")
-    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "no conflict → unchanged")
-    ; 有冲突
-    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test")
-    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "first conflict → _2")
-    ; 多重冲突
+    ; A2-1: 无冲突 → 返回原始 id
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other" nil nil)
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "parent=nil: no conflict → unchanged")
+    ; A2-2: 有冲突 → _2
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "parent=nil: conflict → _2")
+    ; A2-3: 多重冲突 → _3
     nodes = append1(nodes
       GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb t nil))
-    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test")
-    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "double conflict → _3")
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "parent=nil: double conflict → _3")
   )
-  ; 递归冲突检查（深层次查找）
+  ; A2-4: 深层冲突 → _2
   let((nodes id)
     nodes = list(
       GLTf_menuBuildNode("group" "Group" 'submenu nil t
         list(
           GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb t nil))))
-    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep")
-    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "deep tree conflict → _2")
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep" nil nil)
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "parent=nil: deep tree conflict → _2")
   )
+
+  ;; === 分支 D2a: 根层级 reload（parent="/"）===
+  let((nodes id)
+    nodes = list(
+      GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb t nil))
+    ; 目标位置同 label 同 id → reload（返回原始 id，不漂移）
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_MyTool" "/" "MyTool")
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_MyTool") "root: same label+id → reload (no suffix)")
+  )
+
+  ;; === 分支 D2b: 根层级真冲突（同 parent、不同 label）===
+  let((nodes id)
+    nodes = list(
+      GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb t nil))
+    ; 目标位置 label="Beta" ≠ "Alpha"，不匹配 → 真冲突 → _2
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Alpha" "/" "Beta")
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Alpha_2") "root: diff label → true conflict _2")
+  )
+
+  ;; === 分支 D1a: 嵌套 reload（parent="/Group/"）===
+  let((nodes id)
+    nodes = list(
+      GLTf_menuBuildNode("group" "Group" 'submenu nil t
+        list(
+          GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb t nil))))
+    ; 目标位置同 label 同 id → reload
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Child" "/Group/" "Child")
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Child") "nested: same label+id → reload (no suffix)")
+  )
+
+  ;; === 分支 D1b: 嵌套真冲突（parent 存在、不同 label）===
+  let((nodes id)
+    nodes = list(
+      GLTf_menuBuildNode("group" "Group" 'submenu nil t
+        list(
+          GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb t nil))))
+    ; 目标位置 label="Other" ≠ "Item" → 真冲突 → _2
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Item" "/Group/" "Other")
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Item_2") "nested: diff label → true conflict _2")
+  )
+
+  ;; === 分支 C2: 嵌套路径不存在、但有 id 冲突 ===
+  let((nodes id)
+    nodes = list(
+      GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb t nil))
+    ; "/NoExist/" 路径不存在 → findNodeByPath → nil → 跳过 reload 检测 → _2
+    id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Remote" "/NoExist/" "Remote")
+    TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Remote_2") "nested: path missing → true conflict _2")
+  )
+
   TB_report("GLTf_resolveIdConflict")
 )
 
@@ -1210,6 +1262,88 @@ procedure(TB_test_addMenuItem_callback_execution()
 )
 
 ;; ===================================================================
+;; reload 防重载 — id 稳定性验证
+;; ===================================================================
+
+procedure(TB_test_addMenuItem_reload_id_stable()
+  printf("--- TB_test_addMenuItem_reload_id_stable ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(
+    list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 根层级 reload：两次注册同 label → id 不变（不漂移）
+  let((r1 id1 r2 id2)
+    r1 = GLT_addMenuItem("Stable")
+    id1 = caddr(r1)
+    TB_assert(eq(car(r1) t) "first register OK")
+    TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_Stable") "first id base")
+    r2 = GLT_addMenuItem("Stable")
+    id2 = caddr(r2)
+    TB_assert(eq(car(r2) t) "second register OK (reload)")
+    TB_assert(GLTi_strEqual(id1 id2) "reload root → id unchanged")
+  )
+
+  ;; 2. 嵌套 reload："/Group/" 下两次注册同 label → id 不变
+  let((r1 id1 r2 id2)
+    r1 = GLT_addMenuItem("Nested" ?parent "/Group/")
+    id1 = caddr(r1)
+    TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_Group_Nested") "first id path-based")
+    r2 = GLT_addMenuItem("Nested" ?parent "/Group/")
+    id2 = caddr(r2)
+    TB_assert(GLTi_strEqual(id1 id2) "reload nested → id unchanged")
+  )
+
+  ;; 3. 多次 reload → id 始终不变
+  let((r1 id1 r3 id3)
+    r1 = GLT_addMenuItem("Multi")
+    id1 = caddr(r1)
+    GLT_addMenuItem("Multi")
+    r3 = GLT_addMenuItem("Multi")
+    id3 = caddr(r3)
+    TB_assert(GLTi_strEqual(id1 id3) "3x reload → id still unchanged")
+  )
+
+  TB_report("GLT_addMenuItem(reload_id_stable)")
+)
+
+;; 真冲突：不同路径、相同 id（使用显式 id 制造碰撞）
+procedure(TB_test_addMenuItem_true_conflict()
+  printf("--- TB_test_addMenuItem_true_conflict ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(
+    list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 在 /A/ 下注册 → id=GLT_Menu_ext_A_Tool
+  ;; 在 /B/ 下显式指定相同 id → 真冲突，得 _2
+  let((r1 id1 r2 id2 plugins)
+    r1 = GLT_addMenuItem("Tool" ?parent "/A/")
+    id1 = caddr(r1)
+    TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_A_Tool") "first id = GLT_Menu_ext_A_Tool")
+    r2 = GLT_addMenuItem("Tool" ?parent "/B/" ?id "GLT_Menu_ext_A_Tool")
+    id2 = caddr(r2)
+    TB_assert(eq(car(r2) t) "true conflict register OK")
+    TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_Tool_2") "true conflict → _2")
+    ;; 两个节点共存
+    plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+    TB_assert(eq(length(plugins) 2) "two paths coexist")
+  )
+
+  ;; 不同路径、自动生成 id 也不冲突（path 不同 id 不同）
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((r1 id1 r2 id2)
+    r1 = GLT_addMenuItem("Item" ?parent "/PathA/")
+    id1 = caddr(r1)
+    r2 = GLT_addMenuItem("Item" ?parent "/PathB/")
+    id2 = caddr(r2)
+    TB_assert(!GLTi_strEqual(id1 id2) "different paths → different ids")
+  )
+
+  TB_report("GLT_addMenuItem(true_conflict)")
+)
+
+;; ===================================================================
 ;; GLT_litePlugin 测试
 ;; ===================================================================
 
@@ -1520,6 +1654,46 @@ procedure(TB_test_litePlugin_combo_linking()
   TB_report("GLT_litePlugin(combo_linking)")
 )
 
+;; litePlugin reload — id 稳定 + 表单缓存清理
+procedure(TB_test_litePlugin_reload_id_stable()
+  printf("--- TB_test_litePlugin_reload_id_stable ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 根层级 reload → id 不变
+  let((r1 id1 r2 id2)
+    r1 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "a")))
+    id1 = caddr(r1)
+    TB_assert(eq(car(r1) t) "first register OK")
+    r2 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "b")))
+    id2 = caddr(r2)
+    TB_assert(eq(car(r2) t) "reload OK")
+    TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload root → id unchanged")
+  )
+
+  ;; 2. 嵌套 reload → id 不变
+  let((r1 id1 r2 id2)
+    r1 = GLT_litePlugin("NestedLP" 'myFunc list(list("Y" 'string)) "/Group/")
+    id1 = caddr(r1)
+    r2 = GLT_litePlugin("NestedLP" 'myFunc list(list("Y" 'string "c")) "/Group/")
+    id2 = caddr(r2)
+    TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload nested → id unchanged")
+  )
+
+  ;; 3. 多次 reload → id 始终不变
+  let((r1 id1 r3 id3)
+    r1 = GLT_litePlugin("MultiLP" 'myFunc list())
+    id1 = caddr(r1)
+    GLT_litePlugin("MultiLP" 'myFunc list(list("A" 'string)))
+    r3 = GLT_litePlugin("MultiLP" 'myFunc list(list("B" 'int 1)))
+    id3 = caddr(r3)
+    TB_assert(GLTi_strEqual(id1 id3) "litePlugin 3x reload → id still unchanged")
+  )
+
+  TB_report("GLT_litePlugin(reload_id_stable)")
+)
+
 ;; ===================================================================
 ;; 调试开关（保留）
 ;; ===================================================================
@@ -1577,6 +1751,8 @@ procedure(TB_run_ext_interface()
   TB_test_addMenuItem_explicit_id()
   TB_test_addMenuItem_keyword_behavior()
   TB_test_addMenuItem_callback_execution()
+  TB_test_addMenuItem_reload_id_stable()
+  TB_test_addMenuItem_true_conflict()
   ;; 公共 API — GLT_litePlugin
   TB_test_litePlugin_root_item()
   TB_test_litePlugin_nested()
@@ -1590,6 +1766,7 @@ procedure(TB_run_ext_interface()
   TB_test_litePlugin_parent_equiv()
   TB_test_litePlugin_callback_click()
   TB_test_litePlugin_combo_linking()
+  TB_test_litePlugin_reload_id_stable()
   ;; 公共 API — GLT_removeMenuItem
   TB_test_removeMenuItem_bad_prefix()
   TB_test_removeMenuItem_root_item()
