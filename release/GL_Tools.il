@@ -3990,7 +3990,19 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
     ; --- id：外部传入则直接使用，否则自动生成 ---
     if(id then
       when(GLTf_findNodeById(menuItems id)
-        return(list(nil sprintf(nil "id already exists: %s" id) nil))
+        ;; 检查冲突节点是否就在目标位置（reload 检测）
+        let((samePos)
+          samePos = if(segments then
+            GLTf_findNodeAtLevel(
+              GLTi_assocGet('children GLTf_findNodeByPath(menuItems segments))
+              label)
+          else
+            GLTf_findNodeAtLevel(menuItems label))
+          ;; 同位置同 id → reload，放行；不同位置 → 真冲突，拒绝
+          unless(samePos && GLTi_strEqual(GLTi_assocGet('id samePos) id)
+            return(list(nil sprintf(nil "id already exists: %s" id) nil))
+          )
+        )
       )
     else
       id = GLTf_generateId(segments label)
