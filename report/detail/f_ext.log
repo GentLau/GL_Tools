@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.08.05 04:20:26.404
-\# Local time: CST (UTC+08:00) 2026.08.05 12:20:26.404
+\# Program start time:     UTC 2026.08.05 06:14:21.301
+\# Local time: CST (UTC+08:00) 2026.08.05 14:14:21.301
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x3200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x3800000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,343 MB
-\# Available memory:	     18,980 MB
+\# Initial sbrk value:	        923 MB
+\# Available memory:	     19,198 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     18,784 MB
-\# Max mem available:	     18,784 MB
+\# Maximum memory size:	     19,204 MB
+\# Max mem available:	     19,204 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		234025
+\# Process Id:		245713
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,18 +43,18 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,305 MB at UTC 2026.08.05 04:20:46.991
-\# Memory report: Maximum memory size now 18,515 MB at UTC 2026.08.05 04:20:46.991
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.05 04:20:46.991
+\# Available memory:         18,525 MB at UTC 2026.08.05 06:14:41.856
+\# Memory report: Maximum memory size now 18,735 MB at UTC 2026.08.05 06:14:41.856
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.05 06:14:41.856
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
 \o Loading selectSv.cxt 
-\# Memory report: using         227 MB, process size 1,969 MB at UTC 2026.08.05 04:20:47.096
 \o Loading wireEdit.cxt 
 \o Loading pte2.cxt 
 \o Loading xlUI.cxt 
 \o Loading auCore.cxt 
+\# Memory report: using         237 MB, process size 1,979 MB at UTC 2026.08.05 06:14:42.100
 \o Loading vhdl.cxt 
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
@@ -63,8 +63,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [12:20:26.477034] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.10s.
+\# [14:14:21.477034] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.09s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -77,9 +77,9 @@
 \o //
 \p > 
 \i ;; ===================================================================
-\# [12:20:48.003416] periodic Lic check successful
-\# [12:20:48.016520] Feature usage summary:
-\# [12:20:48.369439]   111  
+\# [14:14:43.003416] periodic Lic check successful
+\# [14:14:43.016520] Feature usage summary:
+\# [14:14:43.369439]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -772,7 +772,7 @@
 \i     ret2 = GLT_addMenuItem("Test" ?callback 'cb2)
 \i     id2 = caddr(ret2)
 \i     TB_assert(eq(car(ret2) t) "second register OK (overwrite)")
-\i     TB_assert(!GLTi_strEqual(id1 id2) "ids are different")
+\i     TB_assert(GLTi_strEqual(id1 id2) sprintf(nil "reload same position → id unchanged (%s)" id1))
 \i     ; 注册表只有 1 项
 \i     items = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(items) 1) "only 1 item after overwrite")
@@ -1105,12 +1105,14 @@
 \i     id1 = caddr(ret1)
 \i     ret2 = GLT_addMenuItem("X" ?callback 'cb2)
 \i     id2 = caddr(ret2)
-\i     ; 删除已被覆盖的旧 id → 静默成功
+\i     ;; reload 后 id 不变（同位置同 label）
+\i     TB_assert(GLTi_strEqual(id1 id2) sprintf(nil "reload same id (id1=%s id2=%s)" id1 id2))
+\i     ;; 删除仍生效
 \i     let((r) r = GLT_removeMenuItem(id1)
-\i       TB_assert(eq(car(r) t) "remove overwritten old id → silent success"))
-\i     ; 新 id 仍在
-\i     let((node) node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
-\i       TB_assert(GLTi_strEqual(GLTi_assocGet('id node) id2) "new id still present")))
+\i       TB_assert(eq(car(r) t) "remove id → silent success"))
+\i     ;; 删除后注册表为空
+\i     let((plugins) plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+\i       TB_assert(eq(length(plugins) 0) "registry empty after remove")))
 \i   TB_report("GLT_removeMenuItem(overwritten_id)")
 \i )
 \t TB_test_remove_overwritten_id
@@ -1438,17 +1440,17 @@
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   GLTv_config = list(list('logConfig list(
 \i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
-\i   ;; 在 /A/ 下注册 → id=GLT_Menu_ext_A_Tool
-\i   ;; 在 /B/ 下显式指定相同 id → 真冲突，得 _2
+\i   ;; 路径碰撞："/A/"+"B_C" → "GLT_Menu_ext_A_B_C" vs "/A_B/"+"C" → "GLT_Menu_ext_A_B_C"
+\i   ;; sanitize 后 path 段拼接相同 → 真冲突，resolveIdConflict 自动 _2
 \i   let((r1 id1 r2 id2 plugins)
-\i     r1 = GLT_addMenuItem("Tool" ?parent "/A/")
+\i     r1 = GLT_addMenuItem("B_C" ?parent "/A/")
+\i     TB_assert(eq(car(r1) t) sprintf(nil "first register OK (%s)" caddr(r1)))
 \i     id1 = caddr(r1)
-\i     TB_assert(GLTi_strStartsWith(id1 "GLT_Menu_ext_A_Tool") "first id = GLT_Menu_ext_A_Tool")
-\i     r2 = GLT_addMenuItem("Tool" ?parent "/B/" ?id "GLT_Menu_ext_A_Tool")
+\i     TB_assert(GLTi_strEqual(id1 "GLT_Menu_ext_A_B_C") sprintf(nil "id1 = GLT_Menu_ext_A_B_C (got %s)" id1))
+\i     r2 = GLT_addMenuItem("C" ?parent "/A_B/")
 \i     id2 = caddr(r2)
-\i     TB_assert(eq(car(r2) t) "true conflict register OK")
-\i     TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_Tool_2") "true conflict → _2")
-\i     ;; 两个节点共存
+\i     TB_assert(eq(car(r2) t) sprintf(nil "true conflict register OK (got: %s)" sprintf(nil "%L" r2)))
+\i     TB_assert(GLTi_strEqual(id2 "GLT_Menu_ext_A_B_C_2") sprintf(nil "true conflict → _2 (id1=%s id2=%s)" id1 id2))
 \i     plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
 \i     TB_assert(eq(length(plugins) 2) "two paths coexist")
 \i   )
@@ -1794,6 +1796,7 @@
 \i     TB_assert(eq(car(r1) t) "first register OK")
 \i     r2 = GLT_litePlugin("StableLP" 'myFunc list(list("X" 'string "b")))
 \i     id2 = caddr(r2)
+\i     printf("reload return: car=%L cadr=%L caddr=%L (id1=%s)\n" car(r2) cadr(r2) caddr(r2) id1)
 \i     TB_assert(eq(car(r2) t) "reload OK")
 \i     TB_assert(GLTi_strEqual(id1 id2) "litePlugin reload root → id unchanged")
 \i   )
@@ -2158,13 +2161,13 @@
 \o Total: 7  Passed: 7  Failed: 0
 \o   [PASS] first register OK
 \o   [PASS] second register OK (overwrite)
-\o   [FAIL] ids are different
+\o   [PASS] reload same position → id unchanged (GLT_Menu_ext_Test)
 \o   [PASS] only 1 item after overwrite
 \o   [PASS] callback = cb2 (new)
 \o   [PASS] id = new id
 \o 
 \o ===== GLT_addMenuItem(overwrite) =====
-\o Total: 6  Passed: 5  Failed: 1
+\o Total: 6  Passed: 6  Failed: 0
 \o   [PASS] mount under non-submenu → rejected
 \o   [PASS] error mentions not a submenu
 \o   [PASS] error mentions segment name
@@ -2285,14 +2288,15 @@
 \o ===== GLT_addMenuItem(reload_id_stable) =====
 \o Total: 7  Passed: 7  Failed: 0
 \o --- TB_test_addMenuItem_true_conflict ---
-\o   [PASS] first id = GLT_Menu_ext_A_Tool
-\o   [FAIL] true conflict register OK
-\o   [FAIL] true conflict → _2
-\o   [FAIL] two paths coexist
+\o   [PASS] first register OK (GLT_Menu_ext_A_B_C)
+\o   [PASS] id1 = GLT_Menu_ext_A_B_C (got GLT_Menu_ext_A_B_C)
+\o   [PASS] true conflict register OK (got: (t "" "GLT_Menu_ext_A_B_C_2"))
+\o   [PASS] true conflict → _2 (id1=GLT_Menu_ext_A_B_C id2=GLT_Menu_ext_A_B_C_2)
+\o   [PASS] two paths coexist
 \o   [PASS] different paths → different ids
 \o 
 \o ===== GLT_addMenuItem(true_conflict) =====
-\o Total: 5  Passed: 2  Failed: 3
+\o Total: 6  Passed: 6  Failed: 0
 \o   [PASS] lite: status=t
 \o   [PASS] lite: info empty
 \o   [PASS] lite: id prefix
@@ -2401,6 +2405,7 @@
 \o Total: 0  Passed: 0  Failed: 0
 \o --- TB_test_litePlugin_reload_id_stable ---
 \o   [PASS] first register OK
+\o reload return: car=nil cadr="id already exists: GLT_Menu_ext_StableLP" caddr=nil (id1=GLT_Menu_ext_StableLP)
 \o   [FAIL] reload OK
 \o   [FAIL] litePlugin reload root → id unchanged
 \o   [FAIL] litePlugin reload nested → id unchanged
@@ -2457,11 +2462,12 @@
 \o 
 \o ===== GLT_removeMenuItem(edge_ids) =====
 \o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] remove overwritten old id → silent success
-\o   [FAIL] new id still present
+\o   [PASS] reload same id (id1=GLT_Menu_ext_X id2=GLT_Menu_ext_X)
+\o   [PASS] remove id → silent success
+\o   [PASS] registry empty after remove
 \o 
 \o ===== GLT_removeMenuItem(overwritten_id) =====
-\o Total: 2  Passed: 1  Failed: 1
+\o Total: 3  Passed: 3  Failed: 0
 \o   [PASS] double remove → silent success
 \o 
 \o ===== GLT_removeMenuItem(double_remove) =====
@@ -2514,8 +2520,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [12:20:49.001376] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [12:20:49.016528] Feature usage summary:
-\# [12:20:49.242599]   111  
-\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.08.05 04:20:49.923
+\# [14:14:44.001376] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [14:14:44.016528] Feature usage summary:
+\# [14:14:44.242599]   111  
+\# Memory report: on exit            284 MB, process size 2,033 MB at UTC 2026.08.05 06:14:44.633
 \# Memory report: peak usage         284 MB, process size 2,033 MB
