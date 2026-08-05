@@ -8,7 +8,7 @@
 ;; ===================================================================
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
-GLTv_version = "V0.93Beta"
+GLTv_version = "V0.94Beta"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
@@ -4195,7 +4195,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
     form = hiCreateAppForm(
       ?name concat(id)
       ?formTitle label
-      ?initialSize list(760 y + 120)
+      ?minSize list(760 y + 40)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?buttonLayout 'Empty

@@ -565,7 +565,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
     form = hiCreateAppForm(
       ?name concat(id)
       ?formTitle label
-      ?initialSize list(760 y + 120)
+      ?minSize list(760 y + 40)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?buttonLayout 'Empty
