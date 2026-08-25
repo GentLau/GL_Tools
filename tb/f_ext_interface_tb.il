@@ -1598,25 +1598,25 @@ procedure(TB_comboTestsEnabled()
   boundp('TB_interactive) && TB_interactive
 )
 
-;; 关键字对比探测：基线调用 vs 带 ?libName/?cellName 调用（裸调，无 errset）
-;; 目的：检出"联动参数不存在于官方 API"——若关键字被 HI 拒绝，此处报 Error 信号直接暴露；
-;;       若静默接受，断言通过并 NOTE 提示联动仍需 ddHiLinkFields（GUI 交互验证）。
+;; 关键字回归测试：?libName/?cellName 不存在于官方 API（HI 实测拒绝，见问题记录 #11）。
+;; 基线裸调（失败即报 Error 信号暴露）；非法关键字属"专门注入的错误"，
+;; 用 errset 捕获并断言被拒——是规则允许的 errset 用法。
+;; 若未来 Cadence 版本静默接受这些关键字，此断言 FAIL 提醒重新评估。
 procedure(TB_test_litePlugin_combo_kw_probe()
   printf("--- TB_test_litePlugin_combo_kw_probe ---\n")
   TB_reset()
   if(TB_comboTestsEnabled() then
     let((baseCell kwCell baseView kwView)
       baseCell = ddHiCreateCellComboField(?name 'TB_kw_cellBase ?prompt "Cell" ?value "" ?defValue "")
-      kwCell   = ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
-                    ?libName 'TB_kw_libRef)
+      kwCell   = errset(ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
+                    ?libName 'TB_kw_libRef) nil)
       baseView = ddHiCreateViewComboField(?name 'TB_kw_viewBase ?prompt "View" ?value "" ?defValue "")
-      kwView   = ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
-                    ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef)
+      kwView   = errset(ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
+                    ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef) nil)
       TB_assert(neq(baseCell nil) "cell combo baseline created")
-      TB_assert(neq(kwCell nil) "cell combo accepts ?libName (no error raised)")
+      TB_assert(eq(kwCell nil) "?libName rejected — keyword not in official API")
       TB_assert(neq(baseView nil) "view combo baseline created")
-      TB_assert(neq(kwView nil) "view combo accepts ?libName/?cellName (no error raised)")
-      printf("NOTE: keyword args not rejected — if silently ignored, linkage still requires ddHiLinkFields\n")
+      TB_assert(eq(kwView nil) "?libName/?cellName rejected — keywords not in official API")
     )
   else
     printf("NOTE: combo kw probe requires GUI session — set TB_interactive=t to run\n")

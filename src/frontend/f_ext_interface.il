@@ -459,7 +459,7 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym)
 procedure(GLTf_litePlugin_createForm(id spec)
   let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form
        hasLibName hasCellName hasViewName needsAutoLib needsAutoCell
-       libFieldSym cellFieldSym)
+       libFieldSym cellFieldSym viewFieldSym prev libToCellSym cellToViewSym)
     label      = nth(0 spec)
     funcName   = nth(1 spec)
     paramSpecs = nth(2 spec)
@@ -486,6 +486,9 @@ procedure(GLTf_litePlugin_createForm(id spec)
     y = 20
     libFieldSym = nil
     cellFieldSym = nil
+    viewFieldSym = nil
+    libToCellSym = nil   ; cell 的上游 lib 字段 sym（nil=不联动）
+    cellToViewSym = nil  ; view 的上游 cell 字段 sym（nil=不联动）
 
     ;; 第1行：func 字段（只读，显示目标函数名）
     fields = append1(fields
@@ -505,13 +508,12 @@ procedure(GLTf_litePlugin_createForm(id spec)
       y = y + 40
     )
 
-    ;; 自动插入 cellName（仅筛选，非回调参数；联动 libName）
+    ;; 自动插入 cellName（仅筛选，非回调参数；联动在实例化后统一建立）
     when(needsAutoCell
       cellFieldSym = 'GLT_lp_cell_auto
       fields = append1(fields
         list(ddHiCreateCellComboField(?name cellFieldSym ?prompt "Cell"
-               ?value if(cv then cv~>cellName else "") ?defValue ""
-               ?libName libFieldSym)
+               ?value if(cv then cv~>cellName else "") ?defValue "")
              20:y 700:30 60))
       y = y + 40
     )
@@ -519,6 +521,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
     ;; 遍历 paramSpecs，每个参数一个 HI 字段
     idx = 0
     fieldSyms = nil
+    prev = nil  ; 上一个声明的 combo 类型，用于邻接联动判定
     foreach(ps paramSpecs
       let((psLabel psType psDefault fieldSym promptWidth field)
         psLabel  = nth(0 ps)
@@ -533,20 +536,28 @@ procedure(GLTf_litePlugin_createForm(id spec)
                        (t      "")))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
         promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
-        ;; libName/cellName/viewName 带联动参数，不走 buildField
+        ;; libName/cellName/viewName 内联创建（仅用官方签名参数，不传联动关键字）
         field = case(psType
           ('libName
-            libFieldSym = fieldSym  ;; 记录为首个 libName 字段，供后续联动
+            libFieldSym = fieldSym  ;; 记录首个 libName 字段
             ddHiCreateLibraryComboField(?name fieldSym ?prompt psLabel
               ?value psDefault ?defValue psDefault))
           ('cellName
-            cellFieldSym = fieldSym  ;; 记录为首个 cellName 字段，供 viewName 联动
+            cellFieldSym = fieldSym  ;; 记录首个 cellName 字段
+            ;; 邻接联动：上一个声明的参数是 libName → 链到它；
+            ;; 否则若有自动插入的 lib（libFieldSym 已指向 auto sym）→ 链到 auto lib
+            when(prev == 'libName || needsAutoLib
+              libToCellSym = libFieldSym)
             ddHiCreateCellComboField(?name fieldSym ?prompt psLabel
-              ?value psDefault ?defValue psDefault ?libName libFieldSym))
+              ?value psDefault ?defValue psDefault))
           ('viewName
+            viewFieldSym = fieldSym
+            ;; 邻接联动：上一个声明的参数是 cellName → 链到它；
+            ;; 否则若有自动插入的 cell（cellFieldSym 已指向 auto sym）→ 链到 auto cell
+            when(prev == 'cellName || needsAutoCell
+              cellToViewSym = cellFieldSym)
             ddHiCreateViewComboField(?name fieldSym ?prompt psLabel
-              ?value psDefault ?defValue psDefault
-              ?libName libFieldSym ?cellName cellFieldSym ?viewTypes '("schematic")))
+              ?value psDefault ?defValue psDefault ?viewTypes '("schematic")))
           (t
             GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym))
         )
@@ -554,7 +565,15 @@ procedure(GLTf_litePlugin_createForm(id spec)
         fieldSyms = append1(fieldSyms fieldSym)
         y = y + 40
         idx = idx + 1
+        when(member(psType list('libName 'cellName 'viewName))
+          prev = psType)
       )
+    )
+
+    ;; 自动插入的 cell 恒以 lib（声明的或自动的）为上游——在循环后补链，
+    ;; 覆盖"libName 声明在 paramSpecs 中但循环前尚未记录"的情况
+    when(needsAutoCell
+      libToCellSym = libFieldSym
     )
 
     ;; Run 按钮（最末行）
@@ -570,6 +589,24 @@ procedure(GLTf_litePlugin_createForm(id spec)
       ?dontBlock t
       ?buttonLayout 'Empty
       ?fields fields
+    )
+
+    ;; ★ 官方 LCV 联动：先实例化，再链接（顺序参照 GLT_extConn_openForm）。
+    ;;   三段链（lib→cell→view）一次调用；两段分别调用。仅在存在链时实例化，
+    ;;   纯 string 等无 combo 插件保持原行为（headless 下无需 instantiate 也可建）。
+    when(libToCellSym || cellToViewSym
+      hiInstantiateForm(form)
+      cond(
+        (libToCellSym && cellToViewSym
+          ddHiLinkFields(get(form libToCellSym) get(form cellFieldSym) get(form viewFieldSym))
+        )
+        (libToCellSym
+          ddHiLinkFields(get(form libToCellSym) get(form cellFieldSym))
+        )
+        (t
+          ddHiLinkFields(get(form cellToViewSym) get(form viewFieldSym))
+        )
+      )
     )
 
     ;; 暂存 spec 和字段名到 form defstruct，供 Run 按钮读取
