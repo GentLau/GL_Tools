@@ -300,7 +300,7 @@ procedure(TB_test_menuUpdateCmdEntry_优()
     TB_assert(eq(nth(5 e) 0) "不增→清零")
     TB_assert(GLTi_strEqual(nth(6 e) "2026-07-01") "mtime更新")
   )
-  ;; 裸调：不存在路径应原样返回不崩溃——若崩则 *Error* 直接暴露（tb 禁止 errset 保护）
+  ;; 裸调：不存在路径应原样返回不崩溃——若崩则报 Error 信号直接暴露（tb 禁止 errset 保护）
   GLTf_menuUpdateCmdEntry("/noexist.il" t "now")
   TB_assert(t "不存在→不崩溃")
   TB_report("GLTf_menuUpdateCmdEntry")

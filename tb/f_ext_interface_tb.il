@@ -1569,7 +1569,7 @@ procedure(TB_test_litePlugin_callback_click()
     ;   callback = list('GLTf_litePluginCB id)
     ;   → GLTf_menuBuildCallbackString(callback) → "GLTf_litePluginCB(\"id\")"
     ;   → HI evalstring(that) → GLTf_litePluginCB(id)
-    ; 裸调：失败即 *Error* 暴露（tb 禁止 errset 保护，见 CHANGELOG V0.8Beta）
+    ; 裸调：失败即报 Error 信号（tb 禁止 errset 保护，见 CHANGELOG V0.8Beta）
     cb = GLTi_assocGet('callback node)
     TB_assert(listp(cb) "litePlugin callback is list")
     TB_assert(eq(car(cb) 'GLTf_litePluginCB) "litePlugin cb[0]=GLTf_litePluginCB")
@@ -1593,13 +1593,13 @@ procedure(TB_test_litePlugin_callback_click()
 ;; 内部：combo 相关测试的门控——ddHi*ComboField 需要 GUI/DD 会话（-nographE 下不可用）。
 ;; tb 禁止用 errset 探测/保护（CHANGELOG V0.8Beta），因此改用显式开关（同 nanotest 的
 ;; NT_interactive 先例）：默认跳过（NOTE，headless 自动化安全）；运行者在 GUI 会话中设
-;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都以 *Error* 直接暴露。
+;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都报 Error 信号直接暴露。
 procedure(TB_comboTestsEnabled()
   boundp('TB_interactive) && TB_interactive
 )
 
 ;; 关键字对比探测：基线调用 vs 带 ?libName/?cellName 调用（裸调，无 errset）
-;; 目的：检出"联动参数不存在于官方 API"——若关键字被 HI 拒绝，此处 *Error* 直接暴露；
+;; 目的：检出"联动参数不存在于官方 API"——若关键字被 HI 拒绝，此处报 Error 信号直接暴露；
 ;;       若静默接受，断言通过并 NOTE 提示联动仍需 ddHiLinkFields（GUI 交互验证）。
 procedure(TB_test_litePlugin_combo_kw_probe()
   printf("--- TB_test_litePlugin_combo_kw_probe ---\n")
@@ -1625,7 +1625,7 @@ procedure(TB_test_litePlugin_combo_kw_probe()
 )
 
 ;; createForm 全类型遍历：逐一走 GLTf_litePlugin_createForm 的每个参数分支。
-;; 裸调、无 errset——失败即 *Error* 暴露。
+;; 裸调、无 errset——失败即报 Error 信号暴露。
 ;; string/int/float/boolean/file/dir 在 -nographE 下已可建表单（callback_click 实证），无条件断言；
 ;; libName/cellName/viewName 依赖 GUI/DD 会话，由 TB_comboTestsEnabled 门控。
 procedure(TB_test_litePlugin_form_all_types()
