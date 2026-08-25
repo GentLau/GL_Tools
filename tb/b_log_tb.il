@@ -70,8 +70,8 @@ procedure(GLT_tb_log_setup(logToFile logToCIW maxLines @optional debugOn)
   )
   ; 每次 setup 重置计数器，避免测试间污染
   GLTv_logLineCount = nil
-  errset(deleteFile(GLT_tb_logFile) nil)
-  errset(deleteFile(GLT_tb_logBak) nil)
+  when(isFile(GLT_tb_logFile) deleteFile(GLT_tb_logFile))
+  when(isFile(GLT_tb_logBak) deleteFile(GLT_tb_logBak))
 )
 
 procedure(GLT_tb_log_count_lines(path)
@@ -109,8 +109,8 @@ procedure(GLT_tb_log_read_text(path)
 procedure(GLT_tb_log_restore()
   GLTv_config = GLT_tb_oldConfig
   GLTv_logLineCount = nil
-  errset(deleteFile(GLT_tb_logFile) nil)
-  errset(deleteFile(GLT_tb_logBak) nil)
+  when(isFile(GLT_tb_logFile) deleteFile(GLT_tb_logFile))
+  when(isFile(GLT_tb_logBak) deleteFile(GLT_tb_logBak))
 )
 
 ;; ===================================================================
@@ -343,7 +343,7 @@ procedure(GLT_tb_test_writeLog_no_logConfig()
 
 procedure(GLT_tb_test_writeLog_maxLines_absent()
   printf("=== GLTi_writeLog maxLines absent ===\n")
-  errset(deleteFile(GLT_tb_logFile) nil)
+  when(isFile(GLT_tb_logFile) deleteFile(GLT_tb_logFile))
   GLTv_logLineCount = nil
   GLTv_config = list(
     list('logConfig list(
@@ -386,8 +386,8 @@ procedure(GLT_tb_test_writeLog_relPath()
     GLTv_logLineCount = nil
     absLogFile = strcat(GLT_tb_envRoot "/temp/rel.log")
     absLogBak  = strcat(absLogFile ".bak")
-    errset(deleteFile(absLogFile) nil)
-    errset(deleteFile(absLogBak) nil)
+    when(isFile(absLogFile) deleteFile(absLogFile))
+    when(isFile(absLogBak) deleteFile(absLogBak))
 
     ; 写 3 行触发轮转
     GLTi_writeLog('INFO "r1")
@@ -400,8 +400,8 @@ procedure(GLT_tb_test_writeLog_relPath()
     TB_assert(equal(neq(index(text "r4") nil) t) "rel path log has r4")
     TB_assert(equal(GLT_tb_log_count_lines(absLogBak) >= 3 t) "rel path bak created")
 
-    errset(deleteFile(absLogFile) nil)
-    errset(deleteFile(absLogBak) nil)
+    when(isFile(absLogFile) deleteFile(absLogFile))
+    when(isFile(absLogBak) deleteFile(absLogBak))
   )
   TB_report("GLT_tb_test_writeLog_relPath")
 )

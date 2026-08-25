@@ -388,7 +388,7 @@ procedure(TB_test_removeFromTree_direct()
 procedure(TB_test_emptyCallback()
   printf("--- TB_test_emptyCallback ---\n")
   TB_reset()
-  errset(GLTf_emptyCallback() nil)
+  GLTf_emptyCallback()
   TB_assert(t "emptyCallback called without error")
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   GLTv_config = list(list('logConfig list(
@@ -1569,7 +1569,7 @@ procedure(TB_test_litePlugin_callback_click()
     ;   callback = list('GLTf_litePluginCB id)
     ;   → GLTf_menuBuildCallbackString(callback) → "GLTf_litePluginCB(\"id\")"
     ;   → HI evalstring(that) → GLTf_litePluginCB(id)
-    ; errset 保护：hiDisplayForm 在 headless 模式下可能不可用
+    ; 裸调：失败即 *Error* 暴露（tb 禁止 errset 保护，见 CHANGELOG V0.8Beta）
     cb = GLTi_assocGet('callback node)
     TB_assert(listp(cb) "litePlugin callback is list")
     TB_assert(eq(car(cb) 'GLTf_litePluginCB) "litePlugin cb[0]=GLTf_litePluginCB")
@@ -1577,80 +1577,171 @@ procedure(TB_test_litePlugin_callback_click()
     TB_assert(stringp(cbStr) "callback → string")
     TB_assert(index(cbStr "GLTf_litePluginCB") "string contains GLTf_litePluginCB")
     TB_assert(index(cbStr id) "string contains node id")
-    errset(evalstring(cbStr))
+    evalstring(cbStr)
 
-    ; 验证表单是否已缓存（hiCreateAppForm + hiDisplayForm 在 headless 可能失败）
+    ; 验证表单已缓存（该链在 -nographE 下已验证可建，失败即 bug）
     form = GLTv_litePluginForms[id]
-    if(form then
-      TB_assert(neq(form nil) "form cached after first click")
-      ; 第二次点击 → 应复用缓存表单
-      errset(evalstring(cbStr))
-      TB_assert(eq(GLTv_litePluginForms[id] form) "second click reuses cached form")
-    else
-      printf("NOTE: form creation unavailable (headless?) — cache reuse test skipped\n")
-    )
+    TB_assert(neq(form nil) "form cached after first click")
+    ; 第二次点击 → 应复用缓存表单
+    evalstring(cbStr)
+    TB_assert(eq(GLTv_litePluginForms[id] form) "second click reuses cached form")
   )
 
   TB_report("GLT_litePlugin(callback_click)")
 )
 
-;; 验证 combo 联动：自动插入筛选项 + fieldSyms 不含 auto 字段
+;; 内部：combo 相关测试的门控——ddHi*ComboField 需要 GUI/DD 会话（-nographE 下不可用）。
+;; tb 禁止用 errset 探测/保护（CHANGELOG V0.8Beta），因此改用显式开关（同 nanotest 的
+;; NT_interactive 先例）：默认跳过（NOTE，headless 自动化安全）；运行者在 GUI 会话中设
+;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都以 *Error* 直接暴露。
+procedure(TB_comboTestsEnabled()
+  boundp('TB_interactive) && TB_interactive
+)
+
+;; 关键字对比探测：基线调用 vs 带 ?libName/?cellName 调用（裸调，无 errset）
+;; 目的：检出"联动参数不存在于官方 API"——若关键字被 HI 拒绝，此处 *Error* 直接暴露；
+;;       若静默接受，断言通过并 NOTE 提示联动仍需 ddHiLinkFields（GUI 交互验证）。
+procedure(TB_test_litePlugin_combo_kw_probe()
+  printf("--- TB_test_litePlugin_combo_kw_probe ---\n")
+  TB_reset()
+  if(TB_comboTestsEnabled() then
+    let((baseCell kwCell baseView kwView)
+      baseCell = ddHiCreateCellComboField(?name 'TB_kw_cellBase ?prompt "Cell" ?value "" ?defValue "")
+      kwCell   = ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
+                    ?libName 'TB_kw_libRef)
+      baseView = ddHiCreateViewComboField(?name 'TB_kw_viewBase ?prompt "View" ?value "" ?defValue "")
+      kwView   = ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
+                    ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef)
+      TB_assert(neq(baseCell nil) "cell combo baseline created")
+      TB_assert(neq(kwCell nil) "cell combo accepts ?libName (no error raised)")
+      TB_assert(neq(baseView nil) "view combo baseline created")
+      TB_assert(neq(kwView nil) "view combo accepts ?libName/?cellName (no error raised)")
+      printf("NOTE: keyword args not rejected — if silently ignored, linkage still requires ddHiLinkFields\n")
+    )
+  else
+    printf("NOTE: combo kw probe requires GUI session — set TB_interactive=t to run\n")
+  )
+  TB_report("GLT_litePlugin(combo_kw_probe)")
+)
+
+;; createForm 全类型遍历：逐一走 GLTf_litePlugin_createForm 的每个参数分支。
+;; 裸调、无 errset——失败即 *Error* 暴露。
+;; string/int/float/boolean/file/dir 在 -nographE 下已可建表单（callback_click 实证），无条件断言；
+;; libName/cellName/viewName 依赖 GUI/DD 会话，由 TB_comboTestsEnabled 门控。
+procedure(TB_test_litePlugin_form_all_types()
+  printf("--- TB_test_litePlugin_form_all_types ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 非 combo 类型 — 无条件裸调断言
+  let((plainTypes ret id spec form fieldSyms label)
+    plainTypes = list(
+      list("S" 'string "a")
+      list("I" 'int 42)
+      list("F" 'float 3.14)
+      list("B" 'boolean t)
+      list("Fi" 'file "/tmp/plain.il")
+      list("Di" 'dir "/tmp/")
+    )
+    foreach(pt plainTypes
+      label = sprintf(nil "FT_%L" nth(1 pt))
+      ret = GLT_litePlugin(label 'TB_lp_dummyCb list(pt))
+      id = caddr(ret)
+      spec = list(label 'TB_lp_dummyCb list(pt))
+      form = GLTf_litePlugin_createForm(id spec)
+      fieldSyms = form->GLT_liteFieldSyms
+      TB_assert(eq(length(fieldSyms) 1) sprintf(nil "type %L: 1 fieldSym" nth(1 pt)))
+      TB_assert(neq(get(form car(fieldSyms)) nil) sprintf(nil "type %L: param field created" nth(1 pt)))
+      TB_assert(neq(get(form 'funcField) nil) "func field created")
+      TB_assert(neq(get(form 'runBtn) nil) "run button created")
+    )
+  )
+
+  ;; 2. combo 类型 — GUI 会话下裸调断言；否则 NOTE 跳过
+  if(TB_comboTestsEnabled() then
+    let((comboSpecs ret id spec form fieldSyms idx)
+      comboSpecs = list(
+        list("FT_CellOnly"    list(list("Cell" 'cellName)))
+        list("FT_ViewOnly"    list(list("View" 'viewName)))
+        list("FT_LibCell"     list(list("Lib" 'libName) list("Cell" 'cellName)))
+        list("FT_LibCellView" list(list("Lib" 'libName) list("Cell" 'cellName) list("View" 'viewName)))
+        list("FT_RevOrder"    list(list("Cell" 'cellName) list("Lib" 'libName)))  ; 声明顺序颠倒
+      )
+      foreach(cs comboSpecs
+        ret = GLT_litePlugin(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
+        id = caddr(ret)
+        spec = list(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
+        form = GLTf_litePlugin_createForm(id spec)
+        fieldSyms = form->GLT_liteFieldSyms
+        TB_assert(eq(length(fieldSyms) length(nth(1 cs)))
+          sprintf(nil "%s: fieldSym count matches declared params" nth(0 cs)))
+        idx = 0
+        foreach(ps nth(1 cs)
+          TB_assert(neq(get(form nth(idx fieldSyms)) nil)
+            sprintf(nil "%s: param field %d exists" nth(0 cs) idx))
+          idx = idx + 1
+        )
+      )
+    )
+  else
+    printf("NOTE: combo form traversal requires GUI session — set TB_interactive=t to run\n")
+  )
+  TB_report("GLT_litePlugin(form_all_types)")
+)
+
+;; 验证 combo 联动：自动插入筛选项 + fieldSyms 不含 auto 字段。
+;; 裸调、无 errset；GUI 会话门控（TB_comboTestsEnabled）。
+;; 旧版用 errset+NOTE 跳过把"环境不可用"与"代码错误"混为一谈，
+;; 掩盖了 ?libName/?cellName 不存在于官方 API 的 bug（V0.9Beta问题记录 #11）。
 procedure(TB_test_litePlugin_combo_linking()
   printf("--- TB_test_litePlugin_combo_linking ---\n")
   TB_reset()
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 
-  ;; 1. 只有 cellName → 自动插入 libName
-  let((ret id spec form fieldSyms)
-    ret = GLT_litePlugin("CellOnly" 'myFunc list(list("Cell" 'cellName)))
-    id = caddr(ret)
-    spec = list("CellOnly" 'myFunc list(list("Cell" 'cellName)))
-    errset(form = GLTf_litePlugin_createForm(id spec))
-    if(form then
+  if(TB_comboTestsEnabled() then
+    ;; 1. 只有 cellName → 自动插入 libName
+    let((ret id spec form fieldSyms)
+      ret = GLT_litePlugin("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+      id = caddr(ret)
+      spec = list("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+      form = GLTf_litePlugin_createForm(id spec)
       fieldSyms = form->GLT_liteFieldSyms
       TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
       TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
       TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
-    else
-      printf("NOTE: HI unavailable — combo linking test 1 skipped\n")
     )
-  )
 
-  ;; 2. 只有 viewName → 自动插入 libName + cellName
-  let((ret id spec form fieldSyms)
-    ret = GLT_litePlugin("ViewOnly" 'myFunc list(list("View" 'viewName)))
-    id = caddr(ret)
-    spec = list("ViewOnly" 'myFunc list(list("View" 'viewName)))
-    errset(form = GLTf_litePlugin_createForm(id spec))
-    if(form then
+    ;; 2. 只有 viewName → 自动插入 libName + cellName
+    let((ret id spec form fieldSyms)
+      ret = GLT_litePlugin("ViewOnly" 'myFunc list(list("View" 'viewName)))
+      id = caddr(ret)
+      spec = list("ViewOnly" 'myFunc list(list("View" 'viewName)))
+      form = GLTf_litePlugin_createForm(id spec)
       fieldSyms = form->GLT_liteFieldSyms
       TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
       TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
       TB_assert(!member('GLT_lp_cell_auto fieldSyms) "auto-cell NOT in fieldSyms")
       TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
       TB_assert(neq(get(form 'GLT_lp_cell_auto) nil) "auto-cell field exists on form")
-    else
-      printf("NOTE: HI unavailable — combo linking test 2 skipped\n")
     )
-  )
 
-  ;; 3. libName + cellName → 不插入 auto 字段，但 cell 联动 lib
-  let((ret id spec form fieldSyms)
-    ret = GLT_litePlugin("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
-    id = caddr(ret)
-    spec = list("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
-    errset(form = GLTf_litePlugin_createForm(id spec))
-    if(form then
+    ;; 3. libName + cellName → 不插入 auto 字段
+    let((ret id spec form fieldSyms)
+      ret = GLT_litePlugin("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+      id = caddr(ret)
+      spec = list("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+      form = GLTf_litePlugin_createForm(id spec)
       fieldSyms = form->GLT_liteFieldSyms
       TB_assert(eq(length(fieldSyms) 2) "2 params → 2 fieldSyms")
       TB_assert(!member('GLT_lp_lib_auto fieldSyms) "no auto-lib when user provides libName")
       TB_assert(!member('GLT_lp_cell_auto fieldSyms) "no auto-cell when user provides cellName")
       TB_assert(member(car(fieldSyms) fieldSyms) "user lib fieldSym present")
       TB_assert(member(cadr(fieldSyms) fieldSyms) "user cell fieldSym present")
-    else
-      printf("NOTE: HI unavailable — combo linking test 3 skipped\n")
     )
+  else
+    printf("NOTE: combo linking requires GUI session — set TB_interactive=t to run\n")
   )
 
   TB_report("GLT_litePlugin(combo_linking)")
@@ -1767,6 +1858,8 @@ procedure(TB_run_ext_interface()
   TB_test_litePlugin_mixed_siblings()
   TB_test_litePlugin_parent_equiv()
   TB_test_litePlugin_callback_click()
+  TB_test_litePlugin_combo_kw_probe()
+  TB_test_litePlugin_form_all_types()
   TB_test_litePlugin_combo_linking()
   TB_test_litePlugin_reload_id_stable()
   ;; 公共 API — GLT_removeMenuItem
