@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.08.25 10:46:28.752
-\# Local time: CST (UTC+08:00) 2026.08.25 18:46:28.752
+\# Program start time:     UTC 2026.08.25 11:41:30.971
+\# Local time: CST (UTC+08:00) 2026.08.25 19:41:30.971
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1e00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1400000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,044 MB
-\# Available memory:	     18,516 MB
+\# Initial sbrk value:	        994 MB
+\# Available memory:	     18,728 MB
 \# System memory:	     20,007 MB
-\# Maximum memory size:	     19,083 MB
-\# Max mem available:	     18,636 MB
+\# Maximum memory size:	     19,133 MB
+\# Max mem available:	     18,848 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		18116
+\# Process Id:		28727
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,9 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,051 MB at UTC 2026.08.25 10:46:49.134
-\# Memory report: Maximum memory size now 18,260 MB at UTC 2026.08.25 10:46:49.134
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.25 10:46:49.134
+\# Available memory:         18,279 MB at UTC 2026.08.25 11:41:51.366
+\# Memory report: Maximum memory size now 18,488 MB at UTC 2026.08.25 11:41:51.366
+\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.25 11:41:51.366
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,9 +62,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [18:46:28.477162] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.08.25 10:46:50.177
+\# [19:41:30.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.10s.
+\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.08.25 11:41:52.434
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -75,17 +75,13 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\o [RAMIC Bridge ipc=ipc:4] launching daemon (bind=0.0.0.0:65081) at (Aug 25 18:46:50 2026)
+\o [RAMIC Bridge ipc=ipc:4] launching daemon (bind=0.0.0.0:65081) at (Aug 25 19:41:52 2026)
 \p > 
 \w *WARNING* could not load font "-*-courier-medium-r-*-*-12-*", using font "fixed"
 \i ;; ===================================================================
-\# [18:46:50.003472] periodic Lic check successful
-\# [18:46:50.016576] Feature usage summary:
-\# [18:46:50.369495]   111  
-\o [RAMIC Bridge ipc=ipc:4 pid=nil port=65081] exit at (Aug 25 18:46:50 2026) state=1
-\o [RAMIC Bridge stderr]
-\o ERROR: Port 65081 is already in use. Another daemon may be running.
-\o 
+\# [19:41:52.003456] periodic Lic check successful
+\# [19:41:52.016560] Feature usage summary:
+\# [19:41:52.369479]   111  
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -1706,7 +1702,7 @@
 \i     ;   callback = list('GLTf_litePluginCB id)
 \i     ;   → GLTf_menuBuildCallbackString(callback) → "GLTf_litePluginCB(\"id\")"
 \i     ;   → HI evalstring(that) → GLTf_litePluginCB(id)
-\i     ; 裸调：失败即 *Error* 暴露（tb 禁止 errset 保护，见 CHANGELOG V0.8Beta）
+\i     ; 裸调：失败即报 Error 信号（tb 禁止 errset 保护，见 CHANGELOG V0.8Beta）
 \i     cb = GLTi_assocGet('callback node)
 \i     TB_assert(listp(cb) "litePlugin callback is list")
 \i     TB_assert(eq(car(cb) 'GLTf_litePluginCB) "litePlugin cb[0]=GLTf_litePluginCB")
@@ -1729,31 +1725,31 @@
 \i ;; 内部：combo 相关测试的门控——ddHi*ComboField 需要 GUI/DD 会话（-nographE 下不可用）。
 \i ;; tb 禁止用 errset 探测/保护（CHANGELOG V0.8Beta），因此改用显式开关（同 nanotest 的
 \i ;; NT_interactive 先例）：默认跳过（NOTE，headless 自动化安全）；运行者在 GUI 会话中设
-\i ;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都以 *Error* 直接暴露。
+\i ;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都报 Error 信号直接暴露。
 \i procedure(TB_comboTestsEnabled()
 \i   boundp('TB_interactive) && TB_interactive
 \i )
 \t TB_comboTestsEnabled
 \p > 
-\i ;; 关键字对比探测：基线调用 vs 带 ?libName/?cellName 调用（裸调，无 errset）
-\i ;; 目的：检出"联动参数不存在于官方 API"——若关键字被 HI 拒绝，此处 *Error* 直接暴露；
-\i ;;       若静默接受，断言通过并 NOTE 提示联动仍需 ddHiLinkFields（GUI 交互验证）。
+\i ;; 关键字回归测试：?libName/?cellName 不存在于官方 API（HI 实测拒绝，见问题记录 #11）。
+\i ;; 基线裸调（失败即报 Error 信号暴露）；非法关键字属"专门注入的错误"，
+\i ;; 用 errset 捕获并断言被拒——是规则允许的 errset 用法。
+\i ;; 若未来 Cadence 版本静默接受这些关键字，此断言 FAIL 提醒重新评估。
 \i procedure(TB_test_litePlugin_combo_kw_probe()
 \i   printf("--- TB_test_litePlugin_combo_kw_probe ---\n")
 \i   TB_reset()
 \i   if(TB_comboTestsEnabled() then
 \i     let((baseCell kwCell baseView kwView)
 \i       baseCell = ddHiCreateCellComboField(?name 'TB_kw_cellBase ?prompt "Cell" ?value "" ?defValue "")
-\i       kwCell   = ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
-\i                     ?libName 'TB_kw_libRef)
+\i       kwCell   = errset(ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
+\i                     ?libName 'TB_kw_libRef) nil)
 \i       baseView = ddHiCreateViewComboField(?name 'TB_kw_viewBase ?prompt "View" ?value "" ?defValue "")
-\i       kwView   = ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
-\i                     ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef)
+\i       kwView   = errset(ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
+\i                     ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef) nil)
 \i       TB_assert(neq(baseCell nil) "cell combo baseline created")
-\i       TB_assert(neq(kwCell nil) "cell combo accepts ?libName (no error raised)")
+\i       TB_assert(eq(kwCell nil) "?libName rejected — keyword not in official API")
 \i       TB_assert(neq(baseView nil) "view combo baseline created")
-\i       TB_assert(neq(kwView nil) "view combo accepts ?libName/?cellName (no error raised)")
-\i       printf("NOTE: keyword args not rejected — if silently ignored, linkage still requires ddHiLinkFields\n")
+\i       TB_assert(eq(kwView nil) "?libName/?cellName rejected — keywords not in official API")
 \i     )
 \i   else
 \i     printf("NOTE: combo kw probe requires GUI session — set TB_interactive=t to run\n")
@@ -1763,7 +1759,7 @@
 \t TB_test_litePlugin_combo_kw_probe
 \p > 
 \i ;; createForm 全类型遍历：逐一走 GLTf_litePlugin_createForm 的每个参数分支。
-\i ;; 裸调、无 errset——失败即 *Error* 暴露。
+\i ;; 裸调、无 errset——失败即报 Error 信号暴露。
 \i ;; string/int/float/boolean/file/dir 在 -nographE 下已可建表单（callback_click 实证），无条件断言；
 \i ;; libName/cellName/viewName 依赖 GUI/DD 会话，由 TB_comboTestsEnabled 门控。
 \i procedure(TB_test_litePlugin_form_all_types()
@@ -1970,6 +1966,10 @@
 \i   TB_test_addMenuItem_nested_separator()
 \i   TB_test_addMenuItem_overwrite_type_change()
 \i   TB_test_addMenuItem_submenu_to_item()
+\o [RAMIC Bridge ipc=ipc:4 pid=nil port=65081] exit at (Aug 25 19:41:53 2026) state=1
+\o [RAMIC Bridge stderr]
+\o ERROR: Port 65081 is already in use. Another daemon may be running.
+\o 
 \i   TB_test_addMenuItem_multi_subtree()
 \i   TB_test_addMenuItem_explicit_id()
 \i   TB_test_addMenuItem_keyword_behavior()
@@ -2650,8 +2650,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [18:46:51.001432] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [18:46:51.016584] Feature usage summary:
-\# [18:46:51.242655]   111  
-\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.08.25 10:46:51.839
+\# [19:41:54.001424] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
+\# [19:41:54.016576] Feature usage summary:
+\# [19:41:54.242647]   111  
+\# Memory report: on exit            283 MB, process size 2,033 MB at UTC 2026.08.25 11:41:54.323
 \# Memory report: peak usage         283 MB, process size 2,033 MB
