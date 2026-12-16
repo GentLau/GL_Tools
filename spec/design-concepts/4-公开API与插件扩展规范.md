@@ -1,9 +1,9 @@
 # 公开 API 与插件扩展规范
 
-> 版本：v1.3
+> 版本：v1.4
 > 日期：2026-12-16
-> Supersedes：`v1.2`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
-> 状态：Normative（全部核心公开 `GLT_*` API、层次化菜单模型、冲突裁决、`GLT_litePlugin` 与轻量化数据注册表接口唯一口径）
+> Supersedes：`v1.3`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
+> 状态：Normative（全部核心公开 `GLT_*` API、层次化菜单模型、冲突裁决、`GLT_litePlugin`、轻量化数据注册表与插件缓存目录接口唯一口径）
 > 范围：定义 GL_Tools 面向用户脚本与第三方插件的全部对外稳定契约，不锁死内部辅助函数与缓存变量名；整体架构与诊断例外见[整体架构 §2](1-整体架构与分层契约.md)，CIW 菜单拼装与重建触发点见[前端 §6](2-前端UI与交互契约.md)，持久化格式见[后端 §3](3-后端接口与持久化格式.md)。
 
 ## 1. 核心公开 API 与常量清单
@@ -13,9 +13,10 @@
 | 符号与签名 | 返回值 | 契约说明 |
 | --- | --- | --- |
 | `GLT_init(configFilePath @optional loaderFilePath)` | 恒返回 `t` | 系统唯一初始化入口。`configFilePath` 必须为绝对路径（见[前端 §3](2-前端UI与交互契约.md)）；`loaderFilePath` 可选，缺省由装配体预埋的自身路径提供，用于脚本扫描排除工具自身。已初始化后重复调用仅刷新菜单（幂等，忽略新传入参数） |
-| `GLT_addMenuItem(label @key (callback ...) (type 'item) (enabled t) (parent "/") (id nil))` | `(ok info id)` | 向 `plugins` 栏注册菜单项（`'item`）或分隔线（`'separator`），返回最终节点 `id` |
+| `GLT_addMenuItem(label @key (callback ...) (type 'item) (parent "/") (id nil))` | `(ok info id)` | 向 `plugins` 栏注册菜单项（`'item`）或分隔线（`'separator`），返回最终节点 `id` |
 | `GLT_removeMenuItem(id)` | `(ok info payload)` | 按 `id` 精确删除扩展节点（删除 `submenu` 时级联清理子树，并失效关联轻量插件表单缓存）；成功返回 `(t "" "")`，拒绝返回 `(nil "<reason>" nil)` |
 | `GLT_litePlugin(label funcName paramSpecs @optional parent)` | `(ok info id)` | 轻量化插件注册：按参数声明自动生成交互表单并在点击 `Run` 时调用 `funcName` |
+| `GLT_getCacheDir()` | string 或 `nil` | 获取已绝对路径化且带尾随 `/` 的插件共享临时缓存目录（不存在时自动创建，见 §5） |
 | `GLT_regGet(key @optional default)` | 值或 `default` | 轻量化数据注册表读取（见 §5） |
 | `GLT_regSet(key value)` | `(ok info)` | 轻量化数据注册表写入并即时落盘（见 §5） |
 | `GLT_regRemove(key)` | `(ok info)` | 轻量化数据注册表删除指定键并即时落盘（见 §5） |
@@ -24,17 +25,16 @@
 | `GLT_debug_state()` | 打印输出 | 诊断命令：在 CIW 打印核心运行态只读摘要（启动环境、生效配置、菜单与加载索引、版本、日志计数与菜单句柄） |
 | `GLT_litePlugin_version` | string 常量 | 只读公开常量，标识轻量插件模块版本 |
 
-- **前置前提**：调用菜单或插件注册接口前必须已加载 GL_Tools 使注册表就绪（不强制要求 `GLT_init` 已完成），否则拒绝注册并返回结构化失败；调用 `GLT_reg*` 数据注册表接口前需已完成 `GLT_init` 以确定配置目录位置。
+- **前置前提**：调用菜单或插件注册接口前必须已加载 GL_Tools 使注册表就绪（不强制要求 `GLT_init` 已完成），否则拒绝注册并返回结构化失败；调用 `GLT_getCacheDir()` 与 `GLT_reg*` 接口前需已完成 `GLT_init` 以确定配置目录位置。
 
 ## 2. 层次化菜单模型与路径契约
 
 ### 2.1 节点语义模型
 
-`plugins` 栏为支持任意深度嵌套的树形结构，每个节点包含：`id`（唯一标识）、`label`（显示文本）、`type`（`'item` / `'separator` / `'submenu` / `'litePlugin`）、`callback`（回调规格）、`enabled`（启用布尔字段）与 `children`（子树或插件元数据）。
+`plugins` 栏为支持任意深度嵌套的树形结构，每个节点包含：`id`（唯一标识）、`label`（显示文本）、`type`（`'item` / `'separator` / `'submenu` / `'litePlugin`）、`callback`（回调规格）与 `children`（子树或插件元数据）。
 
 - `callback` 支持函数符号、带参调用列表或原始 SKILL 回调字符串；未提供时绑定无副作用的占位提示回调。
 - `submenu` 节点仅作为分组容器，不绑定点击回调，由 `parent` 路径按需自动创建。
-- **`enabled` 字段**：保留字段（随节点存储，现阶段菜单渲染器暂不据此灰显禁用）。
 
 ### 2.2 `parent` 路径与 `id` 安全规则
 
@@ -66,7 +66,7 @@
 
 ### 3.1 `paramSpecs` 参数规格（含 `P-005` 定案）
 
-每项格式为 `(promptLabel type [defaultValue [optionsAlist]])`（第 3 项默认值与第 4 项扩展选项关联表均可选，保持对旧 2/3 元声明 100% 向后兼容）：
+每项格式为 `(promptLabel type [defaultValue [optionsAlist]])`（第 3 项默认值与第 4 项扩展选项关联表均可选）：
 
 | `type` | 交互控件语义 | 缺省默认值 | `Run` 传参类型与校验契约 |
 | --- | --- | --- | --- |
@@ -91,21 +91,25 @@
 - **加载路径边界**：单文件核心装配体不包含可选插件目录；`GLT_init` 仅自动加载配置中已登记在 `skillScripts` 且启用的脚本，放置于源目录中的插件经 `Scan & Add` 进入清单并加载后完成自注册。
 - **权限隔离**：常规插件仅允许使用 §1 核心公开 API；系统内置诊断面板遵循[整体架构 §2](1-整体架构与分层契约.md)声明的受控只读诊断例外。
 
-## 5. 轻量化数据注册表接口契约（唯一 Owner）
+## 5. 插件数据与缓存接口契约（唯一 Owner）
 
-GL_Tools 提供一张**无插件身份概念的共享扁平持久化键值表**，替插件代存代取轻量数据（偏好设置、上次输入参数、小型状态等），与菜单节点 `id` 和脚本文件路径完全解耦。磁盘格式与可序列化白名单见[后端 §3.5](3-后端接口与持久化格式.md)。
+GL_Tools 为插件提供两类职责正交的存储能力，均与菜单节点 `id` 和脚本文件路径解耦：
 
-### 5.1 键名约定与保留前缀
+- **临时文件 / 中间产物** → `GLT_getCacheDir()`（用户可随时清理的临时目录）；
+- **轻量持久化键值** → `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys`（无身份代存扁平表，独立落盘 `<configDir>/GLT_registry.dat`，格式见[后端 §3.5](3-后端接口与持久化格式.md)）。
+
+### 5.1 键名约定与体量红线
 
 - `key` 必须为非空字符串（禁止空白串或非字符串类型）。
 - 建议插件按 `"<模块名>/<键名>"`（如 `"lib_swap/lastLib"`）自行加前缀以防撞车；跨插件共享数据可自由约定公共前缀（如 `"common/outDir"`）。
 - **`"GLT/"` 前缀保留给框架内部功能使用**（如后续轻量插件参数记忆），第三方插件不得写入或删除 `"GLT/"` 开头键。
-- **轻量化体量约定**：仅用于 KB 级偏好与小型状态，不得用于存储网表、版图坐标流等大数据集。
+- **轻量化体量约定**：数据注册表仅用于 KB 级偏好与小型状态；中间网表、报告、临时大文件一律写入 `GLT_getCacheDir()`。
 
 ### 5.2 接口行为契约
 
 | 接口 | 行为与返回契约 |
 | --- | --- |
+| `GLT_getCacheDir()` | 按[后端 §1](3-后端接口与持久化格式.md)规则将生效配置中的 `cacheDir` 解析为绝对路径（保证尾随 `/`），目录不存在时自动递归创建；成功返回路径字符串，未初始化或创建失败返回 `nil`（不抛异常）。建议插件在其下自建子目录（如 `<cacheDir><模块名>/`）隔离临时文件 |
 | `GLT_regGet(key @optional default)` | 按 `key` 读取已存值；键不存在、`key` 非法或未初始化时返回 `default`（缺省 `nil`），绝不抛异常 |
 | `GLT_regSet(key value)` | 校验 `key` 合法且不以 `"GLT/"` 开头（框架内部调用除外）、`value` 满足[后端 §3.5](3-后端接口与持久化格式.md)可序列化白名单后，更新内存并**即时落盘**；成功返回 `(t "")`，拒绝或写盘失败返回 `(nil "<reason>")` |
 | `GLT_regRemove(key)` | 删除指定 `key` 并**即时落盘**（目标键不存在时幂等成功，返回 `(t "")`）；非法键、保留前缀或写盘失败返回 `(nil "<reason>")` |

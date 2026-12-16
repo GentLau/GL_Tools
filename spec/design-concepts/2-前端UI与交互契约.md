@@ -1,8 +1,8 @@
 # 前端 UI 与交互契约
 
-> 版本：v1.2
+> 版本：v1.3
 > 日期：2026-12-16
-> Supersedes：`v1.1`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
+> Supersedes：`v1.2`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
 > 状态：Normative（配置窗口三页功能语义、路径文法与校验合同、CMD 三模式规则、窗口生命周期与 CIW 菜单契约唯一口径）
 > 范围：定义用户可见的界面功能、字段语义、交互规则与菜单契约，不规定像素坐标、内部回调函数名或控件封装方式；后端持久化格式见[后端接口与持久化格式](3-后端接口与持久化格式.md)，插件接入见[公开API与插件扩展规范](4-公开API与插件扩展规范.md)。
 
@@ -46,7 +46,7 @@
 | 功能组 | 可见字段 / 按钮 | 行为契约 |
 | --- | --- | --- |
 | File Paths | `Config File` + `View` | 只读展示当前配置文件路径；`View` 打开只读文件查看窗口 |
-| File Paths | `Cache Dir` + 状态提示 | **保留配置字段**（可编辑并随配置持久化，现阶段无内置运行期消费者）；输入实时刷新状态提示，Submit 时按 §3 规范化与回退 |
+| File Paths | `Cache Dir` + 状态提示 | **插件共享临时缓存目录**（经公开 API `GLT_getCacheDir()` 对外提供，见[公开API §5](4-公开API与插件扩展规范.md)）；输入实时刷新状态提示，Submit 时按 §3 规范化与回退 |
 | Log Settings | `Log File` + `View` + 状态提示 | 日志文件路径；`View` 打开日志文件查看 |
 | Log Settings | `Log to File` / `Log to CIW` | 双通道独立开关，分别控制文件与 CIW 控制台输出 |
 | Log Settings | `Max Log Lines` | 非负整数（`0` 表示不限制轮转）；非法字符/数值必须在输入阶段即时拦截 |
