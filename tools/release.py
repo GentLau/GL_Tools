@@ -23,8 +23,8 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WS_ROOT = BASE
 
 GLOBALS_FILE = os.path.join(BASE, "src", "frontend", "f_globals.il")
-TB_UTIL_FILE = os.path.join(BASE, "tb", "tb_util.il")
-TB_FILE = os.path.join(BASE, "tb", "f_bootstrap_tb.il")
+TB_UTIL_FILE = os.path.join(BASE, "test", "tb", "tb_util.il")
+TB_FILE = os.path.join(BASE, "test", "tb", "f_bootstrap_tb.il")
 ASSEMBLE_SCRIPT = os.path.join(BASE, "tools", "ftp", "assemble.py")
 RELEASE_FILE = os.path.join(BASE, "release", "GL_Tools.il")
 
@@ -88,14 +88,14 @@ def update_version(new_ver):
     new_str2 = f'GLT_tb_version = "{new_ver}"'
     content = content.replace(old_str2, new_str2)
     write_file(TB_UTIL_FILE, content)
-    print(f"  updated tb/tb_util.il")
+    print(f"  updated test/tb/tb_util.il")
 
     # 3. f_bootstrap_tb.il: 更新版本号字符串
     content = read_file(TB_FILE)
     content = content.replace(f'"{old}"', f'"{new_ver}"')
     content = content.replace(old, new_ver)
     write_file(TB_FILE, content)
-    print(f"  updated tb/f_bootstrap_tb.il")
+    print(f"  updated test/tb/f_bootstrap_tb.il")
 
 
 def assemble():

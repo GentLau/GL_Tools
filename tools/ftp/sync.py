@@ -8,7 +8,7 @@ import os
 
 BASE = Path(__file__).resolve().parent.parent.parent
 SRC = BASE / "src"
-TB = BASE / "tb"
+TB = BASE / "test" / "tb"
 REBUILD = BASE / "rebuild_test_env.sh"
 RELEASE = BASE / "release" / "GL_Tools.il"
 FTP_HOST = "192.168.1.20"

@@ -1,6 +1,6 @@
 ;; ===================================================================
 ;; u_cmd_support_tb.il — u_cmd_support.il 模块 testbench
-;; 用法：loadi("path/to/tb/u_cmd_support_tb.il")（需先加载 u_*.il 和 u_cmd_support.il）
+;; 用法：loadi("test/tb/u_cmd_support_tb.il")（需先加载 u_*.il 和 u_cmd_support.il）
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"

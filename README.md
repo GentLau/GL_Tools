@@ -53,7 +53,7 @@ GL_Tools/
 ├── README.md                  # 本文件
 ├── .gitignore
 ├── release/
-│   └── GL_Tools.il            # ★ 装配体单文件（4155行）
+│   └── GL_Tools.il            # ★ 装配体单文件
 ├── src/
 │   ├── loader.il              # 装配入口
 │   ├── frontend/              # UI 前端 (菜单、窗口、配置)
@@ -66,34 +66,36 @@ GL_Tools/
 │   │   ├── b_script.il
 │   │   ├── b_persistence.il
 │   │   └── b_log.il
-│   └── utils/                 # 工具函数 (字符串、路径、验证、命令支持等)
-│       ├── u_cmd_support.il
-│       ├── u_path.il
-│       ├── u_string.il
-│       ├── u_validation.il
-│       └── ...
-├── tb/                        # 测试平台 (~30 个测试文件)
-│   ├── run_all_tb.il
-│   ├── frontend_all_tb.il
-│   ├── backend_all_tb.il
-│   ├── utils_all_tb.il
-│   ├── special_mock.il        # 测试 Mock
-│   └── special/               # 专项测试
-├── spec/                       # 设计文档
-│   ├── h_01_UI_design.md
-│   ├── h_02_backend_design.md
-│   ├── m_04_function_spec.md
-│   ├── l_06_workflows.md
-│   └── 代码设计规范.md
-├── report/                     # 报告与手册
+│   ├── utils/                 # 工具函数 (字符串、路径、验证、命令支持等)
+│   │   ├── u_cmd_support.il
+│   │   ├── u_path.il
+│   │   ├── u_string.il
+│   │   ├── u_validation.il
+│   │   └── ...
+│   └── plugins/               # 内置示例插件
+│       ├── GLT_extract_connectivity.il
+│       ├── GLT_debug_tools.il
+│       └── GLT_lib_swap.il
+├── test/
+│   ├── tb/                    # SKILL 测试平台
+│   │   ├── nanotest/
+│   │   └── plugins/
+│   ├── docs/                  # 测试流程与依赖矩阵
+│   └── bugs/                  # Bug 卡：未关闭/待观察/已关闭
+├── spec/
+│   ├── README.md              # 规范目录索引
+│   ├── design-concepts/       # 设计、规范与实现约束
+│   └── research/              # 调研与证据
+├── report/                    # 报告与手册
 │   ├── GL_Tools_用户手册_V0.9Beta.md
 │   ├── CHANGELOG.md
-│   └── V0.9Beta用户测试问题记录.md
-├── tools/                      # 辅助脚本
+│   ├── V0.9Beta用户测试问题记录.md
+│   └── ...
+├── tools/                     # 辅助脚本
 │   ├── release.py             # 装配发布脚本
 │   └── ftp/
 │       └── sync.py            # FTP 同步
-├── ref/                        # 参考文档
+├── ref/                       # 参考文档
 │   ├── sklangref/             # SKILL 语言参考手册 (HTML)
 │   └── skuiref/               # SKILL UI 参考手册
 └── GLT_env/                   # 测试环境配置
@@ -104,6 +106,10 @@ GL_Tools/
 ## 使用文档
 
 详细操作说明请参阅 [GL_Tools 用户手册 (V0.9Beta)](report/GL_Tools_用户手册_V0.9Beta.md)。
+
+- 规范与调研目录：[spec/README.md](spec/README.md)
+- 测试与 Bug 卡：[test/README.md](test/README.md)、[test/bugs/README.md](test/bugs/README.md)
+- Agent 岗位与权限：[GL_Tools开发团队Agent人员名单](report/GL_Tools开发团队Agent人员名单.md)
 
 ---
 

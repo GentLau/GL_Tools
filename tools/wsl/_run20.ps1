@@ -20,7 +20,7 @@ $WSL_FLAT  = "\\wsl$\AlmaLinux-8\share\jtliu"
 $WSL_LOGS  = "$WSL_FLAT\logs_v20"
 
 $SRC_DIR   = "$PROJECT\src"
-$TB_DIR    = "$PROJECT\tb"
+$TB_DIR    = "$PROJECT\test\tb"
 $RELEASE   = "$PROJECT\release\GL_Tools.il"
 $REPORT    = "$PROJECT\report\detail"
 $BUILD_PY  = "$PROJECT\tools\wsl\build.py"
@@ -54,14 +54,14 @@ Get-ChildItem -Path $SRC_DIR -Recurse -Filter "*.il" -File | ForEach-Object {
 }
 Write-Host "[deploy]   $n files from src/"
 
-# 1d. Flat-copy tb/**/*.il
-Write-Host "[deploy] Copying tb/*.il ..."
+# 1d. Flat-copy test/tb/**/*.il
+Write-Host "[deploy] Copying test/tb/*.il ..."
 $n = 0
 Get-ChildItem -Path $TB_DIR -Recurse -Filter "*.il" -File | ForEach-Object {
   Copy-Item -Path $_.FullName -Destination "$WSL_FLAT\$($_.Name)" -Force
   $n++
 }
-Write-Host "[deploy]   $n files from tb/"
+Write-Host "[deploy]   $n files from test/tb/"
 
 # 1e. Copy release/GL_Tools.il
 if (Test-Path $RELEASE) {

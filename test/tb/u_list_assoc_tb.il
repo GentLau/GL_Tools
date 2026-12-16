@@ -1,6 +1,6 @@
 ;; ===================================================================
 ;; u_list_assoc_tb.il — u_list_assoc.il 模块 testbench
-;; 用法：loadi("path/to/tb/u_list_assoc_tb.il")（需先加载 u_list_assoc.il）
+;; 用法：loadi("test/tb/u_list_assoc_tb.il")（需先加载 u_list_assoc.il）
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"

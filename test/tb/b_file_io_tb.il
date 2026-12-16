@@ -5,7 +5,7 @@
 ;;   使用 /share/jtliu/GL_Tools/temp 作为临时目录。
 ;;   测试结束后自动清理临时文件。
 ;;
-;; 用法：loadi("path/to/tb/b_file_io_tb.il")
+;; 用法：loadi("test/tb/b_file_io_tb.il")
 ;;       （需先按依赖顺序加载 u_string.il, b_file_io.il）
 ;; ===================================================================
 

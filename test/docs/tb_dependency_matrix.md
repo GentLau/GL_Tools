@@ -1,6 +1,6 @@
 # TB 依赖矩阵
 
-> 每个 tb 文件独立启动 Virtuoso 运行，需加载特定源码文件和 tb/tb_util.il（前端 tb 共用）。
+> 每个 tb 文件独立启动 Virtuoso 运行，需加载特定源码文件和 test/tb/tb_util.il（前端 tb 共用）。
 
 ---
 

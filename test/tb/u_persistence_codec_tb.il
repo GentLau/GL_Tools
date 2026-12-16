@@ -1,6 +1,6 @@
 ;; ===================================================================
 ;; u_persistence_codec_tb.il — u_persistence_codec.il 模块 testbench
-;; 用法：loadi("path/to/tb/u_persistence_codec_tb.il")（需先加载 u_persistence_codec.il）
+;; 用法：loadi("test/tb/u_persistence_codec_tb.il")（需先加载 u_persistence_codec.il）
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"

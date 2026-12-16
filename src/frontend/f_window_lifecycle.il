@@ -123,7 +123,7 @@ procedure(GLTf_replaceCell(newRow oldRow col)
 
 ;; 注意：各 StringField 的 ?callback（原 BlurCB）已移除。
 ;; 规避 modify→blur 联动 bug，改为 GLTf_submitCB 内手动触发。
-;; 详见 spec/已知问题.md。
+;; 详见 report/已知问题_历史.md。
 procedure(GLTf_createConfigForm()
   let((defaults logDefaults tabFields page1Fields page2Fields page3Fields)
     defaults = GLTi_assocGet('defaults GLTv_bootstrap)

@@ -3,7 +3,7 @@
 ;;
 ;; 用法：
 ;;   1. 确保已 loadi("path/to/src/utils/u_string.il")
-;;   2. loadi("path/to/tb/u_string_tb.il")
+;;   2. loadi("test/tb/u_string_tb.il")
 ;;   3. 观察 CIW 输出的测试结果
 ;;
 ;; 测试条件：无需特殊环境

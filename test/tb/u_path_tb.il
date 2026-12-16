@@ -1,6 +1,6 @@
 ;; ===================================================================
 ;; u_path_tb.il — u_path.il 模块 testbench
-;; 用法：loadi("path/to/tb/u_path_tb.il")（需先加载 u_string.il 和 u_path.il）
+;; 用法：loadi("test/tb/u_path_tb.il")（需先加载 u_string.il 和 u_path.il）
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
