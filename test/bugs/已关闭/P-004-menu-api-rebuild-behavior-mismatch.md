@@ -5,7 +5,7 @@
 | 级别 | P2 |
 | 归属 | 主设计 |
 | 当前责任人 | 销卡侧 |
-| 状态 | 待销卡 |
+| 状态 | 已关闭 |
 | 位置 | src/frontend/f_ext_interface.il（GLTf_registerNode、GLT_addMenuItem、GLT_removeMenuItem） |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -82,6 +82,19 @@
 - [x] 回归用例已补入 `f_ext_interface_tb.il` 并通过（`TB_test_menuApi_no_auto_rebuild`，7/7 PASS）
 - [x] `spec设计` 同步更新 `4-公开API与插件扩展规范.md` 对应条款（`SPEC-2026-12-16-r2`）
 - [x] `主测试` 复验通过对应 `f_ext_interface_tb.il` 用例并给出回归结论
+- [x] `销卡侧` 完成销卡门禁复核并归档（2026-12-16）
+
+## 销卡记录（销卡侧 · 2026-12-16）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：[4-公开API与插件扩展规范.md](../../../spec/design-concepts/4-公开API与插件扩展规范.md) 已按 `SPEC-2026-12-16-r3` 记录方案 B：`GLT_addMenuItem`、`GLT_litePlugin`、`GLT_removeMenuItem` 仅更新内存 `plugins` 注册表、不自动触发 CIW 菜单重建；与 [2-前端UI与交互契约.md](../../../spec/design-concepts/2-前端UI与交互契约.md) §6.2 的重建触发点唯一清单一致。
+2. **实现**：以 HEAD `dc6f0f4` 的 `src/frontend/f_ext_interface.il` 为准，模块内无 `GLTf_rebuildMenu()` 调用；`GLT_removeMenuItem` 仅写回注册表，`GLTf_registerNode` 与公共 API 注释均已注明“仅更新注册表，不重建菜单”。
+3. **测试**：`test/tb/f_ext_interface_tb.il` 已含 `TB_test_menuApi_no_auto_rebuild`（7 条断言，覆盖 add / litePlugin / remove 与 rebuild 标志）；`report/detail/f_ext.log` 该组 `Total: 7 Passed: 7 Failed: 0`。复核 `report/detail/` 20 个模块日志（2026-12-16 17:55 批次）均无 `Failed`，汇总 **1529 PASS / 0 FAIL**（前端 925、后端 342、工具 262）。日志中的历史预期错误（`b_script` 4 条 `undefined function - this`、`b_cmd` 的 `tb_syntax_test`、各模块 `~/.cdsinit` 环境级 load 错误）均非本卡引入。
+4. **文档**：已核对 [用户手册](../../../report/GL_Tools_用户手册_V0.9Beta.md)、[第三方插件开发指南](../../../report/第三方插件开发指南_V1.0Alpha.md)、[轻量化插件开发指南](../../../report/轻量化插件开发指南_V1.0Alpha.md)，三处均已说明“注册只更新注册表，菜单在下次重建时机更新”，无需再同步；本卡不涉及 CHANGELOG 行为变更。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
+
+> 核对依据为已提交的 HEAD `dc6f0f4` 与对应 20 模块测试日志；核对时工作区的 `src/frontend/f_ext_interface.il` 未提交改动属 P-005 进行中，不纳入本卡证据，也不影响本卡结论。
 
 ---
 
