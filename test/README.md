@@ -8,12 +8,16 @@
 | --- | --- |
 | `tb/` | SKILL 测试文件（原仓库根 `tb/`），含 `nanotest/` 与 `plugins/` |
 | `docs/` | 测试流程与测试依赖说明 |
-| `bugs/` | Bug 卡（`未关闭/`、`待观察/`、`已关闭/`） |
+| `bugs/` | Bug 卡（`未关闭/`、`待观察/`、`已关闭/`）及报卡脚本 `未关闭/make_bug_cards.py` |
 
 ## 运行
 
 - 构建 release：`python tools/wsl/build.py`
 - 部署并运行 20 个主测试：`.\tools\wsl\_run20.ps1`
+- SSH 部署并运行 20 个主测试（不依赖 `wsl.exe` / `\\wsl$`）：`.\tools\wsl\_run20_ssh.ps1`
+  - 远端使用 `ssh wsl-gent`，环境根目录 `/share/jtliu/GLT_env`，日志 `/share/jtliu/logs_v20`
+  - `virtuoso -nographE` 仍需要 X display，`_run20_ssh.sh` 会自动探测 `127.0.0.1:150-159` 上的 Xvfb；默认并发 5，可用 `-Parallel` 调整
+  - 注意：`~/.cdsinit` 中若有失效的 `virtuoso-bridge` 加载项，每个日志会多出一条与 GL_Tools 无关的 `*Error* load: can't access file`，统计 `ERR` 时需辨别
 - 测试文件中的 `GLT_tb_envRoot` 指向 Virtuoso/WSL 侧的 `GLT_env` 环境；该环境的测试目录仍为 `GLT_env/tb/`，与仓库内的 `test/tb/` 是“源文件与实际运行环境”的关系。
 
 ## 问题记录
