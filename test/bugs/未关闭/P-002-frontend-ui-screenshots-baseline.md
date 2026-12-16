@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主测试 |
-| 当前责任人 | 主测试 |
-| 状态 | 待补图 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | spec/design-concepts/2-前端UI与交互契约.md、spec/design-concepts/assets/ |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -22,11 +22,22 @@
 
 ## 证据
 
-`2-前端UI与交互契约.md` §1 已约定 4 张图位：
-- `assets/page1-basic-config.png`
-- `assets/page2-skill-management.png`
-- `assets/page3-cmd-management.png`
-- `assets/ciw-menu.png`
+4 张实机截图已落盘至 `spec/design-concepts/assets/`，并已在 `2-前端UI与交互契约.md` §1 启用 Markdown 嵌入：
+
+| 图位 | 尺寸 | 说明 |
+| --- | --- | --- |
+| `assets/page1-basic-config.png` | 772×755 | Page 1（Basic Config），配置窗口含标题栏与 OK/Apply/Cancel/Defaults/Help |
+| `assets/page2-skill-management.png` | 772×755 | Page 2（Skill Management），源目录列表 + 脚本列表（loaded/unloaded 状态） |
+| `assets/page3-cmd-management.png` | 772×755 | Page 3（CMD Management），保存路径、CMD 设置与预设列表（含 Menu/Src/Cnt/Modified/Rem） |
+| `assets/ciw-menu.png` | 810×270 | CIW `GL_Tools` 菜单展开：system（config）→ plugins（debug panel / Extract / Tools）→ cmd（4 个预设） |
+
+## 处理记录（2026-12-16，主测试）
+
+1. 在 WSL（`wsl-gent`，Virtuoso IC6.1.8-64b）用 `Xvfb :191` + `openbox` 启动 GUI Virtuoso，执行 `loadi("/share/jtliu/GLT_env/release/GL_Tools.il")` 与 `GLT_init(...)`。
+2. 演示配置为合成数据（`/tmp/glt/GLT_config.cfg`：2 个源目录启用 + 1 个禁用、5 个 skillScripts、3 个插件、4 个 CMD 预设）；不读取或展示任何真实用户配置。
+3. Page 1/2/3 通过 `GLTv_windowForm->configTab->value = 1/2/3` 切换后截图；菜单通过点击 CIW Banner 的 `GL_Tools` 展开后截图。
+4. 4 张 PNG 已 `-strip` 去除元数据；图中仅出现 `/tmp/glt/...` 中性路径和 `/tmp/glt/shot.log` 日志名。
+5. 仅改 `assets/` 与 `2-前端UI与交互契约.md` §1；未改动界面实现。请 spec设计 复核图片与规范口径，由销卡侧执行最终关闭。
 
 ## 根因与修复方向
 
@@ -34,9 +45,9 @@
 
 ## 验收清单
 
-- [ ] 4 张实机截图完整清晰，与当前 `V0.94Beta` 界面一致
-- [ ] 截图落盘至 `spec/design-concepts/assets/` 且 `2-前端UI与交互契约.md` 内正确渲染
-- [ ] 不含敏感路径或私人环境信息
+- [x] 4 张实机截图完整清晰，与当前 `V0.94Beta` 界面一致
+- [x] 截图落盘至 `spec/design-concepts/assets/` 且 `2-前端UI与交互契约.md` 内正确渲染
+- [x] 不含敏感路径或私人环境信息
 
 ---
 

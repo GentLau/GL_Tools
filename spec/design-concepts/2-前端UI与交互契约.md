@@ -12,10 +12,30 @@
 
 | 视图 | 视觉基线图位 | 状态 |
 | --- | --- | --- |
-| Page 1 — Basic Config | `assets/page1-basic-config.png` | 待补图（见 `P-002`） |
-| Page 2 — Skill Management | `assets/page2-skill-management.png` | 待补图（见 `P-002`） |
-| Page 3 — CMD Management | `assets/page3-cmd-management.png` | 待补图（见 `P-002`） |
-| CIW `GL_Tools` 菜单栏 | `assets/ciw-menu.png` | 待补图（见 `P-002`） |
+| Page 1 — Basic Config | [`assets/page1-basic-config.png`](assets/page1-basic-config.png) | 已补图（见 `P-002`） |
+| Page 2 — Skill Management | [`assets/page2-skill-management.png`](assets/page2-skill-management.png) | 已补图（见 `P-002`） |
+| Page 3 — CMD Management | [`assets/page3-cmd-management.png`](assets/page3-cmd-management.png) | 已补图（见 `P-002`） |
+| CIW `GL_Tools` 菜单栏 | [`assets/ciw-menu.png`](assets/ciw-menu.png) | 已补图（见 `P-002`） |
+
+### 1.1 视觉基线截图
+
+> 截图环境：Virtuoso IC6.1.8-64b（WSL2，Xvfb + openbox），加载 `release/GL_Tools.il`（`V0.94Beta`）并使用合成演示配置；图中路径均为 `/tmp/glt/...` 中性路径，不含私人环境信息。
+
+**Page 1 — Basic Config**
+
+![Page 1 — Basic Config](assets/page1-basic-config.png)
+
+**Page 2 — Skill Management**
+
+![Page 2 — Skill Management](assets/page2-skill-management.png)
+
+**Page 3 — CMD Management**
+
+![Page 3 — CMD Management](assets/page3-cmd-management.png)
+
+**CIW `GL_Tools` 菜单栏**
+
+![CIW GL_Tools 菜单栏](assets/ciw-menu.png)
 
 ## 2. 配置窗口三页契约
 
