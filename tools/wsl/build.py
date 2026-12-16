@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-build.py — GL_Tools 一键构建 + 部署到 WSL
+build.py — GL_Tools 唯一装配源（一键构建 + 部署到 WSL）
 
 功能：
-  1. 按依赖顺序装配 20 个源文件 → release/GL_Tools.il
+  1. 按 ORDER 装配核心源文件 → release/GL_Tools.il
   2. 末尾追加自动初始化块（load 后自动找同目录 config.cfg 启动）
   3. 复制到指定位置（可多个目标）
 

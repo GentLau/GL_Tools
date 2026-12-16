@@ -25,7 +25,7 @@ WS_ROOT = BASE
 GLOBALS_FILE = os.path.join(BASE, "src", "frontend", "f_globals.il")
 TB_UTIL_FILE = os.path.join(BASE, "test", "tb", "tb_util.il")
 TB_FILE = os.path.join(BASE, "test", "tb", "f_bootstrap_tb.il")
-ASSEMBLE_SCRIPT = os.path.join(BASE, "tools", "ftp", "assemble.py")
+BUILD_SCRIPT = os.path.join(BASE, "tools", "wsl", "build.py")
 RELEASE_FILE = os.path.join(BASE, "release", "GL_Tools.il")
 
 # FTP 配置 (jtliu)
@@ -101,14 +101,14 @@ def update_version(new_ver):
 def assemble():
     """装配 release/GL_Tools.il"""
     result = subprocess.run(
-        ["python", ASSEMBLE_SCRIPT],
+        [sys.executable, BUILD_SCRIPT],
         cwd=BASE,
         capture_output=True,
         text=True,
     )
     print(result.stdout.rstrip())
     if result.returncode != 0:
-        print(f"[ERROR] assemble failed:\n{result.stderr}")
+        print(f"[ERROR] build failed:\n{result.stderr}")
         sys.exit(1)
     print("  assemble done")
 
