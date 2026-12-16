@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P3 |
 | 归属 | 技术支持 |
-| 当前责任人 | 主设计 |
-| 状态 | 待实现 |
+| 当前责任人 | 主测试 |
+| 状态 | 待复验 |
 | 位置 | src/frontend/f_ext_interface.il；调研报告：report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -35,7 +35,7 @@
 
 - [x] 在 `report/` 提交调研报告（含实机/手册证据与向后兼容方案建议）
 - [x] 结论反馈给 `spec设计`，并已定案并入 `SPEC-2026-12-16-r3`（`4-公开API与插件扩展规范.md` §3.1）
-- [ ] `主设计` 按 `SPEC-2026-12-16-r3` 完成 `f_ext_interface.il` 实现（含表单缓存失效同步）
+- [x] `主设计` 按 `SPEC-2026-12-16-r3` 完成 `f_ext_interface.il` 实现（含表单缓存失效同步）
 - [ ] `主测试` 补齐 `f_ext_interface_tb.il` 用例并回归通过后交 `销卡侧`
 
 ## 调研记录（2026-12-16，技术支持）
@@ -59,11 +59,29 @@
   3. `'int`/`'float` 冻结严格数值校验契约（拒绝非法串与前缀截断，支持可选 `(acceptNil t)` 与 `(range (min max))`，校验失败中止 `Run` 并报错）；实现层推荐按调研结论采用原生数值字段 + Run 回调严格解析防御。
 - 现流转 `主设计` 排期实现，实现后交 `主测试` 回归。
 
+## 主设计实现记录（2026-12-16）
+
+实现范围：仅 `src/frontend/f_ext_interface.il`；未修改 `spec/`、`test/tb/`、`release/`。
+
+1. `paramSpecs` 第 4 项 optionsAlist 已解析：`'viewName` 支持 `(viewTypes 'all)`（省略 `?viewTypes` 关闭过滤）与字符串列表（传给 `?viewTypes`）；未提供 options 或未提供 `viewTypes` 时保持 `'("schematic")` 旧行为。注册阶段新增 `paramSpecs` 结构、未知 `type`、`viewTypes`/`acceptNil`/`range` 及数值默认值校验，非法声明直接返回可读错误。
+2. `'int`/`'float` 字段改为 HI 原生 `hiCreateIntField` / `hiCreateFloatField`（字段级 `?acceptNil t` 保留空值 `nil`），可选 `range` 传给原生字段；`Run` 回调使用严格 `atoi(raw t)` / `atof(raw t)` 回退解析并补充 `nil`、范围、`nan`/`inf` 防御，失败时中止 `Run`、写日志并弹警告框，不向目标函数传意外 `nil` 或截断值。
+3. `Run` 阶段先用 `isCallable` 检查目标 `funcName`，未定义/不可调用时报告可读错误并中止。
+4. 节点覆盖（包括同 label 不同 id 的覆盖、reload）及 `GLT_removeMenuItem` 删除（含 submenu 级联子树）时，清理对应 `GLTv_litePluginForms` 缓存，使新 `paramSpecs`/`funcName` 立即生效。
+
+主设计自测（Virtuoso IC6.1.8，`wsl-gent`，`-nographE` + Xvfb）：
+
+- 未知类型：`GLT_litePlugin` 返回 `nil`，错误信息为 `Unknown litePlugin param type 'badType' at index 0`，注册表不变。
+- `viewTypes`：`'all` 时字段 `filter=nil`；`'("maskLayout" "schematicSymbol")` 时字段 `filter=(viewType "maskLayout" "schematicSymbol")`；缺省时 `filter=(viewType "schematic")`。
+- 原生数值字段：int 默认 42 为 `fixnum`，float 默认 3.14 为 `flonum`，空默认值为 `nil`。
+- `Run` 校验：`"12abc"`、`"12.9"`、越界值 9（range `[0,5]`）、未设 `acceptNil` 的空值、`nan`、`"3.14xyz"` 均被拦截且目标函数未被调用；`acceptNil` 允许空值通过 `nil`；合法整数/浮点正常调用；未定义目标函数提示 `Function Not Found`。
+- 表单缓存：reload、`GLT_removeMenuItem`、`GLT_addMenuItem` 覆盖同 label 轻量节点、submenu 级联删除后缓存均失效。
+- 回归：`f_ext_interface_tb.il` **422 PASS / 0 FAIL**（另 1 条环境级 `virtuoso-bridge` 缺失错误）；远程全量 20 模块 **1529 PASS / 0 FAIL**，错误项与改动前一致（`b_script` 4 条、`b_cmd` 1 条历史既有错误，其余为每模块 1 条环境错误）。
+
 ## 交接待办
 
 - [x] `spec设计`：评审调研报告并定案写入 `SPEC-2026-12-16-r3`。
-- [ ] `主设计`：按 `4-公开API与插件扩展规范.md` §3.1 更新表单字段与 Run 回调（并顺带处理节点重载/删除时的表单缓存失效）。
-- [ ] `主测试`：复验无头 combo 可用性并补充 `f_ext_interface_tb.il` 用例。
+- [x] `主设计`：按 `4-公开API与插件扩展规范.md` §3.1 更新表单字段与 Run 回调，并处理节点重载/删除时的表单缓存失效。
+- [ ] `主测试`：补齐 `f_ext_interface_tb.il` 用例、复验无头 combo 可用性并给出回归结论，通过后交 `销卡侧`。
 
 ---
 
