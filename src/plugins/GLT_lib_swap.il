@@ -51,21 +51,3 @@ let((ret)
     printf("WARN: GLT_lib_swap registration failed: %s\n" cadr(ret))
   )
 )
-
-;; ==============================================================================
-;; 注册菜单 (Tools > Lib Swap A->B)
-;; ==============================================================================
-let((ret)
-  ret = GLT_litePlugin("Lib Swap A->B" 'GLT_libSwap_run list(
-    list("Library"    'libName)
-    list("Cell"       'cellName)     ;; 联动上面的 lib
-    list("View"       'viewName "schematic")  ;; 联动 lib + cell
-    list("Source Lib (A)" 'libName)
-    list("Target Lib (B)" 'libName)
-  ) "/Tools/")
-  if(car(ret) then
-    printf("Loaded: GLT_lib_swap.il (%s)  id: %s\n" GLT_libSwap_version caddr(ret))
-  else
-    printf("WARN: GLT_lib_swap registration failed: %s\n" cadr(ret))
-  )
-)

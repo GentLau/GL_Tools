@@ -4,9 +4,9 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主设计 |
-| 当前责任人 | 主设计 |
-| 状态 | 待确认 |
-| 位置 | src/frontend/f_ext_interface.il（GLTf_registerNode、GLT_removeMenuItem） |
+| 当前责任人 | spec设计 |
+| 状态 | 待规范同步 |
+| 位置 | src/frontend/f_ext_interface.il（GLTf_registerNode、GLT_addMenuItem、GLT_removeMenuItem） |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
 
@@ -29,11 +29,39 @@
 1. 由 `主设计` 评估方案 A（在 `GLT_addMenuItem`/`GLT_removeMenuItem` 运行期自动触发重建，且注意初始化批量加载脚本期间避免重复抖动）与方案 B（保持仅更新注册表、由调用方或 `GLT_init` 刷新，修正函数注释）。
 2. 定案后同步 `spec设计` 更新 `4-公开API与插件扩展规范.md` §2.3 备注，并补对应 TB 用例。
 
+## 主设计定案（2026-12-16）
+
+**定案：采用方案 B。** `GLT_addMenuItem`、`GLT_litePlugin` 与 `GLT_removeMenuItem` 只更新 `GLTv_registry.menuItems.plugins`，不自动调用 `GLTf_rebuildMenu()`；菜单由 `GLTf_rebuildMenu()` 在系统重建时机统一刷新。
+
+理由：
+
+1. 与现行对外文档一致：用户手册、第三方插件开发指南和轻量化插件开发指南均已说明“注册只更新注册表，菜单在下次重建时机更新”。
+2. 与 V0.91Beta 为规避 `plugins` 栏被全量覆盖而收拢重建时机的历史定案一致（见 `report/V0.9Beta用户测试问题记录.md` 第 7 项）。
+3. 避免在 `.cdsinit` 执行期或批量加载插件期间（HI/CIW 可能尚未就绪）逐项重建菜单造成抖动与副作用，无需引入加载期抑制标志及额外运行期全局状态。
+4. 重建触发点保持确定性：`GLT_init` 末尾（`hiEnqueueCmd`）、重复 `GLT_init` 刷新、配置窗口 Submit 成功、手动调用 `GLTf_rebuildMenu()`；行为与 `2-前端UI与交互契约.md` §6.2 一致。
+
+代码同步：
+
+- 修正 `GLT_removeMenuItem` 函数头注释，移除“删除后自动重建菜单”，改为“仅更新注册表，不重建菜单；菜单刷新由 `GLTf_rebuildMenu()` 等系统重建时机统一完成”。
+- 在 `GLTf_registerNode` 与公共 API 区块注释中补充“仅更新注册表，不自动重建菜单”的契约说明；函数行为未改变。
+
+回归用例与结果：
+
+- `test/tb/f_ext_interface_tb.il` 新增 `TB_test_menuApi_no_auto_rebuild`（7 个断言），以 `GLTf_rebuildMenu` 计数桩验证 `GLT_addMenuItem`、`GLT_litePlugin`、`GLT_removeMenuItem` 均不触发重建：7/7 PASS。
+- 该 TB 整体：422 PASS / 0 FAIL（另有 1 条每模块均出现的环境级 `*Error* load: can't access file`，来自 `~/.cdsinit` 的 `virtuoso-bridge`，与本次无关）。
+- 远程全量 20 个测试模块：**1529 PASS / 0 FAIL**（基线 1522 PASS，+7 为本卡新增断言）；`b_script` 的 4 条 `undefined function - this` 与 `b_cmd` 的 1 条 `tb_syntax_test` 为历史既有预期错误，其余为上述每模块 1 条环境错误。
+
+## 交接待办
+
+- [ ] `spec设计`：将 `spec/design-concepts/4-公开API与插件扩展规范.md` §2.3 备注从“待核定（见 P-004）”更新为方案 B 定案，并核对 `2-前端UI与交互契约.md` §6.2 重建触发点表述。
+- [ ] `主测试`：复跑 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）及相关回归，记录结论后流转销卡侧。
+
 ## 验收清单
 
-- [ ] `主设计` 明确行为定案并完成代码/注释同步
+- [x] `主设计` 明确行为定案并完成代码/注释同步
+- [x] 回归用例已补入 `f_ext_interface_tb.il` 并通过（`TB_test_menuApi_no_auto_rebuild`，7/7 PASS）
 - [ ] `spec设计` 同步更新 `4-公开API与插件扩展规范.md` 对应条款
-- [ ] `主测试` 补充/通过对应 `f_ext_interface_tb.il` 用例
+- [ ] `主测试` 复验通过对应 `f_ext_interface_tb.il` 用例并给出回归结论
 
 ---
 

@@ -32,6 +32,15 @@ unless(boundp('GLTf_menuBuildNode)
 
 GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_ext_log.txt")
 
+;; P-004 回归：菜单注册/注销只更新注册表，不应自动调用 GLTf_rebuildMenu
+TB_ext_rebuildMenu_called = nil
+TB_ext_rebuildMenu_callCount = 0
+procedure(GLTf_rebuildMenu()
+  TB_ext_rebuildMenu_called = t
+  TB_ext_rebuildMenu_callCount = TB_ext_rebuildMenu_callCount + 1
+  t
+)
+
 ;; ===================================================================
 ;; 内部原子函数测试
 ;; ===================================================================
@@ -1091,6 +1100,30 @@ procedure(TB_test_stress()
 ;; @key id 参数测试
 ;; ===================================================================
 
+procedure(TB_test_menuApi_no_auto_rebuild()
+  printf("--- TB_test_menuApi_no_auto_rebuild ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(
+    list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+  TB_ext_rebuildMenu_called = nil
+  TB_ext_rebuildMenu_callCount = 0
+  let((addRet id liteRet delRet)
+    addRet = GLT_addMenuItem("NoAutoRebuild")
+    TB_assert(eq(car(addRet) t) "addMenuItem success")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "addMenuItem does not call GLTf_rebuildMenu")
+    id = caddr(addRet)
+    liteRet = GLT_litePlugin("NoAutoRebuildLite" 'myFunc list(list("X" 'string "x")))
+    TB_assert(eq(car(liteRet) t) "litePlugin success")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "litePlugin does not call GLTf_rebuildMenu")
+    delRet = GLT_removeMenuItem(id)
+    TB_assert(eq(car(delRet) t) "removeMenuItem success")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "removeMenuItem does not call GLTf_rebuildMenu")
+    TB_assert(eq(TB_ext_rebuildMenu_called nil) "no rebuild flag set")
+  )
+  TB_report("GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild)")
+)
+
 procedure(TB_test_addMenuItem_explicit_id()
   TB_reset()
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
@@ -1875,6 +1908,7 @@ procedure(TB_run_ext_interface()
   TB_test_add_remove_readd_cycle()
   TB_test_cascade_rebuild()
   TB_test_stress()
+  TB_test_menuApi_no_auto_rebuild()
   ;; 调试
   TB_test_debugOn_debugOff()
   printf("\n")

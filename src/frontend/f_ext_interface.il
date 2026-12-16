@@ -332,6 +332,7 @@ procedure(GLTf_removeFromTree(nodes id)
 ;; ===== 内部：统一注册节点 =====
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
+;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
 
 procedure(GLTf_registerNode(label type callback enabled parent id children)
   prog((segments menuItems newNode ensureResult errorSeg)
@@ -403,6 +404,7 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
 ;; GLT_addMenuItem — 第三方菜单注册。item / separator 类型。
 ;; GLT_litePlugin   — 轻量插件注册。type='litePlugin，children 存 spec。
 ;; 两者均委托 GLTf_registerNode 完成实际注册。
+;; 注册仅更新注册表，不自动重建菜单。
 
 ;; ===================================================================
 ;; litePlugin 内部函数
@@ -718,7 +720,8 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
 ;;       status=t → 成功（即使 id 不存在也静默成功），info=""，result=""
 ;;       status=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
-;;       其整个 children 子树自动级联清理。删除后自动重建菜单。
+;;       其整个 children 子树自动级联清理。仅更新注册表，不重建菜单；
+;;       菜单刷新由 GLTf_rebuildMenu() 等系统重建时机统一完成。
 procedure(GLT_removeMenuItem(id)
   prog((reg plugins newPlugins)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
