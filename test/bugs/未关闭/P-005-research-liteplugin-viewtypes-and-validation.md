@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P3 |
 | 归属 | 技术支持 |
-| 当前责任人 | spec设计 |
-| 状态 | 待规范评审 |
+| 当前责任人 | 主设计 |
+| 状态 | 待实现 |
 | 位置 | src/frontend/f_ext_interface.il；调研报告：report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -34,7 +34,9 @@
 ## 验收清单
 
 - [x] 在 `report/` 提交调研报告（含实机/手册证据与向后兼容方案建议）
-- [ ] 结论反馈给 `spec设计`，明确是否进入下一版 Spec 迭代
+- [x] 结论反馈给 `spec设计`，并已定案并入 `SPEC-2026-12-16-r3`（`4-公开API与插件扩展规范.md` §3.1）
+- [ ] `主设计` 按 `SPEC-2026-12-16-r3` 完成 `f_ext_interface.il` 实现（含表单缓存失效同步）
+- [ ] `主测试` 补齐 `f_ext_interface_tb.il` 用例并回归通过后交 `销卡侧`
 
 ## 调研记录（2026-12-16，技术支持）
 
@@ -49,11 +51,19 @@
 3. 数值路径：`atoi`/`atof` 对非法字符串返回 `nil`，对 `"12abc"`/`"3.14xyz"` 会静默取前缀，`"12.9"` 会截断为 12；`append1` 会保留 `nil` 参数位。建议改用 HI 原生 `hiCreateIntField`/`hiCreateFloatField`（无头可用），以 `?acceptNil t` 保持空字段→`nil`，并在 Run 回调保留严格 `atoi(raw t)`/`atof(raw t)` 与范围/nil 防御；详见报告 §4.4。
 4. 本环境无头下 combo 创建、表单实例化、`ddHiLinkFields`、`hiDisplayForm` 及 items 读取均成功，与 `report/V0.9Beta用户测试问题记录.md` 第 11 项的旧判断不一致，建议主测试复验 `TB_interactive` 门控。
 
+## 规范定案记录（spec设计 · 2026-12-16 · `SPEC-2026-12-16-r3`）
+
+- **已正式采纳并写入 `spec/design-concepts/4-公开API与插件扩展规范.md` §3.1（`v1.2`）**：
+  1. `paramSpecs` 扩展为 `(promptLabel type [defaultValue [optionsAlist]])`（向后兼容旧 2/3 元声明）；
+  2. `'viewName` 默认仍过滤 `'("schematic")`，支持 `(viewTypes l_viewTypes)` 与 `(viewTypes 'all)`；
+  3. `'int`/`'float` 冻结严格数值校验契约（拒绝非法串与前缀截断，支持可选 `(acceptNil t)` 与 `(range (min max))`，校验失败中止 `Run` 并报错）；实现层推荐按调研结论采用原生数值字段 + Run 回调严格解析防御。
+- 现流转 `主设计` 排期实现，实现后交 `主测试` 回归。
+
 ## 交接待办
 
-- [ ] `spec设计`：评审调研报告，决定是否进入下一版 Spec 迭代；确认 `paramSpecs` options 语法、`'all`/默认值规则及数值字段方案。
-- [ ] `主设计`（Spec 定案后）：按定案更新表单字段与 Run 回调，并补充对应测试需求。
-- [ ] `主测试`：复验无头 combo 可用性并补充/调整 `f_ext_interface_tb.il` 用例。
+- [x] `spec设计`：评审调研报告并定案写入 `SPEC-2026-12-16-r3`。
+- [ ] `主设计`：按 `4-公开API与插件扩展规范.md` §3.1 更新表单字段与 Run 回调（并顺带处理节点重载/删除时的表单缓存失效）。
+- [ ] `主测试`：复验无头 combo 可用性并补充 `f_ext_interface_tb.il` 用例。
 
 ---
 
