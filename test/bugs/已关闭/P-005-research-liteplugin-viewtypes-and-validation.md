@@ -5,7 +5,7 @@
 | 级别 | P3 |
 | 归属 | 技术支持 |
 | 当前责任人 | 销卡侧 |
-| 状态 | 待销卡 |
+| 状态 | 已关闭 |
 | 位置 | src/frontend/f_ext_interface.il；调研报告：report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -37,6 +37,7 @@
 - [x] 结论反馈给 `spec设计`，并已定案并入 `SPEC-2026-12-16-r3`（`4-公开API与插件扩展规范.md` §3.1）
 - [x] `主设计` 按 `SPEC-2026-12-16-r3` 完成 `f_ext_interface.il` 实现（含表单缓存失效同步）
 - [x] `主测试` 补齐 `f_ext_interface_tb.il` 用例并回归通过后交 `销卡侧`
+- [x] `销卡侧` 完成销卡门禁复核并归档（2026-12-16）
 
 ## 调研记录（2026-12-16，技术支持）
 
@@ -103,6 +104,18 @@
 - [x] `spec设计`：评审调研报告并定案写入 `SPEC-2026-12-16-r3`。
 - [x] `主设计`：按 `4-公开API与插件扩展规范.md` §3.1 更新表单字段与 Run 回调，并处理节点重载/删除时的表单缓存失效。
 - [x] `主测试`：补齐 `f_ext_interface_tb.il` 用例、复验无头 combo 可用性并给出回归结论，通过后交 `销卡侧`。
+
+## 销卡记录（销卡侧 · 2026-12-16）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：现行 `SPEC-2026-12-16-r5` 的 [4-公开API与插件扩展规范.md](../../../spec/design-concepts/4-公开API与插件扩展规范.md) §3.1（`v1.4`）已冻结 P-005 契约：`paramSpecs` 为 `(promptLabel type [defaultValue [optionsAlist]])`，`'viewName` 支持默认 `'("schematic")`、自定义 `(viewTypes l_viewTypes)` 与 `(viewTypes 'all)`，`'int`/`'float` 严格校验并支持 `acceptNil`/`range`，校验失败中止 `Run`。实现与测试按该现行契约收口，无需再改规范。
+2. **实现**：`src/frontend/f_ext_interface.il` 已含 `GLTf_litePlugin_validateParamSpecs`、`GLTf_litePlugin_validateViewTypes`、`GLTf_litePlugin_parseIntValue`/`parseFloatValue`、`hiCreateIntField`/`hiCreateFloatField` 原生数值字段、`isNaN`/`isInfinity` 防御、`isCallable` 目标函数检查，以及节点覆盖/删除时的 `GLTf_invalidateLitePluginFormsInTree` 表单缓存失效；与卡内实现记录一致。
+3. **测试**：`test/tb/f_ext_interface_tb.il` 已接入 5 个新增测试过程：`registration_validation` 35、`viewTypes` 12、`numeric_validation` 33、`run_validation` 30、`cache_invalidation` 11，共 121 断言。复核 `report/detail/` 当前批次（19:40 启动）日志：该 5 组全部 PASS；20 个模块合计 **1681 PASS / 0 FAIL**（`f_ext` 574 PASS；前端 1077、后端 342、工具 262），所有模块日志无 `Failed` 行。该批次为隔离的 P-005 测试集，不含并行 P-007 用例，与主测试卡内说明一致。
+4. **文档**：[第三方插件开发指南](../../../report/第三方插件开发指南_V1.0Alpha.md) 与 [轻量化插件开发指南](../../../report/轻量化插件开发指南_V1.0Alpha.md) 已同步 `viewTypes`、`acceptNil`、`range` 与严格校验说明，与实现和规范一致。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
+
+> 文档同步提示（非阻塞，需报告维护岗位后续处理）：[P-005 调研报告](../../../report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md) 首部仍以相对链接指向 `test/bugs/未关闭/P-005-research-liteplugin-viewtypes-and-validation.md`，卡片归档后需改为 `已关闭/` 路径；销卡侧不修改 `report/`，请 `技术支持` 在后续文档提交中同步。
 
 ---
 
