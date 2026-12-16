@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主设计 |
-| 当前责任人 | 主测试 |
-| 状态 | 待复验 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | src/frontend/f_ext_interface.il（GLTf_registerNode、GLT_addMenuItem、GLT_removeMenuItem） |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -57,17 +57,31 @@
 - 已核对 `spec/design-concepts/2-前端UI与交互契约.md` §6.2 菜单重建触发点表述一致。
 - 现流转 `主测试` 复验 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）后移交 `销卡侧`。
 
+## 主测试复验记录（2026-12-16）
+
+1. **复验环境**：`ssh wsl-gent`，环境 `/share/jtliu/GLT_env`，`release/GL_Tools.il` 由当前 HEAD 重新装配（20 文件、5006 行）；`virtuoso -nographE` 运行于 Xvfb display `127.0.0.1:150`；20 个主测试模块 5 路并行全量复跑，日志已回收至 `report/detail/`。
+2. **定向用例**：`test/tb/f_ext_interface_tb.il` 整体 **422 PASS / 0 FAIL**（基线 415 + 新增 7）；其中 `TB_test_menuApi_no_auto_rebuild` **7/7 PASS**，覆盖：
+   - `GLT_addMenuItem` 成功（success），且重建计数 `TB_ext_rebuildMenu_callCount` 保持 0；
+   - `GLT_litePlugin` 成功，且重建计数保持 0；
+   - `GLT_removeMenuItem` 成功，且重建计数保持 0；
+   - 重建标志 `TB_ext_rebuildMenu_called` 始终为 nil。
+3. **全量回归**：20 个模块合计 **1529 PASS / 0 FAIL**（基线 1522 + 本卡新增 7），与主设计记录一致；`report/detail/f_ext.log` 中可见 `===== GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild) ===== Total: 7 Passed: 7 Failed: 0`。
+4. **代码与规范一致性**：`src/frontend/f_ext_interface.il` 中 `GLT_addMenuItem`、`GLT_litePlugin`、`GLT_removeMenuItem`/`GLTf_registerNode` 均无 `GLTf_rebuildMenu()` 调用；重建仅出现在 `f_bootstrap`（初始化/重复初始化）、`f_window_lifecycle`（Submit）与手动调用；函数头注释已改为“仅更新注册表，不重建菜单”；`4-公开API与插件扩展规范.md` §2.3 与 `2-前端UI与交互契约.md` §6.2 表述一致。
+5. **既有环境误差**：每个模块仍有 1 条来自 `~/.cdsinit` 失效 `virtuoso-bridge` 的 `*Error* load: can't access file`；`b_script` 的 4 条 `undefined function - this` 与 `b_cmd` 的 `tb_syntax_test` 为既有负向测试预期输出，均非本卡回归。
+
+**复验结论：通过，符合方案 B 定案，转销卡侧处理。**
+
 ## 交接待办
 
 - [x] `spec设计`：将 `spec/design-concepts/4-公开API与插件扩展规范.md` §2.3 备注从“待核定（见 P-004）”更新为方案 B 定案，并核对 `2-前端UI与交互契约.md` §6.2 重建触发点表述。
-- [ ] `主测试`：复跑 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）及相关回归，记录结论后流转销卡侧。
+- [x] `主测试`：复跑 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）及相关回归，记录结论后流转销卡侧。
 
 ## 验收清单
 
 - [x] `主设计` 明确行为定案并完成代码/注释同步
 - [x] 回归用例已补入 `f_ext_interface_tb.il` 并通过（`TB_test_menuApi_no_auto_rebuild`，7/7 PASS）
 - [x] `spec设计` 同步更新 `4-公开API与插件扩展规范.md` 对应条款（`SPEC-2026-12-16-r2`）
-- [ ] `主测试` 复验通过对应 `f_ext_interface_tb.il` 用例并给出回归结论
+- [x] `主测试` 复验通过对应 `f_ext_interface_tb.il` 用例并给出回归结论
 
 ---
 

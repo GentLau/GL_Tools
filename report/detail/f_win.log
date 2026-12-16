@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.12.16 08:41:44.973
-\# Local time: CST (UTC+08:00) 2026.12.16 16:41:44.973
+\# Program start time:     UTC 2026.12.16 09:55:31.958
+\# Local time: CST (UTC+08:00) 2026.12.16 17:55:31.958
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -14,15 +14,15 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x600000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,490 MB
-\# Available memory:	     25,823 MB
+\# Initial sbrk value:	        929 MB
+\# Available memory:	     25,827 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,821 MB
-\# Max mem available:	     25,943 MB
+\# Maximum memory size:	     27,383 MB
+\# Max mem available:	     25,947 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3127691
+\# Process Id:		3204375
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [16:41:44.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [17:55:31.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,23 +71,26 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 08:41:46.334
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 09:55:33.317
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [16:41:46.347675] Periodic Lic check successful
-\# [16:41:46.347973] Feature usage summary:
-\# [16:41:46.347973] 111
+\# [17:55:33.329362] Periodic Lic check successful
+\# [17:55:33.329381] Feature usage summary:
+\# [17:55:33.329382] 111
 \i ;; f_window_lifecycle_tb.il - window lifecycle tests
 \i ;; 1 excellent + 4 good functions
 \i ;; ===================================================================
+\i 
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
 \t "/share/jtliu/GLT_env"
 \p > 
+\i 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \o TB_SHELL_BUILD 2026-06-08 14:18:00
 \t t
 \p > 
+\i 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 \i )
@@ -118,6 +121,7 @@
 \i )
 \t t
 \p > 
+\i 
 \i unless(boundp('GLTv_doneInProgress)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
 \i )
@@ -250,12 +254,14 @@
 \i )
 \t t
 \p > 
+\i 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_win_log.txt")
 \t "/share/jtliu/GLT_env/temp/tb_win_log.txt"
 \p > 
 \i GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
 \t "/share/jtliu/GLT_env/temp/tb_lifecycle_config.cfg"
 \p > 
+\i 
 \i TB_called_sourceDirsRefresh = nil
 \t nil
 \p > 
@@ -277,12 +283,14 @@
 \i TB_rebuildMenu_called = nil
 \t nil
 \p > 
+\i 
 \i procedure(TB_makeStringFieldStub(fieldName)
 \i   putprop('TB_fakeStringField fieldName 'fieldName)
 \i   'TB_fakeStringField
 \i )
 \t TB_makeStringFieldStub
 \p > 
+\i 
 \i procedure(TB_reset_window_lifecycle_flags()
 \i   TB_called_sourceDirsRefresh = nil
 \i   TB_called_skillReportRefresh = nil
@@ -294,33 +302,39 @@
 \i )
 \t TB_reset_window_lifecycle_flags
 \p > 
+\i 
 \i procedure(GLTf_skillStatusLabelFill(value)
 \i   TB_called_skillStatusFill = t
 \i )
 \o function GLTf_skillStatusLabelFill redefined
 \t GLTf_skillStatusLabelFill
 \p > 
+\i 
 \i procedure(GLTf_sourceDirsReportFieldRefresh()
 \i   TB_called_sourceDirsRefresh = t
 \i )
 \t GLTf_sourceDirsReportFieldRefresh
 \p > 
+\i 
 \i procedure(GLTf_skillReportFieldRefresh()
 \i   TB_called_skillReportRefresh = t
 \i )
 \t GLTf_skillReportFieldRefresh
 \p > 
+\i 
 \i procedure(GLTf_skillStatusLabelRefresh(info)
 \i   TB_called_skillStatusRefresh = t
 \i )
 \t GLTf_skillStatusLabelRefresh
 \p > 
+\i 
 \i procedure(GLTf_cmdPresetsReportFieldRefresh()
 \i   TB_called_cmdPresetsRefresh = t
 \i )
 \o function GLTf_cmdPresetsReportFieldRefresh redefined
 \t GLTf_cmdPresetsReportFieldRefresh
 \p > 
+\i 
 \i procedure(GLTf_cacheDirFieldChangedCB()
 \i   TB_dispatchMarker = 'cacheDirField
 \i )
@@ -367,6 +381,7 @@
 \o function GLTf_cmdCommandFieldChangedCB redefined
 \t GLTf_cmdCommandFieldChangedCB
 \p > 
+\i 
 \i ;; ---- submitCB / cancelCB mock ----
 \i procedure(GLTf_rebuildMenu()
 \i   TB_rebuildMenu_called = t
@@ -404,11 +419,14 @@
 \i )
 \t GLTf_refreshCmdItems
 \p > 
+\i 
 \i procedure(TB_run_window_lifecycle()
 \i   printf("\n########## f_window_lifecycle tests ##########\n")
 \i   printf("TB_BUILD 2026-06-08 13:58:24\n")
+\i 
 \i   printf("\n--- excellent ---\n")
 \i   TB_test_validateConfigData()
+\i 
 \i   ; printf("\n--- stringFieldModifyCB ---\n")
 \i   ; TB_test_stringFieldModifyCB_cacheDir()
 \i   ; TB_test_stringFieldModifyCB_logFile()
@@ -419,17 +437,23 @@
 \i   ; TB_test_stringFieldModifyCB_cmdName()
 \i   ; TB_test_stringFieldModifyCB_cmdCommand()
 \i   ; ⬆ GLTf_stringFieldModifyCB 已从源码移除（规避 modify→blur bug），测试暂挂
+\i 
 \i   printf("\n--- fillConfigForm ---\n")
 \i   TB_test_fillConfigForm_full()
 \i   TB_test_fillConfigForm_noLogConfig()
+\i 
 \i   printf("\n--- collectConfigData ---\n")
 \i   TB_test_collectConfigData()
+\i 
 \i   printf("\n--- defaultsCB ---\n")
 \i   TB_test_defaultsCB()
+\i 
 \i   printf("\n--- submitCB ---\n")
 \i   TB_test_submitCB_good()
+\i 
 \i   printf("\n--- cancelCB ---\n")
 \i   TB_test_cancelCB_good()
+\i 
 \i   printf("\n--- configMerge ---\n")
 \i   TB_test_configMerge_colAllRows()
 \i   TB_test_configMerge_row()
@@ -447,6 +471,7 @@
 \i )
 \t TB_run_window_lifecycle
 \p > 
+\i 
 \i procedure(TB_test_validateConfigData()
 \i   TB_reset()
 \i   GLTv_config = list(
@@ -459,6 +484,7 @@
 \i       list('maxLogLines 500)
 \i     ))
 \i   )
+\i 
 \i   let((cfg r v ls)
 \i     cfg = list(
 \i       list('cacheDir "/test/cache")
@@ -484,6 +510,7 @@
 \i     TB_assert(GLTi_strEqual(cadr(assoc('maxLogLines ls)) "100") "valid maxLogLines kept")
 \i     TB_assert(cadr(assoc('GLT_debug ls)) "debug=t preserved")
 \i   )
+\i 
 \i   let((cfg r v)
 \i     cfg = list(
 \i       list('cacheDir "../bad")
@@ -502,6 +529,7 @@
 \i     v = cadr(r)
 \i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir v)) "/saved/cache") "invalid cacheDir falls back")
 \i   )
+\i 
 \i   let((cfg r v)
 \i     cfg = list(
 \i       list('cacheDir "/test/cache")
@@ -520,6 +548,7 @@
 \i     v = cadr(r)
 \i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath v)) "/saved/cmd") "invalid cmdSavePath falls back")
 \i   )
+\i 
 \i   let((cfg r v ls)
 \i     cfg = list(
 \i       list('cacheDir "/test/cache")
@@ -539,10 +568,12 @@
 \i     ls = cadr(assoc('logConfig v))
 \i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/saved/log") "invalid logFilePath falls back")
 \i   )
+\i 
 \i   TB_report("GLTf_validateConfigData")
 \i )
 \t TB_test_validateConfigData
 \p > 
+\i 
 \i ; ;; ═══════════════════════════════════════════════════════
 \i ; ;; stringFieldModifyCB 测试组 — 已移除
 \i ; ;; GLTf_stringFieldModifyCB 从源码删除（规避 modify→blur bug）
@@ -610,6 +641,7 @@
 \i ;   TB_assert(eq(TB_dispatchMarker 'cmdCommandField) "dispatch cmdCommandField")
 \i ;   TB_report("GLTf_stringFieldModifyCB(cmdCommand)")
 \i ; )
+\i 
 \i procedure(TB_test_fillConfigForm_full()
 \i   TB_reset()
 \i   TB_reset_window_lifecycle_flags()
@@ -646,6 +678,7 @@
 \i )
 \t TB_test_fillConfigForm_full
 \p > 
+\i 
 \i procedure(TB_test_fillConfigForm_noLogConfig()
 \i   TB_reset()
 \i   TB_reset_window_lifecycle_flags()
@@ -659,6 +692,7 @@
 \i )
 \t TB_test_fillConfigForm_noLogConfig
 \p > 
+\i 
 \i procedure(TB_test_collectConfigData()
 \i   TB_reset()
 \i   TB_cacheDirField_value = "/test/cache"
@@ -693,6 +727,7 @@
 \i )
 \t TB_test_collectConfigData
 \p > 
+\i 
 \i procedure(TB_test_defaultsCB()
 \i   TB_reset()
 \i   GLTv_bootstrap = list(list('defaults list(
@@ -742,6 +777,7 @@
 \i )
 \t TB_test_defaultsCB
 \p > 
+\i 
 \i procedure(TB_test_submitCB_good()
 \i   TB_reset()
 \i   TB_reset_window_lifecycle_flags()
@@ -779,6 +815,7 @@
 \i )
 \t TB_test_submitCB_good
 \p > 
+\i 
 \i procedure(TB_test_cancelCB_good()
 \i   TB_reset()
 \i   TB_reset_window_lifecycle_flags()
@@ -791,7 +828,9 @@
 \i )
 \t TB_test_cancelCB_good
 \p > 
+\i 
 \i ;; ===== GLTf_configMerge 单元测试 =====
+\i 
 \i ;; (field 0 col) — 所有行第col列从old保留
 \i procedure(TB_test_configMerge_colAllRows()
 \i   TB_reset()
@@ -819,6 +858,7 @@
 \i )
 \t TB_test_configMerge_colAllRows
 \p > 
+\i 
 \i ;; (field row 0) — 第row行全部列从old保留
 \i procedure(TB_test_configMerge_row()
 \i   TB_reset()
@@ -845,6 +885,7 @@
 \i )
 \t TB_test_configMerge_row
 \p > 
+\i 
 \i ;; (field row col) — 第row行第col列从old保留
 \i procedure(TB_test_configMerge_cell()
 \i   TB_reset()
@@ -867,6 +908,7 @@
 \i )
 \t TB_test_configMerge_cell
 \p > 
+\i 
 \i ;; (field 0 0) — 整字段替换
 \i procedure(TB_test_configMerge_wholeField()
 \i   TB_reset()
@@ -887,6 +929,7 @@
 \i )
 \t TB_test_configMerge_wholeField
 \p > 
+\i 
 \i ;; 多个三元组 — 同时保留 count(col6) + mtime(col7) + cmdSavePath(0 0)
 \i procedure(TB_test_configMerge_multiMask()
 \i   TB_reset()
@@ -916,6 +959,7 @@
 \i )
 \t TB_test_configMerge_multiMask
 \p > 
+\i 
 \i procedure(TB_test_configMerge_noOld()
 \i   TB_reset()
 \i   let((newCfg result)
@@ -930,6 +974,7 @@
 \i )
 \t TB_test_configMerge_noOld
 \p > 
+\i 
 \i procedure(TB_test_configMerge_noMask()
 \i   TB_reset()
 \i   let((newCfg oldCfg result)
@@ -947,6 +992,7 @@
 \i )
 \t TB_test_configMerge_noMask
 \p > 
+\i 
 \i ;; colAllRows: old list 比 new 短（另一 session 新增 CMD）→ 超出部分取 new
 \i procedure(TB_test_configMerge_oldShorter()
 \i   TB_reset()
@@ -974,6 +1020,7 @@
 \i )
 \t TB_test_configMerge_oldShorter
 \p > 
+\i 
 \i ;; colAllRows: old list 比 new 长（另一 session 删除 CMD）→ 多余 old 忽略
 \i procedure(TB_test_configMerge_oldLonger()
 \i   TB_reset()
@@ -998,6 +1045,7 @@
 \i )
 \t TB_test_configMerge_oldLonger
 \p > 
+\i 
 \i ;; mask 的 field 在 old 中不存在 → new 不变
 \i procedure(TB_test_configMerge_fieldNotInOld()
 \i   TB_reset()
@@ -1016,6 +1064,7 @@
 \i )
 \t TB_test_configMerge_fieldNotInOld
 \p > 
+\i 
 \i ;; row 索引超出 new list 范围 → new 不变
 \i procedure(TB_test_configMerge_rowOutOfRange()
 \i   TB_reset()
@@ -1038,6 +1087,7 @@
 \i )
 \t TB_test_configMerge_rowOutOfRange
 \p > 
+\i 
 \i ;; col 超出 newRow 长度 → replaceCell 返回 nil，覆盖后该列为 nil
 \i procedure(TB_test_configMerge_colOutOfRange()
 \i   TB_reset()
@@ -1059,6 +1109,7 @@
 \i )
 \t TB_test_configMerge_colOutOfRange
 \p > 
+\i 
 \i TB_run_window_lifecycle()
 \o 
 \o ########## f_window_lifecycle tests ##########
@@ -1230,8 +1281,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [16:41:47.393520] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [16:41:47.393534] Feature usage summary:
-\# [16:41:47.393534] 111
-\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 08:41:47.393
+\# [17:55:34.379472] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [17:55:34.379492] Feature usage summary:
+\# [17:55:34.379492] 111
+\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 09:55:34.379
 \# Memory report: peak usage         275 MB, process size 2,012 MB

@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.12.16 08:41:44.990
-\# Local time: CST (UTC+08:00) 2026.12.16 16:41:44.990
+\# Program start time:     UTC 2026.12.16 09:55:32.070
+\# Local time: CST (UTC+08:00) 2026.12.16 17:55:32.070
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -18,10 +18,10 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,346 MB
+\# Initial sbrk value:	        826 MB
 \# Available memory:	     25,826 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,965 MB
+\# Maximum memory size:	     27,486 MB
 \# Max mem available:	     25,946 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
@@ -30,7 +30,7 @@
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3127726
+\# Process Id:		3204425
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,9 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [16:41:44.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
-\# Memory report: using         253 MB, process size 1,990 MB at UTC 2026.12.16 08:41:46.011
+\# [17:55:32.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -75,10 +74,10 @@
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [16:41:46.367890] Periodic Lic check successful
-\# [16:41:46.367894] Feature usage summary:
-\# [16:41:46.367894] 111
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
+\# [17:55:34.380018] Periodic Lic check successful
+\# [17:55:34.904317] Feature usage summary:
+\# [17:55:34.904318] 111
 \i ;; ===================================================================
 \i GLT_tb_envRoot = "/share/jtliu/GLT_env"
 \t "/share/jtliu/GLT_env"
@@ -129,6 +128,21 @@
 \p > 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_ext_log.txt")
 \t "/share/jtliu/GLT_env/temp/tb_ext_log.txt"
+\p > 
+\i ;; P-004 回归：菜单注册/注销只更新注册表，不应自动调用 GLTf_rebuildMenu
+\i TB_ext_rebuildMenu_called = nil
+\t nil
+\p > 
+\i TB_ext_rebuildMenu_callCount = 0
+\t 0
+\p > 
+\i procedure(GLTf_rebuildMenu()
+\i   TB_ext_rebuildMenu_called = t
+\i   TB_ext_rebuildMenu_callCount = TB_ext_rebuildMenu_callCount + 1
+\i   t
+\i )
+\o function GLTf_rebuildMenu redefined
+\t GLTf_rebuildMenu
 \p > 
 \i ;; ===================================================================
 \i ;; 内部原子函数测试
@@ -1220,6 +1234,31 @@
 \i ;; ===================================================================
 \i ;; @key id 参数测试
 \i ;; ===================================================================
+\i procedure(TB_test_menuApi_no_auto_rebuild()
+\i   printf("--- TB_test_menuApi_no_auto_rebuild ---\n")
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   GLTv_config = list(list('logConfig list(
+\i     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   TB_ext_rebuildMenu_called = nil
+\i   TB_ext_rebuildMenu_callCount = 0
+\i   let((addRet id liteRet delRet)
+\i     addRet = GLT_addMenuItem("NoAutoRebuild")
+\i     TB_assert(eq(car(addRet) t) "addMenuItem success")
+\i     TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "addMenuItem does not call GLTf_rebuildMenu")
+\i     id = caddr(addRet)
+\i     liteRet = GLT_litePlugin("NoAutoRebuildLite" 'myFunc list(list("X" 'string "x")))
+\i     TB_assert(eq(car(liteRet) t) "litePlugin success")
+\i     TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "litePlugin does not call GLTf_rebuildMenu")
+\i     delRet = GLT_removeMenuItem(id)
+\i     TB_assert(eq(car(delRet) t) "removeMenuItem success")
+\i     TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "removeMenuItem does not call GLTf_rebuildMenu")
+\i     TB_assert(eq(TB_ext_rebuildMenu_called nil) "no rebuild flag set")
+\i   )
+\i   TB_report("GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild)")
+\i )
+\t TB_test_menuApi_no_auto_rebuild
+\p > 
 \i procedure(TB_test_addMenuItem_explicit_id()
 \i   TB_reset()
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
@@ -1997,6 +2036,7 @@
 \i   TB_test_add_remove_readd_cycle()
 \i   TB_test_cascade_rebuild()
 \i   TB_test_stress()
+\i   TB_test_menuApi_no_auto_rebuild()
 \i   ;; 调试
 \i   TB_test_debugOn_debugOff()
 \i   printf("\n")
@@ -2629,6 +2669,17 @@
 \o 
 \o ===== stress =====
 \o Total: 15  Passed: 15  Failed: 0
+\o --- TB_test_menuApi_no_auto_rebuild ---
+\o   [PASS] addMenuItem success
+\o   [PASS] addMenuItem does not call GLTf_rebuildMenu
+\o   [PASS] litePlugin success
+\o   [PASS] litePlugin does not call GLTf_rebuildMenu
+\o   [PASS] removeMenuItem success
+\o   [PASS] removeMenuItem does not call GLTf_rebuildMenu
+\o   [PASS] no rebuild flag set
+\o 
+\o ===== GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild) =====
+\o Total: 7  Passed: 7  Failed: 0
 \o   [PASS] debugOn returns t
 \o   [PASS] debugOn sets debug=t
 \o   [PASS] debugOff returns t
@@ -2641,9 +2692,10 @@
 \p > 
 \a exit
 \o 
+\# Memory report: using         275 MB, process size 2,012 MB at UTC 2026.12.16 09:55:35.968
 \# Lic Summary:
-\# [16:41:47.448563] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [16:41:47.448574] Feature usage summary:
-\# [16:41:47.448574] 111
-\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 08:41:47.448
+\# [17:55:35.444019] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [17:55:35.968317] Feature usage summary:
+\# [17:55:35.968317] 111
+\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 09:55:35.968
 \# Memory report: peak usage         275 MB, process size 2,012 MB
