@@ -1,14 +1,14 @@
 # 前端 UI 与交互契约
 
-> 版本：v1.0
+> 版本：v1.1
 > 日期：2026-12-16
-> Supersedes：`h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
-> 状态：Normative（配置窗口三页语义、路径/Hint 合同、CMD 三模式规则、窗口生命周期与 CIW 菜单契约唯一口径）
-> 范围：定义前端对外可见的页面结构、交互契约与状态流转，不规定像素坐标与逐控件内部函数名；后端能力见[后端接口与持久化格式](3-后端接口与持久化格式.md)，插件注册见[公开API与插件扩展规范](4-公开API与插件扩展规范.md)。
+> Supersedes：v1.0（移除内部回调名、内部变量名与 HI 平台实现细节，纯化为功能与交互契约）
+> 状态：Normative（配置窗口三页功能语义、路径/Hint 合同、CMD 三模式规则、窗口生命周期与 CIW 菜单契约唯一口径）
+> 范围：定义用户可见的界面功能、字段绑定语义、交互规则与菜单契约，不规定像素坐标、内部回调函数名或控件封装方式；后端能力见[后端接口与持久化格式](3-后端接口与持久化格式.md)，插件接入见[公开API与插件扩展规范](4-公开API与插件扩展规范.md)。
 
-## 1. 视觉基线与界面约定
+## 1. 视觉基线约定
 
-界面排版与控件布局以 Virtuoso 实机截图为视觉基线（由测试/支持侧补齐至 `assets/`），本规范仅冻结字段绑定与交互语义：
+界面视觉布局以 Virtuoso 实机截图为基线（存放于 `assets/`），本规范不以文字重复描述排版细节：
 
 | 视图 | 视觉基线图位 | 状态 |
 | --- | --- | --- |
@@ -37,83 +37,81 @@
 
 ![CIW GL_Tools 菜单栏](assets/ciw-menu.png)
 
-## 2. 配置窗口三页契约
+## 2. 配置窗口三页功能契约
 
-配置窗口为单实例非阻塞 Tab 表单，底部提供标准按钮（`OK` / `Apply` / `Cancel` / `Defaults`）。
+配置窗口为单实例非阻塞三页表单，底部提供标准操作（`OK` / `Apply` / `Cancel` / `Defaults`）。
 
 ### 2.1 Page 1 — Basic Config
 
-| 区域 | 字段 / 动作 | 绑定配置项 | 契约说明 |
-| --- | --- | --- | --- |
-| File Paths | Config File + `View` | `GLTv_bootstrap.configFilePath` | 只读展示当前配置文件路径；`View` 用外部只读视图打开 |
-| File Paths | Cache Dir + Hint | `GLTv_config.cacheDir` | 目录路径；输入实时刷新 Hint，Submit 时规范化并校验 |
-| Log Settings | Log File + `View` + Hint | `logConfig.logFilePath` | 文件路径；`View` 打开日志文件 |
-| Log Settings | Log to File / Log to CIW | `logConfig.logToFile` / `logToCIW` | 布尔开关，分别控制文件与 CIW 双通道输出 |
-| Log Settings | Max Log Lines | `logConfig.maxLogLines` | 非负整数（`0` 表示不限制轮转）；非法输入阻止提交 |
+| 功能组 | 配置项 / 动作 | 行为契约 |
+| --- | --- | --- |
+| 文件路径 | Config File + `View` | 只读展示当前配置文件路径；`View` 以只读方式打开查看 |
+| 文件路径 | Cache Dir + 状态提示 | 缓存目录路径；输入实时反馈路径状态，Submit 时规范化并校验 |
+| 日志设置 | Log File + `View` + 状态提示 | 日志文件路径；`View` 打开查看当前日志文件 |
+| 日志设置 | Log to File / Log to CIW | 双通道独立开关，分别控制文件与 CIW 控制台输出 |
+| 日志设置 | Max Log Lines | 非负整数（`0` 表示不限制轮转）；非法数值阻止提交 |
 
 ### 2.2 Page 2 — Skill Management
 
-| 区域 | 字段 / 动作 | 绑定配置项 / 行为 |
+| 功能组 | 配置项 / 动作 | 行为契约 |
 | --- | --- | --- |
-| Script Scan | 源目录输入 + `Add` / `Remove` + 源目录列表 + `Scan` | 维护 `skillSourceDirs`（`(path enabled)`）；列表双击切换启用态；`Scan` 仅扫描启用目录的一级 `.il`/`.ils` 文件，去重并排除工具自身后追加到脚本列表，同时更新状态提示 |
-| Script Management | 单脚本路径输入 + `Add` / `Remove` + 脚本列表 | 维护 `skillScripts`（内存四元 `(enabled name status path)`）；双击切换启用态；新增脚本初始状态为 `"unloaded"` |
-| Script Management | `Apply` / `Reload All` | `Apply` 仅加载已启用且未加载脚本；`Reload All` 强制重载全部已启用脚本；完成后同步 `GLTv_registry.loadedPaths` 并刷新列表状态，存在失败时弹窗汇总 |
+| 源目录扫描 | 源目录输入 + `Add` / `Remove` + 目录列表 + `Scan` | 维护源目录及启用态（双击切换）；`Scan` 仅扫描已启用目录的一级 `.il`/`.ils` 文件，排除工具自身并去重后追加至脚本列表，同步展示扫描统计提示 |
+| 脚本管理 | 单脚本路径输入 + `Add` / `Remove` + 脚本列表 | 维护脚本列表及启用态（双击切换）；新登记脚本初始为未加载态 |
+| 加载控制 | `Apply` / `Reload All` | `Apply` 仅加载已启用且未加载的脚本；`Reload All` 强制重载全部已启用脚本；完成后刷新列表状态，存在失败时弹窗汇总真实错误 |
 
 ### 2.3 Page 3 — CMD Management
 
-| 区域 | 字段 / 动作 | 绑定配置项 / 行为 |
+| 功能组 | 配置项 / 动作 | 行为契约 |
 | --- | --- | --- |
-| Path Setting | CMD Save Path + Hint | `GLTv_config.cmdSavePath`；用于存放「命令模式」生成的 `.il` 脚本文件 |
-| CMD Setting | Name / Reminder / Command（多行）+ Hint | 录入或编辑 CMD；`Run` 直接试运行当前内容（空内容拦截），`Add` 按 §4 三模式规则入库，`Remove` 删除选中预设 |
-| Commands | 预设列表 + `Refresh` / `Insert to Menu` / `Remove from Menu` / `Toggle All` / `Move to Skill` | 维护 `cmdPresets`；`Refresh` 刷新文件状态与计数显示；菜单开关控制 `menuEnabled`（Submit 后同步 CIW 菜单）；`Move to Skill` 将选中预设迁移至 `skillScripts`（已存在则跳过并提示） |
+| 路径设置 | CMD Save Path + 状态提示 | 命令模式生成 `.il` 脚本的保存目录 |
+| 命令录入 | Name / Reminder / Command（多行）+ 状态提示 | `Run` 试运行当前内容（空内容拦截）；`Add` 按 §4 三模式规则入库；`Remove` 删除选中预设 |
+| 预设列表 | 列表 + `Refresh` / `Insert to Menu` / `Remove from Menu` / `Toggle All` / `Move to Skill` | 维护预设启用与菜单挂载状态（Submit 后同步至 CIW 菜单）；`Refresh` 刷新文件状态与计数；`Move to Skill` 将选中预设迁移至 Skill Management（已存在项跳过并提示） |
 
-## 3. 路径输入与 Hint 合同
+## 3. 路径输入与状态提示合同
 
-- **允许格式**：绝对路径（`/` 开头）或相对路径（`./` 开头，由后端消费时统一转为绝对路径）；目录类字段规范化为尾随 `/`。
-- **Hint 状态集合**：对比当前表单值与 `GLTv_config` 已保存值，输出 `Empty` / 正常（空白或一致）/ `Save required`（合法但未保存）/ `Invalid path format`（或目录格式错误）。
-- **Blur 触发边界**：为规避 Virtuoso HI symbol callback 下 `modifyCallback` 联动触发 `callback` 的平台缺陷，三个路径字段不绑定失焦回调，统一在窗口 **Submit 入口**集中执行规范化与非法值回退。
+- **合法格式**：绝对路径（`/` 开头）或相对路径（`./` 开头，消费时统一绝对化）；目录类路径在规范化阶段保证尾随 `/`。
+- **提示状态语义**：实时对比表单当前值与已保存配置，区分四种状态：`Empty`（空）、正常（与已保存一致）、`Save required`（合法但未提交）、格式非法。
+- **校验时机**：路径规范化与非法值回退必须在窗口 **Submit 入口**统一执行，确保写入配置的数据始终合法，不依赖控件失焦事件。
 
 ## 4. CMD Add 三模式真值表
 
-点击 `Add` 时，按 Command 文本框非空行数与行内容自动判定模式（空内容直接拦截）：
+点击 `Add` 时，依据 Command 输入区非空行数与行内容自动判定模式（空内容直接拦截）：
 
 | 判定条件 | 模式 | Name 约束 | 磁盘写入 | 冲突裁决与弹窗策略 |
 | --- | --- | --- | --- | --- |
-| 1 行且为文件路径格式 | **单行文件** | 可空（空则由文件名去后缀自动生成） | 不写盘 | 文件不存在→确认继续；`bothConflict`（同名同路）直接拒绝；`nameConflict`→询问覆盖；`pathConflict`→询问自动重命名 |
-| ≥2 行且全部为文件路径格式 | **多行文件** | 忽略（不生效，逐行自动命名） | 不写盘 | 逐行处理：先过不存在文件、再过冲突项；成功项立即入库，失败/未确认项保留回填至 Command 框并弹窗汇总 |
-| 其余情形（任意单行或多行非文件路径文本） | **命令模式** | **必填**且须符合合法标识 | 写入 `<cmdSavePath>/<name>.il` | 同名冲突询问覆盖；写盘成功后构造 preset 并刷新预设列表 |
+| 1 行且为文件路径格式 | **单行文件** | 可空（空则取文件名去后缀） | 不写盘 | 文件不存在→确认是否继续；同名同路直接拒绝；仅同名→询问覆盖；仅同路→询问自动重命名 |
+| ≥2 行且全部为文件路径格式 | **多行文件** | 忽略（逐行自动命名） | 不写盘 | 逐行处理：先过滤不存在文件，再处理冲突项；成功项立即入库，未通过项回填保留在输入区并弹窗汇总 |
+| 其余情形（任意单行或多行非路径文本） | **命令模式** | **必填**且须为合法标识 | 写入 `<cmdSavePath>/<name>.il` | 同名询问覆盖；写盘成功后登记预设 |
 
-- **成功后影响链**：更新内存 `GLTv_config.cmdPresets`（默认 `menuEnabled=t`、`executionCount=0`、记录当前 `mtime`）→ 刷新 Commands 列表 → 清空输入区（多行模式仅保留未通过项）→ 更新 `cmdHintLabel`。持久化与 CIW 菜单生效统一在窗口 Submit 时完成。
+- **成功后影响链**：更新内存预设列表（默认开启菜单挂载、执行计数归零、记录文件修改时间）→ 刷新预设列表视图 → 清空输入区（多行模式保留未通过项）→ 更新状态提示。配置落盘与 CIW 菜单生效统一由窗口 Submit 完成。
 
 ## 5. 窗口生命周期合同
 
-1. **打开与复用（`GLTf_openConfigForm`）**：
-   - 窗口未创建则新建，已存在则复用；每次打开均从磁盘重新加载配置，并通过掩码合并**保留内存中 `cmdPresets` 的运行期字段**（`executionCount` 与 `lastModifiedTime`），防止未落盘的执行计数丢失；加载失败时回退至默认配置或缓存配置。
-   - 依据 `GLTv_registry.loadedPaths` 重建 `skillScripts` 状态列后再回填表单。
-2. **提交（`OK` / `Apply` → `GLTf_submitCB`）**：
-   - 受 `GLTv_doneInProgress` 防重入锁保护（`unwindProtect` 保证异常必释放）。
-   - 严格按顺序执行：**路径规范化 → 整窗采集与校验（失败即中止）→ 更新 `GLTv_config` → 加载已启用未加载脚本并同步状态 → 写盘持久化（失败询问重试一次）→ 刷新路径 Hint → 重建 `cmd` 菜单栏与 CIW 菜单**。
-3. **恢复默认（`Defaults`）**：仅将表单输入控件重置为 `GLTv_bootstrap.defaults` 并清空临时输入框、刷新 Hint，**不修改 `GLTv_config` 也不写盘**，用户需点击 `OK`/`Apply` 才会生效。
-4. **取消（`Cancel` / 关闭窗口）**：销毁窗口句柄引用、释放重入锁，不写盘。
+1. **打开与复用**：单实例复用；每次打开均从磁盘重载最新配置，但必须**保留内存中 CMD 预设的运行期计数与文件修改时间**，防止未落盘的执行统计丢失；加载失败时回退至默认或缓存配置；按本次会话已加载集合刷新脚本状态列后再展示。
+2. **提交（`OK` / `Apply`）**：
+   - 必须具备防重入保护（异常退出亦须释放锁）。
+   - 原子顺序：**路径规范化 → 整窗采集与校验（失败即中止）→ 更新生效配置 → 加载已启用未加载脚本并同步状态 → 持久化写盘（失败询问重试一次）→ 刷新路径提示 → 刷新 CMD 栏并重建 CIW 菜单**。
+3. **恢复默认（`Defaults`）**：仅将界面输入重置为默认配置并清空临时输入、刷新提示，**不改动生效配置也不写盘**，用户确认提交后方生效。
+4. **取消（`Cancel` / 关闭）**：关闭窗口并清理界面临时态，不写盘。
 
 ## 6. CIW 菜单栏契约
 
 ### 6.1 三栏拼装顺序
 
-CIW Banner 栏挂载名为 `GL_Tools`（符号 `GLT_Menu`）的下拉菜单，渲染顺序固定为：
+CIW Banner 栏挂载名为 `GL_Tools` 的下拉菜单，渲染顺序固定为：
 
 ```text
-system 栏（config + 分隔线） → plugins 栏（插件树，支持任意深度级联 submenu） → [plugins 非空时自动插入分隔线] → cmd 栏（已启用 CMD 预设）
+system 栏（config + 分隔线） → plugins 栏（插件树，支持任意深度级联子菜单） → [plugins 非空时自动插入分隔线] → cmd 栏（已启用 CMD 预设）
 ```
 
-- `submenu` 节点若 `children` 为空则在渲染阶段静默跳过（规避 `hiCreatePulldownMenu` 不接受空列表的平台限制）。
-- 重建菜单时先从 CIW Banner 栏定位并移除旧 `GLT_Menu`，再插入新对象至末尾。
+- 空子菜单分组（无任何子项）在渲染阶段静默跳过。
+- 菜单重建采用“移除旧实例 + 插入新实例”的幂等替换语义，不产生重复菜单栏。
 
 ### 6.2 刷新时机与 CMD 运行期行为
 
-- **重建触发点**：`GLT_init` 启动末尾（通过 `hiEnqueueCmd` 延迟执行以等待 CIW 就绪）、`GLT_init` 重复调用刷新、配置窗口 Submit 成功。
+- **重建触发点**：首次初始化完成后（异步等待 CIW 就绪）、重复初始化刷新、配置窗口 Submit 成功后。
 - **CMD 菜单项点击契约**：
-  1. 查对应 preset（不存在则弹窗告警）；
-  2. 读取文件最新 `mtime`：若与记录值不同，清零 `executionCount` 并更新 `mtime`；
-  3. 若 `reminderEnabled=t` 且更新后的 `executionCount > 0`，弹窗确认是否重复执行，取消则中止；
-  4. 调用后端执行文件：成功则 `executionCount + 1`；失败则弹窗展示真实错误信息。
+  1. 查找对应预设（不存在则弹窗告警）；
+  2. 对比关联文件最新修改时间：若文件已变更，清零执行计数并更新记录时间；
+  3. 若开启重跑提醒且更新后的执行计数 `> 0`，弹窗二次确认，用户取消则中止执行；
+  4. 执行关联文件：成功则计数 `+1`；失败则弹窗展示真实错误信息。

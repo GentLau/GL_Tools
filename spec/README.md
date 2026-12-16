@@ -1,11 +1,11 @@
 # GL_Tools Spec
 
-- **Release ID**：`SPEC-2026-12-16-r1`
+- **Release ID**：`SPEC-2026-12-16-r2`
 - **日期**：2026-12-16
-- **Normative 内容哈希**：`7c02ab2bdcb61d3164199e189cdb37fd437929b9db754648d65529dbf4cc3185`
+- **Normative 内容哈希**：`bf27905674484001fdf1c0cb8d8709e677efbebc5f3f5808b8e986b807b02e73`
 
-> 状态：Normative 导航索引（已收敛为 4 份轻量基线，不含测试规范）
-> 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
+> 状态：Normative 导航索引（v1.1 纯设计概念基线，不含测试规范）
+> 结构：`design-concepts/`（现行规范基线，不含测试规范与代码实现细节）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
 >
 > 基线变更历史见 `git log -- spec/`；各 Normative 文档自身文件头的 `> 版本 / 日期 / Supersedes` 是唯一版本源（不在本文重复维护 Manifest）。修改 Normative 文档后执行 `python tools/check_spec.py --update`（升基线加 `--bump`）自动同步上方基线哈希并完成全量校验。
 
@@ -24,10 +24,10 @@
 
 | 文件 | 唯一口径（Owner） |
 | --- | --- |
-| [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | 三层架构、单向依赖、核心数据流、`GLTv_*` 全局状态归属、命名与装配边界 |
-| [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页控件与配置绑定、路径与 Hint 合同、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
-| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端无状态契约、6 组能力边界、返回元组约定、S-expression 配置 Schema 与日志轮转合同 |
-| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单注册表、冲突裁决规则、`GLT_litePlugin` 契约与插件约定 |
+| [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | 三层架构、单向依赖、核心数据流、概念状态域、SKILL 命名空间与分发边界 |
+| [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页功能与绑定语义、路径与 Hint 合同、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
+| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端无状态契约、6 组能力边界、返回与错误约定、持久化配置 Schema 与日志轮转合同 |
+| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单模型、冲突裁决规则、`GLT_litePlugin` 契约与插件约定 |
 
 ## 调研文档（`research/`）
 
@@ -39,6 +39,7 @@
 
 ## 使用约定
 
-- **唯一口径**：每条契约仅在对应文档定义一次，跨文档通过相对链接引用，不重复抄写；详细实现以 `src/` 代码为准，测试策略以 `test/` 为准。
+- **只冻概念与契约**：Spec 定义系统边界、业务语义、数据模型与对外公开接口，不锁死内部函数名、内部变量名与代码拆分细节；代码重构可在不破坏本规范的前提下自由演进。
+- **唯一口径**：每条契约仅在对应文档定义一次，跨文档通过相对链接引用，不重复抄写。
 - **规范与调研边界**：`design-concepts/` 与 `research/` 冲突时，一律以 `design-concepts/` 为准。
 - **团队权限**：规范维护、评审与销卡权限见 [GL_Tools开发团队Agent人员名单.md](../report/GL_Tools开发团队Agent人员名单.md)。
