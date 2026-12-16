@@ -1,27 +1,19 @@
 # GL_Tools Spec
 
 > 日期：2026-12-16
-> 结构：`design-concepts/` 与 `research/`；不设 `demo/` 目录。
+> 状态：Normative 导航索引（已收敛为 4 份轻量基线，不含测试规范）
+> 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
 
-## 目录
+## 现行规范（`design-concepts/`）
 
-### design-concepts
-
-| 文件 | 内容 |
+| 文件 | 唯一口径（Owner） |
 | --- | --- |
-| [h_01_UI_design.md](design-concepts/h_01_UI_design.md) | 配置窗口 UI 设计 |
-| [h_02_backend_design.md](design-concepts/h_02_backend_design.md) | 后端接口设计 |
-| [h_补充_add_button_execution_paths.md](design-concepts/h_补充_add_button_execution_paths.md) | CMD Add 执行路径补充设计 |
-| [l_03_module_matrix.md](design-concepts/l_03_module_matrix.md) | 模块矩阵与依赖 |
-| [l_06_workflows.md](design-concepts/l_06_workflows.md) | 用户操作流程 |
-| [m_04_function_spec.md](design-concepts/m_04_function_spec.md) | 前端函数定义 |
-| [m_05_function_spec.md](design-concepts/m_05_function_spec.md) | 后端函数定义 |
-| [m_06_interface_spec.md](design-concepts/m_06_interface_spec.md) | 对外接口定义 |
-| [插件接口开发.md](design-concepts/插件接口开发.md) | 第三方菜单与插件接口设计 |
-| [轻量化注册方式设计方案.md](design-concepts/轻量化注册方式设计方案.md) | 轻量化插件注册方案 |
-| [统一注册节点函数设计方案.md](design-concepts/统一注册节点函数设计方案.md) | 统一注册节点函数方案 |
+| [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | 三层架构、单向依赖、核心数据流、`GLTv_*` 全局状态归属、命名与装配边界 |
+| [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页控件与配置绑定、路径与 Hint 合同、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
+| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端无状态契约、6 组能力边界、返回元组约定、S-expression 配置 Schema 与日志轮转合同 |
+| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单注册表、冲突裁决规则、`GLT_litePlugin` 契约与插件约定 |
 
-### research
+## 调研文档（`research/`）
 
 | 文件 | 内容 |
 | --- | --- |
@@ -31,7 +23,6 @@
 
 ## 使用约定
 
-- `design-concepts/` 保存设计、规范和实现约束；`research/` 保存调研背景与证据。
-- 两者冲突时，以 `design-concepts/` 中的现行设计为准；`research/` 不作为现行规范。
-- 当前文件是既有设计的归档与收敛起点；后续整理的目标是把规范收敛为轻量、可评审的文档，详细实现由代码与测试承担。
-- 规范、流程与团队协作的权限边界见 [GL_Tools开发团队Agent人员名单.md](../report/GL_Tools开发团队Agent人员名单.md)。
+- **唯一口径**：每条契约仅在对应文档定义一次，跨文档通过相对链接引用，不重复抄写；详细实现以 `src/` 代码为准，测试策略以 `test/` 为准。
+- **规范与调研边界**：`design-concepts/` 与 `research/` 冲突时，一律以 `design-concepts/` 为准。
+- **团队权限**：规范维护、评审与销卡权限见 [GL_Tools开发团队Agent人员名单.md](../report/GL_Tools开发团队Agent人员名单.md)。
