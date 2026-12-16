@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主设计 |
-| 当前责任人 | 主设计 |
-| 状态 | 待实现 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | src/backend/、src/frontend/f_ext_interface.il、test/tb/ |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -33,9 +33,26 @@
 
 ## 验收清单
 
-- [ ] `GLT_getCacheDir()`、`GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 符合 `SPEC-2026-12-16-r5`（`doc3 §3.5` 与 `doc4 §5`）
-- [ ] `GLT_registry.dat` 独立落盘于主配置同级目录，不污染主配置，不被 `Scan & Add` 误扫
-- [ ] 补齐对应 TB 用例并通过全量回归，由 `主测试` 复验后转 `销卡侧` 关闭
+- [x] `GLT_getCacheDir()`、`GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 符合 `SPEC-2026-12-16-r5`（`doc3 §3.5` 与 `doc4 §5`）
+- [x] `GLT_registry.dat` 独立落盘于主配置同级目录，不污染主配置，不被 `Scan & Add` 误扫
+- [x] 补齐对应 TB 用例并通过全量回归，由 `主测试` 复验后转 `销卡侧` 关闭
+
+## 实现与自测记录（主设计，2026-12-16）
+
+- `b_persistence.il` 提供注册表路径推导、白名单校验、读写与错误隔离；`f_ext_interface.il` 提供 4 个公开 `GLT_reg*` API 与 `GLT_getCacheDir()`，写/删即时落盘，`"GLT/"` 前缀外部写入/删除拦截。
+- `f_ext_interface_tb.il` 新增 `GLT_getCacheDir` 用例（未初始化、缺失缓存目录、相对/递归/绝对路径、自动建目录），并保留 `GLT_reg*` 未初始化/白名单/往返/前缀/损坏文件用例。
+- 全量回归 17 模块 **1574 PASS / 0 FAIL**；`f_ext_interface_tb` 626 PASS。`release/GL_Tools.il` 冒烟中 `GLT_getCacheDir()` 返回 `/share/jtliu/GLT_env/temp/tb_release_smoke/cache/`。
+
+## 主测试复验记录（2026-12-16）
+
+1. **复验环境**：`ssh wsl-gent`，Virtuoso IC6.1.8 `-nographE` + Xvfb；使用隔离环境 `/tmp/glt_dev`（当前源码 + 当前 TB，envRoot 仅做路径重定位）避免共享环境被并行修改干扰。
+2. **公开 API 用例**：`f_ext_interface_tb` **626 PASS / 0 FAIL**，其中：
+   - `GLT_getCacheDir` 8/8：未初始化、缺失目录、相对/递归/绝对路径与自动建目录；
+   - `GLT_reg*(uninitialized/validation)` 15/15、`GLT_reg*(roundtrip/prefix)` 31/31、`GLT_reg*(corrupt file)` 4/4（含 `"GLT/"` 保留前缀拦截、白名单、即时落盘与损坏文件隔离）。
+3. **release 冒烟**：重装 `release/GL_Tools.il`（17 文件、4914 行）后隔离环境加载并 `GLT_init` 成功；`GLT_getCacheDir()` 返回已创建目录；`GLT_regSet/Get/Keys/Remove` 均成功；`GLT_registry.dat` 生成于主配置同级目录；`GLTi_pathIsFileLine` 判定该文件非脚本，扫描不会误扫。
+4. **全量回归**：17 个主测试模块 **1574 PASS / 0 FAIL**；预期错误为 17 条环境 `virtuoso_setup.il` 缺失、`b_script` 4 条、`b_cmd` 1 条、`f_cmd` 1 条负向表达式语法输出。
+
+**复验结论：通过，转销卡侧处理。**
 
 ---
 

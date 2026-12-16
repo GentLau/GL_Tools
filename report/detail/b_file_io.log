@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:47.891
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:47.891
+\# Program start time:     UTC 2026.12.16 12:47:09.979
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:09.979
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_file_io_tb.il -log /tmp/glt_p005_iso/logs/b_file_io.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_file_io_tb.il -log /tmp/glt_dev/logs/b_file_io.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x1000000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1400000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,606 MB
-\# Available memory:	     25,903 MB
+\# Initial sbrk value:	      1,626 MB
+\# Available memory:	     24,610 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,705 MB
-\# Max mem available:	     26,023 MB
+\# Maximum memory size:	     26,686 MB
+\# Max mem available:	     24,730 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4044099
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		84092
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,9 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:47.477130] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+\# [20:47:09.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
+\# Memory report: using         252 MB, process size 1,989 MB at UTC 2026.12.16 12:47:11.050
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,51 +72,50 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:50.122
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:50.151474] Periodic Lic check successful
-\# [19:40:50.151484] Feature usage summary:
-\# [19:40:50.151485] 111
 \i ;; b_file_io_tb.il — b_file_io.il 模块 testbench
+\# [20:47:11.396899] Periodic Lic check successful
+\# [20:47:11.396911] Feature usage summary:
+\# [20:47:11.396911] 111
 \i ;;
 \i ;; 测试条件：需要可读写的文件系统。
-\i ;;   使用 /tmp/glt_p005_iso/GL_Tools/temp 作为临时目录。
+\i ;;   使用 /share/jtliu/GL_Tools/temp 作为临时目录。
 \i ;;   测试结束后自动清理临时文件。
 \i ;;
 \i ;; 用法：loadi("test/tb/b_file_io_tb.il")
 \i ;;       （需先按依赖顺序加载 u_string.il, b_file_io.il）
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i GLT_tb_tempDir = strcat(GLT_tb_envRoot "/temp")
-\t "/tmp/glt_p005_iso/GLT_env/temp"
+\t "/tmp/glt_dev/GLT_env/temp"
 \p > 
 \i GLT_tb_testFile = strcat(GLT_tb_tempDir "/tb_test_file.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_test_file.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_test_file.txt"
 \p > 
 \i GLT_tb_testSubdir = strcat(GLT_tb_tempDir "/tb_test_subdir")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_test_subdir"
+\t "/tmp/glt_dev/GLT_env/temp/tb_test_subdir"
 \p > 
 \i GLT_tb_testDeepFile = strcat(GLT_tb_tempDir "/deep/a/b/test_deep.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/deep/a/b/test_deep.il"
+\t "/tmp/glt_dev/GLT_env/temp/deep/a/b/test_deep.il"
 \p > 
 \i GLT_tb_roDir = strcat(GLT_tb_envRoot "/tb_ro")
-\t "/tmp/glt_p005_iso/GLT_env/tb_ro"
+\t "/tmp/glt_dev/GLT_env/tb_ro"
 \p > 
 \i GLT_tb_roFile = strcat(GLT_tb_roDir "/test_file.txt")
-\t "/tmp/glt_p005_iso/GLT_env/tb_ro/test_file.txt"
+\t "/tmp/glt_dev/GLT_env/tb_ro/test_file.txt"
 \p > 
 \i GLT_tb_naDir = strcat(GLT_tb_envRoot "/tb_na")
-\t "/tmp/glt_p005_iso/GLT_env/tb_na"
+\t "/tmp/glt_dev/GLT_env/tb_na"
 \p > 
 \i GLT_tb_naFile = strcat(GLT_tb_naDir "/test_file.txt")
-\t "/tmp/glt_p005_iso/GLT_env/tb_na/test_file.txt"
+\t "/tmp/glt_dev/GLT_env/tb_na/test_file.txt"
 \p > 
 \i GLT_tb_emptyFile = strcat(GLT_tb_tempDir "/tb_empty.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_empty.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_empty.txt"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -342,13 +342,13 @@
 \i ;; ── 相对路径测试 ──
 \i ;; 所有 b_file_io 函数入口都会调 GLTi_pathToAbsolute，需要 GLTv_bootstrap
 \i GLT_tb_relDir = strcat(GLT_tb_tempDir "/tb_rel_test")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_rel_test"
+\t "/tmp/glt_dev/GLT_env/temp/tb_rel_test"
 \p > 
 \i GLT_tb_relFile = strcat(GLT_tb_relDir "/rel_test.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_rel_test/rel_test.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_rel_test/rel_test.txt"
 \p > 
 \i GLT_tb_relDeepFile = strcat(GLT_tb_relDir "/deep/nested/deep_rel.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_rel_test/deep/nested/deep_rel.il"
+\t "/tmp/glt_dev/GLT_env/temp/tb_rel_test/deep/nested/deep_rel.il"
 \p > 
 \i procedure(GLT_tb_setupRelEnv()
 \i   unless(isDir(GLT_tb_relDir) createDir(GLT_tb_relDir))
@@ -612,8 +612,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [19:40:51.191449] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:51.191468] Feature usage summary:
-\# [19:40:51.191469] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:51.191
+\# [20:47:12.417466] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:12.417486] Feature usage summary:
+\# [20:47:12.417486] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:12.417
 \# Memory report: peak usage         274 MB, process size 2,012 MB

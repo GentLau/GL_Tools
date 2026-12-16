@@ -1,35 +1,60 @@
-;; ===================================================================
 ;; f_window_lifecycle.il — 配置窗口生命周期与整窗流程模块
 ;;
 ;; 职责：窗口创建、复用、关闭、整窗回填、整窗采集、整窗校验、OK/Apply/Cancel/Defaults、防重入
 ;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathIsValid）
-;;       u_validation.il（GLTi_valConfigField）
 ;;       b_persistence.il（GLTi_loadConfig, GLTi_saveConfig）
 ;;       b_script.il（GLTi_loadScripts）
 ;;       f_basic_config.il, f_skill_management.il, f_cmd_management.il, f_menu.il
 ;; 持有变量：GLTv_windowForm, GLTv_doneInProgress
-;; ===================================================================
 
-;; 打开配置窗口（若不存在则创建，存在则复用并从磁盘重载）
+;; 按 (name, path) 键用旧 cmdPresets 的运行期字段覆盖新列表
+procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
+  let((result old)
+    foreach(p newPresets
+      old = nil
+      foreach(o oldPresets
+        when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
+             GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
+          old = o
+        )
+      )
+      result = append1(result
+        if(old then
+          GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
+            GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
+        else p))
+    )
+    result
+  )
+)
+procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
+  if(oldConfig then
+    GLTi_assocSet('cmdPresets
+      GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
+        GLTi_assocGet('cmdPresets oldConfig))
+      diskConfig)
+  else
+    diskConfig
+  )
+)
+
+;; 打开配置窗口：首次创建或复用已有窗口；加载成功且非空时以磁盘配置为准并按 (name,path) 保留运行期字段
 procedure(GLTf_openConfigForm()
-  let((loadResult preserveMask)
+  let((loadResult)
     loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
-    preserveMask = list(list('cmdPresets 0 6) list('cmdPresets 0 7))   ; 保留executionCount + mtime
     if(GLTv_windowForm then
-      ; 复用已有窗口：从磁盘重载配置（保留内存中的 cmdPresets 计数）
       if(car(loadResult) && caddr(loadResult) then
-        GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
+        GLTv_config = GLTf_mergeDiskConfig(caddr(loadResult) GLTv_config)
         GLTi_writeLog('DEBUG "Config form reused, config reloaded from disk")
       else
-        GLTi_writeLog('WARN "Config form reused, load failed, using cached")
+        GLTi_writeLog('WARN "Config form reused, load failed/empty, keeping in-memory config")
       )
     else
-      ; 首次打开：创建窗口
       GLTf_createConfigForm()
       GLTi_writeLog('DEBUG "Config form created")
       if(car(loadResult) then
         if(caddr(loadResult) then
-          GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
+          GLTv_config = GLTf_mergeDiskConfig(caddr(loadResult) GLTv_config)
           GLTi_writeLog('DEBUG "Config form created, config loaded fresh")
         else
           GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
@@ -39,91 +64,12 @@ procedure(GLTf_openConfigForm()
         GLTi_writeLog('WARN "Config form created, load failed")
       )
     )
-    GLTf_rebuildSkillScriptStatusFromLoadedPaths()
     GLTf_fillConfigForm()
     hiDisplayForm(GLTv_windowForm)
     t
   )
 )
 
-
-;; 以 newConfig 为底，mask 指定的行列从 oldConfig 保留
-;; mask: list of (field row col) — row/col 均为 1-based, 0=全部
-;;   (field 0 0) → 整字段; (field 0 N) → 所有行第N列; (field N 0) → 第N行; (field N M) → 第N行第M列
-;; mask = nil 或 oldConfig = nil 时直接返回 newConfig
-procedure(GLTf_configMerge(newConfig oldConfig mask)
-  prog((merged field row col newList oldList mergedList i)
-    unless(oldConfig return(newConfig))
-    merged = newConfig
-    foreach(entry mask
-      field = nth(0 entry)
-      row   = nth(1 entry)
-      col   = nth(2 entry)
-      newList = GLTi_assocGet(field merged)   ; 读累积结果,非原始new,保证多mask累加
-      oldList = GLTi_assocGet(field oldConfig)
-      cond(
-        ; (field 0 0) 整字段替换
-        (eq(row 0) && eq(col 0)
-          merged = GLTi_assocSet(field GLTi_assocGet(field oldConfig) merged)
-        )
-        ; (field 0 col) 所有行第col列
-        (eq(row 0) && newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(i < length(oldList) then
-                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-        ; (field row 0) 第row行全部
-        (eq(col 0) && newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(eq(i + 1 row) && i < length(oldList) then nth(i oldList)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-        ; (field row col) 第row行第col列
-        (newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(eq(i + 1 row) && i < length(oldList) then
-                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-      )
-    )
-    return(merged)
-  )
-)
-
-;; 以 newRow 为底，第 col 列取 oldRow 的值（col: 1-based）
-procedure(GLTf_replaceCell(newRow oldRow col)
-  let((result i)
-    result = nil
-    i = 0
-    foreach(v newRow
-      result = append1(result
-        if(eq(i + 1 col) then nth(i oldRow) else v))
-      i = i + 1
-    )
-    result
-  )
-)
-
-;; 注意：各 StringField 的 ?callback（原 BlurCB）已移除。
-;; 规避 modify→blur 联动 bug，改为 GLTf_submitCB 内手动触发。
-;; 详见 report/已知问题_历史.md。
 procedure(GLTf_createConfigForm()
   let((defaults logDefaults tabFields page1Fields page2Fields page3Fields)
     defaults = GLTi_assocGet('defaults GLTv_bootstrap)
@@ -290,8 +236,6 @@ procedure(GLTf_createConfigForm()
     GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->hiFileDialogCaption = "Select CMD Save Directory"
   )
 )
-; ====== END OLD createConfigForm ======
-
 
 ;; 将 GLTv_config 中的数据回填到三页全部控件
 procedure(GLTf_fillConfigForm()
@@ -346,6 +290,29 @@ procedure(GLTf_collectConfigData()
   )
 )
 
+;; 配置字段校验：合法返回规范化值，非法回退已保存值
+procedure(GLTf_valConfigField(fieldName value savedValue)
+  cond(
+    ((fieldName == 'cacheDir || fieldName == 'logFilePath || fieldName == 'cmdSavePath)
+      let((str)
+        str = if(stringp(value) then GLTi_strTrim(value) else "")
+        if(GLTi_strEqual(str "") then savedValue
+          else if(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./") then str else savedValue)
+        )
+      )
+    )
+    ((fieldName == 'maxLogLines)
+      let((s checkStr)
+        s = if(stringp(value) then GLTi_strTrim(value) else value)
+        checkStr = if(fixp(s) then sprintf(nil "%d" s)
+          else if(stringp(s) then s else ""))
+        if(pcreMatchp("^(0|[1-9][0-9]*)$" checkStr) then s else savedValue)
+      )
+    )
+    (t if(stringp(value) then GLTi_strTrim(value) else ""))
+  )
+)
+
 ;; 校验 config 对象各字段
 procedure(GLTf_validateConfigData(config)
   let((validatedConfig key val savedVal logSub)
@@ -356,7 +323,7 @@ procedure(GLTf_validateConfigData(config)
       cond(
         ((key == 'cacheDir || key == 'cmdSavePath)
           savedVal = GLTi_assocGet(key GLTv_config)
-          validatedConfig = cons(list(key GLTi_valConfigField(key val savedVal)) validatedConfig)
+          validatedConfig = cons(list(key GLTf_valConfigField(key val savedVal)) validatedConfig)
         )
         ((key == 'logConfig)
           logSub = val
@@ -366,7 +333,7 @@ procedure(GLTf_validateConfigData(config)
               list(
                 list('GLT_debug GLTi_assocGet('GLT_debug logSub))
                 list('logFilePath
-                  GLTi_valConfigField(
+                  GLTf_valConfigField(
                     'logFilePath
                     GLTi_assocGet('logFilePath logSub)
                     GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -375,7 +342,7 @@ procedure(GLTf_validateConfigData(config)
                 list('logToFile GLTi_assocGet('logToFile logSub))
                 list('logToCIW GLTi_assocGet('logToCIW logSub))
                 list('maxLogLines
-                  GLTi_valConfigField(
+                  GLTf_valConfigField(
                     'maxLogLines
                     GLTi_assocGet('maxLogLines logSub)
                     GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig GLTv_config))
@@ -407,9 +374,7 @@ procedure(GLTf_submitCB(form)
         GLTf_cacheDirFieldBlurCB(nil nil)
         GLTf_logFileFieldBlurCB(nil nil)
         GLTf_cmdSavePathFieldBlurCB(nil nil)
-        ; ==== 以上 BlurCB 手动触发 ====
-        ; 规避 modify→blur 联动 bug，不再通过字段 ?callback 绑定。
-        ; 改为 Submit 时统一执行，确保合法值规范化、非法值回退在保存前完成。
+        ; 字段规范化统一在 Submit 执行，避免 HI change/blur 联动
 
         config = GLTf_collectConfigData()
         validated = GLTf_validateConfigData(config)
@@ -420,12 +385,11 @@ procedure(GLTf_submitCB(form)
         config = cadr(validated)
         GLTv_config = config
 
-        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil)
+        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil
+          GLTi_assocGet('loadedPaths GLTv_registry))
         when(car(loadResult)
-          GLTv_config = GLTi_assocSet('skillScripts caddr(loadResult) GLTv_config)
+          GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult) GLTv_registry)
         )
-        GLTf_registerLoadedPaths()
-        GLTf_rebuildSkillScriptStatusFromLoadedPaths()
 
         saveResult = GLTi_saveConfig(GLTi_assocGet('configFilePath GLTv_bootstrap) GLTv_config)
         unless(car(saveResult)
@@ -440,12 +404,15 @@ procedure(GLTf_submitCB(form)
             return(nil))
         )
 
-        GLTf_cacheDirHintLabelRefresh(GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField), GLTi_assocGet('cacheDir config))
-        let((logSub)
-          logSub = GLTi_assocGet('logConfig config)
-          GLTf_logFileHintLabelRefresh(GLTf_fieldRead('tabPage_Basic_Config 'logFileField), GLTi_assocGet('logFilePath logSub))
-        )
-        GLTf_cmdSavePathHintLabelRefresh(GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField), GLTi_assocGet('cmdSavePath config))
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+          GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
+          GLTi_assocGet('cacheDir config) "Invalid path format")
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+          GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
+          GLTi_assocGet('logFilePath GLTi_assocGet('logConfig config)) "Invalid path format")
+        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+          GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
+          GLTi_assocGet('cmdSavePath config) "Invalid dir path format")
 
         GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
@@ -485,9 +452,15 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nil)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField "")
 
-    GLTf_cacheDirHintLabelRefresh(GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField), GLTi_assocGet('cacheDir GLTv_config))
-    GLTf_logFileHintLabelRefresh(GLTf_fieldRead('tabPage_Basic_Config 'logFileField), GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config)))
-    GLTf_cmdSavePathHintLabelRefresh(GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField), GLTi_assocGet('cmdSavePath GLTv_config))
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+      GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
+      GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+      GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
+      GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config)) "Invalid path format")
+    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+      GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
+      GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
     t
   )
 )

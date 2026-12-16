@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; u_path.il — 路径处理小接口
 ;;
 ;; 职责：提供无状态的路径校验与操作
@@ -12,7 +11,6 @@
 ;;   GLTi_pathParent(path)                — 提取父目录
 ;;   GLTi_pathBasename(path)              — 提取文件名
 ;;   GLTi_pathStripExt(path)              — 去 .il/.ils 后缀
-;; ===================================================================
 
 ;; 输入：path — 待校验路径字符串
 ;; 输出：t 或 nil
@@ -121,7 +119,14 @@ procedure(GLTi_pathToAbsolute(path)
       when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
         dir = "/"
       )
-      GLTi_pathJoin(dir substring(path 3))
+      let((rel)
+        rel = substring(path 3)
+        if(GLTi_strEqual(rel "") then
+          GLTi_pathEnsureTrailingSlash(dir)
+        else
+          GLTi_pathJoin(dir rel)
+        )
+      )
     else
       path
     )

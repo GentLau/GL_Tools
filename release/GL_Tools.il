@@ -1,11 +1,9 @@
 ;; ========== frontend/f_globals.il ==========
-;; ===================================================================
 ;; f_globals.il — 前端全局变量声明
 ;;
 ;; 职责：声明并初始化全部 GLTv_* 全局变量（8 个）
 ;; 依赖：无
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
-;; ===================================================================
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
 GLTv_version = "V0.94Beta"
@@ -43,7 +41,6 @@ unless(boundp('GLTv_litePluginForms)
 )
 
 ;; ========== utils/u_string.il ==========
-;; ===================================================================
 ;; u_string.il — 字符串处理小接口
 ;;
 ;; 职责：提供无状态的字符串基础操作
@@ -56,7 +53,6 @@ unless(boundp('GLTv_litePluginForms)
 ;;   GLTi_strEndsWith(text, suffix)    — 后缀判断
 ;;   GLTi_strIsValidName(name)         — 名称字符合法性检查
 ;;   GLTi_strSplitBy(text separator)   — 按精确分隔符拆分字符串
-;; ===================================================================
 
 ;; 输入：a, b — 两个待比较的值
 ;; 输出：t 或 nil
@@ -197,7 +193,6 @@ procedure(GLTi_strSplitBy(text separator)
 )
 
 ;; ========== utils/u_path.il ==========
-;; ===================================================================
 ;; u_path.il — 路径处理小接口
 ;;
 ;; 职责：提供无状态的路径校验与操作
@@ -208,9 +203,9 @@ procedure(GLTi_strSplitBy(text separator)
 ;;   GLTi_pathToAbsolute(path)             — 相对路径→绝对路径
 ;;   GLTi_pathIsFileLine(line)            — 判定单行是否为 .il/.ils 文件路径
 ;;   GLTi_pathJoin(dir, name)             — 路径拼接
+;;   GLTi_pathParent(path)                — 提取父目录
 ;;   GLTi_pathBasename(path)              — 提取文件名
 ;;   GLTi_pathStripExt(path)              — 去 .il/.ils 后缀
-;; ===================================================================
 
 ;; 输入：path — 待校验路径字符串
 ;; 输出：t 或 nil
@@ -268,6 +263,20 @@ procedure(GLTi_pathJoin(dir name)
   )
 )
 
+;; 输入：path — 文件路径字符串
+;; 输出：去掉最后一段文件名后的父目录（无尾随 / 时返回原父路径形式）
+;; 功能：统一替换各模块手写的正则父路径提取
+procedure(GLTi_pathParent(path)
+  let((p)
+    p = if(stringp(path) then path else "")
+    if(GLTi_strEndsWith(p "/") then
+      pcreReplace(pcreCompile("/+$") p "" 0)
+    else
+      pcreReplace(pcreCompile("/[^/]+$") p "" 0)
+    )
+  )
+)
+
 ;; 输入：path — 完整文件路径
 ;; 输出：文件名（不含目录部分）
 ;; 功能：从完整路径中提取最后一个 / 之后的部分作为文件名。
@@ -298,17 +307,28 @@ procedure(GLTi_pathStripExt(path)
 ;; 输出：若以 ./ 开头则拼入 config 文件目录返回绝对路径，否则原样返回
 ;; 特许读取：GLTv_bootstrap.configFilePath
 procedure(GLTi_pathToAbsolute(path)
-  if(GLTi_strStartsWith(path "./") then
-    GLTi_pathJoin(
-      pcreReplace(pcreCompile("[^/]+$") GLTi_assocGet('configFilePath GLTv_bootstrap) "" 0)
-      substring(path 3))
-  else
-    path
+  let((configPath dir)
+    if(GLTi_strStartsWith(path "./") then
+      configPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+      dir = GLTi_pathParent(configPath)
+      when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
+        dir = "/"
+      )
+      let((rel)
+        rel = substring(path 3)
+        if(GLTi_strEqual(rel "") then
+          GLTi_pathEnsureTrailingSlash(dir)
+        else
+          GLTi_pathJoin(dir rel)
+        )
+      )
+    else
+      path
+    )
   )
 )
 
 ;; ========== utils/u_list_assoc.il ==========
-;; ===================================================================
 ;; u_list_assoc.il — 列表与关联表小接口
 ;;
 ;; 职责：提供无状态的列表与关联表基础操作
@@ -319,7 +339,6 @@ procedure(GLTi_pathToAbsolute(path)
 ;;   GLTi_listUniqueBy(list, keyFn)       — 按 key 去重
 ;;   GLTi_assocGet(key, alist)            — 读取 assoc 值
 ;;   GLTi_assocSet(key, value, alist)     — 更新 assoc 值
-;; ===================================================================
 
 ;; 输入：list — 原列表，item — 待追加元素
 ;; 输出：追加后的新列表
@@ -385,170 +404,7 @@ procedure(GLTi_assocSet(key value alist)
   )
 )
 
-;; ========== utils/u_validation.il ==========
-;; ===================================================================
-;; u_validation.il — 配置校验小接口
-;;
-;; 职责：配置类字段的基础校验与回退支持
-;; 依赖：u_string.il（GLTi_strTrim）
-;; 对外函数：
-;;   GLTi_valConfigField(fieldName, value, savedValue) — 校验并返回合法值
-;; ===================================================================
-
-;; 输入：fieldName — 字段名（符号），value — 当前输入值，savedValue — 已保存的合法值
-;; 输出：合法值（当前值有效则返回当前值，否则返回已保存值）
-;; 功能：配置类字段校验。当前值非法时回退到已保存值，不阻塞流程。
-;;       路径类字段（cacheDir, logFilePath, cmdSavePath）校验格式合法 + 非空
-;;       maxLogLines 校验为非负整数字符串
-procedure(GLTi_valConfigField(fieldName value savedValue)
-  cond(
-    ((fieldName == 'cacheDir || fieldName == 'logFilePath || fieldName == 'cmdSavePath)
-      let((str)
-        str = if(stringp(value) then GLTi_strTrim(value) else "")
-        if(GLTi_strEqual(str "") then
-          savedValue
-        else
-          if(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./") then
-            str
-          else
-            savedValue
-          )
-        )
-      )
-    )
-    ((fieldName == 'maxLogLines)
-      let((orig checkStr s)
-        s = if(stringp(value) then GLTi_strTrim(value) else value)
-        orig = s
-        checkStr = if(fixp(s) then sprintf(nil "%d" s)
-                else if(stringp(s) then s
-                else ""))
-        if(pcreMatchp("^(0|[1-9][0-9]*)$" checkStr) then
-          orig
-        else
-          savedValue
-        )
-      )
-    )
-    (t if(stringp(value) then GLTi_strTrim(value) else ""))
-  )
-)
-
-;; ========== utils/u_cmd_support.il ==========
-;; ===================================================================
-;; u_cmd_support.il — CMD 业务支持小接口
-;;
-;; 职责：CMD Add 流程中可复用的无状态支撑函数
-;; 依赖：u_string.il, u_path.il, u_list_assoc.il
-;; 对外函数：
-;;   GLTi_buildAutoName(path)                              — 从路径自动生成名称
-;;   GLTi_detectCmdConflict(existingPresets, name, path)   — 冲突检测
-;;   GLTi_buildCmdPreset(name, path, type, reminderEnabled, lastModifiedTime)
-;;                                                         — 构造 CMD preset
-;; ===================================================================
-
-;; 输入：path — 文件路径
-;; 输出：自动生成的合法 CMD 名称
-;; 功能：提取文件名 → 去 .il/.ils 后缀 → 非法字符替换为 _ → 全非法回退 "untitled"
-procedure(GLTi_buildAutoName(path)
-  let((basename stem result ch i len hasValidChar)
-    basename = GLTi_pathBasename(path)
-    stem = GLTi_pathStripExt(basename)
-    len = strlen(stem)
-    result = ""
-    hasValidChar = nil
-    for(i 1 len
-      ch = substring(stem i 1)
-      if(GLTi_strIsValidName(ch) then
-        result = strcat(result ch)
-        hasValidChar = t
-      else
-        result = strcat(result "_")
-      )
-    )
-    if(GLTi_strEqual(result "") || !hasValidChar then
-      "untitled"
-    else
-      result
-    )
-  )
-)
-
-;; 输入：existingPresets — 现有 CMD preset 列表，name — 候选名称，path — 候选路径
-;; 输出：冲突类型符号 'nameConflict / 'pathConflict / 'bothConflict，无冲突返回 nil
-;; 功能：检测新 CMD 的 name 和 path 是否与已有 preset 冲突
-procedure(GLTi_detectCmdConflict(existingPresets name path)
-  let((hasNameConflict hasPathConflict)
-    hasNameConflict = nil
-    hasPathConflict = nil
-    foreach(preset existingPresets
-      ; preset 格式: (name path type menuEnabled reminderEnabled executionCount lastModifiedTime)
-      let((existingName existingPath)
-        existingName = nth(0 preset)
-        existingPath = nth(1 preset)
-        when(GLTi_strEqual(name existingName)
-          hasNameConflict = t
-        )
-        when(GLTi_strEqual(path existingPath)
-          hasPathConflict = t
-        )
-      )
-    )
-    cond(
-      (hasNameConflict && hasPathConflict 'bothConflict)
-      (hasNameConflict 'nameConflict)
-      (hasPathConflict 'pathConflict)
-      (t nil)
-    )
-  )
-)
-
-;; 输入：name — CMD 名称，path — CMD 路径，type — 'cmd 或 'file，
-;;       reminderEnabled — 提醒开关 t/nil，lastModifiedTime — 文件修改时间字符串
-;; 输出：七元 CMD preset 列表
-;;       格式：(name path type menuEnabled reminderEnabled executionCount lastModifiedTime)
-;; 功能：构造统一结构的 CMD preset 条目
-procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
-  list(name path type t reminderEnabled 0 lastModifiedTime)
-)
-
-;; ========== utils/u_persistence_codec.il ==========
-;; ===================================================================
-;; u_persistence_codec.il — 持久化编解码小接口
-;;
-;; 职责：skillScripts 磁盘三元与内存四元之间的格式转换
-;; 依赖：无
-;; 对外函数：
-;;   GLTi_decodeSkillScriptDiskEntry(diskEntry) — 三元 → 四元
-;;   GLTi_encodeSkillScriptDiskEntry(memoryEntry) — 四元 → 三元
-;; ===================================================================
-
-;; 输入：diskEntry — 磁盘三元列表 (enabled name path)
-;; 输出：内存四元列表 (enabled name status path)，status 固定为 "unloaded"
-;; 功能：从磁盘加载脚本条目时，补齐 status 字段
-procedure(GLTi_decodeSkillScriptDiskEntry(diskEntry)
-  let((enabled name path)
-    enabled = nth(0 diskEntry)
-    name = nth(1 diskEntry)
-    path = nth(2 diskEntry)
-    list(enabled name "unloaded" path)
-  )
-)
-
-;; 输入：memoryEntry — 内存四元列表 (enabled name status path)
-;; 输出：磁盘三元列表 (enabled name path)，status 字段被剥离
-;; 功能：写盘时从脚本条目中移除 status 字段
-procedure(GLTi_encodeSkillScriptDiskEntry(memoryEntry)
-  let((enabled name path)
-    enabled = nth(0 memoryEntry)
-    name = nth(1 memoryEntry)
-    path = nth(3 memoryEntry)
-    list(enabled name path)
-  )
-)
-
 ;; ========== backend/b_file_io.il ==========
-;; ===================================================================
 ;; b_file_io.il — 文件系统基础操作模块
 ;;
 ;; 职责：文件存在检查、读取、写入、删除、修改时间获取
@@ -559,7 +415,7 @@ procedure(GLTi_encodeSkillScriptDiskEntry(memoryEntry)
 ;;   GLTi_readFileContent(path)              — 读取文件全部文本
 ;;   GLTi_writeCmdFile(path, content)        — 写文件（递归创建父目录）
 ;;   GLTi_deleteCmdFile(path)                — 删除文件
-;; ===================================================================
+;;   GLTi_ensureDirectory(dirPath)           — 递归创建目录（全局唯一实现）
 
 ;; 输入：path — 文件路径
 ;; 输出：(success info exists)
@@ -645,9 +501,9 @@ procedure(GLTi_readFileContent(path)
 procedure(GLTi_writeCmdFile(path content)
   prog((dirPath port writeOk createResult)
     path = GLTi_pathToAbsolute(path)
-    dirPath = pcreReplace(pcreCompile("/[^/]+$") path "" 0)
+    dirPath = GLTi_pathParent(path)
     when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath path)
-      createResult = GLTi_writeCmdFile_createDirs(dirPath)
+      createResult = GLTi_ensureDirectory(dirPath)
       if(car(createResult) then nil
         else return(list(nil cadr(createResult)))
       )
@@ -674,12 +530,15 @@ procedure(GLTi_writeCmdFile(path content)
   )
 )
 
-;; 内部函数：递归创建目录树
+;; 递归创建目录树（全局唯一实现）
 ;; 输入：dirPath — 目录路径
 ;; 输出：(success info) — 成功 (t "")，失败 (nil "<reason>")
 ;; 功能：从上到下逐级创建不存在的父目录。已存在视为成功
-procedure(GLTi_writeCmdFile_createDirs(dirPath)
+procedure(GLTi_ensureDirectory(dirPath)
   prog((parent ok dirResult createResult)
+    when(strlen(dirPath) > 1 && GLTi_strEndsWith(dirPath "/")
+      dirPath = substring(dirPath 1 strlen(dirPath) - 1)
+    )
     dirPath = GLTi_pathToAbsolute(dirPath)
     dirResult = errset(isDir(dirPath) nil)
     if(dirResult then
@@ -688,9 +547,9 @@ procedure(GLTi_writeCmdFile_createDirs(dirPath)
     else
       return(list(nil "isDir signal"))
     )
-    parent = pcreReplace(pcreCompile("/[^/]+$") dirPath "" 0)
+    parent = GLTi_pathParent(dirPath)
     when(!GLTi_strEqual(parent "") && !GLTi_strEqual(parent dirPath)
-      createResult = GLTi_writeCmdFile_createDirs(parent)
+      createResult = GLTi_ensureDirectory(parent)
       if(car(createResult) then nil
         else return(list(nil cadr(createResult)))
       )
@@ -727,7 +586,6 @@ procedure(GLTi_deleteCmdFile(path)
 )
 
 ;; ========== backend/b_log.il ==========
-;; ===================================================================
 ;; b_log.il — 日志输出模块
 ;;
 ;; 职责：日志格式化、CIW/文件双通道输出、append 写入 + rename 轮转
@@ -736,7 +594,6 @@ procedure(GLTi_deleteCmdFile(path)
 ;; 读写全局：GLTv_logLineCount（当前日志文件行数计数器）
 ;; 对外函数：
 ;;   GLTi_writeLog(level, msg) — 写日志
-;; ===================================================================
 
 ;; 输入：level — 'ERROR / 'WARN / 'INFO / 'DEBUG，msg — 日志内容字符串
 ;; 输出：(success info) — 成功 (t "")，失败 (nil "<reason>")
@@ -863,59 +720,43 @@ procedure(GLTi_writeLog(level msg)
 )
 
 ;; ========== backend/b_script.il ==========
-;; ===================================================================
-;; b_script.il — 脚本扫描与加载模块
+;; b_script.il — 脚本扫描与加载
 ;;
-;; 职责：源目录扫描、脚本去重、脚本加载、加载失败信息汇总
-;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathJoin, GLTi_pathBasename, GLTi_pathToAbsolute）
-;; 对外函数：
-;;   GLTi_scanSkillScripts(sourceDirs, existingScripts, selfPath) — 扫描脚本
-;;   GLTi_loadScripts(scriptList, forceReload)                   — 加载脚本
-;; ===================================================================
+;; 职责：源目录扫描、按路径去重、脚本加载（真实错误透传）
+;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il
+;; 数据结构：脚本条目 ((enabled bool) (name string) (path string))
+;;           loadedPaths 为本次会话已成功加载的绝对路径集合（由前端持有）
 
-;; 输入：sourceDirs — list((path enabled), ...)，existingScripts — list((enabled name status path), ...)，
-;;       selfPath — loader 自身文件路径（用于排除）
-;; 输出：(success info result)
-;;       info = assoc list: hint / scannedCount / addedCount / skippedCount / skippedInfo
-;;       result = 新增脚本列表 list((enabled name status path), ...)
-;; 功能：遍历启用源目录，收集一级 .il/.ils 文件，排除自身，按路径去重，
-;;       返回新增脚本（默认 enabled=t, status="unloaded"）
+;; 输入：sourceDirs — 源目录记录列表，existingScripts — 现有脚本记录，
+;;       selfPath — 工具自身路径（排除）
+;; 输出：(t info newScripts)；info 含 hint/scannedCount/addedCount/skippedCount/skippedInfo
 procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
-  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount result)
+  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount)
     allFiles = nil
     existingPaths = nil
     scannedCount = 0
     skippedCount = 0
-    ; 收集已有脚本的路径集合
     foreach(script existingScripts
-      existingPaths = cons(nth(3 script) existingPaths)
+      existingPaths = cons(GLTi_assocGet('path script) existingPaths)
     )
-    ; 遍历启用的源目录
     foreach(dir sourceDirs
-      let((dirPath enabled dirFiles)
-        dirPath = nth(0 dir)
-        enabled = nth(1 dir)
-        when(enabled
-          dirPath = GLTi_pathToAbsolute(dirPath)
+      when(GLTi_assocGet('enabled dir)
+        let((dirPath dirFiles)
+          dirPath = GLTi_pathToAbsolute(GLTi_assocGet('path dir))
           dirFiles = errset(getDirFiles(dirPath) nil)
           if(dirFiles then
             dirFiles = car(dirFiles)
             foreach(fileName dirFiles
-              ; 只处理 .il / .ils 文件
               when(pcreMatchp("\\.il[s]?$" fileName)
                 let((fullPath existsResult)
                   fullPath = GLTi_pathJoin(dirPath fileName)
-                  ; 排除自身
                   unless(GLTi_strEqual(fullPath selfPath)
-                    ; 检查是否为普通文件（通过已封装的 GLTi_fileExists）
                     existsResult = GLTi_fileExists(fullPath)
                     if(car(existsResult) && caddr(existsResult) then
                       allFiles = cons(fullPath allFiles)
                       scannedCount = scannedCount + 1
                     else
-                      skippedInfo = cons(
-                        list(GLTi_pathBasename(fullPath) cadr(existsResult))
-                        skippedInfo)
+                      skippedInfo = cons(list(GLTi_pathBasename(fullPath) cadr(existsResult)) skippedInfo)
                       skippedCount = skippedCount + 1
                     )
                   )
@@ -923,11 +764,11 @@ procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
               )
             )
           else
-            GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath)))
+            GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath))
+          )
         )
       )
     )
-    ; 去重并构造脚本条目
     newScripts = nil
     addedCount = 0
     foreach(fullPath allFiles
@@ -935,199 +776,303 @@ procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
         skippedInfo = cons(list(GLTi_pathBasename(fullPath) "already loaded") skippedInfo)
         skippedCount = skippedCount + 1
       else
-        let((name)
-          name = GLTi_pathBasename(fullPath)
-          newScripts = cons(list(t name "unloaded" fullPath) newScripts)
-          existingPaths = cons(fullPath existingPaths)
-          addedCount = addedCount + 1
-        )
+        newScripts = cons(list(
+          list('enabled t)
+          list('name GLTi_pathBasename(fullPath))
+          list('path fullPath)
+        ) newScripts)
+        existingPaths = cons(fullPath existingPaths)
+        addedCount = addedCount + 1
       )
     )
-    result = reverse(newScripts)
     list(t
       list(
-        list('hint
-          sprintf(nil "Scanned %d, Added %d, Skipped %d"
-            scannedCount addedCount skippedCount))
+        list('hint sprintf(nil "Scanned %d, Added %d, Skipped %d"
+          scannedCount addedCount skippedCount))
         list('scannedCount scannedCount)
-        list('addedCount   addedCount)
+        list('addedCount addedCount)
         list('skippedCount skippedCount)
-        list('skippedInfo (reverse skippedInfo))
+        list('skippedInfo reverse(skippedInfo))
       )
-      result
-    )
+      reverse(newScripts))
   )
 )
 
-;; 输入：scriptList — list((enabled name status path), ...)，forceReload — t 全部加载，nil 跳过 status="loaded"
-;; 输出：(success info result)
-;;       info = (hint failures)，failures = list((path reason), ...)
-;;       result = 更新 status 后的完整脚本列表，失败时为 nil
-;; 功能：遍历 enabled=t 的脚本逐条 load（forceReload=nil 时跳过已 loaded 的），
-;;       成功 status→"loaded"，失败记入 failures 列表。不写盘
-;; 注意：使用 load + errset 替代 loadi 以正确检测加载失败
-procedure(GLTi_loadScripts(scriptList forceReload)
-  let((failures updatedList path enabled status name loadResult)
+;; 输入：scriptList — 脚本记录列表，forceReload — t 全部重载，loadedPaths — 已成功加载路径集合
+;; 输出：(t info newLoadedPaths)；info = ((failures ((path reason) ...)))
+;; 功能：加载已启用且未加载的脚本（或全部已启用脚本）；失败不阻断后续脚本，
+;;       失败原因透传宿主真实错误信息；loadedPaths 只增不删。
+procedure(GLTi_loadScripts(scriptList forceReload loadedPaths)
+  let((failures newLoadedPaths path absPath enabled loadResult errInfo reason)
     failures = nil
-    updatedList = nil
+    newLoadedPaths = loadedPaths
     foreach(script scriptList
-      enabled = nth(0 script)
-      name = nth(1 script)
-      status = nth(2 script)
-      path = nth(3 script)
-      if(enabled && (forceReload || !GLTi_strEqual(status "loaded")) then
-        ; 使用 load（遇错停止并触发信号）而非 loadi（始终返回 t）
-        path = GLTi_pathToAbsolute(path)
-        loadResult = errset(load(path) nil)
-        if(loadResult then
-          GLTi_writeLog('DEBUG sprintf(nil "Loaded: %s" path))
-          updatedList = append1(updatedList list(enabled name "loaded" path))
+      enabled = GLTi_assocGet('enabled script)
+      path = GLTi_assocGet('path script)
+      when(enabled
+        absPath = GLTi_pathToAbsolute(path)
+        if(forceReload || !member(absPath newLoadedPaths) then
+          loadResult = errset(load(absPath) nil)
+          errInfo = errset.errset
+          if(loadResult then
+            unless(member(absPath newLoadedPaths)
+              newLoadedPaths = cons(absPath newLoadedPaths)
+            )
+            GLTi_writeLog('DEBUG sprintf(nil "Loaded: %s" absPath))
+          else
+            reason = if(errInfo && nth(4 errInfo) then car(nth(4 errInfo)) else "load failed")
+            failures = append1(failures list(path reason))
+            GLTi_writeLog('DEBUG sprintf(nil "Load failed: %s: %s" path reason))
+          )
         else
-          GLTi_writeLog('DEBUG sprintf(nil "Load failed: %s" path))
-          updatedList = append1(updatedList list(enabled name "unloaded" path))
-          failures = append1(failures list(path "load failed"))
+          GLTi_writeLog('DEBUG sprintf(nil "Skipping: %s (already loaded)" path))
         )
-      else
-        when(enabled && GLTi_strEqual(status "loaded")
-          GLTi_writeLog('DEBUG sprintf(nil "Skipping: %s (already loaded)" path)))
-        updatedList = append1(updatedList script)
       )
     )
-    list(t
-      list("" failures)
-      updatedList
-    )
+    list(t list(list('failures failures)) newLoadedPaths)
   )
 )
 
 ;; ========== backend/b_persistence.il ==========
-;; ===================================================================
-;; b_persistence.il — 配置持久化模块
+;; b_persistence.il — 主配置与轻量化数据注册表持久化
 ;;
-;; 职责：配置加载、配置写盘、磁盘格式与内存格式转换
-;; 依赖：u_string.il（GLTi_strEqual）
-;;       u_list_assoc.il（GLTi_assocGet）
-;;       u_persistence_codec.il（GLTi_decodeSkillScriptDiskEntry, GLTi_encodeSkillScriptDiskEntry）
-;;       b_file_io.il（GLTi_fileExists）
+;; 职责：具名主配置读写、S-expression 语法预检、GLT_registry.dat 读写
+;; 依赖：u_string.il、u_list_assoc.il、u_path.il、b_file_io.il
 ;; 对外函数：
-;;   GLTi_loadConfig(configFilePath)        — 从磁盘加载配置
-;;   GLTi_saveConfig(configFilePath, config) — 将配置写回磁盘
-;; ===================================================================
+;;   GLTi_defaultConfig()                     — 默认主配置
+;;   GLTi_loadConfig(configFilePath)          — 加载主配置
+;;   GLTi_saveConfig(configFilePath, config)  — 保存主配置
+;;   GLTi_configCachePath(configFilePath, cacheDir) — 解析共享缓存目录
+;;   GLTi_dataRegistryPath(configFilePath)    — 推导 GLT_registry.dat 路径
+;;   GLTi_dataRegistryValueValid(value)       — 可序列化值白名单校验
+;;   GLTi_dataRegistryLoad(configFilePath)    — 读取数据注册表
+;;   GLTi_dataRegistrySave(configFilePath, entries) — 保存数据注册表
 
-;; 输入：configFilePath — 配置文件路径
-;; 输出：(success info config) — 成功 (t "" config)（文件不存在时 config=nil 视为成功），
-;;       失败 (nil "<reason>" nil)
-;; 功能：用 read 逐 S 表达式解析配置，通用读取所有顶层 (key value) 字段。
-;;       skillScripts 磁盘三元 → 内存四元自动补齐 status="unloaded"
-procedure(GLTi_loadConfig(configFilePath)
-  prog((existsResult syntaxCheck port readResult)
-    ; 文件不存在视为成功（通过已封装的 GLTi_fileExists）
-    existsResult = GLTi_fileExists(configFilePath)
-    if(car(existsResult) then
-      if(caddr(existsResult) then nil
-        else return(list(t "" nil)))
-    else
-      return(list(nil cadr(existsResult) nil))
+;; ---------- 默认配置 ----------
+procedure(GLTi_defaultLogConfig()
+  list(
+    list('GLT_debug nil)
+    list('logFilePath "./GLT.log")
+    list('logToFile t)
+    list('logToCIW t)
+    list('maxLogLines 500)
+  )
+)
+procedure(GLTi_defaultConfig()
+  list(
+    list('cacheDir "./cache/")
+    list('cmdSavePath "./cmd/")
+    list('logConfig GLTi_defaultLogConfig())
+    list('skillSourceDirs nil)
+    list('skillScripts nil)
+    list('cmdPresets nil)
+  )
+)
+
+;; ---------- 配置读取/写入辅助 ----------
+
+;; 以默认 logConfig 为底，只覆盖已知日志子键
+procedure(GLTi_mergeLogConfig(value)
+  let((merged entry)
+    merged = GLTi_defaultLogConfig()
+    when(listp(value)
+      foreach(entry value
+        when(listp(entry) && length(entry) >= 2 &&
+             member(car(entry) '(GLT_debug logFilePath logToFile logToCIW maxLogLines))
+          merged = GLTi_assocSet(car(entry) cadr(entry) merged)
+        )
+      )
     )
-    syntaxCheck = GLTi_loadConfig_precheckSyntax(configFilePath)
-    if(car(syntaxCheck) then nil
-      else return(list(nil cadr(syntaxCheck) nil))
+    merged
+  )
+)
+
+;; 取记录中指定键（缺失补 nil），丢弃未知字段
+procedure(GLTi_configRecordProject(record keys)
+  let((result)
+    foreach(key keys
+      result = append1(result list(key GLTi_assocGet(key record)))
     )
+    result
+  )
+)
+
+;; 投影列表中的每条记录
+procedure(GLTi_configListProject(records keys)
+  let((result)
+    when(listp(records)
+      foreach(entry records
+        when(listp(entry)
+          result = append1(result GLTi_configRecordProject(entry keys))
+        )
+      )
+    )
+    result
+  )
+)
+
+;; 输入：filePath — S-expression 文件，label — 错误信息标签
+;; 输出：(success info)
+;; 功能：字符串/转义/注释感知的括号配对预检，覆盖缺失括号、多余括号与未闭合字符串
+procedure(GLTi_persistencePrecheckSyntax(filePath label)
+  prog((port readResult)
     port = nil
     readResult = errset(
       unwindProtect(
-        prog((config key val decodedList entry expr)
-          port = infile(configFilePath)
-          if(port then nil else return(list(nil "cannot open config file" nil)))
-          config = nil
-          while(t
-            expr = read(port)
-            if(expr then nil
-              else return(list(t "" reverse(config))))
-            when(listp(expr) && length(expr) >= 2
-              key = car(expr)
-              val = cadr(expr)
+        prog((line idx len ch parenDepth inString escaped)
+          port = infile(filePath)
+          unless(port return(list(nil sprintf(nil "cannot open %s file" label))))
+          parenDepth = 0
+          inString = nil
+          escaped = nil
+          while(gets(line port)
+            len = strlen(line)
+            for(idx 1 len
+              ch = substring(line idx 1)
               cond(
-                ; skillScripts：磁盘三元 → 内存四元
-                ((key == 'skillScripts)
-                  decodedList = nil
-                  foreach(entry val
-                    when(listp(entry) && length(entry) >= 3
-                      decodedList = cons(GLTi_decodeSkillScriptDiskEntry(entry) decodedList))
+                (inString
+                  cond(
+                    (escaped escaped = nil)
+                    ((ch == "\\") escaped = t)
+                    ((ch == "\"") inString = nil)
                   )
-                  config = cons(list('skillScripts reverse(decodedList)) config)
                 )
-                ; 其余字段：原样存储
-                (t
-                  config = cons(list(key val) config)
+                ((ch == ";") idx = len + 1)
+                ((ch == "\"") inString = t)
+                ((ch == "(") parenDepth = parenDepth + 1)
+                ((ch == ")")
+                  parenDepth = parenDepth - 1
+                  when(parenDepth < 0
+                    return(list(nil sprintf(nil "%s syntax error" label)))
+                  )
                 )
-              )           ; close cond
-            )             ; close when
-          )               ; close while
+              )
+            )
+          )
+          if(inString then
+            return(list(nil sprintf(nil "%s syntax error" label)))
+          )
+          return(if(parenDepth == 0 then list(t "")
+            else list(nil sprintf(nil "%s syntax error" label))))
         )
         prog(() when(port close(port)))
       )
-      nil)
+      nil
+    )
+    if(readResult then
+      return(car(readResult))
+    else
+      return(list(nil sprintf(nil "%s syntax check failed" label)))
+    )
+  )
+)
+
+;; 输入：configFilePath — 配置文件路径
+;; 输出：(success info config)
+;;       文件不存在/为空返回 (t "" nil)；已有文件缺失 logConfig 或子键按默认值补齐
+;; 功能：读取具名主配置（内存与磁盘同构）。未知顶层键/记录字段忽略。
+procedure(GLTi_loadConfig(configFilePath)
+  prog((existsResult syntaxResult port readResult config hadAny expr key val)
+    existsResult = GLTi_fileExists(configFilePath)
+    if(car(existsResult) then
+      if(caddr(existsResult) then nil
+        else return(list(t "" nil))
+      )
+    else
+      return(list(nil cadr(existsResult) nil))
+    )
+    syntaxResult = GLTi_persistencePrecheckSyntax(configFilePath "config")
+    unless(car(syntaxResult)
+      return(list(nil cadr(syntaxResult) nil))
+    )
+    port = nil
+    config = nil
+    hadAny = nil
+    readResult = errset(
+      unwindProtect(
+        prog(()
+          port = infile(configFilePath)
+          unless(port return(list(nil "cannot open config file" nil)))
+          while(t
+            expr = read(port)
+            cond(
+              (null(expr) return(t))
+              (expr == t nil)  ; read 对注释行返回 t
+              (t
+                unless(listp(expr) && length(expr) == 2
+                  return(list(nil "config syntax error" nil))
+                )
+                key = car(expr)
+                val = cadr(expr)
+                hadAny = t
+                case(key
+                  ('cacheDir
+                    config = GLTi_assocSet('cacheDir val config)
+                  )
+                  ('cmdSavePath
+                    config = GLTi_assocSet('cmdSavePath val config)
+                  )
+                  ('logConfig
+                    config = GLTi_assocSet('logConfig GLTi_mergeLogConfig(val) config)
+                  )
+                  ('skillSourceDirs
+                    config = GLTi_assocSet('skillSourceDirs
+                      GLTi_configListProject(val '(path enabled)) config)
+                  )
+                  ('skillScripts
+                    config = GLTi_assocSet('skillScripts
+                      GLTi_configListProject(val '(enabled name path)) config)
+                  )
+                  ('cmdPresets
+                    config = GLTi_assocSet('cmdPresets
+                      GLTi_configListProject(val
+                        '(name path type menuEnabled reminderEnabled executionCount lastModifiedTime))
+                      config)
+                  )
+                )
+              )
+            )
+          )
+        )
+        prog(() when(port close(port)))
+      )
+      nil
+    )
     if(readResult then
       readResult = car(readResult)
-      return(readResult)
+      if(readResult == t then
+        when(hadAny && !assoc('logConfig config)
+          config = GLTi_assocSet('logConfig GLTi_defaultLogConfig() config)
+        )
+        return(list(t "" (if hadAny then config else nil)))
+      else
+        return(readResult)
+      )
     else
       return(list(nil "config read failed" nil))
     )
   )
 )
 
-procedure(GLTi_loadConfig_precheckSyntax(configFilePath)
-  prog((readResult port)
-    port = nil
-    readResult = errset(
-      unwindProtect(
-        prog((line idx len ch parenDepth)
-          port = infile(configFilePath)
-          unless(port return(list(nil "cannot open config file")))
-          parenDepth = 0
-          while(gets(line port)
-            len = strlen(line)
-            for(idx 1 len
-              ch = substring(line idx 1)
-              when(GLTi_strEqual(ch "(")
-                parenDepth = parenDepth + 1)
-              when(GLTi_strEqual(ch ")")
-                parenDepth = parenDepth - 1
-                when(parenDepth < 0
-                  return(list(nil "config syntax error"))))
-            )
-          )
-          return(if(parenDepth == 0 then list(t "")
-            else list(nil "config syntax error")))
-        )
-        prog(() when(port close(port)))
-      )
-      nil)
-
-    if(readResult then
-      readResult = car(readResult)
-      return(readResult)
-    else
-      return(list(nil "config syntax check failed")))
-  )
-)
-
-;; 输入：configFilePath — 配置文件路径，config — 配置对象 list((key value), ...)
-;; 输出：(success info) — 成功 (t "")，失败 (nil "<reason>")
-;; 功能：确保目录存在 → 按 S 表达式格式写配置（自定义 writer：注释分组 + 键值对齐）。
-;;       skillScripts 内存四元 → 磁盘三元自动剥离 status。
-;;       值用 print 转义（空格、双引号、多行等自动处理）
+;; 输入：configFilePath — 配置文件路径，config — 具名主配置
+;; 输出：(success info)
+;; 功能：递归创建父目录并按固定顶层键顺序写出；记录仅写规范字段（过滤运行期/未知字段）
 procedure(GLTi_saveConfig(configFilePath config)
-  prog((port dirPath dirResult writeOk)
-    ; 确保父目录存在
-    dirPath = pcreReplace(pcreCompile("/[^/]+$") configFilePath "" 0)
-    when(!GLTi_strEqual(dirPath configFilePath) && !GLTi_strEqual(dirPath "")
-      dirResult = GLTi_saveConfig_ensureDir(dirPath)
+  prog((dirPath dirResult port writeOk cacheDir cmdSavePath logConfig sources scripts presets)
+    dirPath = GLTi_pathParent(configFilePath)
+    when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath configFilePath)
+      dirResult = GLTi_ensureDirectory(dirPath)
       if(car(dirResult) then nil
         else return(list(nil cadr(dirResult)))
       )
     )
+    cacheDir = GLTi_assocGet('cacheDir config)
+    cmdSavePath = GLTi_assocGet('cmdSavePath config)
+    logConfig = GLTi_mergeLogConfig(GLTi_assocGet('logConfig config))
+    sources = GLTi_configListProject(GLTi_assocGet('skillSourceDirs config) '(path enabled))
+    scripts = GLTi_configListProject(GLTi_assocGet('skillScripts config) '(enabled name path))
+    presets = GLTi_configListProject(GLTi_assocGet('cmdPresets config)
+      '(name path type menuEnabled reminderEnabled executionCount lastModifiedTime))
     port = nil
     writeOk = errset(
       unwindProtect(
@@ -1135,11 +1080,12 @@ procedure(GLTi_saveConfig(configFilePath config)
           port = outfile(configFilePath "w")
           if(port then nil else return(nil))
           fprintf(port "; GL_Tools config — auto-generated, do not edit\n\n")
-          GLTi_saveConfig_writeSection(port "Paths" config '(cacheDir cmdSavePath))
-          GLTi_saveConfig_writeSection(port "Log" config '(logConfig))
-          GLTi_saveConfig_writeSection(port "CMD Presets" config '(cmdPresets))
-          GLTi_saveConfig_writeSection(port "Skill Sources" config '(skillSourceDirs))
-          GLTi_saveConfig_writeSection(port "Skill Scripts" config '(skillScripts))
+          fprintf(port "(cacheDir %L)\n" cacheDir)
+          fprintf(port "(cmdSavePath %L)\n" cmdSavePath)
+          fprintf(port "(logConfig %L)\n" logConfig)
+          fprintf(port "(skillSourceDirs %L)\n" sources)
+          fprintf(port "(skillScripts %L)\n" scripts)
+          fprintf(port "(cmdPresets %L)\n" presets)
           return(t)
         )
         prog(() when(port close(port)))
@@ -1149,152 +1095,288 @@ procedure(GLTi_saveConfig(configFilePath config)
     if(writeOk then
       writeOk = car(writeOk)
       if(writeOk then return(list(t ""))
-        else return(list(nil "cannot create config file")))
-    else
-      return(list(nil "config write failed")))
-  )
-)
-
-;; 内部：确保目录存在（递归）
-;; 输出：(success info) — 成功 (t "")，失败 (nil "<reason>")
-;; 功能：从上到下逐级创建不存在的父目录。已存在视为成功
-procedure(GLTi_saveConfig_ensureDir(dirPath)
-  prog((parent ok dirResult createResult)
-    dirResult = errset(isDir(dirPath) nil)
-    if(dirResult then
-      dirResult = car(dirResult)
-      if(dirResult then return(list(t "")) else nil)
-    else
-      return(list(nil "isDir signal"))
-    )
-    parent = pcreReplace(pcreCompile("/[^/]+$") dirPath "" 0)
-    when(!GLTi_strEqual(parent dirPath) && !GLTi_strEqual(parent "")
-      createResult = GLTi_saveConfig_ensureDir(parent)
-      if(car(createResult) then nil
-        else return(list(nil cadr(createResult)))
+        else return(list(nil "cannot create config file"))
       )
-    )
-    ok = errset(createDir(dirPath) nil)
-    if(ok then
-      ok = car(ok)
-      if(ok then return(list(t ""))
-        else return(list(nil "cannot create directory")))
     else
-      return(list(nil "createDir signal")))
+      return(list(nil "config write failed"))
+    )
   )
 )
 
-;; 内部：写出一个配置分组
-;; 输入：port, sectionName, config, keys
-;; 功能：写出分节注释 → 依次写出对应 key 的 (key value) 对
-procedure(GLTi_saveConfig_writeSection(port sectionName config keys)
-  let((val)
-    fprintf(port ";; ── %s ──\n" sectionName)
-    foreach(key keys
-      val = GLTi_assocGet(key config)
-      when(val
-        cond(
-            ; skillScripts：内存四元 → 磁盘三元
-            ((key == 'skillScripts)
-              let((encodedList script)
-                encodedList = nil
-                foreach(script val
-                  when(listp(script) && length(script) >= 4
-                    encodedList = cons(GLTi_encodeSkillScriptDiskEntry(script) encodedList)
-                  )
+;; 输入：configFilePath — 主配置文件路径，cacheDir — 生效配置中的缓存目录原串
+;; 输出：绝对化且带尾随 / 的路径字符串；无法解析返回 nil
+;; 功能：按配置文件目录解析 ./ 相对路径，不创建目录（由调用方按需创建）
+procedure(GLTi_configCachePath(configFilePath cacheDir)
+  let((dir path)
+    cond(
+      ((!stringp(cacheDir)) nil)
+      (GLTi_strStartsWith(cacheDir "/") GLTi_pathEnsureTrailingSlash(cacheDir))
+      (GLTi_strStartsWith(cacheDir "./")
+        dir = GLTi_pathParent(configFilePath)
+        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
+          dir = "/"
+        )
+        path = GLTi_pathJoin(dir substring(cacheDir 3))
+        GLTi_pathEnsureTrailingSlash(path)
+      )
+      (t nil)
+    )
+  )
+)
+
+;; 轻量化数据注册表（GLT_registry.dat）
+
+;; 推导主配置同目录下的 GLT_registry.dat 路径
+procedure(GLTi_dataRegistryPath(configFilePath)
+  let((dir)
+    dir = GLTi_pathParent(configFilePath)
+    when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
+      dir = "/"
+    )
+    GLTi_pathJoin(dir "GLT_registry.dat")
+  )
+)
+
+;; 可序列化值白名单：string/integer/float/symbol/nil 及递归纯 list
+procedure(GLTi_dataRegistryValueValid(value)
+  cond(
+    (stringp(value) t)
+    (numberp(value) t)
+    (symbolp(value) t)
+    (null(value) t)
+    (listp(value)
+      GLTi_dataRegistryValueValid(car(value)) &&
+      GLTi_dataRegistryValueValid(cdr(value))
+    )
+    (t nil)
+  )
+)
+
+;; 输入：configFilePath — 主配置文件路径
+;; 输出：(success info entries)；不存在/为空返回 (t "" nil)
+;; 功能：读取 GLT_registry.dat；损坏返回可读错误，不抛异常
+procedure(GLTi_dataRegistryLoad(configFilePath)
+  prog((registryPath existsResult syntaxResult port readResult entries expr key val)
+    registryPath = GLTi_dataRegistryPath(configFilePath)
+    existsResult = GLTi_fileExists(registryPath)
+    unless(car(existsResult)
+      return(list(nil cadr(existsResult) nil))
+    )
+    unless(caddr(existsResult)
+      return(list(t "" nil))
+    )
+    syntaxResult = GLTi_persistencePrecheckSyntax(registryPath "data registry")
+    unless(car(syntaxResult)
+      return(list(nil cadr(syntaxResult) nil))
+    )
+    port = nil
+    entries = nil
+    readResult = errset(
+      unwindProtect(
+        prog(()
+          port = infile(registryPath)
+          unless(port return(list(nil "cannot open data registry file" nil)))
+          while(t
+            expr = read(port)
+            cond(
+              (null(expr) return(t))
+              (expr == t nil)
+              (t
+                unless(listp(expr) && length(expr) == 2
+                  return(list(nil "data registry syntax error: entry must be (key value)" nil))
                 )
-                GLTi_saveConfig_writeKeyValue(port key reverse(encodedList))
+                key = car(expr)
+                val = cadr(expr)
+                unless(stringp(key) && strlen(GLTi_strTrim(key)) > 0
+                  return(list(nil "data registry syntax error: key must be a non-empty string" nil))
+                )
+                unless(GLTi_dataRegistryValueValid(val)
+                  return(list(nil "data registry contains unsupported value type" nil))
+                )
+                entries = GLTi_assocSet(key val entries)
               )
             )
-            (t
-              GLTi_saveConfig_writeKeyValue(port key val)
-            )
           )
+        )
+        prog(() when(port close(port)))
       )
+      nil
     )
-    fprintf(port "\n")
+    if(readResult then
+      readResult = car(readResult)
+      if(readResult == t then
+        return(list(t "" entries))
+      else
+        return(readResult)
+      )
+    else
+      return(list(nil "data registry read failed" nil))
+    )
   )
 )
 
-;; 内部：写出单个 (key value) 对，键宽12字符左对齐，值用 print 格式
-procedure(GLTi_saveConfig_writeKeyValue(port key val)
-  if(stringp(key) then
-    fprintf(port "(%s" key)
-    fprintf(port " %L)\n" val)
-  else
-    fprintf(port "(%-12s" sprintf(nil "%s" key))
-    fprintf(port " %L)\n" val)
+;; 输入：configFilePath — 主配置文件路径，entries — list((key value), ...)
+;; 输出：(success info)
+;; 功能：校验后即时写出 GLT_registry.dat（递归创建父目录）
+procedure(GLTi_dataRegistrySave(configFilePath entries)
+  prog((registryPath dirPath dirResult port writeOk)
+    unless(listp(entries)
+      return(list(nil "data registry entries must be a list"))
+    )
+    foreach(entry entries
+      unless(listp(entry) && length(entry) == 2 &&
+             stringp(car(entry)) && strlen(GLTi_strTrim(car(entry))) > 0
+        return(list(nil "data registry entry must be (key value) with a non-empty string key"))
+      )
+      unless(GLTi_dataRegistryValueValid(cadr(entry))
+        return(list(nil "value is not serializable (unsupported type)"))
+      )
+    )
+    registryPath = GLTi_dataRegistryPath(configFilePath)
+    dirPath = GLTi_pathParent(registryPath)
+    when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath registryPath)
+      dirResult = GLTi_ensureDirectory(dirPath)
+      if(car(dirResult) then nil
+        else return(list(nil cadr(dirResult)))
+      )
+    )
+    port = nil
+    writeOk = errset(
+      unwindProtect(
+        prog(()
+          port = outfile(registryPath "w")
+          if(port then nil else return(nil))
+          fprintf(port "; GL_Tools lightweight data registry — auto-generated, do not edit\n\n")
+          foreach(entry entries
+            fprintf(port "(%L %L)\n" car(entry) cadr(entry))
+          )
+          return(t)
+        )
+        prog(() when(port close(port)))
+      )
+      nil
+    )
+    if(writeOk then
+      writeOk = car(writeOk)
+      if(writeOk then return(list(t ""))
+        else return(list(nil "cannot write data registry file"))
+      )
+    else
+      return(list(nil "data registry write failed"))
+    )
   )
 )
 
 ;; ========== backend/b_cmd.il ==========
-;; ===================================================================
-;; b_cmd.il — CMD 业务规则与执行模块
+;; b_cmd.il — CMD 规则与执行
 ;;
-;; 职责：三种 Add 规则处理、CMD 文件生成、冲突判定、remaining 分类、执行
-;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathToAbsolute）
-;;       u_path.il（GLTi_pathBasename）
-;;       u_list_assoc.il（GLTi_assocGet）
-;;       u_cmd_support.il（GLTi_buildAutoName, GLTi_detectCmdConflict, GLTi_buildCmdPreset）
-;;       b_file_io.il（GLTi_fileExists, GLTi_getFileModifiedTime, GLTi_writeCmdFile）
-;; 对外函数：
-;;   GLTi_addSingleFileCmd(existingPresets, cmdInput, opts)  — 单行文件 Add
-;;   GLTi_addMultiFileCmd(existingPresets, cmdInput, opts)   — 多行文件 Add
-;;   GLTi_addCommandCmd(cmdSavePath, existingPresets, cmdInput, opts) — 命令 Add
-;;   GLTi_executeFile(content)                               — 逐文件执行
-;;   GLTi_executeExpr(content)                               — 表达式执行
-;; ===================================================================
+;; 职责：三模式 Add 规则、冲突判定、preset 构造、文件/表达式执行
+;; 依赖：u_string.il、u_path.il、u_list_assoc.il、b_file_io.il、b_log.il
+;; preset 记录：((name s) (path s) (type file|cmd) (menuEnabled bool)
+;;               (reminderEnabled bool) (executionCount int) (lastModifiedTime s|nil))
 
-;; 输入：existingPresets — 现有 preset 列表，cmdInput — (name content reminderEnabled)，
-;;       opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：单行文件模式 Add — 文件存在校验、自动命名、冲突检测、构造 preset、合并返回
+;; ---------- CMD 支撑 ----------
+procedure(GLTi_buildAutoName(path)
+  let((basename stem result ch i len hasValidChar)
+    basename = GLTi_pathBasename(path)
+    stem = GLTi_pathStripExt(basename)
+    len = strlen(stem)
+    result = ""
+    hasValidChar = nil
+    for(i 1 len
+      ch = substring(stem i 1)
+      if(GLTi_strIsValidName(ch) then
+        result = strcat(result ch)
+        hasValidChar = t
+      else
+        result = strcat(result "_")
+      )
+    )
+    if(GLTi_strEqual(result "") || !hasValidChar then "untitled" else result)
+  )
+)
+procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
+  list(
+    list('name name)
+    list('path path)
+    list('type type)
+    list('menuEnabled t)
+    list('reminderEnabled reminderEnabled)
+    list('executionCount 0)
+    list('lastModifiedTime lastModifiedTime)
+  )
+)
+procedure(GLTi_detectCmdConflict(existingPresets name path)
+  let((nameHit pathHit)
+    nameHit = nil
+    pathHit = nil
+    foreach(preset existingPresets
+      when(GLTi_strEqual(name GLTi_assocGet('name preset)) nameHit = t)
+      when(GLTi_strEqual(path GLTi_assocGet('path preset)) pathHit = t)
+    )
+    cond(
+      (nameHit && pathHit 'bothConflict)
+      (nameHit 'nameConflict)
+      (pathHit 'pathConflict)
+      (t nil)
+    )
+  )
+)
+procedure(GLTi_presetReplace(presets field value newEntry)
+  let((result)
+    foreach(p presets
+      result = cons(if(GLTi_strEqual(GLTi_assocGet(field p) value) then newEntry else p) result)
+    )
+    reverse(result)
+  )
+)
+
+;; 冲突命中时沿用旧 preset 的 menuEnabled；无冲突默认 t
+procedure(GLTi_presetMenuEnabled(presets name path)
+  let((found menu)
+    found = nil
+    menu = t
+    foreach(p presets
+      when(!found && (GLTi_strEqual(GLTi_assocGet('name p) name) ||
+                      GLTi_strEqual(GLTi_assocGet('path p) path))
+        found = t
+        menu = GLTi_assocGet('menuEnabled p)
+      )
+    )
+    menu
+  )
+)
+procedure(GLTi_cmdInfo(opts hint popupMessage popupType)
+  list(list('opts opts) list('hint hint) list('popupMessage popupMessage) list('popupType popupType))
+)
+
+;; ---------- 三模式 Add ----------
 procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
-  prog((name content reminderEnabled validateFileExistence action
-        filePath autoName conflictKind mtime preset
-        existsResult popupType msg hint menuEnabled mtimeResult newLine)
+  prog((name content reminderEnabled validateFileExistence action filePath autoName
+        conflictKind mtime preset existsResult popupType msg hint mtimeResult menu)
     name = GLTi_assocGet('name cmdInput)
     content = GLTi_assocGet('content cmdInput)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     validateFileExistence = GLTi_assocGet('validateFileExistence opts)
     action = GLTi_assocGet('action opts)
-
     filePath = GLTi_strTrim(content)
-
-    ; 1. 文件存在校验
     when(validateFileExistence
       existsResult = GLTi_fileExists(filePath)
       unless(car(existsResult) && caddr(existsResult)
         return(list(nil
-          GLTi_addSingleFileCmd_buildInfo(opts
-            "File does not exist" "File does not exist. Continue adding?" 'yes)
+          GLTi_cmdInfo(opts "File does not exist" "File does not exist. Continue adding?" 'yes)
           nil))
       )
     )
-
-    ; 2. 名称处理
-    if(GLTi_strEqual(name "") then
-      autoName = GLTi_buildAutoName(filePath)
-    else
-      autoName = name
-    )
-
-    ; 3. 冲突检测与分流
+    autoName = if(GLTi_strEqual(name "") then GLTi_buildAutoName(filePath) else name)
     conflictKind = GLTi_detectCmdConflict(existingPresets autoName filePath)
-
-    ; bothConflict 不论 action 如何直接拒绝
-    if(conflictKind == 'bothConflict then
-      return(list(nil GLTi_addSingleFileCmd_buildInfo(opts
-        sprintf(nil "CMD %s already exists" autoName) "" nil) nil))
-    else nil)
-
-    ; rename 前置：算新名
-    if(conflictKind == 'pathConflict && action == 'rename then
+    when(conflictKind == 'bothConflict
+      return(list(nil GLTi_cmdInfo(opts sprintf(nil "CMD %s already exists" autoName) "" nil) nil))
+    )
+    when(conflictKind == 'pathConflict && action == 'rename
       autoName = GLTi_addSingleFileCmd_generateUniqueName(existingPresets autoName filePath)
-    else nil)
-
-    ; 冲突无 action → 弹窗
-    if(conflictKind && !action then
+    )
+    when(conflictKind && !action
       cond(
         ((conflictKind == 'nameConflict)
           popupType = 'overwrite
@@ -1312,89 +1394,42 @@ procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
           hint = sprintf(nil "CMD %s already exists" autoName)
         )
       )
-      return(list(nil GLTi_addSingleFileCmd_buildInfo(opts hint msg popupType) nil))
-    else nil)
-
-    ; 4. 公共: 取 menuEnabled + 获取 mtime + 构造 newLine
-    menuEnabled = t
-      when(conflictKind
-        foreach(p existingPresets
-          when(
-            (conflictKind == 'nameConflict && GLTi_strEqual(nth(0 p) autoName)) ||
-            (conflictKind == 'pathConflict && GLTi_strEqual(nth(1 p) filePath))
-            menuEnabled = nth(3 p)
-          )
-        )
+      return(list(nil GLTi_cmdInfo(opts hint msg popupType) nil))
+    )
+    menu = GLTi_presetMenuEnabled(existingPresets autoName filePath)
+    mtimeResult = GLTi_getFileModifiedTime(filePath)
+    mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
+    preset = GLTi_buildCmdPreset(autoName filePath 'file reminderEnabled mtime)
+    preset = GLTi_assocSet('menuEnabled menu preset)
+    cond(
+      ((!conflictKind)
+        return(list(t
+          GLTi_cmdInfo(opts
+            if(GLTi_strEqual(name "") then
+              sprintf(nil "CMD added successfully, auto-named as %s" autoName)
+            else
+              sprintf(nil "CMD %s added successfully" autoName)
+            ) "" nil)
+          append1(existingPresets preset)))
       )
-      mtimeResult = GLTi_getFileModifiedTime(filePath)
-      mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
-      newLine = list(autoName filePath 'file menuEnabled reminderEnabled 0 mtime)
-
-      ; 5. 出口
-      cond(
-        ((!conflictKind)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              if(GLTi_strEqual(name "") then
-                sprintf(nil "CMD added successfully, auto-named as %s" autoName)
-              else
-                sprintf(nil "CMD %s added successfully" autoName)
-              ) "" nil)
-            append1(existingPresets newLine)))
-        )
-        ((conflictKind == 'nameConflict && action == 'overwrite)
-          existingPresets = GLTi_presetReplace(existingPresets 0 autoName newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s updated successfully" autoName) "" nil)
-            existingPresets))
-        )
-        ((conflictKind == 'pathConflict && action == 'rename)
-          existingPresets = GLTi_presetReplace(existingPresets 1 filePath newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD renamed to %s successfully" autoName) "" nil)
-            existingPresets))
-        )
+      ((conflictKind == 'nameConflict && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" autoName) "" nil)
+          GLTi_presetReplace(existingPresets 'name autoName preset)))
       )
-  )
-)
-
-;; 内部：构造 info 结构
-;; 返回：(mode (opts ...) hint popupMessage popupType)
-procedure(GLTi_addSingleFileCmd_buildInfo(opts hint popupMessage popupType)
-  list(list('mode list('opts opts))
-       list('hint hint)
-       list('popupMessage popupMessage)
-       list('popupType popupType))
-)
-
-;; 内部：按名称移除 preset
-procedure(GLTi_addSingleFileCmd_removeByName(presets name)
-  let((result)
-    result = nil
-    foreach(p presets
-      unless(GLTi_strEqual(nth(0 p) name)
-        result = cons(p result)
+      ((conflictKind == 'pathConflict && action == 'rename)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD renamed to %s successfully" autoName) "" nil)
+          GLTi_presetReplace(existingPresets 'path filePath preset)))
+      )
+      (t
+        return(list(nil
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s conflict unresolved" autoName) "" nil)
+          nil))
       )
     )
-    reverse(result)
   )
 )
-
-;; 内部：按字段匹配替换 preset 条目，保持列表顺序
-;; matchIdx: 0=name, 1=path
-procedure(GLTi_presetReplace(presets matchIdx matchVal newEntry)
-  let((result)
-    result = nil
-    foreach(p presets
-      result = cons(if(GLTi_strEqual(nth(matchIdx p) matchVal) then newEntry else p) result)
-    )
-    reverse(result)
-  )
-)
-
-;; 内部：生成不重复的名称（末尾追加 _N）
 procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
   let((candidate counter hasNameConflict)
     candidate = baseName
@@ -1403,7 +1438,7 @@ procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
     while(hasNameConflict
       hasNameConflict = nil
       foreach(p presets
-        when(GLTi_strEqual(nth(0 p) candidate)
+        when(GLTi_strEqual(GLTi_assocGet('name p) candidate)
           hasNameConflict = t
         )
       )
@@ -1415,23 +1450,10 @@ procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
     candidate
   )
 )
-
-;; 输入：existingPresets — 现有 preset 列表，cmdInput — (name content reminderEnabled)，
-;;       opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：多行文件模式 Add — 逐行处理、remaining 分类、部分成功落定。
-;;       至少一条成功即 success=t，全部失败 success=nil
-;; 内部处理流程（逐条）：
-;;   1. 文件存在校验 → 不存在则记入 remaining.fileNotFound
-;;   2. 名称处理 → 从路径自动提取
-;;   3. 冲突检测 → 名称冲突记入 nameConflict，路径冲突记入 pathConflict
-;;   4. 获取修改时间 → 失败使用 ""
-;;   5. 构造 preset → 合并到 working presets
 procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
-  prog((reminderEnabled validateFileExistence action
-        lines workingPresets fileNotFound nameConflict pathConflict
-        succeededCount i len filePath existsResult
-        autoName conflictKind mtime preset)
+  prog((reminderEnabled validateFileExistence action lines workingPresets
+        fileNotFound nameConflict pathConflict succeededCount i len filePath
+        existsResult autoName conflictKind mtime preset)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     validateFileExistence = GLTi_assocGet('validateFileExistence opts)
     action = GLTi_assocGet('action opts)
@@ -1444,25 +1466,19 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
     len = length(lines)
     for(i 0 len - 1
       filePath = nth(i lines)
-      ; 确定本条是否可以处理
-      let((canProcess fileMissing)
+      let((canProcess)
         canProcess = t
-        fileMissing = nil
-        ; 1. 文件存在校验
-        if(validateFileExistence then
+        when(validateFileExistence
           existsResult = GLTi_fileExists(filePath)
           unless(car(existsResult) && caddr(existsResult)
             canProcess = nil
-            fileMissing = t
+            fileNotFound = cons(filePath fileNotFound)
           )
-        else nil)
-        if(canProcess then
-          ; 2. 名称处理：从文件路径自动提取
+        )
+        when(canProcess
           autoName = GLTi_buildAutoName(filePath)
-          ; 3. 冲突检测
           conflictKind = GLTi_detectCmdConflict(workingPresets autoName filePath)
           if(conflictKind then
-            ; 冲突 → 分类记录
             cond(
               ((conflictKind == 'nameConflict)
                 nameConflict = cons(filePath nameConflict))
@@ -1470,32 +1486,21 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
                 pathConflict = cons(filePath pathConflict))
             )
           else
-            ; 4. 获取修改时间
             mtime = ""
             let((mtimeResult)
               mtimeResult = GLTi_getFileModifiedTime(filePath)
-              when(car(mtimeResult)
-                mtime = caddr(mtimeResult)
-              )
+              when(car(mtimeResult) mtime = caddr(mtimeResult))
             )
-            ; 5. 构造 preset 并合并
             preset = GLTi_buildCmdPreset(autoName filePath 'file reminderEnabled mtime)
             workingPresets = append1(workingPresets preset)
             succeededCount = succeededCount + 1
           )
-        else
-          ; 文件缺失
-          if(fileMissing then
-            fileNotFound = cons(filePath fileNotFound)
-          else nil)
         )
       )
     )
-    ; 翻转列表
     fileNotFound = reverse(fileNotFound)
     nameConflict = reverse(nameConflict)
     pathConflict = reverse(pathConflict)
-    ; 构造返回值
     if(succeededCount > 0 then
       return(list(t
         GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflict pathConflict)
@@ -1507,76 +1512,59 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
     )
   )
 )
-
-;; 输入：cmdSavePath — 保存目录，existingPresets — 现有 preset 列表，
-;;       cmdInput — (name content reminderEnabled)，opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：命令模式 Add — 名称冲突检测、写物理文件、获取修改时间、构造 preset、合并返回
 procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
-  prog((name content reminderEnabled action conflictKind
-        filePath writeResult mtime preset
-        menuEnabled mtimeResult newLine)
+  prog((name content reminderEnabled action conflictKind filePath writeResult
+        mtime preset mtimeResult menu)
     name = GLTi_assocGet('name cmdInput)
     content = GLTi_assocGet('content cmdInput)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     action = GLTi_assocGet('action opts)
-    ; 1. 冲突检测（仅名称）
     cmdSavePath = GLTi_pathToAbsolute(cmdSavePath)
-    filePath = sprintf(nil "%s%s.il" cmdSavePath name)
+    filePath = GLTi_pathJoin(cmdSavePath strcat(name ".il"))
     conflictKind = GLTi_detectCmdConflict(existingPresets name filePath)
-    if(conflictKind && !action then
+    when(conflictKind && !action
       return(list(nil
-        GLTi_addSingleFileCmd_buildInfo(opts
-          "Name already exists" "Name already exists. Overwrite existing CMD?" 'overwrite)
+        GLTi_cmdInfo(opts "Name already exists" "Name already exists. Overwrite existing CMD?" 'overwrite)
         nil))
-    else nil)
-
-    ; 2. 写物理文件（新增和覆盖都执行）
+    )
     writeResult = GLTi_writeCmdFile(filePath content)
     unless(car(writeResult)
       return(list(nil
-        GLTi_addSingleFileCmd_buildInfo(opts
-          cadr(writeResult) sprintf(nil "Write failed: %s. Retry?" cadr(writeResult)) 'yes)
+        GLTi_cmdInfo(opts cadr(writeResult)
+          sprintf(nil "Write failed: %s. Retry?" cadr(writeResult)) 'yes)
         nil))
     )
-
-    ; 3. 公共: 取 menuEnabled + 获取 mtime + 构造 newLine
-    menuEnabled = t
-      when(conflictKind
-        foreach(p existingPresets
-          when(GLTi_strEqual(nth(0 p) name) menuEnabled = nth(3 p))
-        )
+    menu = GLTi_presetMenuEnabled(existingPresets name filePath)
+    mtimeResult = GLTi_getFileModifiedTime(filePath)
+    mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
+    preset = GLTi_buildCmdPreset(name filePath 'cmd reminderEnabled mtime)
+    preset = GLTi_assocSet('menuEnabled menu preset)
+    cond(
+      ((!conflictKind)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s added successfully" name) "" nil)
+          append1(existingPresets preset)))
       )
-      mtimeResult = GLTi_getFileModifiedTime(filePath)
-      mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
-      newLine = list(name filePath 'cmd menuEnabled reminderEnabled 0 mtime)
-
-      ; 4. 出口
-      cond(
-        ((!conflictKind)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s added successfully" name) "" nil)
-            append1(existingPresets newLine)))
-        )
-        (((conflictKind == 'nameConflict || conflictKind == 'bothConflict) && action == 'overwrite)
-          existingPresets = GLTi_presetReplace(existingPresets 0 name newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s updated successfully" name) "" nil)
-            existingPresets))
-        )
+      (((conflictKind == 'nameConflict || conflictKind == 'bothConflict) && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" name) "" nil)
+          GLTi_presetReplace(existingPresets 'name name preset)))
       )
+      ((conflictKind == 'pathConflict && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" name) "" nil)
+          GLTi_presetReplace(existingPresets 'path filePath preset)))
+      )
+      (t
+        return(list(nil
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s conflict unresolved" name) "" nil)
+          nil))
+      )
+    )
   )
 )
 
-;; 输入：content — 文件路径列表文本（每行一个路径）
-;; 输出：(success info result)
-;;       success = t（至少一条成功） / nil（全部失败）
-;;       info = hint 字符串供前端展示
-;;       result = ((path t/nil reason) ...) — t 时 reason=t, nil 时 reason=errset 错误详情
-;; 功能：逐行 load 文件路径，每行结果记入 result 并继续后续行
-;; 注意：使用 load + errset 检测失败
+;; ---------- 执行 ----------
 procedure(GLTi_executeFile(content)
   let((lines i len filePath loadResult errInfo successCount failCount results)
     lines = GLTi_strSplitLines(content)
@@ -1585,10 +1573,9 @@ procedure(GLTi_executeFile(content)
     results = nil
     len = length(lines)
     for(i 0 len - 1
-      filePath = nth(i lines)
-      filePath = GLTi_pathToAbsolute(filePath)
+      filePath = GLTi_pathToAbsolute(nth(i lines))
       loadResult = errset(load(filePath) nil)
-      errInfo = errset.errset  ; 紧挨 errset 立即捕获，防止后续操作污染
+      errInfo = errset.errset
       if(loadResult then
         GLTi_writeLog('DEBUG sprintf(nil "Executed: %s" filePath))
         successCount = successCount + 1
@@ -1607,38 +1594,27 @@ procedure(GLTi_executeFile(content)
       results)
   )
 )
-
-;; 输入：content — SKILL 表达式文本
-;; 输出：(success info result) — 成功 (t "<hint>" <result>)，失败 (nil "<hint>" <error>)
-;; 功能：整体 evalstring 执行
 procedure(GLTi_executeExpr(content)
   let((result)
     result = errset(evalstring(content) nil)
     if(result then
-      result = car(result)
-      list(t "Execution completed, check CIW for result" result)
+      list(t "Execution completed, check CIW for result" car(result))
     else
       list(nil "Execution failed, check CIW for details" car(nth(4 errset.errset)))
     )
   )
 )
 
-;; 内部：构造多行模式的 info 结构
-;; 四段式 hint：<m> succeeded[, <k1> file not found][, <k2> name occupied][, <k3> already exist]
+;; 多行模式 info：四段式 hint + 剩余分类
 procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflict pathConflict)
   let((hint popupMessage popupType k1 k2 k3)
     k1 = length(fileNotFound)
     k2 = length(nameConflict)
     k3 = length(pathConflict)
-    ; 四段式 hint，零值段省略
     hint = sprintf(nil "%d succeeded" succeededCount)
-    when(k1 > 0
-      hint = strcat(hint sprintf(nil ", %d file not found" k1)))
-    when(k2 > 0
-      hint = strcat(hint sprintf(nil ", %d name occupied" k2)))
-    when(k3 > 0
-      hint = strcat(hint sprintf(nil ", %d already exist" k3)))
-    ; popupType 判定
+    when(k1 > 0 hint = strcat(hint sprintf(nil ", %d file not found" k1)))
+    when(k2 > 0 hint = strcat(hint sprintf(nil ", %d name occupied" k2)))
+    when(k3 > 0 hint = strcat(hint sprintf(nil ", %d already exist" k3)))
     if(k1 > 0 then
       popupType = 'yes
       popupMessage = sprintf(nil "%d succeeded, but some files do not exist. Continue adding?" succeededCount)
@@ -1651,8 +1627,7 @@ procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflic
         popupMessage = ""
       )
     )
-    ; 构造 remaining 子列表
-    list(list('mode list('opts list(list('validateFileExistence t) list('action nil))))
+    list(list('opts list(list('validateFileExistence t) list('action nil)))
          list('hint hint)
          list('popupMessage popupMessage)
          list('popupType popupType)
@@ -1664,30 +1639,17 @@ procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflic
 )
 
 ;; ========== frontend/f_widget_wrappers.il ==========
-;; ===================================================================
-;; f_widget_wrappers.il — Frontend widget wrapper module
+;; f_widget_wrappers.il — 通用表单/对话框/报告字段帮助函数
 ;;
-;; Responsibility: centralize all widget Read / Fill / SetEnabled wrappers,
-;; as well as file-view / dialog wrappers.
-;; Dependency: f_globals.il (GLTv_windowForm), u_path.il (GLTi_pathToAbsolute)
-;; Note: this file only contains wrappers, no business logic and no CB.
-;; ===================================================================
+;; 职责：表单字段通用读写与使能、报告字段摘要、路径 Hint 刷新、选中项映射、
+;;       文件查看与对话框薄封装（不再为每个控件写单行包装）
+;; 依赖：f_globals.il、u_string.il、u_path.il
 
-;; ===== file view / dialog wrappers =====
-
+;; ---------- 对话框/文件薄封装 ----------
 procedure(GLTf_openFileView(path)
-  let((result)
-    path = GLTi_pathToAbsolute(path)
-    result = errset(view(path) nil)
-    if(result then
-      result = car(result)
-      nil
-    else
-      nil  ;; TODO: 日志点位 — view 打开文件失败
-    )
-  )
+  errset(view(GLTi_pathToAbsolute(path)) nil)
+  nil
 )
-
 procedure(GLTf_showWarningDialog(title message)
   hiDisplayAppDBox(?name 'GLT_WarningDialog
     ?dialogType hicWarningDialog
@@ -1695,7 +1657,6 @@ procedure(GLTf_showWarningDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_showInfoDialog(title message)
   hiDisplayAppDBox(?name 'GLT_InfoDialog
     ?dialogType hicInformationDialog
@@ -1703,7 +1664,6 @@ procedure(GLTf_showInfoDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_askYesNoDialog(title message)
   hiDisplayAppDBox(?name 'GLT_YesNoDialog
     ?dialogType hicQuestionDialog
@@ -1711,227 +1671,130 @@ procedure(GLTf_askYesNoDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_askOkCancelDialog(title message okText)
-  eq(
-    hiDisplayUserDBox(
-      ?name 'GLT_OkCancelDialog
-      ?dialogType hicQuestionDialog
-      ?dialogStyle 'modal
-      ?dboxBanner title
-      ?dboxText message
-      ?buttons list(okText "Cancel")
-      ?defaultButton 1
+  eq(hiDisplayUserDBox(
+    ?name 'GLT_OkCancelDialog
+    ?dialogType hicQuestionDialog
+    ?dialogStyle 'modal
+    ?dboxBanner title
+    ?dboxText message
+    ?buttons list(okText "Cancel")
+    ?defaultButton 1) 1)
+)
+
+;; ---------- 配置窗口字段通用访问 ----------
+;; page 为 configTab 下的 tabPage_* 符号，field 为控件字段名符号。
+procedure(GLTf_fieldGet(page field)
+  let((form tabPage)
+    form = GLTv_windowForm
+    if(form then
+      tabPage = get(get(form 'configTab) page)
+      if(tabPage then get(tabPage field) else nil)
+    else
+      nil
     )
-    1
+  )
+)
+procedure(GLTf_fieldRead(page field)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    if(f then f->value else nil)
+  )
+)
+procedure(GLTf_fieldSet(page field value)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    when(f f->value = value)
+  )
+)
+procedure(GLTf_fieldSetEnabled(page field flag)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    when(f f->enabled = flag)
+  )
+)
+procedure(GLTf_fieldSetText(page field text)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    when(f f->buttonText = text)
+  )
+)
+procedure(GLTf_reportFill(page field data)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    when(f
+      f->choices = data
+      f->value = nil
+    )
+  )
+)
+procedure(GLTf_reportSelected(page field)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    if(f hiReportGetSelectedItems(f) else nil)
+  )
+)
+procedure(GLTf_reportChoices(page field)
+  let((f)
+    f = GLTf_fieldGet(page field)
+    if(f f->choices else nil)
   )
 )
 
-;; ===== Page1: Basic Config =====
-
-procedure(GLTf_configFileFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->configFileField->value = value
-)
-
-procedure(GLTf_cacheDirFieldRead()
-  GLTv_windowForm->configTab->tabPage_Basic_Config->cacheDirField->value
-)
-
-procedure(GLTf_cacheDirFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->cacheDirField->value = value
-)
-
-procedure(GLTf_cacheDirHintLabelFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->cacheDirHintLabel->value = value
-)
-
-procedure(GLTf_logFileFieldRead()
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logFileField->value
-)
-
-procedure(GLTf_logFileFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logFileField->value = value
-)
-
-procedure(GLTf_logFileHintLabelFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logFileHintLabel->value = value
-)
-
-procedure(GLTf_logToFileCheckRead()
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logToFileCheck->value
-)
-
-procedure(GLTf_logToFileCheckFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logToFileCheck->value = value
-)
-
-procedure(GLTf_logToCIWCheckRead()
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logToCIWCheck->value
-)
-
-procedure(GLTf_logToCIWCheckFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->logToCIWCheck->value = value
-)
-
-procedure(GLTf_maxLogLinesFieldRead()
-  GLTv_windowForm->configTab->tabPage_Basic_Config->maxLogLinesField->value
-)
-
-procedure(GLTf_maxLogLinesFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Basic_Config->maxLogLinesField->value = if(stringp(value) then value else sprintf(nil "%d" value))
-)
-
-;; ===== Page2: Skill Management =====
-
-procedure(GLTf_sourceDirInputFieldRead()
-  GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirInputField->value
-)
-
-procedure(GLTf_sourceDirInputFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirInputField->value = value
-)
-
-procedure(GLTf_removeSourceButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->removeSourceButton->enabled = flag
-)
-
-procedure(GLTf_sourceDirsReportFieldFill(data)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirsReportField->choices = data
-  GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirsReportField->value = nil
-)
-
-procedure(GLTf_sourceDirsReportFieldReadSelectedItems()
-  hiReportGetSelectedItems(GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirsReportField)
-)
-
-procedure(GLTf_sourceDirsReportFieldGetChoices()
-  GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirsReportField->choices
-)
-
-procedure(GLTf_skillStatusLabelFill(value)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->skillStatusLabel->value = value
-)
-
-procedure(GLTf_scriptPathFieldRead()
-  GLTv_windowForm->configTab->tabPage_Skill_Management->scriptPathField->value
-)
-
-procedure(GLTf_scriptPathFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->scriptPathField->value = value
-)
-
-procedure(GLTf_removeScriptButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->removeScriptButton->enabled = flag
-)
-
-procedure(GLTf_skillReportFieldFill(data)
-  GLTv_windowForm->configTab->tabPage_Skill_Management->skillReportField->choices = data
-  GLTv_windowForm->configTab->tabPage_Skill_Management->skillReportField->value = nil
-)
-
-procedure(GLTf_skillReportFieldReadSelectedItems()
-  hiReportGetSelectedItems(GLTv_windowForm->configTab->tabPage_Skill_Management->skillReportField)
-)
-
-procedure(GLTf_skillReportFieldGetChoices()
-  GLTv_windowForm->configTab->tabPage_Skill_Management->skillReportField->choices
-)
-
-;; ===== Page3: CMD Management =====
-
-procedure(GLTf_cmdSavePathFieldRead()
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->value
-)
-
-procedure(GLTf_cmdSavePathFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->value = value
-)
-
-procedure(GLTf_cmdSavePathHintLabelFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathHintLabel->value = value
-)
-
-procedure(GLTf_cmdNameFieldRead()
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdNameField->value
-)
-
-procedure(GLTf_cmdNameFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdNameField->value = value
-)
-
-procedure(GLTf_cmdReminderCheckRead()
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdReminderCheck->value
-)
-
-procedure(GLTf_cmdReminderCheckFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdReminderCheck->value = value
-)
-
-procedure(GLTf_cmdCommandFieldRead()
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdCommandField->value
-)
-
-procedure(GLTf_cmdCommandFieldFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdCommandField->value = value
-)
-
-procedure(GLTf_cmdHintLabelFill(value)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdHintLabel->value = value
-)
-
-procedure(GLTf_cmdRemoveButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdRemoveButton->enabled = flag
-)
-
-procedure(GLTf_cmdPresetsReportFieldFill(data)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdPresetsReportField->choices = data
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdPresetsReportField->value = nil
-)
-
-procedure(GLTf_cmdPresetsReportFieldReadSelectedItems()
-  hiReportGetSelectedItems(GLTv_windowForm->configTab->tabPage_CMD_Management->cmdPresetsReportField)
-)
-
-procedure(GLTf_cmdPresetsReportFieldGetChoices()
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdPresetsReportField->choices
-)
-
-procedure(GLTf_cmdInsertToMenuButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdInsertToMenuButton->enabled = flag
-)
-
-procedure(GLTf_cmdRemoveFromMenuButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdRemoveFromMenuButton->enabled = flag
-)
-
-procedure(GLTf_cmdToggleAllButtonSetEnabled(flag label)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdToggleAllButton->enabled = flag
-  when(label
-    GLTv_windowForm->configTab->tabPage_CMD_Management->cmdToggleAllButton->buttonText = label
+;; 路径字段 Hint 刷新：text 为空 / 与已保存一致 / 可保存 / 非法
+procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText)
+  let((text)
+    cond(
+      (GLTi_strEqual(value "") text = "Empty")
+      (GLTi_strEqual(value savedValue)
+        text = if(GLTi_pathIsValid(value) then "" else invalidText))
+      (GLTi_pathIsValid(value) text = "Save required")
+      (t text = invalidText)
+    )
+    GLTf_fieldSet(page hintField text)
   )
 )
 
-procedure(GLTf_cmdTransferButtonSetEnabled(flag)
-  GLTv_windowForm->configTab->tabPage_CMD_Management->cmdTransferButton->enabled = flag
+;; 路径字段输入校验：合法则规范化（可选补尾 /），否则回退已保存值
+procedure(GLTf_pathFieldNormalize(page field ensureTrailing savedValue warnText)
+  let((value finalValue)
+    value = GLTf_fieldRead(page field)
+    if(GLTi_pathIsValid(value) then
+      finalValue = if(ensureTrailing then GLTi_pathEnsureTrailingSlash(value) else value)
+    else
+      GLTi_writeLog('WARN sprintf(nil "%s: %s" warnText savedValue))
+      finalValue = savedValue
+    )
+    GLTf_fieldSet(page field finalValue)
+    finalValue
+  )
+)
+
+;; 选中索引（choices 行位置）映射回记录列表：按 keys/cols 对应字段逐项匹配
+procedure(GLTf_selectedRecords(selected choices records keys cols)
+  let((result row matched)
+    foreach(idx selected
+      row = nth(idx choices)
+      foreach(rec records
+        matched = t
+        let((i)
+          for(i 0 length(keys) - 1
+            unless(GLTi_strEqual(GLTi_assocGet(nth(i keys) rec) nth(nth(i cols) row))
+              matched = nil)
+          )
+        )
+        when(matched result = append1(result rec))
+      )
+    )
+    result
+  )
 )
 
 ;; ========== frontend/f_basic_config.il ==========
-;; ===================================================================
-;; f_basic_config.il — Page1 Basic Config 控件模块
+;; f_basic_config.il — Page1 Basic Config 控件回调与校验
 ;;
-;; 职责：路径类配置、日志类配置、View 按钮、hint label、本页控件回填与刷新
-;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith）
-;;       u_path.il（GLTi_pathIsValid, GLTi_pathEnsureTrailingSlash）
-;;       b_file_io.il（GLTi_fileExists）
+;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il、f_widget_wrappers.il
 ;; 持有数据：GLTv_config.cacheDir、GLTv_config.logConfig
-;; 读取变量：GLTv_bootstrap.configFilePath
-;; ===================================================================
-
-;; ---- configFileField（只读）----
-
-;; ---- configFileViewButton ----
-
-;; 检查配置文件是否存在 → 存在 view，不存在弹 Warning
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
   let((path existsResult)
     path = GLTi_assocGet('configFilePath GLTv_bootstrap)
@@ -1949,110 +1812,37 @@ procedure(GLTf_configFileViewButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ---- cacheDirField ----
-
-;; 按键时校验路径并刷新 hint label
 procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  let((value savedValue)
-    value = t_latestTextValue
-    savedValue = GLTi_assocGet('cacheDir GLTv_config)
-    GLTf_cacheDirHintLabelRefresh(value savedValue)
-    t
-  )
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+    t_latestTextValue GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
+  t
 )
-
-;; 失焦时合法补尾 / 写回，非法回退已保存值
 procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
-  let((value savedValue finalValue)
-    value = GLTf_cacheDirFieldRead()
+  let((savedValue finalValue)
     savedValue = GLTi_assocGet('cacheDir GLTv_config)
-    if(GLTi_pathIsValid(value) then
-      finalValue = GLTi_pathEnsureTrailingSlash(value)
-    else
-      GLTi_writeLog('WARN sprintf(nil "Cache dir invalid, reverted to saved: %s" savedValue))
-      finalValue = savedValue
-    )
-    GLTf_cacheDirFieldFill(finalValue)
-    GLTf_cacheDirHintLabelRefresh(finalValue savedValue)
+    finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t savedValue
+      "Cache dir invalid, reverted to saved")
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+      finalValue savedValue "Invalid path format")
   )
 )
-
-;; ---- cacheDirHintLabel ----
-
-;; 刷新 hint label 显示
-procedure(GLTf_cacheDirHintLabelRefresh(value savedValue)
-  let((text)
-    cond(
-      (GLTi_strEqual(value "")
-        text = "Empty"
-      )
-      (GLTi_strEqual(value savedValue)
-        text = if(GLTi_pathIsValid(value) then "" else "Invalid path format")
-      )
-      (GLTi_pathIsValid(value)
-        text = "Save required"
-      )
-      (t
-        text = "Invalid path format"
-      )
-    )
-    GLTf_cacheDirHintLabelFill(text)
-  )
-)
-
-;; ---- logFileField / logFileHintLabel ----
-
-;; 按键时校验路径并刷新 hint label
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  let((value savedValue)
-    value = t_latestTextValue
+  let((savedValue)
     savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
-    GLTf_logFileHintLabelRefresh(value savedValue)
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+      t_latestTextValue savedValue "Invalid path format")
     t
   )
 )
-
-;; 失焦时合法规范化写回，非法回退
 procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
-  let((value savedValue finalValue)
-    value = GLTf_logFileFieldRead()
+  let((savedValue finalValue)
     savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
-    if(GLTi_pathIsValid(value) then
-      finalValue = value
-    else
-      GLTi_writeLog('WARN sprintf(nil "Log file path invalid, reverted to saved: %s" savedValue))
-      finalValue = savedValue
-    )
-    GLTf_logFileFieldFill(finalValue)
-    GLTf_logFileHintLabelRefresh(finalValue savedValue)
+    finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil savedValue
+      "Log file path invalid, reverted to saved")
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+      finalValue savedValue "Invalid path format")
   )
 )
-
-;; ---- logFileField / logFileHintLabel ----
-
-procedure(GLTf_logFileHintLabelRefresh(value savedValue)
-  let((text)
-    cond(
-      (GLTi_strEqual(value "")
-        text = "Empty"
-      )
-      (GLTi_strEqual(value savedValue)
-        text = if(GLTi_pathIsValid(value) then "" else "Invalid path format")
-      )
-      (GLTi_pathIsValid(value)
-        text = "Save required"
-      )
-      (t
-        text = "Invalid path format"
-      )
-    )
-    GLTf_logFileHintLabelFill(text)
-  )
-)
-
-;; ---- logViewButton ----
-
 procedure(GLTf_logViewButtonCB(o_field g_scope)
   let((logPath existsResult)
     logPath = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -2070,9 +1860,6 @@ procedure(GLTf_logViewButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ---- maxLogLinesField ----
-
 procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)
     value = if(stringp(t_latestTextValue) then t_latestTextValue else "")
@@ -2089,64 +1876,56 @@ procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sou
   )
 )
 
-;; 失焦时空值/非法值回退到已保存值——已废弃，ChangedCB 已覆盖此逻辑
-;procedure(GLTf_maxLogLinesFieldBlurCB(o_field g_scope)
-;  let((value savedValue)
-;    value = GLTf_maxLogLinesFieldRead()
-;    savedValue = GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig GLTi_assocGet('defaults GLTv_bootstrap)))
-;    if(pcreMatchp("^(0|[1-9][0-9]*)$" if(stringp(value) then value else "")) then
-;      nil  ; keep valid
-;    else
-;      GLTf_maxLogLinesFieldFill(savedValue)
-;    )
-;  )
-;)
-
 ;; ========== frontend/f_skill_management.il ==========
-;; ===================================================================
-;; f_skill_management.il — Page2 Skill Management 控件模块
+;; f_skill_management.il — Page2 Skill Management
 ;;
-;; 职责：源目录管理、脚本扫描、脚本增删、Apply/Reload All、loadedPaths 维护、status 派生
-;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathIsValid, GLTi_pathEnsureTrailingSlash）
-;;       b_script.il（GLTi_scanSkillScripts, GLTi_loadScripts）
-;; 持有数据：GLTv_config.skillSourceDirs、GLTv_config.skillScripts、GLTv_registry.loadedPaths
-;; 读取变量：GLTv_config、GLTv_registry
-;; ===================================================================
+;; 记录结构：
+;;   skillSourceDirs: ((path string) (enabled bool))
+;;   skillScripts:    ((enabled bool) (name string) (path string))
+;; 运行期 status 由 GLTv_registry.loadedPaths（已成功加载绝对路径集合）派生
+;; 依赖：u_string.il、u_path.il、b_script.il、b_log.il、f_widget_wrappers.il
+procedure(GLTf_skillSourceDirExists(path)
+  let((found)
+    foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
+      when(GLTi_strEqual(GLTi_assocGet('path d) path) found = t)
+    )
+    found
+  )
+)
+procedure(GLTf_skillScriptPathExists(path scripts)
+  let((found)
+    foreach(s scripts
+      when(GLTi_strEqual(GLTi_assocGet('path s) path) found = t)
+    )
+    found
+  )
+)
 
-;; ===== sourceDirInputField =====
+;; 通用：替换列表指定下标元素
+procedure(GLTf_skillUpdateListItem(lst idx newItem)
+  let((result i)
+    for(i 0 length(lst) - 1
+      result = cons(if(i == idx then newItem else nth(i lst)) result)
+    )
+    reverse(result)
+  )
+)
 
-; 已废弃——填写类字段无需实时拦截，Add 按钮点击时校验
-;procedure(GLTf_sourceDirInputFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-;  t
-;)
-
-; 已废弃——Add 按钮内部已处理补尾斜杠和校验，Blur 无必要
-;procedure(GLTf_sourceDirInputFieldBlurCB(o_field g_scope)
-;  let((value)
-;    value = GLTf_sourceDirInputFieldRead()
-;    if(GLTi_pathIsValid(value) then
-;      GLTf_sourceDirInputFieldFill(GLTi_pathEnsureTrailingSlash(value))
-;    )
-;  )
-;)
-
-;; ===== addSourceButton =====
-
+;; ---------- 源目录 ----------
 procedure(GLTf_addSourceButtonCB(o_field g_scope)
   let((value normalized)
-    value = GLTf_sourceDirInputFieldRead()
+    value = GLTf_fieldRead('tabPage_Skill_Management 'sourceDirInputField)
     if(GLTi_pathIsValid(value) then
       normalized = GLTi_pathEnsureTrailingSlash(value)
-      ; 查重
       if(GLTf_skillSourceDirExists(normalized) then
         GLTf_showWarningDialog("Duplicate" "Source directory already exists.")
         GLTi_writeLog('WARN sprintf(nil "Source dir already exists: %s" normalized))
       else
         GLTv_config = GLTi_assocSet('skillSourceDirs
-          append1(GLTi_assocGet('skillSourceDirs GLTv_config) list(normalized t))
-          GLTv_config)
+          append1(GLTi_assocGet('skillSourceDirs GLTv_config)
+            list(list('path normalized) list('enabled t))) GLTv_config)
         GLTf_sourceDirsReportFieldRefresh()
-        GLTf_sourceDirInputFieldFill("")
+        GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
         GLTi_writeLog('INFO sprintf(nil "Source dir added: %s" normalized))
       )
     else
@@ -2160,68 +1939,22 @@ procedure(GLTf_addSourceButtonCB(o_field g_scope)
     )
   )
 )
-
-;; 内部：将 choices 索引转为 sourceDirs 条目（排序安全）
-procedure(GLTf_getSelectedSourceDirs(selected sourceDirs choices)
-  let((result row path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      path = cadr(row)
-      foreach(d sourceDirs
-        when(GLTi_strEqual(car(d) path)
-          result = append1(result d)))
-    )
-    result
-  )
-)
-
-;; 内部：将 choices 索引转为 skillScripts 条目（排序安全）
-procedure(GLTf_getSelectedScripts(selected scripts choices)
-  let((result row path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      path = nth(3 row)
-      foreach(s scripts
-        when(GLTi_strEqual(nth(3 s) path)
-          result = append1(result s)))
-    )
-    result
-  )
-)
-
-;; 内部：检查源目录是否已存在
-procedure(GLTf_skillSourceDirExists(path)
-  let((dirs found)
-    dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-    found = nil
-    foreach(d dirs
-      when(GLTi_strEqual(car(d) path)
-        found = t)
-    )
-    found
-  )
-)
-
-;; ===== removeSourceButton =====
-
 procedure(GLTf_removeSourceButtonCB(o_field g_scope)
   let((selected dirs choices selDirs newDirs)
-    selected = GLTf_sourceDirsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
     if(selected && length(selected) > 0 then
       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-      choices = GLTf_sourceDirsReportFieldGetChoices()
-      selDirs = GLTf_getSelectedSourceDirs(selected dirs choices)
-      newDirs = nil
-      foreach(d dirs
+      choices = GLTf_reportChoices('tabPage_Skill_Management 'sourceDirsReportField)
+      selDirs = GLTf_selectedRecords(selected choices dirs '(path) '(1))
+      newDirs = setof(d dirs
         let((found)
           found = nil
-          foreach(sd selDirs when(GLTi_strEqual(car(d) car(sd)) found = t))
-          unless(found newDirs = cons(d newDirs))
+          foreach(sd selDirs
+            when(GLTi_strEqual(GLTi_assocGet('path d) GLTi_assocGet('path sd)) found = t))
+          !found
         )
       )
-      GLTv_config = GLTi_assocSet('skillSourceDirs reverse(newDirs) GLTv_config)
+      GLTv_config = GLTi_assocSet('skillSourceDirs newDirs GLTv_config)
       GLTf_sourceDirsReportFieldRefresh()
       GLTi_writeLog('INFO sprintf(nil "Source dirs removed: %d" length(dirs) - length(newDirs)))
     else
@@ -2229,57 +1962,46 @@ procedure(GLTf_removeSourceButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ===== sourceDirsReportField =====
-
 procedure(GLTf_sourceDirsReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
-    selected = GLTf_sourceDirsReportFieldReadSelectedItems()
-    GLTf_removeSourceButtonSetEnabled(selected && length(selected) > 0)
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton (selected && length(selected) > 0))
   )
 )
-
 procedure(GLTf_sourceDirsReportFieldDoubleClickCB(fieldName itemIndex)
-  let((choices dirs row path entry idx)
-    choices = GLTf_sourceDirsReportFieldGetChoices()
-    row = nth(itemIndex choices)
-    unless(row
+  let((choices dirs rowItems path entry dirsNew)
+    choices = GLTf_reportChoices('tabPage_Skill_Management 'sourceDirsReportField)
+    rowItems = GLTf_selectedRecords(list(itemIndex) choices
+      GLTi_assocGet('skillSourceDirs GLTv_config) '(path) '(1))
+    entry = car(rowItems)
+    unless(entry
       GLTi_writeLog('DEBUG "Source dir double-click: row not found"))
-    when(row
-      path = cadr(row)
+    when(entry
+      path = GLTi_assocGet('path entry)
       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-      entry = nil
-      idx = 0
-      foreach(d dirs
-        if(GLTi_strEqual(car(d) path) then entry = d else idx = idx + 1))
-      unless(entry
-        GLTi_writeLog('WARN sprintf(nil "Source dir entry not found on double-click: %s" path)))
-      when(entry
-        GLTv_config = GLTi_assocSet('skillSourceDirs
-          GLTf_skillUpdateListItem(dirs idx list(car(entry) if(cadr(entry) then nil else t)))
-          GLTv_config)
-        GLTf_sourceDirsReportFieldRefresh()
-        GLTi_writeLog('INFO sprintf(nil "Source dir toggled: %s — %s"
-          car(entry) if(cadr(entry) then "disabled" else "enabled")))
-      )
+      dirsNew = mapcar(lambda((d)
+        if(GLTi_strEqual(GLTi_assocGet('path d) path) then
+          GLTi_assocSet('enabled if(GLTi_assocGet('enabled d) then nil else t) d)
+        else d)) dirs)
+      GLTv_config = GLTi_assocSet('skillSourceDirs dirsNew GLTv_config)
+      GLTf_sourceDirsReportFieldRefresh()
+      GLTi_writeLog('INFO sprintf(nil "Source dir toggled: %s" path))
     )
   )
 )
-
 procedure(GLTf_sourceDirsReportFieldRefresh()
-  let((dirs data)
-    dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-    data = nil
-    foreach(d dirs
-      data = append1(data list(if(cadr(d) then "v" else "x") car(d)))
+  let((data)
+    foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
+      data = append1(data list(
+        if(GLTi_assocGet('enabled d) then "v" else "x")
+        GLTi_assocGet('path d)))
     )
-    GLTf_sourceDirsReportFieldFill(data)
-    GLTf_removeSourceButtonSetEnabled(nil)  ; 刷新后无选中
+    GLTf_reportFill('tabPage_Skill_Management 'sourceDirsReportField data)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton nil)
   )
 )
 
-;; ===== scanButton =====
-
+;; ---------- 扫描与脚本列表 ----------
 procedure(GLTf_scanButtonCB(o_field g_scope)
   let((sourceDirs existingScripts selfPath result newScripts info sk msg names)
     sourceDirs = GLTi_assocGet('skillSourceDirs GLTv_config)
@@ -2290,21 +2012,19 @@ procedure(GLTf_scanButtonCB(o_field g_scope)
       info = cadr(result)
       newScripts = caddr(result)
       when(newScripts
-        GLTv_config = GLTi_assocSet('skillScripts
-          append(existingScripts newScripts) GLTv_config)
+        GLTv_config = GLTi_assocSet('skillScripts append(existingScripts newScripts) GLTv_config)
       )
       GLTf_skillReportFieldRefresh()
       GLTf_skillStatusLabelRefresh(info)
+      sk = GLTi_assocGet('skippedCount info)
       GLTi_writeLog('INFO sprintf(nil "Scan: scanned %d, added %d, skipped %d"
         GLTi_assocGet('scannedCount info)
         GLTi_assocGet('addedCount info)
-        GLTi_assocGet('skippedCount info)))
-      ; 有跳过时弹窗列出详情
-      sk = GLTi_assocGet('skippedCount info)
-      when(sk > 0
+        sk))
+      when(sk && sk > 0
         msg = sprintf(nil "Scanned: %d\nAdded: %d\nSkipped: %d"
-                      GLTi_assocGet('scannedCount info)
-                      GLTi_assocGet('addedCount info) sk)
+          GLTi_assocGet('scannedCount info)
+          GLTi_assocGet('addedCount info) sk)
         names = GLTi_assocGet('skippedInfo info)
         msg = strcat(msg "\n\nSkipped scripts:")
         foreach(n names msg = strcat(msg sprintf(nil "\n  %s — %s" car(n) cadr(n))))
@@ -2315,47 +2035,25 @@ procedure(GLTf_scanButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ===== skillStatusLabel =====
-
 procedure(GLTf_skillStatusLabelRefresh(info)
-  GLTf_skillStatusLabelFill(GLTi_assocGet('hint info))
+  GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel GLTi_assocGet('hint info))
 )
-
-;; ===== scriptPathField =====
-
-; 已废弃——填写类字段无需实时拦截，Add 按钮点击时校验
-;procedure(GLTf_scriptPathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-;  t
-;)
-
-; 已废弃——填写类字段无需失焦校验，按钮点击时验证
-;procedure(GLTf_scriptPathFieldBlurCB(o_field g_scope)
-;  let((value)
-;    value = GLTf_scriptPathFieldRead()
-;    unless(GLTi_pathIsValid(value)
-;      nil
-;    )
-;  )
-;)
-
-;; ===== addScriptButton =====
-
 procedure(GLTf_addScriptButtonCB(o_field g_scope)
   let((value scripts)
-    value = GLTf_scriptPathFieldRead()
+    value = GLTf_fieldRead('tabPage_Skill_Management 'scriptPathField)
     if(GLTi_pathIsValid(value) then
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      ; 查重
       if(GLTf_skillScriptPathExists(value scripts) then
         GLTf_showWarningDialog("Duplicate" "Script path already exists.")
         GLTi_writeLog('WARN sprintf(nil "Script already exists: %s" value))
       else
         GLTv_config = GLTi_assocSet('skillScripts
-          append1(scripts list(t GLTi_pathBasename(value) "unloaded" value))
-          GLTv_config)
+          append1(scripts list(
+            list('enabled t)
+            list('name GLTi_pathBasename(value))
+            list('path value))) GLTv_config)
         GLTf_skillReportFieldRefresh()
-        GLTf_scriptPathFieldFill("")
+        GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
         GLTi_writeLog('INFO sprintf(nil "Script added: %s" value))
       )
     else
@@ -2364,37 +2062,22 @@ procedure(GLTf_addScriptButtonCB(o_field g_scope)
     )
   )
 )
-
-;; 内部：检查脚本路径是否已存在
-procedure(GLTf_skillScriptPathExists(path scripts)
-  let((found)
-    found = nil
-    foreach(s scripts
-      when(GLTi_strEqual(nth(3 s) path)
-        found = t)
-    )
-    found
-  )
-)
-
-;; ===== removeScriptButton =====
-
 procedure(GLTf_removeScriptButtonCB(o_field g_scope)
   let((selected scripts choices selScripts newScripts)
-    selected = GLTf_skillReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
     if(selected && length(selected) > 0 then
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      choices = GLTf_skillReportFieldGetChoices()
-      selScripts = GLTf_getSelectedScripts(selected scripts choices)
-      newScripts = nil
-      foreach(s scripts
+      choices = GLTf_reportChoices('tabPage_Skill_Management 'skillReportField)
+      selScripts = GLTf_selectedRecords(selected choices scripts '(path) '(3))
+      newScripts = setof(s scripts
         let((found)
           found = nil
-          foreach(ss selScripts when(GLTi_strEqual(nth(3 s) nth(3 ss)) found = t))
-          unless(found newScripts = cons(s newScripts))
+          foreach(ss selScripts
+            when(GLTi_strEqual(GLTi_assocGet('path s) GLTi_assocGet('path ss)) found = t))
+          !found
         )
       )
-      GLTv_config = GLTi_assocSet('skillScripts reverse(newScripts) GLTv_config)
+      GLTv_config = GLTi_assocSet('skillScripts newScripts GLTv_config)
       GLTf_skillReportFieldRefresh()
       GLTi_writeLog('INFO sprintf(nil "Scripts removed: %d" length(scripts) - length(newScripts)))
     else
@@ -2403,57 +2086,33 @@ procedure(GLTf_removeScriptButtonCB(o_field g_scope)
   )
 )
 
-;; ===== skillApplyButton =====
-
+;; ---------- 加载 ----------
+procedure(GLTf_skillLoadScripts(force action)
+  let((scripts result info failures loaded)
+    scripts = GLTi_assocGet('skillScripts GLTv_config)
+    result = GLTi_loadScripts(scripts force GLTi_assocGet('loadedPaths GLTv_registry))
+    if(car(result) then
+      info = cadr(result)
+      loaded = caddr(result)
+      GLTv_registry = GLTi_assocSet('loadedPaths loaded GLTv_registry)
+      failures = GLTi_assocGet('failures info)
+      GLTf_skillReportFieldRefresh()
+      when(failures && length(failures) > 0
+        GLTf_skillShowLoadResult(action failures)
+      )
+      GLTi_writeLog('INFO sprintf(nil "%s: %d scripts, %d failed"
+        action length(scripts) length(failures)))
+    else
+      GLTi_writeLog('WARN sprintf(nil "%s failed: %s" action cadr(result)))
+    )
+  )
+)
 procedure(GLTf_skillApplyButtonCB(o_field g_scope)
-  let((scripts result updatedScripts info failures)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    result = GLTi_loadScripts(scripts nil)
-    if(car(result) then
-      info = cadr(result)
-      updatedScripts = caddr(result)
-      GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-      GLTf_registerLoadedPaths()
-      GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-      GLTf_skillReportFieldRefresh()
-      failures = cadr(info)
-      when(failures && length(failures) > 0
-        GLTf_skillShowLoadResult("Apply" failures)
-      )
-      GLTi_writeLog('INFO sprintf(nil "Apply: %d scripts, %d failed"
-        length(scripts) length(failures)))
-    else
-      GLTi_writeLog('WARN sprintf(nil "Apply failed: %s" cadr(result)))
-    )
-  )
+  GLTf_skillLoadScripts(nil "Apply")
 )
-
-;; ===== reloadAllButton =====
-
 procedure(GLTf_reloadAllButtonCB(o_field g_scope)
-  let((scripts result updatedScripts info failures)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    result = GLTi_loadScripts(scripts t)  ; forceReload=t
-    if(car(result) then
-      info = cadr(result)
-      updatedScripts = caddr(result)
-      GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-      GLTf_registerLoadedPaths()
-      GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-      GLTf_skillReportFieldRefresh()
-      failures = cadr(info)
-      when(failures && length(failures) > 0
-        GLTf_skillShowLoadResult("Reload All" failures)
-      )
-      GLTi_writeLog('INFO sprintf(nil "Reload All: %d scripts, %d failed"
-        length(scripts) length(failures)))
-    else
-      GLTi_writeLog('WARN sprintf(nil "Reload All failed: %s" cadr(result)))
-    )
-  )
+  GLTf_skillLoadScripts(t "Reload All")
 )
-
-;; 内部：显示加载结果弹窗
 procedure(GLTf_skillShowLoadResult(action failures)
   let((msg)
     msg = sprintf(nil "%s completed with %d failure(s):\n" action length(failures))
@@ -2464,112 +2123,55 @@ procedure(GLTf_skillShowLoadResult(action failures)
   )
 )
 
-;; ===== skillReportField =====
-
+;; ---------- 脚本报表 ----------
 procedure(GLTf_skillReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
-    selected = GLTf_skillReportFieldReadSelectedItems()
-    GLTf_removeScriptButtonSetEnabled(selected && length(selected) > 0)
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton (selected && length(selected) > 0))
   )
 )
-
 procedure(GLTf_skillReportFieldDoubleClickCB(fieldName itemIndex)
-  let((choices scripts row path entry idx)
-    choices = GLTf_skillReportFieldGetChoices()
-    row = nth(itemIndex choices)
-    unless(row
+  let((choices entry scripts scriptsNew path)
+    choices = GLTf_reportChoices('tabPage_Skill_Management 'skillReportField)
+    entry = car(GLTf_selectedRecords(list(itemIndex) choices
+      GLTi_assocGet('skillScripts GLTv_config) '(path) '(3)))
+    unless(entry
       GLTi_writeLog('DEBUG "Script double-click: row not found"))
-    when(row
-      path = nth(3 row)
+    when(entry
+      path = GLTi_assocGet('path entry)
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      entry = nil
-      idx = 0
-      foreach(s scripts
-        if(GLTi_strEqual(nth(3 s) path) then entry = s else idx = idx + 1))
-      unless(entry
-        GLTi_writeLog('WARN sprintf(nil "Script entry not found on double-click: %s" path)))
-      when(entry
-        GLTv_config = GLTi_assocSet('skillScripts
-          GLTf_skillUpdateListItem(scripts idx
-            list(if(car(entry) then nil else t) nth(1 entry) nth(2 entry) nth(3 entry)))
-          GLTv_config)
-        GLTf_skillReportFieldRefresh()
-        GLTi_writeLog('INFO sprintf(nil "Script toggled: %s — %s"
-          nth(1 entry) if(car(entry) then "disabled" else "enabled")))
-      )
+      scriptsNew = mapcar(lambda((s)
+        if(GLTi_strEqual(GLTi_assocGet('path s) path) then
+          GLTi_assocSet('enabled if(GLTi_assocGet('enabled s) then nil else t) s)
+        else s)) scripts)
+      GLTv_config = GLTi_assocSet('skillScripts scriptsNew GLTv_config)
+      GLTf_skillReportFieldRefresh()
+      GLTi_writeLog('INFO sprintf(nil "Script toggled: %s" path))
     )
   )
 )
-
 procedure(GLTf_skillReportFieldRefresh()
-  let((scripts data)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    data = nil
-    foreach(s scripts
+  let((data)
+    foreach(s GLTi_assocGet('skillScripts GLTv_config)
       data = append1(data list(
-        if(car(s) then "v" else "x")
-        nth(1 s)
+        if(GLTi_assocGet('enabled s) then "v" else "x")
+        GLTi_assocGet('name s)
         GLTf_skillGetStatus(s)
-        nth(3 s)))
+        GLTi_assocGet('path s)))
     )
-    GLTf_skillReportFieldFill(data)
-    GLTf_removeScriptButtonSetEnabled(nil)
+    GLTf_reportFill('tabPage_Skill_Management 'skillReportField data)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton nil)
   )
 )
-
-;; 内部：获取脚本 loaded 状态
 procedure(GLTf_skillGetStatus(script)
-  let((path)
-    path = nth(3 script)
-    if(member(path GLTi_assocGet('loadedPaths GLTv_registry)) then "loaded" else "unloaded")
-  )
-)
-
-;; 内部：更新列表中指定位置的元素
-procedure(GLTf_skillUpdateListItem(lst idx newItem)
-  let((result i)
-    result = nil
-    for(i 0 length(lst) - 1
-      result = cons(if(i == idx then newItem else nth(i lst)) result)
-    )
-    reverse(result)
-  )
-)
-
-;; ===== loadedPaths 维护 =====
-
-procedure(GLTf_registerLoadedPaths()
-  let((scripts)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    foreach(s scripts
-      when(GLTi_strEqual(nth(2 s) "loaded")
-        let((paths)
-          paths = GLTi_assocGet('loadedPaths GLTv_registry)
-          unless(member(nth(3 s) paths)
-            GLTv_registry = GLTi_assocSet('loadedPaths cons(nth(3 s) paths) GLTv_registry)
-            GLTi_writeLog('DEBUG sprintf(nil "Registering path: %s" nth(3 s)))
-          )
-        )
-      )
-    )
-  )
-)
-
-procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-  let((scripts newScripts)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    newScripts = nil
-    foreach(s scripts
-      newScripts = cons(list(car(s) nth(1 s)
-        if(member(nth(3 s) GLTi_assocGet('loadedPaths GLTv_registry)) then "loaded" else "unloaded")
-        nth(3 s)) newScripts)
-    )
-    GLTv_config = GLTi_assocSet('skillScripts reverse(newScripts) GLTv_config)
+  if(member(GLTi_pathToAbsolute(GLTi_assocGet('path script))
+           GLTi_assocGet('loadedPaths GLTv_registry))
+    "loaded"
+    "unloaded"
   )
 )
 
 ;; ========== frontend/f_cmd_management.il ==========
-;; ===================================================================
 ;; f_cmd_management.il — Page3 CMD Management 控件模块
 ;;
 ;; 职责：模式判定、三种 Add、Run、Remove、Refresh、Transfer、menuEnabled 切换、报表回填
@@ -2581,57 +2183,20 @@ procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
 ;;       u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
 ;; 持有数据：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
-;; ===================================================================
-
-;; ===== cmdSavePathField =====
-
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  let((value savedValue)
-    value = t_latestTextValue
-    savedValue = GLTi_assocGet('cmdSavePath GLTv_config)
-    GLTf_cmdSavePathHintLabelRefresh(value savedValue)
-    t
-  )
+  GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+    t_latestTextValue GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
+  t
 )
-
 procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
-  let((value savedValue finalValue)
-    value = GLTf_cmdSavePathFieldRead()
+  let((savedValue finalValue)
     savedValue = GLTi_assocGet('cmdSavePath GLTv_config)
-    if(GLTi_pathIsValid(value) then
-      finalValue = GLTi_pathEnsureTrailingSlash(value)
-    else
-      GLTi_writeLog('WARN sprintf(nil "CMD save path invalid, reverted to saved: %s" savedValue))
-      finalValue = savedValue
-    )
-    GLTf_cmdSavePathFieldFill(finalValue)
-    GLTf_cmdSavePathHintLabelRefresh(finalValue savedValue)
+    finalValue = GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField
+      t savedValue "CMD save path invalid, reverted to saved")
+    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+      finalValue savedValue "Invalid dir path format")
   )
 )
-
-;; ===== cmdSavePathHintLabel =====
-
-procedure(GLTf_cmdSavePathHintLabelRefresh(value savedValue)
-  let((text)
-    cond(
-      (GLTi_strEqual(value "")
-        text = "Empty"
-      )
-      (GLTi_strEqual(value savedValue)
-        text = if(GLTi_pathIsValid(value) then "" else "Invalid dir path format")
-      )
-      (GLTi_pathIsValid(value)
-        text = "Save required"
-      )
-      (t
-        text = "Invalid dir path format"
-      )
-    )
-    GLTf_cmdSavePathHintLabelFill(text)
-  )
-)
-
-;; ===== cmdNameField =====
 
 procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)
@@ -2645,27 +2210,16 @@ procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
   )
 )
 
-;; ===== cmdReminderCheck =====
-
-;; ===== cmdCommandField =====
 
 procedure(GLTf_cmdCommandFieldChangedCB()
   t
 )
 
-;; ===== cmdHintLabel =====
-
-procedure(GLTf_cmdHintLabelRefresh(message)
-  GLTf_cmdHintLabelFill(message)
-)
-
-;; ===== cmdRunButton =====
-
 procedure(GLTf_cmdRunButtonCB(o_field g_scope)
   let((content mode result)
-    content = GLTf_cmdCommandFieldRead()
+    content = GLTf_fieldRead('tabPage_CMD_Management 'cmdCommandField)
     if(GLTi_strEqual(GLTi_strTrim(content) "") then
-      GLTf_cmdHintLabelRefresh("Command is required")
+      GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel "Command is required")
     else
     mode = GLTf_classifyCmdMode(content)
     cond(
@@ -2679,7 +2233,7 @@ procedure(GLTf_cmdRunButtonCB(o_field g_scope)
           )
         )
         GLTi_writeLog('INFO sprintf(nil "CMD Run (file): %s" cadr(result)))
-        GLTf_cmdHintLabelRefresh(cadr(result))
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel cadr(result))
       )
       ((mode == 'command)
         result = GLTi_executeExpr(content)
@@ -2690,25 +2244,23 @@ procedure(GLTf_cmdRunButtonCB(o_field g_scope)
           printf("GL_Tools Run Error:\n%s\n" if(caddr(result) caddr(result) ""))
           GLTi_writeLog('WARN sprintf(nil "CMD Run (command) failed: %s" if(caddr(result) caddr(result) "")))
         )
-        GLTf_cmdHintLabelRefresh(cadr(result))
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel cadr(result))
       )
     )
     )
   )
 )
 
-;; ===== cmdAddButton =====
-
 procedure(GLTf_cmdAddButtonCB(o_field g_scope)
   prog((content mode name cmdInput opts result answer)
-    content = GLTf_cmdCommandFieldRead()
+    content = GLTf_fieldRead('tabPage_CMD_Management 'cmdCommandField)
     if(GLTi_strEqual(GLTi_strTrim(content) "") then
       GLTi_writeLog('WARN "CMD add rejected: empty content")
-      GLTf_cmdHintLabelRefresh("Command is required")
+      GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel "Command is required")
       return(nil)
     )
     mode = GLTf_classifyCmdMode(content)
-    name = GLTf_cmdNameFieldRead()
+    name = GLTf_fieldRead('tabPage_CMD_Management 'cmdNameField)
     cond(
       ((mode == 'singleFile)
         GLTi_writeLog('DEBUG sprintf(nil "CMD add (singleFile): %s" GLTi_strTrim(content)))
@@ -2734,14 +2286,14 @@ procedure(GLTf_cmdAddButtonCB(o_field g_scope)
         when(GLTi_strEqual(name "")
           GLTi_writeLog('DEBUG sprintf(nil "CMD add (multiFile): %d lines" length(GLTi_strSplitLines(content))))
         )
-        GLTf_cmdNameFieldFill("")
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField "")
         cmdInput = GLTf_buildCmdInput()
         GLTf_cmdAddMultiFileRound(GLTi_assocGet('cmdPresets GLTv_config) cmdInput)
       )
       ((mode == 'command)
         if(GLTi_strEqual(name "") then
           GLTi_writeLog('WARN "CMD add (command) rejected: name required")
-          GLTf_cmdHintLabelRefresh("Name is required")
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel "Name is required")
           return(nil)
         )
         GLTi_writeLog('DEBUG sprintf(nil "CMD add (command): %s" name))
@@ -2773,7 +2325,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
       GLTf_cmdPresetsReportFieldRefresh()
-      GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint info))
+      GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "CMD added: %s" GLTi_assocGet('hint info)))
     else
       cond(
@@ -2824,7 +2376,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
         )
         (t
           GLTi_writeLog('WARN "CMD add failed: unexpected conflict")
-          GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint info))
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
         )
       )
     )
@@ -2844,7 +2396,7 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
       GLTi_writeLog('INFO sprintf(nil "Multi-file add: %s" GLTi_assocGet('hint info)))
     )
     GLTf_cmdPresetsReportFieldRefresh()
-    GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint info))
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
     remaining = GLTi_assocGet('remaining info)
     ; 注：本应在此设置快速路径——全成功时 remaining 三列表全空则提前返回。
     ; 但后端 buildInfo 永远包含 remaining 键（即使子列表全空），条件永假；
@@ -2860,7 +2412,7 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
       if(answer then
         let((newContent newCmdInput result2 s2 i2 p2 rem2)
           newContent = GLTf_buildRemainingContent(fileNotFound nameConflict pathConflict)
-          GLTf_cmdCommandFieldFill(newContent)
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField newContent)
           newCmdInput = list(list('name "") list('content newContent)
             list('reminderEnabled GLTi_assocGet('reminderEnabled cmdInput)))
           result2 = GLTi_addMultiFileCmd(presets newCmdInput
@@ -2876,10 +2428,10 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
             GLTi_writeLog('WARN sprintf(nil "Multi-file add all failed: %s" GLTi_assocGet('hint i2)))
           )
           GLTf_cmdPresetsReportFieldRefresh()
-          GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint i2))
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint i2))
           rem2 = GLTi_assocGet('remaining i2)
           when(rem2
-            GLTf_cmdCommandFieldFill(GLTf_buildRemainingContent(
+            GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField GLTf_buildRemainingContent(
               GLTi_assocGet('fileNotFound rem2)
               GLTi_assocGet('nameConflict rem2)
               GLTi_assocGet('pathConflict rem2)))
@@ -2888,7 +2440,7 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
         )
       else
         GLTi_writeLog('INFO "Multi-file add retry declined")
-        GLTf_cmdCommandFieldFill(GLTf_buildRemainingContent(
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField GLTf_buildRemainingContent(
           fileNotFound nameConflict pathConflict))
         GLTf_cmdAddShowConflictInfo(info remaining)
       )
@@ -2896,7 +2448,7 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
       when(nameConflict && length(nameConflict) > 0 || pathConflict && length(pathConflict) > 0
         GLTi_writeLog('WARN sprintf(nil "Multi-file add conflicts: %d name, %d path"
           length(nameConflict) length(pathConflict)))
-        GLTf_cmdCommandFieldFill(GLTf_buildRemainingContent(
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField GLTf_buildRemainingContent(
           fileNotFound nameConflict pathConflict))
         GLTf_cmdAddShowConflictInfo(info remaining)
       )
@@ -2914,7 +2466,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
       GLTf_cmdPresetsReportFieldRefresh()
-      GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint info))
+      GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "Command CMD added: %s" GLTi_assocGet('hint info)))
     else
       cond(
@@ -2955,7 +2507,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
         )
         (t
           GLTi_writeLog('WARN "Command CMD add failed: unexpected conflict")
-          GLTf_cmdHintLabelRefresh(GLTi_assocGet('hint info))
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
         )
       )
     )
@@ -3002,24 +2554,22 @@ procedure(GLTf_buildRemainingContent(fileNotFound nameConflict pathConflict)
   )
 )
 
-;; ===== cmdRemoveButton =====
-
 procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
-    selected = GLTf_cmdPresetsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
-      choices = GLTf_cmdPresetsReportFieldGetChoices()
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            when(nth(2 p) == 'cmd
-              GLTi_deleteCmdFile(nth(1 p)))
+            when(GLTi_assocGet('type p) == 'cmd
+              GLTi_deleteCmdFile(GLTi_assocGet('path p)))
           else
             newPresets = cons(p newPresets)
           )
@@ -3034,40 +2584,19 @@ procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdPresetsReportField =====
-
-;; 将 ReportField（可能已排序）的选择索引转为 presets 条目
-;; 方法：从 choices 行取 name+path，回 presets 搜匹配项，排序后也正确
-procedure(GLTf_cmdGetSelectedPresets(selected presets choices)
-  let((result row name path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      name = nth(2 row)
-      path = nth(3 row)
-      foreach(p presets
-        when(GLTi_strEqual(nth(0 p) name) && GLTi_strEqual(nth(1 p) path)
-          result = append1(result p))
-      )
-    )
-    result
-  )
-)
-
 procedure(GLTf_cmdPresetsReportFieldSelectionCB(fieldName selectedItems)
   let((selected hasSelection)
-    selected = GLTf_cmdPresetsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     hasSelection = selected && length(selected) > 0
-    GLTf_cmdRemoveButtonSetEnabled(hasSelection)
-    GLTf_cmdTransferButtonSetEnabled(hasSelection)
-    GLTf_cmdInsertToMenuButtonSetEnabled(hasSelection)
-    GLTf_cmdRemoveFromMenuButtonSetEnabled(hasSelection)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveButton hasSelection)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdTransferButton hasSelection)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdInsertToMenuButton hasSelection)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton hasSelection)
   )
 )
-
 procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
   let((choices presets row entry name path)
-    choices = GLTf_cmdPresetsReportFieldGetChoices()
+    choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
     row = nth(itemIndex choices)
     unless(row
       GLTi_writeLog('DEBUG "CMD double-click: row not found")
@@ -3078,71 +2607,66 @@ procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       entry = nil
       foreach(p presets
-        when(GLTi_strEqual(nth(0 p) name) && GLTi_strEqual(nth(1 p) path)
+        when(GLTi_strEqual(GLTi_assocGet('name p) name) && GLTi_strEqual(GLTi_assocGet('path p) path)
           entry = p))
       unless(entry
         GLTi_writeLog('WARN sprintf(nil "CMD entry not found on double-click: %s" name))
       )
       when(entry
-        GLTf_cmdNameFieldFill(nth(0 entry))
-        GLTf_cmdReminderCheckFill(nth(4 entry))
-        if(nth(2 entry) == 'cmd then
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField GLTi_assocGet('name entry))
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck GLTi_assocGet('reminderEnabled entry))
+        if(GLTi_assocGet('type entry) == 'cmd then
           let((readResult)
-            readResult = GLTi_readFileContent(nth(1 entry))
+            readResult = GLTi_readFileContent(GLTi_assocGet('path entry))
             if(car(readResult) then
-              GLTf_cmdCommandFieldFill(caddr(readResult))
+              GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField caddr(readResult))
             else
               GLTi_writeLog('WARN sprintf(nil "Cannot read CMD file: %s" cadr(readResult)))
             )
           )
         else
-          GLTf_cmdCommandFieldFill(nth(1 entry))
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField GLTi_assocGet('path entry))
         )
         GLTi_writeLog('INFO sprintf(nil "CMD preset loaded: %s" name))
       )
     )
   )
 )
-
 procedure(GLTf_cmdPresetsReportFieldRefresh()
   let((presets data)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     data = nil
     foreach(p presets
       data = append1(data list(
-        if(nth(3 p) then "v" else "x")
-        if(nth(2 p) == 'cmd then "cmd" else "file")
-        nth(0 p)
-        nth(1 p)
-        sprintf(nil "%d" nth(5 p))
-        nth(6 p)
-        if(nth(4 p) then "v" else "x")
+        if(GLTi_assocGet('menuEnabled p) then "v" else "x")
+        if(GLTi_assocGet('type p) == 'cmd then "cmd" else "file")
+        GLTi_assocGet('name p)
+        GLTi_assocGet('path p)
+        sprintf(nil "%d" GLTi_assocGet('executionCount p))
+        GLTi_assocGet('lastModifiedTime p)
+        if(GLTi_assocGet('reminderEnabled p) then "v" else "x")
       ))
     )
-    GLTf_cmdPresetsReportFieldFill(data)
-    GLTf_cmdRemoveButtonSetEnabled(nil)
-    GLTf_cmdTransferButtonSetEnabled(nil)
-    GLTf_cmdInsertToMenuButtonSetEnabled(nil)
-    GLTf_cmdRemoveFromMenuButtonSetEnabled(nil)
-    GLTf_cmdToggleAllButtonSetEnabled(
-      length(presets) > 0
-      if(GLTf_cmdAllMenuEnabled(presets) then "Remove All from Menu" else "Insert All to Menu")
-    )
+    GLTf_reportFill('tabPage_CMD_Management 'cmdPresetsReportField data)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveButton nil)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdTransferButton nil)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdInsertToMenuButton nil)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton nil)
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdToggleAllButton length(presets) > 0)
+    GLTf_fieldSetText('tabPage_CMD_Management 'cmdToggleAllButton
+      if(GLTf_cmdAllMenuEnabled(presets) then "Remove All from Menu" else "Insert All to Menu"))
   )
 )
-
 procedure(GLTf_cmdAllMenuEnabled(presets)
   let((allEnabled)
     allEnabled = t
     foreach(p presets
-      unless(nth(3 p)
+      unless(GLTi_assocGet('menuEnabled p)
         allEnabled = nil)
     )
     allEnabled
   )
 )
-
-;; ===== cmdRefreshButton =====
 
 procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
   let((presets newPresets)
@@ -3150,14 +2674,15 @@ procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
     newPresets = nil
     foreach(p presets
       let((mtimeResult newMtime)
-        mtimeResult = GLTi_getFileModifiedTime(nth(1 p))
+        mtimeResult = GLTi_getFileModifiedTime(GLTi_assocGet('path p))
         unless(car(mtimeResult)
-          GLTi_writeLog('DEBUG sprintf(nil "Refresh: mtime unavailable for %s" nth(1 p))))
-        newMtime = if(car(mtimeResult) then caddr(mtimeResult) else nth(6 p))
-        if(GLTi_strEqual(newMtime nth(6 p)) then
+          GLTi_writeLog('DEBUG sprintf(nil "Refresh: mtime unavailable for %s" GLTi_assocGet('path p))))
+        newMtime = if(car(mtimeResult) then caddr(mtimeResult) else GLTi_assocGet('lastModifiedTime p))
+        if(GLTi_strEqual(newMtime GLTi_assocGet('lastModifiedTime p)) then
           newPresets = cons(p newPresets)
         else
-          newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) nth(3 p) nth(4 p) 0 newMtime) newPresets)
+          newPresets = cons(GLTi_assocSet('lastModifiedTime newMtime
+            GLTi_assocSet('executionCount 0 p)) newPresets)
         )
       )
     )
@@ -3167,23 +2692,21 @@ procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdInsertToMenuButton =====
-
 procedure(GLTf_cmdInsertToMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
-    selected = GLTf_cmdPresetsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
-      choices = GLTf_cmdPresetsReportFieldGetChoices()
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) t nth(4 p) nth(5 p) nth(6 p)) newPresets)
+            newPresets = cons(GLTi_assocSet('menuEnabled t p) newPresets)
           else
             newPresets = cons(p newPresets)
           )
@@ -3198,23 +2721,21 @@ procedure(GLTf_cmdInsertToMenuButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdRemoveFromMenuButton =====
-
 procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
-    selected = GLTf_cmdPresetsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
-      choices = GLTf_cmdPresetsReportFieldGetChoices()
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) nil nth(4 p) nth(5 p) nth(6 p)) newPresets)
+            newPresets = cons(GLTi_assocSet('menuEnabled nil p) newPresets)
           else
             newPresets = cons(p newPresets)
           )
@@ -3229,16 +2750,14 @@ procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdToggleAllButton =====
-
 procedure(GLTf_cmdToggleAllButtonCB(o_field g_scope)
   let((presets allEnabled newPresets)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     allEnabled = GLTf_cmdAllMenuEnabled(presets)
     newPresets = nil
     foreach(p presets
-      newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) if(allEnabled then nil else t)
-        nth(4 p) nth(5 p) nth(6 p)) newPresets)
+      newPresets = cons(GLTi_assocSet('menuEnabled
+        if(allEnabled then nil else t) p) newPresets)
     )
     GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
     GLTf_cmdPresetsReportFieldRefresh()
@@ -3247,45 +2766,37 @@ procedure(GLTf_cmdToggleAllButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdTransferButton =====
-
 procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
-  let((selected presets choices selPresets newPresets scripts dups path)
-    selected = GLTf_cmdPresetsReportFieldReadSelectedItems()
+  let((selected presets choices selPresets scripts dups path)
+    selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
-      choices = GLTf_cmdPresetsReportFieldGetChoices()
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      newPresets = nil
       dups = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            path = nth(1 p)
+            path = GLTi_assocGet('path p)
             let((dup)
               dup = nil
-              foreach(s scripts when(GLTi_strEqual(nth(3 s) path) dup = t))
+              foreach(s scripts when(GLTi_strEqual(GLTi_assocGet('path s) path) dup = t))
               if(dup then
-                dups = append1(dups nth(0 p))
-                newPresets = cons(p newPresets)
+                dups = append1(dups GLTi_assocGet('name p))
               else
-                scripts = append1(scripts list(t GLTi_pathBasename(path) "unloaded" path))
+                scripts = append1(scripts list(list('enabled t) list('name GLTi_pathBasename(path)) list('path path)))
               )
             )
-          else
-            newPresets = cons(p newPresets)
           )
         )
       )
-      GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
       GLTv_config = GLTi_assocSet('skillScripts scripts GLTv_config)
-      GLTf_cmdPresetsReportFieldRefresh()
       GLTf_skillReportFieldRefresh()
-      GLTi_writeLog('INFO sprintf(nil "CMD transfer: %d moved, %d skipped"
+      GLTi_writeLog('INFO sprintf(nil "CMD copied to Skill: %d added, %d skipped"
         length(selPresets) - length(dups) length(dups)))
       when(dups
         let((msg)
@@ -3299,8 +2810,6 @@ procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ===== CMD Add 辅助函数 =====
 
 procedure(GLTf_classifyCmdMode(content)
   let((lines nonEmptyLines count allFileLines)
@@ -3328,15 +2837,13 @@ procedure(GLTf_classifyCmdMode(content)
     )
   )
 )
-
 procedure(GLTf_buildCmdInput()
   list(
-    list('name GLTf_cmdNameFieldRead())
-    list('content GLTf_cmdCommandFieldRead())
-    list('reminderEnabled GLTf_cmdReminderCheckRead())
+    list('name GLTf_fieldRead('tabPage_CMD_Management 'cmdNameField))
+    list('content GLTf_fieldRead('tabPage_CMD_Management 'cmdCommandField))
+    list('reminderEnabled GLTf_fieldRead('tabPage_CMD_Management 'cmdReminderCheck))
   )
 )
-
 procedure(GLTf_buildAddOpts(validateFileExistence action)
   list(
     list('validateFileExistence validateFileExistence)
@@ -3345,7 +2852,6 @@ procedure(GLTf_buildAddOpts(validateFileExistence action)
 )
 
 ;; ========== frontend/f_menu.il ==========
-;; ===================================================================
 ;; f_menu.il — 菜单注册表与菜单运行时模块
 ;;
 ;; 职责：三栏注册表维护（system/cmd/plugins）、菜单重建、cmd_* 运行时行为
@@ -3354,16 +2860,14 @@ procedure(GLTf_buildAddOpts(validateFileExistence action)
 ;; 持有变量：GLTv_registry、GLTv_menu
 ;; 读取变量：GLTv_config.cmdPresets
 ;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
-;; ===================================================================
 
 ;; 内部：构造菜单节点
-procedure(GLTf_menuBuildNode(id label type callback enabled children)
+procedure(GLTf_menuBuildNode(id label type callback children)
   list(
     list('id id)
     list('label label)
     list('type type)
     list('callback callback)
-    list('enabled enabled)
     list('children children)
   )
 )
@@ -3448,7 +2952,7 @@ procedure(GLTf_rebuildMenu()
     allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))
     when(GLTi_assocGet('plugins reg)
       allItems = append1(allItems
-        GLTf_menuBuildNode("sep_plugins" "" 'separator nil t nil))
+        GLTf_menuBuildNode("sep_plugins" "" 'separator nil nil))
     )
     allItems = append(allItems GLTi_assocGet('cmd reg))
     menuItems = GLTf_menuBuildRenderableItems(allItems)
@@ -3491,8 +2995,8 @@ procedure(GLTf_initSystemItems()
     systemItems = GLTi_assocGet('system reg)
     unless(systemItems
       systemItems = list(
-        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil)
-        GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
+        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm nil)
+        GLTf_menuBuildNode("sep_cmd" "" 'separator nil nil)
       )
       reg = GLTi_assocSet('system systemItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
@@ -3512,13 +3016,13 @@ procedure(GLTf_refreshCmdItems()
     cmdItems = nil
     when(presets
       foreach(p presets
-        when(nth(3 p)  ; menuEnabled=t
+        when(GLTi_assocGet('menuEnabled p)  ; menuEnabled=t
           let((cmdName cmdPath)
-            cmdName = nth(0 p)
-            cmdPath = nth(1 p)
+            cmdName = GLTi_assocGet('name p)
+            cmdPath = GLTi_assocGet('path p)
             cmdItems = append1(cmdItems
               GLTf_menuBuildNode(sprintf(nil "cmd_%s" cmdName) cmdName 'item
-                list('GLTf_menuCmdCallback cmdPath) t nil))
+                list('GLTf_menuCmdCallback cmdPath) nil))
           )
         )
       )
@@ -3540,7 +3044,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
     ; 查找对应 preset
     found = nil
     foreach(p presets
-      when(GLTi_strEqual(nth(1 p) cmdPath)
+      when(GLTi_strEqual(GLTi_assocGet('path p) cmdPath)
         entry = p
         found = t
       )
@@ -3557,7 +3061,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
         GLTi_writeLog('DEBUG sprintf(nil "mtime unavailable, using old value: %s" cmdPath)))
       when(car(mtimeResult)
         newMtime = caddr(mtimeResult)
-        oldMtime = nth(6 entry)
+        oldMtime = GLTi_assocGet('lastModifiedTime entry)
         unless(GLTi_strEqual(newMtime oldMtime)
           ; 有变化 → 清零计数 + 更新时间
           GLTi_writeLog('DEBUG sprintf(nil "CMD modified, count reset: %s" cmdPath))
@@ -3567,8 +3071,8 @@ procedure(GLTf_menuCmdCallback(cmdPath)
       )
     )
     ; 2. 提醒检查
-    when(nth(4 entry) && nth(5 entry) > 0  ; reminderEnabled && executionCount > 0
-      answer = GLTf_askYesNoDialog("Confirm Re-run" sprintf(nil "This command has been executed %d time(s). Continue?" nth(5 entry)))
+    when(GLTi_assocGet('reminderEnabled entry) && GLTi_assocGet('executionCount entry) > 0  ; reminderEnabled && executionCount > 0
+      answer = GLTf_askYesNoDialog("Confirm Re-run" sprintf(nil "This command has been executed %d time(s). Continue?" GLTi_assocGet('executionCount entry)))
       unless(answer
         GLTi_writeLog('INFO sprintf(nil "CMD re-run cancelled: %s" cmdPath))
         return(nil)  ; 用户取消
@@ -3581,7 +3085,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
       if(cadr(r) then
         ; 成功 → 计数 +1
         GLTi_writeLog('INFO sprintf(nil "CMD executed: %s" cmdPath))
-        GLTf_menuUpdateCmdEntry(cmdPath t nth(6 entry))
+        GLTf_menuUpdateCmdEntry(cmdPath t GLTi_assocGet('lastModifiedTime entry))
       else
         ; 失败弹窗
         GLTi_writeLog('WARN sprintf(nil "CMD execution failed: %s" cmdPath))
@@ -3597,7 +3101,7 @@ procedure(GLTf_menuFindCmdEntry(cmdPath)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     found = nil
     foreach(p presets
-      when(GLTi_strEqual(nth(1 p) cmdPath)
+      when(GLTi_strEqual(GLTi_assocGet('path p) cmdPath)
         unless(found
           found = p
         )
@@ -3613,12 +3117,14 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     newPresets = nil
     foreach(p presets
-      if(GLTi_strEqual(nth(1 p) cmdPath) then
-        newPresets = cons(list(
-          nth(0 p) nth(1 p) nth(2 p) nth(3 p) nth(4 p)
-          if(incrementCount then nth(5 p) + 1 else 0)
-          if(newMtime then newMtime else nth(6 p)
-        )) newPresets)
+      if(GLTi_strEqual(GLTi_assocGet('path p) cmdPath) then
+        let((updated)
+          updated = GLTi_assocSet('executionCount
+            if(incrementCount then GLTi_assocGet('executionCount p) + 1 else 0) p)
+          updated = GLTi_assocSet('lastModifiedTime
+            if(newMtime then newMtime else GLTi_assocGet('lastModifiedTime p)) updated)
+          newPresets = cons(updated newPresets)
+        )
       else
         newPresets = cons(p newPresets)
       )
@@ -3628,23 +3134,25 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
 )
 
 ;; ========== frontend/f_ext_interface.il ==========
-;; ===================================================================
 ;; f_ext_interface.il — GLT_* 第三方扩展接口 + 轻量插件
 ;;
 ;; 职责：菜单注册/注销 + 轻量化插件构建（自动生成 HI 表单）
-;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il
+;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il、b_file_io.il、b_persistence.il
 ;; 持有变量：GLTv_registry、GLTv_litePluginForms
 ;;
 ;; 公共 API：
-;;   GLT_addMenuItem(label [?callback] [?type] [?enabled] [?parent] [?id])
+;;   GLT_addMenuItem(label [?callback] [?type] [?parent] [?id])
 ;;     => list(t/nil, info, result)
 ;;   GLT_removeMenuItem(id)
 ;;     => list(t/nil, info, result)
 ;;   GLT_litePlugin(label funcName paramSpecs [parent])
 ;;     => list(t/nil, info, result)
-;; ===================================================================
+;;   GLT_getCacheDir()
+;;   GLT_regGet(key [default])
+;;   GLT_regSet(key value)
+;;   GLT_regRemove(key)
+;;   GLT_regKeys([prefix])
 
-;; ===== 内部原子函数 =====
 
 ;; 占位回调：当用户未提供 callback 时自动绑定
 procedure(GLTf_emptyCallback()
@@ -3836,16 +3344,7 @@ procedure(GLTf_replaceNodeChildren(nodes label newChildren)
     result = nil
     foreach(node nodes
       if(GLTi_strEqual(GLTi_assocGet('label node) label) then
-        result = append1(result
-          GLTf_menuBuildNode(
-            GLTi_assocGet('id node)
-            GLTi_assocGet('label node)
-            GLTi_assocGet('type node)
-            GLTi_assocGet('callback node)
-            GLTi_assocGet('enabled node)
-            newChildren
-          )
-        )
+        result = append1(result GLTi_assocSet('children newChildren node))
       else
         result = append1(result node)
       )
@@ -3897,7 +3396,7 @@ procedure(GLTf_ensurePathRecur(nodes segments pathPrefix newNode rootMenuItems)
       ; 节点不存在 → 创建 type='submenu 中间容器节点
       subId = GLTf_generateId(pathPrefix carSeg)
       subId = GLTf_resolveIdConflict(rootMenuItems subId nil nil)
-      subNode = GLTf_menuBuildNode(subId carSeg 'submenu nil t nil)
+      subNode = GLTf_menuBuildNode(subId carSeg 'submenu nil nil)
       newNodes = append1(nodes subNode)
       recResult = GLTf_ensurePathRecur(newNodes segments pathPrefix newNode rootMenuItems)
       return(recResult)
@@ -3935,16 +3434,7 @@ procedure(GLTf_removeFromTree(nodes id)
             children = GLTi_assocGet('children node)
             if(children then
               newChildren = GLTf_removeFromTree(children id)
-              result = append1(result
-                GLTf_menuBuildNode(
-                  GLTi_assocGet('id node)
-                  GLTi_assocGet('label node)
-                  GLTi_assocGet('type node)
-                  GLTi_assocGet('callback node)
-                  GLTi_assocGet('enabled node)
-                  newChildren
-                )
-              )
+              result = append1(result GLTi_assocSet('children newChildren node))
             else
               result = append1(result node)
             )
@@ -3981,12 +3471,10 @@ procedure(GLTf_invalidateLitePluginFormsInTree(nodes)
   t
 )
 
-;; ===== 内部：统一注册节点 =====
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
 ;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
-
-procedure(GLTf_registerNode(label type callback enabled parent id children)
+procedure(GLTf_registerNode(label type callback parent id children)
   prog((segments menuItems newNode ensureResult errorSeg oldNode)
     ; --- 归一化 parent ---
     parent = if(parent then parent else "/")
@@ -4045,7 +3533,7 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
       id = GLTf_resolveIdConflict(menuItems id parent label)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled children)
+    newNode = GLTf_menuBuildNode(id label type callback children)
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
@@ -4068,16 +3556,13 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
   )
 )
 
-;; ===== 公共 API =====
 
 ;; GLT_addMenuItem — 第三方菜单注册。item / separator 类型。
 ;; GLT_litePlugin   — 轻量插件注册。type='litePlugin，children 存 spec。
 ;; 两者均委托 GLTf_registerNode 完成实际注册。
 ;; 注册仅更新注册表，不自动重建菜单。
 
-;; ===================================================================
 ;; litePlugin 内部函数
-;; ===================================================================
 
 ;; 运行时错误报告：写日志、打印 CIW，并在可用时弹警告框。
 ;; 用于 Run 阶段的参数/目标函数校验失败，避免向宿主裸抛异常。
@@ -4294,7 +3779,6 @@ procedure(GLTf_litePlugin_parseFloatValue(ps raw)
 )
 
 ;; 字段类型 → HI 控件
-
 procedure(GLTf_litePlugin_buildField(label type default fieldSym @optional options)
   case(type
     ('string
@@ -4368,7 +3852,6 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym @optional optio
 )
 
 ;; 表单创建
-
 procedure(GLTf_litePlugin_createForm(id spec)
   let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form
        hasLibName hasCellName hasViewName needsAutoLib needsAutoCell
@@ -4536,7 +4019,6 @@ procedure(GLTf_litePlugin_createForm(id spec)
 )
 
 ;; 菜单回调：打开表单（统一入口）
-
 procedure(GLTf_litePluginCB(id)
   prog((node spec form)
     node = GLTf_findNodeById(
@@ -4560,7 +4042,6 @@ procedure(GLTf_litePluginCB(id)
 )
 
 ;; Run 按钮回调：收集参数 → 类型转换 → apply(funcName args)
-
 procedure(GLTf_litePluginRunCB(o_field g_scope)
   prog((form spec funcName paramSpecs args idx)
     form = hiGetCurrentForm()
@@ -4620,7 +4101,6 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 )
 
 ;; 主函数：GLT_litePlugin — 委托 GLTf_registerNode 注册，仅做 id 预生成
-
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
   prog((segments id psErr)
     ;; 注册阶段校验 paramSpecs / options，非法声明直接拒绝
@@ -4639,21 +4119,18 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
       GLTf_generateId(segments label) parent label)
 
     return(GLTf_registerNode(label 'litePlugin
-      list('GLTf_litePluginCB id) t parent id
+      list('GLTf_litePluginCB id) parent id
       list(list('funcName funcName) list('paramSpecs paramSpecs))))
   )
 )
 
-;; ===================================================================
 ;; 公共 API
-;; ===================================================================
-
-procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (parent "/") (id nil))
   prog(()
     unless(type == 'item || type == 'separator
       return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
-    return(GLTf_registerNode(label type callback enabled parent id nil))
+    return(GLTf_registerNode(label type callback parent id nil))
   )
 )
 
@@ -4687,7 +4164,170 @@ procedure(GLT_removeMenuItem(id)
   )
 )
 
-;; ===== 调试开关 =====
+
+;; 内部：返回当前已初始化会话的主配置文件路径；未初始化返回 nil
+procedure(GLTf_configFilePath()
+  let((configPath)
+    configPath = nil
+    when(boundp('GLTv_bootstrap) && GLTv_bootstrap
+      configPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+    )
+    if(stringp(configPath) && strlen(configPath) > 0 then configPath else nil)
+  )
+)
+
+;; 内部：key 必须为非空字符串且不能是纯空白
+procedure(GLTf_dataRegistryKeyValid(key)
+  if(stringp(key) then
+    strlen(GLTi_strTrim(key)) > 0
+  else
+    nil
+  )
+)
+
+;; 获取已绝对化且带尾随 / 的插件共享缓存目录；不存在时自动递归创建
+procedure(GLT_getCacheDir()
+  prog((configPath cacheDir path dirResult makePath)
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(nil)
+    )
+    cacheDir = GLTi_assocGet('cacheDir GLTv_config)
+    path = GLTi_configCachePath(configPath cacheDir)
+    unless(path
+      return(nil)
+    )
+    makePath = if(GLTi_strEndsWith(path "/") then
+      substring(path 1 strlen(path) - 1)
+    else
+      path)
+    unless(GLTi_strEqual(makePath "")
+      dirResult = GLTi_ensureDirectory(makePath)
+      unless(car(dirResult)
+        return(nil)
+      )
+    )
+    return(path)
+  )
+)
+
+;; 输入：key — 键名；default — 键不存在/非法/未初始化时的返回值
+;; 输出：已存值或 default
+;; 功能：读取轻量化数据注册表；任何读取或文件错误均按 default 返回，不抛异常。
+procedure(GLT_regGet(key @optional default)
+  prog((configPath loadResult entry)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(default)
+    )
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(default)
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      GLTi_writeLog('WARN sprintf(nil "GLT_regGet failed: %s" cadr(loadResult)))
+      return(default)
+    )
+    entry = assoc(key caddr(loadResult))
+    return(if(entry then cadr(entry) else default))
+  )
+)
+
+;; 输入：key — 键名；value — 可序列化纯值
+;; 输出：(ok info)
+;; 功能：校验 key/value 与保留前缀后更新内存条目并即时落盘。
+procedure(GLT_regSet(key value)
+  prog((configPath loadResult entries saveResult)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(list(nil "key must be a non-empty string"))
+    )
+    when(GLTi_strStartsWith(key "GLT/")
+      return(list(nil "key prefix 'GLT/' is reserved for framework internals"))
+    )
+    unless(GLTi_dataRegistryValueValid(value)
+      return(list(nil "value is not serializable (unsupported type)"))
+    )
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(list(nil "GL_Tools not initialized"))
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      return(list(nil cadr(loadResult)))
+    )
+    entries = GLTi_assocSet(key value caddr(loadResult))
+    saveResult = GLTi_dataRegistrySave(configPath entries)
+    if(car(saveResult) then
+      return(list(t ""))
+    else
+      return(list(nil cadr(saveResult)))
+    )
+  )
+)
+
+;; 输入：key — 键名
+;; 输出：(ok info)
+;; 功能：校验 key 与保留前缀后删除指定键并即时落盘；不存在时幂等成功。
+procedure(GLT_regRemove(key)
+  prog((configPath loadResult entries found newEntries saveResult)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(list(nil "key must be a non-empty string"))
+    )
+    when(GLTi_strStartsWith(key "GLT/")
+      return(list(nil "key prefix 'GLT/' is reserved for framework internals"))
+    )
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(list(nil "GL_Tools not initialized"))
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      return(list(nil cadr(loadResult)))
+    )
+    entries = caddr(loadResult)
+    found = assoc(key entries)
+    if(found then
+      newEntries = nil
+      foreach(entry entries
+        unless(GLTi_strEqual(car(entry) key)
+          newEntries = append1(newEntries entry)
+        )
+      )
+      saveResult = GLTi_dataRegistrySave(configPath newEntries)
+      if(car(saveResult) then
+        return(list(t ""))
+      else
+        return(list(nil cadr(saveResult)))
+      )
+    else
+      return(list(t ""))
+    )
+  )
+)
+
+;; 输入：prefix — 可选前缀；非空字符串时仅返回以此开头的键
+;; 输出：键名列表（无条目返回 nil）
+procedure(GLT_regKeys(@optional prefix)
+  prog((configPath loadResult keys key)
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(nil)
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      GLTi_writeLog('WARN sprintf(nil "GLT_regKeys failed: %s" cadr(loadResult)))
+      return(nil)
+    )
+    keys = nil
+    foreach(entry caddr(loadResult)
+      key = car(entry)
+      when(!stringp(prefix) || strlen(prefix) == 0 || GLTi_strStartsWith(key prefix)
+        keys = append1(keys key)
+      )
+    )
+    return(keys)
+  )
+)
 
 procedure(GLT_debugOn()
   let((logSub)
@@ -4699,7 +4339,6 @@ procedure(GLT_debugOn()
     t
   )
 )
-
 procedure(GLT_debugOff()
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)
@@ -4723,38 +4362,63 @@ procedure(GLT_debug_state()
 )
 
 ;; ========== frontend/f_window_lifecycle.il ==========
-;; ===================================================================
 ;; f_window_lifecycle.il — 配置窗口生命周期与整窗流程模块
 ;;
 ;; 职责：窗口创建、复用、关闭、整窗回填、整窗采集、整窗校验、OK/Apply/Cancel/Defaults、防重入
 ;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathIsValid）
-;;       u_validation.il（GLTi_valConfigField）
 ;;       b_persistence.il（GLTi_loadConfig, GLTi_saveConfig）
 ;;       b_script.il（GLTi_loadScripts）
 ;;       f_basic_config.il, f_skill_management.il, f_cmd_management.il, f_menu.il
 ;; 持有变量：GLTv_windowForm, GLTv_doneInProgress
-;; ===================================================================
 
-;; 打开配置窗口（若不存在则创建，存在则复用并从磁盘重载）
+;; 按 (name, path) 键用旧 cmdPresets 的运行期字段覆盖新列表
+procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
+  let((result old)
+    foreach(p newPresets
+      old = nil
+      foreach(o oldPresets
+        when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
+             GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
+          old = o
+        )
+      )
+      result = append1(result
+        if(old then
+          GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
+            GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
+        else p))
+    )
+    result
+  )
+)
+procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
+  if(oldConfig then
+    GLTi_assocSet('cmdPresets
+      GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
+        GLTi_assocGet('cmdPresets oldConfig))
+      diskConfig)
+  else
+    diskConfig
+  )
+)
+
+;; 打开配置窗口：首次创建或复用已有窗口；加载成功且非空时以磁盘配置为准并按 (name,path) 保留运行期字段
 procedure(GLTf_openConfigForm()
-  let((loadResult preserveMask)
+  let((loadResult)
     loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
-    preserveMask = list(list('cmdPresets 0 6) list('cmdPresets 0 7))   ; 保留executionCount + mtime
     if(GLTv_windowForm then
-      ; 复用已有窗口：从磁盘重载配置（保留内存中的 cmdPresets 计数）
       if(car(loadResult) && caddr(loadResult) then
-        GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
+        GLTv_config = GLTf_mergeDiskConfig(caddr(loadResult) GLTv_config)
         GLTi_writeLog('DEBUG "Config form reused, config reloaded from disk")
       else
-        GLTi_writeLog('WARN "Config form reused, load failed, using cached")
+        GLTi_writeLog('WARN "Config form reused, load failed/empty, keeping in-memory config")
       )
     else
-      ; 首次打开：创建窗口
       GLTf_createConfigForm()
       GLTi_writeLog('DEBUG "Config form created")
       if(car(loadResult) then
         if(caddr(loadResult) then
-          GLTv_config = GLTf_configMerge(caddr(loadResult), GLTv_config, preserveMask)
+          GLTv_config = GLTf_mergeDiskConfig(caddr(loadResult) GLTv_config)
           GLTi_writeLog('DEBUG "Config form created, config loaded fresh")
         else
           GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
@@ -4764,91 +4428,12 @@ procedure(GLTf_openConfigForm()
         GLTi_writeLog('WARN "Config form created, load failed")
       )
     )
-    GLTf_rebuildSkillScriptStatusFromLoadedPaths()
     GLTf_fillConfigForm()
     hiDisplayForm(GLTv_windowForm)
     t
   )
 )
 
-
-;; 以 newConfig 为底，mask 指定的行列从 oldConfig 保留
-;; mask: list of (field row col) — row/col 均为 1-based, 0=全部
-;;   (field 0 0) → 整字段; (field 0 N) → 所有行第N列; (field N 0) → 第N行; (field N M) → 第N行第M列
-;; mask = nil 或 oldConfig = nil 时直接返回 newConfig
-procedure(GLTf_configMerge(newConfig oldConfig mask)
-  prog((merged field row col newList oldList mergedList i)
-    unless(oldConfig return(newConfig))
-    merged = newConfig
-    foreach(entry mask
-      field = nth(0 entry)
-      row   = nth(1 entry)
-      col   = nth(2 entry)
-      newList = GLTi_assocGet(field merged)   ; 读累积结果,非原始new,保证多mask累加
-      oldList = GLTi_assocGet(field oldConfig)
-      cond(
-        ; (field 0 0) 整字段替换
-        (eq(row 0) && eq(col 0)
-          merged = GLTi_assocSet(field GLTi_assocGet(field oldConfig) merged)
-        )
-        ; (field 0 col) 所有行第col列
-        (eq(row 0) && newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(i < length(oldList) then
-                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-        ; (field row 0) 第row行全部
-        (eq(col 0) && newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(eq(i + 1 row) && i < length(oldList) then nth(i oldList)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-        ; (field row col) 第row行第col列
-        (newList && oldList
-          mergedList = nil
-          for(i 0 length(newList) - 1
-            mergedList = append1(mergedList
-              if(eq(i + 1 row) && i < length(oldList) then
-                GLTf_replaceCell(nth(i newList) nth(i oldList) col)
-              else nth(i newList))
-            )
-          )
-          merged = GLTi_assocSet(field mergedList merged)
-        )
-      )
-    )
-    return(merged)
-  )
-)
-
-;; 以 newRow 为底，第 col 列取 oldRow 的值（col: 1-based）
-procedure(GLTf_replaceCell(newRow oldRow col)
-  let((result i)
-    result = nil
-    i = 0
-    foreach(v newRow
-      result = append1(result
-        if(eq(i + 1 col) then nth(i oldRow) else v))
-      i = i + 1
-    )
-    result
-  )
-)
-
-;; 注意：各 StringField 的 ?callback（原 BlurCB）已移除。
-;; 规避 modify→blur 联动 bug，改为 GLTf_submitCB 内手动触发。
-;; 详见 report/已知问题_历史.md。
 procedure(GLTf_createConfigForm()
   let((defaults logDefaults tabFields page1Fields page2Fields page3Fields)
     defaults = GLTi_assocGet('defaults GLTv_bootstrap)
@@ -5015,39 +4600,37 @@ procedure(GLTf_createConfigForm()
     GLTv_windowForm->configTab->tabPage_CMD_Management->cmdSavePathField->hiFileDialogCaption = "Select CMD Save Directory"
   )
 )
-; ====== END OLD createConfigForm ======
-
 
 ;; 将 GLTv_config 中的数据回填到三页全部控件
 procedure(GLTf_fillConfigForm()
   ; Page1
-  GLTf_configFileFieldFill(GLTi_assocGet('configFilePath GLTv_bootstrap))
-  GLTf_cacheDirFieldFill(GLTi_assocGet('cacheDir GLTv_config))
+  GLTf_fieldSet('tabPage_Basic_Config 'configFileField GLTi_assocGet('configFilePath GLTv_bootstrap))
+  GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTi_assocGet('cacheDir GLTv_config))
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)
     unless(logSub
       GLTi_writeLog('WARN "logConfig key missing during form fill"))
     when(logSub
-      GLTf_logFileFieldFill(GLTi_assocGet('logFilePath logSub))
-      GLTf_logToFileCheckFill(GLTi_assocGet('logToFile logSub))
-      GLTf_logToCIWCheckFill(GLTi_assocGet('logToCIW logSub))
-      GLTf_maxLogLinesFieldFill(GLTi_assocGet('maxLogLines logSub))
+      GLTf_fieldSet('tabPage_Basic_Config 'logFileField GLTi_assocGet('logFilePath logSub))
+      GLTf_fieldSet('tabPage_Basic_Config 'logToFileCheck GLTi_assocGet('logToFile logSub))
+      GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logSub))
+      GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField GLTi_assocGet('maxLogLines logSub))
     )
   )
   ; Page2
   GLTf_sourceDirsReportFieldRefresh()
   GLTf_skillReportFieldRefresh()
-  GLTf_skillStatusLabelFill("")
+  GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel "")
   ; Page3
-  GLTf_cmdSavePathFieldFill(GLTi_assocGet('cmdSavePath GLTv_config))
+  GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_assocGet('cmdSavePath GLTv_config))
   GLTf_cmdPresetsReportFieldRefresh()
   ; 初始禁用按钮
-  GLTf_removeSourceButtonSetEnabled(nil)
-  GLTf_removeScriptButtonSetEnabled(nil)
-  GLTf_cmdRemoveButtonSetEnabled(nil)
-  GLTf_cmdTransferButtonSetEnabled(nil)
-  GLTf_cmdInsertToMenuButtonSetEnabled(nil)
-  GLTf_cmdRemoveFromMenuButtonSetEnabled(nil)
+  GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton nil)
+  GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton nil)
+  GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveButton nil)
+  GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdTransferButton nil)
+  GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdInsertToMenuButton nil)
+  GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton nil)
 )
 
 ;; 从三页控件采集当前值，组装为 config 对象
@@ -5055,19 +4638,42 @@ procedure(GLTf_collectConfigData()
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)
     list(
-      list('cacheDir GLTf_cacheDirFieldRead())
-      list('cmdSavePath GLTf_cmdSavePathFieldRead())
+      list('cacheDir GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField))
+      list('cmdSavePath GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField))
       list('logConfig list(
         list('GLT_debug GLTi_assocGet('GLT_debug logSub))
-        list('logFilePath GLTf_logFileFieldRead())
-        list('logToFile GLTf_logToFileCheckRead())
-        list('logToCIW GLTf_logToCIWCheckRead())
-        list('maxLogLines atoi(GLTf_maxLogLinesFieldRead()))
+        list('logFilePath GLTf_fieldRead('tabPage_Basic_Config 'logFileField))
+        list('logToFile GLTf_fieldRead('tabPage_Basic_Config 'logToFileCheck))
+        list('logToCIW GLTf_fieldRead('tabPage_Basic_Config 'logToCIWCheck))
+        list('maxLogLines atoi(GLTf_fieldRead('tabPage_Basic_Config 'maxLogLinesField)))
       ))
       list('skillSourceDirs GLTi_assocGet('skillSourceDirs GLTv_config))
       list('skillScripts GLTi_assocGet('skillScripts GLTv_config))
       list('cmdPresets GLTi_assocGet('cmdPresets GLTv_config))
     )
+  )
+)
+
+;; 配置字段校验：合法返回规范化值，非法回退已保存值
+procedure(GLTf_valConfigField(fieldName value savedValue)
+  cond(
+    ((fieldName == 'cacheDir || fieldName == 'logFilePath || fieldName == 'cmdSavePath)
+      let((str)
+        str = if(stringp(value) then GLTi_strTrim(value) else "")
+        if(GLTi_strEqual(str "") then savedValue
+          else if(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./") then str else savedValue)
+        )
+      )
+    )
+    ((fieldName == 'maxLogLines)
+      let((s checkStr)
+        s = if(stringp(value) then GLTi_strTrim(value) else value)
+        checkStr = if(fixp(s) then sprintf(nil "%d" s)
+          else if(stringp(s) then s else ""))
+        if(pcreMatchp("^(0|[1-9][0-9]*)$" checkStr) then s else savedValue)
+      )
+    )
+    (t if(stringp(value) then GLTi_strTrim(value) else ""))
   )
 )
 
@@ -5081,7 +4687,7 @@ procedure(GLTf_validateConfigData(config)
       cond(
         ((key == 'cacheDir || key == 'cmdSavePath)
           savedVal = GLTi_assocGet(key GLTv_config)
-          validatedConfig = cons(list(key GLTi_valConfigField(key val savedVal)) validatedConfig)
+          validatedConfig = cons(list(key GLTf_valConfigField(key val savedVal)) validatedConfig)
         )
         ((key == 'logConfig)
           logSub = val
@@ -5091,7 +4697,7 @@ procedure(GLTf_validateConfigData(config)
               list(
                 list('GLT_debug GLTi_assocGet('GLT_debug logSub))
                 list('logFilePath
-                  GLTi_valConfigField(
+                  GLTf_valConfigField(
                     'logFilePath
                     GLTi_assocGet('logFilePath logSub)
                     GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -5100,7 +4706,7 @@ procedure(GLTf_validateConfigData(config)
                 list('logToFile GLTi_assocGet('logToFile logSub))
                 list('logToCIW GLTi_assocGet('logToCIW logSub))
                 list('maxLogLines
-                  GLTi_valConfigField(
+                  GLTf_valConfigField(
                     'maxLogLines
                     GLTi_assocGet('maxLogLines logSub)
                     GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig GLTv_config))
@@ -5132,9 +4738,7 @@ procedure(GLTf_submitCB(form)
         GLTf_cacheDirFieldBlurCB(nil nil)
         GLTf_logFileFieldBlurCB(nil nil)
         GLTf_cmdSavePathFieldBlurCB(nil nil)
-        ; ==== 以上 BlurCB 手动触发 ====
-        ; 规避 modify→blur 联动 bug，不再通过字段 ?callback 绑定。
-        ; 改为 Submit 时统一执行，确保合法值规范化、非法值回退在保存前完成。
+        ; 字段规范化统一在 Submit 执行，避免 HI change/blur 联动
 
         config = GLTf_collectConfigData()
         validated = GLTf_validateConfigData(config)
@@ -5145,12 +4749,11 @@ procedure(GLTf_submitCB(form)
         config = cadr(validated)
         GLTv_config = config
 
-        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil)
+        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil
+          GLTi_assocGet('loadedPaths GLTv_registry))
         when(car(loadResult)
-          GLTv_config = GLTi_assocSet('skillScripts caddr(loadResult) GLTv_config)
+          GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult) GLTv_registry)
         )
-        GLTf_registerLoadedPaths()
-        GLTf_rebuildSkillScriptStatusFromLoadedPaths()
 
         saveResult = GLTi_saveConfig(GLTi_assocGet('configFilePath GLTv_bootstrap) GLTv_config)
         unless(car(saveResult)
@@ -5165,12 +4768,15 @@ procedure(GLTf_submitCB(form)
             return(nil))
         )
 
-        GLTf_cacheDirHintLabelRefresh(GLTf_cacheDirFieldRead(), GLTi_assocGet('cacheDir config))
-        let((logSub)
-          logSub = GLTi_assocGet('logConfig config)
-          GLTf_logFileHintLabelRefresh(GLTf_logFileFieldRead(), GLTi_assocGet('logFilePath logSub))
-        )
-        GLTf_cmdSavePathHintLabelRefresh(GLTf_cmdSavePathFieldRead(), GLTi_assocGet('cmdSavePath config))
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+          GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
+          GLTi_assocGet('cacheDir config) "Invalid path format")
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+          GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
+          GLTi_assocGet('logFilePath GLTi_assocGet('logConfig config)) "Invalid path format")
+        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+          GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
+          GLTi_assocGet('cmdSavePath config) "Invalid dir path format")
 
         GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
@@ -5197,37 +4803,40 @@ procedure(GLTf_defaultsCB(form)
     defaults = GLTi_assocGet('defaults GLTv_bootstrap)
     logDefaults = GLTi_assocGet('logConfig defaults)
 
-    GLTf_cacheDirFieldFill(GLTi_assocGet('cacheDir defaults))
-    GLTf_logFileFieldFill(GLTi_assocGet('logFilePath logDefaults))
-    GLTf_logToFileCheckFill(GLTi_assocGet('logToFile logDefaults))
-    GLTf_logToCIWCheckFill(GLTi_assocGet('logToCIW logDefaults))
-    GLTf_maxLogLinesFieldFill(GLTi_assocGet('maxLogLines logDefaults))
-    GLTf_cmdSavePathFieldFill(GLTi_assocGet('cmdSavePath defaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTi_assocGet('cacheDir defaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'logFileField GLTi_assocGet('logFilePath logDefaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'logToFileCheck GLTi_assocGet('logToFile logDefaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logDefaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField GLTi_assocGet('maxLogLines logDefaults))
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_assocGet('cmdSavePath defaults))
 
-    GLTf_sourceDirInputFieldFill("")
-    GLTf_scriptPathFieldFill("")
-    GLTf_cmdNameFieldFill("")
-    GLTf_cmdReminderCheckFill(nil)
-    GLTf_cmdCommandFieldFill("")
+    GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
+    GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField "")
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nil)
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField "")
 
-    GLTf_cacheDirHintLabelRefresh(GLTf_cacheDirFieldRead(), GLTi_assocGet('cacheDir GLTv_config))
-    GLTf_logFileHintLabelRefresh(GLTf_logFileFieldRead(), GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config)))
-    GLTf_cmdSavePathHintLabelRefresh(GLTf_cmdSavePathFieldRead(), GLTi_assocGet('cmdSavePath GLTv_config))
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+      GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
+      GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+      GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
+      GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config)) "Invalid path format")
+    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+      GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
+      GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
     t
   )
 )
 
 ;; ========== frontend/f_bootstrap.il ==========
-;; ===================================================================
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
 ;; 职责：接收启动参数、准备默认值、启动时加载配置、启动时加载脚本、初始化菜单
 ;; 依赖：b_persistence.il（GLTi_loadConfig）
 ;;       b_script.il（GLTi_loadScripts）
-;;       f_skill_management.il（GLTf_registerLoadedPaths, GLTf_rebuildSkillScriptStatusFromLoadedPaths）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
-;; ===================================================================
 
 ;; 输入：configFilePath — 配置文件绝对路径，loaderFilePath — 可选，不传则取 GLTv_bootstrap 预埋值
 ;; 输出：t / nil
@@ -5258,7 +4867,7 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     GLTv_bootstrap = list(
       list('configFilePath configFilePath)
       list('loaderFilePath loaderFilePath)
-      list('defaults GLTf_bootstrapBuildDefaults())
+      list('defaults GLTi_defaultConfig())
     )
     ; 2. 从磁盘加载配置（失败用默认值）
     loadResult = GLTi_loadConfig(configFilePath)
@@ -5278,14 +4887,12 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()
     ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
-    let((loadResult2 updatedScripts)
-      loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil)
+    let((loadResult2)
+      loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil
+        GLTi_assocGet('loadedPaths GLTv_registry))
       when(car(loadResult2)
-        updatedScripts = caddr(loadResult2)
-        GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-        GLTf_registerLoadedPaths()
-        GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(updatedScripts)))
+        GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult2) GLTv_registry)
+        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(GLTi_assocGet('skillScripts GLTv_config))))
       )
     )
     ; 5. 重建菜单对象并插入 CIW
@@ -5294,24 +4901,6 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     ; 6. 初始化完成
     GLTi_writeLog('INFO "GL_Tools initialized")
     return(t)
-  )
-)
-
-;; 内部：构造默认配置结构
-procedure(GLTf_bootstrapBuildDefaults()
-  list(
-    list('cacheDir "./cache/")
-    list('cmdSavePath "./cmd/")
-    list('logConfig list(
-      list('GLT_debug nil)
-      list('logFilePath "./GLT.log")
-      list('logToFile t)
-      list('logToCIW t)
-      list('maxLogLines 500)
-    ))
-    list('skillSourceDirs nil)
-    list('skillScripts nil)
-    list('cmdPresets nil)
   )
 )
 

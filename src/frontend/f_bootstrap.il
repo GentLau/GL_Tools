@@ -1,13 +1,10 @@
-;; ===================================================================
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
 ;; 职责：接收启动参数、准备默认值、启动时加载配置、启动时加载脚本、初始化菜单
 ;; 依赖：b_persistence.il（GLTi_loadConfig）
 ;;       b_script.il（GLTi_loadScripts）
-;;       f_skill_management.il（GLTf_registerLoadedPaths, GLTf_rebuildSkillScriptStatusFromLoadedPaths）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
-;; ===================================================================
 
 ;; 输入：configFilePath — 配置文件绝对路径，loaderFilePath — 可选，不传则取 GLTv_bootstrap 预埋值
 ;; 输出：t / nil
@@ -38,7 +35,7 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     GLTv_bootstrap = list(
       list('configFilePath configFilePath)
       list('loaderFilePath loaderFilePath)
-      list('defaults GLTf_bootstrapBuildDefaults())
+      list('defaults GLTi_defaultConfig())
     )
     ; 2. 从磁盘加载配置（失败用默认值）
     loadResult = GLTi_loadConfig(configFilePath)
@@ -58,14 +55,12 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()
     ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
-    let((loadResult2 updatedScripts)
-      loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil)
+    let((loadResult2)
+      loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil
+        GLTi_assocGet('loadedPaths GLTv_registry))
       when(car(loadResult2)
-        updatedScripts = caddr(loadResult2)
-        GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-        GLTf_registerLoadedPaths()
-        GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(updatedScripts)))
+        GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult2) GLTv_registry)
+        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(GLTi_assocGet('skillScripts GLTv_config))))
       )
     )
     ; 5. 重建菜单对象并插入 CIW
@@ -74,23 +69,5 @@ procedure(GLT_init(configFilePath @optional loaderFilePath)
     ; 6. 初始化完成
     GLTi_writeLog('INFO "GL_Tools initialized")
     return(t)
-  )
-)
-
-;; 内部：构造默认配置结构
-procedure(GLTf_bootstrapBuildDefaults()
-  list(
-    list('cacheDir "./cache/")
-    list('cmdSavePath "./cmd/")
-    list('logConfig list(
-      list('GLT_debug nil)
-      list('logFilePath "./GLT.log")
-      list('logToFile t)
-      list('logToCIW t)
-      list('maxLogLines 500)
-    ))
-    list('skillSourceDirs nil)
-    list('skillScripts nil)
-    list('cmdPresets nil)
   )
 )

@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:55.036
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:55.036
+\# Program start time:     UTC 2026.12.16 12:47:17.540
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:17.540
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_window_lifecycle_tb.il -log /tmp/glt_p005_iso/logs/f_win.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_window_lifecycle_tb.il -log /tmp/glt_dev/logs/f_win.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x600000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        836 MB
-\# Available memory:	     25,905 MB
+\# Initial sbrk value:	        814 MB
+\# Available memory:	     24,617 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,476 MB
-\# Max mem available:	     26,025 MB
+\# Maximum memory size:	     27,497 MB
+\# Max mem available:	     24,737 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4049562
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		89140
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:55.477122] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+\# [20:47:17.477098] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,18 +74,19 @@
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:56.365833] Periodic Lic check successful
-\# [19:40:56.890134] Feature usage summary:
-\# [19:40:56.890134] 111
-\i ;; f_window_lifecycle_tb.il - window lifecycle tests
-\i ;; 1 excellent + 4 good functions
+\i ;; f_window_lifecycle_tb.il — 配置窗口生命周期测试（新具名结构）
+\i ;;
+\i ;; 覆盖：cmdPresets 按 (name,path) 合并运行期字段、磁盘配置合并、字段校验、
+\# [20:47:19.011586] Periodic Lic check successful
+\# [20:47:19.011598] Feature usage summary:
+\# [20:47:19.011599] 111
+\i ;;       整窗采集/回填、Defaults、Submit、Cancel。
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
-\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\t t
+\i GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
+\t "/tmp/glt_dev/GLT_env/temp/tb_lifecycle_config.cfg"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -95,6 +96,7 @@
 \i unless(boundp('GLTi_pathToAbsolute)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
 \i )
+\# Memory report: using         274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:19.012
 \t t
 \p > 
 \i unless(boundp('GLTi_assocGet)
@@ -102,18 +104,28 @@
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTi_assocSet)
-\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
+\i unless(boundp('GLTi_fileExists)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
 \i )
-\o function GLTi_listAppend redefined
-\o function GLTi_listFilter redefined
-\o function GLTi_listUniqueBy redefined
-\o function GLTi_assocGet redefined
-\o function GLTi_assocSet redefined
 \t t
 \p > 
-\i unless(boundp('GLTi_valConfigField)
-\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_validation.il"))
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_loadScripts)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_script.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_loadConfig)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTi_addCommandCmd)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_cmd.il"))
 \i )
 \t t
 \p > 
@@ -122,138 +134,41 @@
 \i )
 \t t
 \p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
-\o function GLTf_openFileView redefined
-\o function GLTf_showWarningDialog redefined
-\o function GLTf_showInfoDialog redefined
-\o function GLTf_askYesNoDialog redefined
-\o function GLTf_askOkCancelDialog redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\t t
-\p > 
-\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\o function TB_reset redefined
-\o function TB_assert redefined
-\o function TB_report redefined
-\o function TB_setDialogAnswer redefined
-\o function TB_popDialogAnswer redefined
-\o function TB_dialogCalled redefined
-\o function TB_lastDialog redefined
-\o function TB_lastDialogTitle redefined
-\o function TB_lastDialogMessage redefined
-\o function GLTf_openFileView redefined
-\o function GLTf_showWarningDialog redefined
-\o function GLTf_showInfoDialog redefined
-\o function GLTf_askYesNoDialog redefined
-\o function GLTf_askOkCancelDialog redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function TB_makeFullWindowForm redefined
-\t t
-\p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_window_lifecycle.il"))
-\t t
-\p > 
-\i unless(boundp('GLTi_writeLog)
-\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i unless(boundp('GLTf_fieldRead)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTf_cacheDirHintLabelRefresh)
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-12-16
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_fieldRead redefined
+\o function GLTf_fieldSet redefined
+\o function GLTf_fieldSetEnabled redefined
+\o function GLTf_fieldSetText redefined
+\o function GLTf_reportFill redefined
+\o function GLTf_reportSelected redefined
+\o function GLTf_reportChoices redefined
+\t t
+\p > 
+\i unless(boundp('GLTf_cacheDirFieldBlurCB)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTf_cmdSavePathHintLabelRefresh)
+\i unless(boundp('GLTf_cmdSavePathFieldBlurCB)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
 \i )
 \t t
 \p > 
-\i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_win_log.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_win_log.txt"
-\p > 
-\i GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_lifecycle_config.cfg"
+\i unless(boundp('GLTf_submitCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_window_lifecycle.il"))
+\i )
+\t t
 \p > 
 \i TB_called_sourceDirsRefresh = nil
 \t nil
@@ -261,43 +176,35 @@
 \i TB_called_skillReportRefresh = nil
 \t nil
 \p > 
-\i TB_called_skillStatusRefresh = nil
-\t nil
-\p > 
-\i TB_called_skillStatusFill = nil
-\t nil
-\p > 
 \i TB_called_cmdPresetsRefresh = nil
-\t nil
-\p > 
-\i TB_dispatchMarker = nil
 \t nil
 \p > 
 \i TB_rebuildMenu_called = nil
 \t nil
 \p > 
-\i procedure(TB_makeStringFieldStub(fieldName)
-\i   putprop('TB_fakeStringField fieldName 'fieldName)
-\i   'TB_fakeStringField
-\i )
-\t TB_makeStringFieldStub
+\i TB_refreshCmdItems_called = nil
+\t nil
 \p > 
-\i procedure(TB_reset_window_lifecycle_flags()
+\i procedure(TB_reset_lifecycle_flags()
 \i   TB_called_sourceDirsRefresh = nil
 \i   TB_called_skillReportRefresh = nil
-\i   TB_called_skillStatusRefresh = nil
-\i   TB_called_skillStatusFill = nil
 \i   TB_called_cmdPresetsRefresh = nil
-\i   TB_dispatchMarker = nil
 \i   TB_rebuildMenu_called = nil
+\i   TB_refreshCmdItems_called = nil
 \i )
-\t TB_reset_window_lifecycle_flags
+\t TB_reset_lifecycle_flags
 \p > 
-\i procedure(GLTf_skillStatusLabelFill(value)
-\i   TB_called_skillStatusFill = t
+\i procedure(GLTf_rebuildMenu()
+\i   TB_rebuildMenu_called = t
+\i   t
 \i )
-\o function GLTf_skillStatusLabelFill redefined
-\t GLTf_skillStatusLabelFill
+\t GLTf_rebuildMenu
+\p > 
+\i procedure(GLTf_refreshCmdItems()
+\i   TB_refreshCmdItems_called = t
+\i   t
+\i )
+\t GLTf_refreshCmdItems
 \p > 
 \i procedure(GLTf_sourceDirsReportFieldRefresh()
 \i   TB_called_sourceDirsRefresh = t
@@ -309,309 +216,225 @@
 \i )
 \t GLTf_skillReportFieldRefresh
 \p > 
-\i procedure(GLTf_skillStatusLabelRefresh(info)
-\i   TB_called_skillStatusRefresh = t
-\i )
-\t GLTf_skillStatusLabelRefresh
-\p > 
 \i procedure(GLTf_cmdPresetsReportFieldRefresh()
 \i   TB_called_cmdPresetsRefresh = t
 \i )
 \o function GLTf_cmdPresetsReportFieldRefresh redefined
 \t GLTf_cmdPresetsReportFieldRefresh
 \p > 
-\i procedure(GLTf_cacheDirFieldChangedCB()
-\i   TB_dispatchMarker = 'cacheDirField
+\i procedure(TB_preset(name path count mtime menuEnabled)
+\i   list(
+\i     list('name name)
+\i     list('path path)
+\i     list('type 'file)
+\i     list('menuEnabled menuEnabled)
+\i     list('reminderEnabled nil)
+\i     list('executionCount count)
+\i     list('lastModifiedTime mtime)
+\i   )
 \i )
-\o function GLTf_cacheDirFieldChangedCB redefined
-\t GLTf_cacheDirFieldChangedCB
+\t TB_preset
 \p > 
-\i procedure(GLTf_logFileFieldChangedCB()
-\i   TB_dispatchMarker = 'logFileField
-\i )
-\o function GLTf_logFileFieldChangedCB redefined
-\t GLTf_logFileFieldChangedCB
-\p > 
-\i procedure(GLTf_maxLogLinesFieldChangedCB()
-\i   TB_dispatchMarker = 'maxLogLinesField
-\i )
-\o function GLTf_maxLogLinesFieldChangedCB redefined
-\t GLTf_maxLogLinesFieldChangedCB
-\p > 
-\i procedure(GLTf_sourceDirInputFieldChangedCB()
-\i   TB_dispatchMarker = 'sourceDirInputField
-\i )
-\t GLTf_sourceDirInputFieldChangedCB
-\p > 
-\i procedure(GLTf_scriptPathFieldChangedCB()
-\i   TB_dispatchMarker = 'scriptPathField
-\i )
-\t GLTf_scriptPathFieldChangedCB
-\p > 
-\i procedure(GLTf_cmdSavePathFieldChangedCB()
-\i   TB_dispatchMarker = 'cmdSavePathField
-\i )
-\o function GLTf_cmdSavePathFieldChangedCB redefined
-\t GLTf_cmdSavePathFieldChangedCB
-\p > 
-\i procedure(GLTf_cmdNameFieldChangedCB()
-\i   TB_dispatchMarker = 'cmdNameField
-\i )
-\o function GLTf_cmdNameFieldChangedCB redefined
-\t GLTf_cmdNameFieldChangedCB
-\p > 
-\i procedure(GLTf_cmdCommandFieldChangedCB()
-\i   TB_dispatchMarker = 'cmdCommandField
-\i )
-\o function GLTf_cmdCommandFieldChangedCB redefined
-\t GLTf_cmdCommandFieldChangedCB
-\p > 
-\i ;; ---- submitCB / cancelCB mock ----
-\i procedure(GLTf_rebuildMenu()
-\i   TB_rebuildMenu_called = t
-\i   t
-\i )
-\t GLTf_rebuildMenu
-\p > 
-\i procedure(GLTi_saveConfig(configFilePath config)
-\i   list(t "")
-\i )
-\t GLTi_saveConfig
-\p > 
-\i procedure(GLTi_loadScripts(scripts forceReload)
-\i   list(nil nil nil)
-\i )
-\t GLTi_loadScripts
-\p > 
-\i procedure(GLTf_registerLoadedPaths()
-\i   t
-\i )
-\t GLTf_registerLoadedPaths
-\p > 
-\i procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-\i   t
-\i )
-\t GLTf_rebuildSkillScriptStatusFromLoadedPaths
-\p > 
-\i procedure(GLTf_initSystemItems()
-\i   t
-\i )
-\t GLTf_initSystemItems
-\p > 
-\i procedure(GLTf_refreshCmdItems()
-\i   t
-\i )
-\t GLTf_refreshCmdItems
-\p > 
-\i procedure(TB_run_window_lifecycle()
-\i   printf("\n########## f_window_lifecycle tests ##########\n")
-\i   printf("TB_BUILD 2026-06-08 13:58:24\n")
-\i   printf("\n--- excellent ---\n")
-\i   TB_test_validateConfigData()
-\i   ; printf("\n--- stringFieldModifyCB ---\n")
-\i   ; TB_test_stringFieldModifyCB_cacheDir()
-\i   ; TB_test_stringFieldModifyCB_logFile()
-\i   ; TB_test_stringFieldModifyCB_maxLogLines()
-\i   ; TB_test_stringFieldModifyCB_sourceDir()
-\i   ; TB_test_stringFieldModifyCB_scriptPath()
-\i   ; TB_test_stringFieldModifyCB_cmdSavePath()
-\i   ; TB_test_stringFieldModifyCB_cmdName()
-\i   ; TB_test_stringFieldModifyCB_cmdCommand()
-\i   ; ⬆ GLTf_stringFieldModifyCB 已从源码移除（规避 modify→blur bug），测试暂挂
-\i   printf("\n--- fillConfigForm ---\n")
-\i   TB_test_fillConfigForm_full()
-\i   TB_test_fillConfigForm_noLogConfig()
-\i   printf("\n--- collectConfigData ---\n")
-\i   TB_test_collectConfigData()
-\i   printf("\n--- defaultsCB ---\n")
-\i   TB_test_defaultsCB()
-\i   printf("\n--- submitCB ---\n")
-\i   TB_test_submitCB_good()
-\i   printf("\n--- cancelCB ---\n")
-\i   TB_test_cancelCB_good()
-\i   printf("\n--- configMerge ---\n")
-\i   TB_test_configMerge_colAllRows()
-\i   TB_test_configMerge_row()
-\i   TB_test_configMerge_cell()
-\i   TB_test_configMerge_wholeField()
-\i   TB_test_configMerge_multiMask()
-\i   TB_test_configMerge_noOld()
-\i   TB_test_configMerge_noMask()
-\i   TB_test_configMerge_oldShorter()
-\i   TB_test_configMerge_oldLonger()
-\i   TB_test_configMerge_fieldNotInOld()
-\i   TB_test_configMerge_rowOutOfRange()
-\i   TB_test_configMerge_colOutOfRange()
-\i   printf("\n")
-\i )
-\t TB_run_window_lifecycle
-\p > 
-\i procedure(TB_test_validateConfigData()
-\i   TB_reset()
-\i   GLTv_config = list(
-\i     list('cacheDir "/saved/cache")
-\i     list('cmdSavePath "/saved/cmd")
+\i procedure(TB_baseConfig()
+\i   list(
+\i     list('cacheDir "./cache/")
+\i     list('cmdSavePath "./cmd/")
 \i     list('logConfig list(
-\i       list('logFilePath "/saved/log")
+\i       list('GLT_debug nil)
+\i       list('logFilePath "./GLT.log")
 \i       list('logToFile t)
 \i       list('logToCIW t)
 \i       list('maxLogLines 500)
 \i     ))
+\i     list('skillSourceDirs nil)
+\i     list('skillScripts nil)
+\i     list('cmdPresets nil)
 \i   )
-\i   let((cfg r v ls)
-\i     cfg = list(
-\i       list('cacheDir "/test/cache")
-\i       list('cmdSavePath "/test/cmd")
+\i )
+\t TB_baseConfig
+\p > 
+\i procedure(TB_test_mergeCmdPresets()
+\i   printf("\n=== GLTf_mergeCmdPresets ===\n")
+\i   TB_reset()
+\i   let((newPresets oldPresets merged a1 a2 b)
+\i     newPresets = list(
+\i       TB_preset("A" "/a.il" 0 "diskA" t)
+\i       TB_preset("A" "/a2.il" 0 "diskA2" t)
+\i       TB_preset("B" "/b.il" 0 "diskB" t)
+\i       TB_preset("C" "/c.il" 0 "diskC" t)
+\i     )
+\i     oldPresets = list(
+\i       TB_preset("B" "/b.il" 1 "oldB" nil)
+\i       TB_preset("A" "/a2.il" 7 "oldA2" t)
+\i       TB_preset("D" "/d.il" 9 "oldD" t)
+\i       TB_preset("A" "/a.il" 5 "oldA" nil)
+\i     )
+\i     merged = GLTf_mergeCmdPresets(newPresets oldPresets)
+\i     TB_assert(equal(length(merged) 4) "merged list keeps disk order/entries")
+\i     a1 = nth(0 merged)
+\i     a2 = nth(1 merged)
+\i     b = nth(2 merged)
+\i     TB_assert(equal(GLTi_assocGet('executionCount a1) 5) "same name+path keeps count")
+\i     TB_assert(equal(GLTi_assocGet('lastModifiedTime a1) "oldA") "same name+path keeps mtime")
+\i     TB_assert(equal(GLTi_assocGet('menuEnabled a1) t) "disk menuEnabled preserved")
+\i     TB_assert(equal(GLTi_assocGet('executionCount a2) 7) "same name different path matched by path too")
+\i     TB_assert(equal(GLTi_assocGet('executionCount b) 1) "different name matched")
+\i     TB_assert(equal(GLTi_assocGet('executionCount nth(3 merged)) 0) "new preset starts with disk count")
+\i     TB_assert(equal(GLTi_assocGet('lastModifiedTime nth(3 merged)) "diskC") "new preset keeps disk mtime")
+\i   )
+\i   TB_report("GLTf_mergeCmdPresets")
+\i )
+\t TB_test_mergeCmdPresets
+\p > 
+\i procedure(TB_test_mergeDiskConfig()
+\i   printf("\n=== GLTf_mergeDiskConfig ===\n")
+\i   TB_reset()
+\i   let((disk old merged)
+\i     disk = list(
+\i       list('cacheDir "/disk/cache/")
+\i       list('cmdPresets list(
+\i         TB_preset("A" "/a.il" 0 "diskA" t)
+\i         TB_preset("C" "/c.il" 0 "diskC" t)
+\i       ))
+\i     )
+\i     old = list(
+\i       list('cacheDir "/old/cache/")
+\i       list('cmdPresets list(
+\i         TB_preset("A" "/a.il" 3 "oldA" t)
+\i         TB_preset("B" "/b.il" 4 "oldB" t)
+\i       ))
+\i     )
+\i     merged = GLTf_mergeDiskConfig(disk old)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir merged) "/disk/cache/") "disk fields win")
+\i     TB_assert(equal(length(GLTi_assocGet('cmdPresets merged)) 2) "disk preset list drives result")
+\i     TB_assert(equal(GLTi_assocGet('executionCount car(GLTi_assocGet('cmdPresets merged))) 3)
+\i       "runtime count preserved by name+path")
+\i     TB_assert(equal(GLTi_assocGet('lastModifiedTime car(GLTi_assocGet('cmdPresets merged))) "oldA")
+\i       "runtime mtime preserved by name+path")
+\i     TB_assert(equal(GLTi_assocGet('cmdPresets GLTf_mergeDiskConfig(disk nil))
+\i       GLTi_assocGet('cmdPresets disk)) "no old config returns disk config")
+\i   )
+\i   TB_report("GLTf_mergeDiskConfig")
+\i )
+\t TB_test_mergeDiskConfig
+\p > 
+\i procedure(TB_test_valConfigField()
+\i   printf("\n=== GLTf_valConfigField ===\n")
+\i   TB_reset()
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir "/tmp/cache/" "/saved/") "/tmp/cache/")
+\i     "cacheDir valid abs")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir "./cache/" "/saved/") "./cache/")
+\i     "cacheDir valid rel")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir "cache" "/saved/") "/saved/")
+\i     "cacheDir invalid bare -> fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir "" "/saved/") "/saved/")
+\i     "cacheDir empty -> fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir nil "/saved/") "/saved/")
+\i     "cacheDir nil -> fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cacheDir "  /tmp/cache/  " "/saved/") "/tmp/cache/")
+\i     "cacheDir trims")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('logFilePath "/tmp/app.log" "/saved.log") "/tmp/app.log")
+\i     "logFilePath valid")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('logFilePath "app.log" "/saved.log") "/saved.log")
+\i     "logFilePath invalid bare -> fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('cmdSavePath "../tmp" "/saved/") "/saved/")
+\i     "cmdSavePath invalid parent -> fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('maxLogLines "0" "500") "0") "maxLogLines valid 0")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('maxLogLines "123" "500") "123") "maxLogLines valid 123")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('maxLogLines "-1" "500") "500") "maxLogLines negative fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('maxLogLines "abc" "500") "500") "maxLogLines text fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('maxLogLines "007" "500") "500") "maxLogLines leading zero fallback")
+\i   TB_assert(equal(GLTf_valConfigField('maxLogLines 10 500) 10) "maxLogLines integer valid")
+\i   TB_assert(equal(GLTf_valConfigField('maxLogLines 0 500) 0) "maxLogLines integer zero valid")
+\i   TB_assert(equal(GLTf_valConfigField('maxLogLines -1 500) 500) "maxLogLines negative integer fallback")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('other "  x  " "y") "x") "unknown field trims")
+\i   TB_assert(GLTi_strEqual(GLTf_valConfigField('other nil "y") "") "unknown field nil")
+\i   TB_report("GLTf_valConfigField")
+\i )
+\t TB_test_valConfigField
+\p > 
+\i procedure(TB_test_validateConfigData()
+\i   printf("\n=== GLTf_validateConfigData ===\n")
+\i   TB_reset()
+\i   let((result cfg logSub)
+\i     GLTv_config = list(
+\i       list('cacheDir "/saved/cache/")
+\i       list('cmdSavePath "/saved/cmd/")
 \i       list('logConfig list(
-\i         list('logFilePath "/test/log")
+\i         list('GLT_debug nil)
+\i         list('logFilePath "/saved/log")
 \i         list('logToFile t)
 \i         list('logToCIW t)
-\i         list('maxLogLines "100")
+\i         list('maxLogLines 500)
+\i       ))
+\i     )
+\i     cfg = list(
+\i       list('cacheDir "bad")
+\i       list('cmdSavePath "/new/cmd/")
+\i       list('logConfig list(
 \i         list('GLT_debug t)
-\i       ))
-\i       list('skillSourceDirs list())
-\i       list('skillScripts list())
-\i       list('cmdPresets list())
-\i     )
-\i     r = GLTf_validateConfigData(cfg)
-\i     TB_assert(car(r) "all valid returns t")
-\i     v = cadr(r)
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir v)) "/test/cache") "valid cacheDir kept")
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath v)) "/test/cmd") "valid cmdSavePath kept")
-\i     ls = cadr(assoc('logConfig v))
-\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/test/log") "valid logFilePath kept")
-\i     TB_assert(GLTi_strEqual(cadr(assoc('maxLogLines ls)) "100") "valid maxLogLines kept")
-\i     TB_assert(cadr(assoc('GLT_debug ls)) "debug=t preserved")
-\i   )
-\i   let((cfg r v)
-\i     cfg = list(
-\i       list('cacheDir "../bad")
-\i       list('cmdSavePath "/test/cmd")
-\i       list('logConfig list(
-\i         list('logFilePath "/test/log")
-\i         list('logToFile t)
+\i         list('logFilePath "bad.log")
+\i         list('logToFile nil)
 \i         list('logToCIW t)
-\i         list('maxLogLines "100")
+\i         list('maxLogLines "abc")
 \i       ))
-\i       list('skillSourceDirs list())
-\i       list('skillScripts list())
-\i       list('cmdPresets list())
 \i     )
-\i     r = GLTf_validateConfigData(cfg)
-\i     v = cadr(r)
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir v)) "/saved/cache") "invalid cacheDir falls back")
-\i   )
-\i   let((cfg r v)
-\i     cfg = list(
-\i       list('cacheDir "/test/cache")
-\i       list('cmdSavePath "../bad")
-\i       list('logConfig list(
-\i         list('logFilePath "/test/log")
-\i         list('logToFile t)
-\i         list('logToCIW t)
-\i         list('maxLogLines "100")
-\i       ))
-\i       list('skillSourceDirs list())
-\i       list('skillScripts list())
-\i       list('cmdPresets list())
-\i     )
-\i     r = GLTf_validateConfigData(cfg)
-\i     v = cadr(r)
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath v)) "/saved/cmd") "invalid cmdSavePath falls back")
-\i   )
-\i   let((cfg r v ls)
-\i     cfg = list(
-\i       list('cacheDir "/test/cache")
-\i       list('cmdSavePath "/test/cmd")
-\i       list('logConfig list(
-\i         list('logFilePath "../bad")
-\i         list('logToFile t)
-\i         list('logToCIW t)
-\i         list('maxLogLines "100")
-\i       ))
-\i       list('skillSourceDirs list())
-\i       list('skillScripts list())
-\i       list('cmdPresets list())
-\i     )
-\i     r = GLTf_validateConfigData(cfg)
-\i     v = cadr(r)
-\i     ls = cadr(assoc('logConfig v))
-\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/saved/log") "invalid logFilePath falls back")
+\i     result = GLTf_validateConfigData(cfg)
+\i     TB_assert(equal(car(result) t) "validation returns success")
+\i     cfg = cadr(result)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir cfg) "/saved/cache/") "invalid cacheDir falls back")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath cfg) "/new/cmd/") "valid cmdSavePath kept")
+\i     logSub = GLTi_assocGet('logConfig cfg)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('logFilePath logSub) "/saved/log") "invalid logFilePath falls back")
+\i     TB_assert(equal(GLTi_assocGet('maxLogLines logSub) 500) "invalid maxLogLines falls back")
+\i     TB_assert(equal(GLTi_assocGet('logToFile logSub) nil) "boolean fields pass through")
+\i     TB_assert(equal(GLTi_assocGet('GLT_debug logSub) t) "GLT_debug passes through")
 \i   )
 \i   TB_report("GLTf_validateConfigData")
 \i )
 \t TB_test_validateConfigData
 \p > 
-\i ; ;; ═══════════════════════════════════════════════════════
-\i ; ;; stringFieldModifyCB 测试组 — 已移除
-\i ; ;; GLTf_stringFieldModifyCB 从源码删除（规避 modify→blur bug）
-\i ; ;; =========================================================
-\i ; procedure(TB_test_stringFieldModifyCB_cacheDir()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cacheDirField) "/x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'cacheDirField) "dispatch cacheDirField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(cacheDir)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_logFile()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('logFileField) "/x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'logFileField) "dispatch logFileField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(logFile)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_maxLogLines()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('maxLogLinesField) "10") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'maxLogLinesField) "dispatch maxLogLinesField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(maxLogLines)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_sourceDir()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('sourceDirInputField) "/x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'sourceDirInputField) "dispatch sourceDirInputField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(sourceDir)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_scriptPath()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('scriptPathField) "/x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'scriptPathField) "dispatch scriptPathField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(scriptPath)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_cmdSavePath()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdSavePathField) "/x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'cmdSavePathField) "dispatch cmdSavePathField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(cmdSavePath)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_cmdName()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdNameField) "x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'cmdNameField) "dispatch cmdNameField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(cmdName)")
-\i ; )
-\i ;
-\i ; procedure(TB_test_stringFieldModifyCB_cmdCommand()
-\i ;   TB_reset()
-\i ;   TB_reset_window_lifecycle_flags()
-\i ;   TB_assert(GLTf_stringFieldModifyCB(TB_makeStringFieldStub('cmdCommandField) "x") "returns t")
-\i ;   TB_assert(eq(TB_dispatchMarker 'cmdCommandField) "dispatch cmdCommandField")
-\i ;   TB_report("GLTf_stringFieldModifyCB(cmdCommand)")
-\i ; )
-\i procedure(TB_test_fillConfigForm_full()
+\i procedure(TB_test_collectAndFillConfigData()
+\i   printf("\n=== GLTf_collectConfigData / GLTf_fillConfigForm ===\n")
 \i   TB_reset()
-\i   TB_reset_window_lifecycle_flags()
+\i   TB_reset_lifecycle_flags()
+\i   TB_cacheDirField_value = "/test/cache"
+\i   TB_cmdSavePathField_value = "/test/cmd"
+\i   TB_logFileField_value = "/test/log"
+\i   TB_logToFileCheck_value = t
+\i   TB_logToCIWCheck_value = nil
+\i   TB_maxLogLinesField_value = "500"
+\i   GLTv_config = list(
+\i     list('logConfig list(
+\i       list('GLT_debug t)
+\i       list('logFilePath "/saved/log")
+\i       list('logToFile t)
+\i       list('logToCIW t)
+\i       list('maxLogLines 500)
+\i     ))
+\i     list('skillSourceDirs list(list(list('path "/a/") list('enabled t))))
+\i     list('skillScripts list(list(list('enabled t) list('name "a.il") list('path "/a.il"))))
+\i     list('cmdPresets list(
+\i       TB_preset("P" "/p.il" 0 "" t)
+\i     ))
+\i   )
+\i   let((cfg ls)
+\i     cfg = GLTf_collectConfigData()
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir cfg) "/test/cache") "collect cacheDir")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath cfg) "/test/cmd") "collect cmdSavePath")
+\i     ls = GLTi_assocGet('logConfig cfg)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('logFilePath ls) "/test/log") "collect logFilePath")
+\i     TB_assert(equal(GLTi_assocGet('logToFile ls) t) "collect logToFile")
+\i     TB_assert(equal(GLTi_assocGet('logToCIW ls) nil) "collect logToCIW")
+\i     TB_assert(equal(GLTi_assocGet('maxLogLines ls) 500) "collect maxLogLines as int")
+\i     TB_assert(equal(GLTi_assocGet('GLT_debug ls) t) "collect debug from existing config")
+\i     TB_assert(equal(length(GLTi_assocGet('skillSourceDirs cfg)) 1) "collect skillSourceDirs")
+\i     TB_assert(equal(length(GLTi_assocGet('skillScripts cfg)) 1) "collect skillScripts")
+\i     TB_assert(equal(length(GLTi_assocGet('cmdPresets cfg)) 1) "collect cmdPresets")
+\i   )
+\i   ; fillConfigForm
+\i   TB_reset()
+\i   TB_reset_lifecycle_flags()
 \i   GLTv_bootstrap = list(list('configFilePath "/cfg/test.cfg"))
 \i   GLTv_config = list(
 \i     list('cacheDir "/test/cache")
@@ -624,89 +447,41 @@
 \i     ))
 \i   )
 \i   GLTf_fillConfigForm()
-\i   TB_assert(GLTi_strEqual(TB_configFileField_value "/cfg/test.cfg") "configFile filled")
-\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/test/cache") "cacheDir filled")
-\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/test/log") "logFile filled")
-\i   TB_assert(TB_logToFileCheck_value "logToFile filled")
-\i   TB_assert(not(TB_logToCIWCheck_value) "logToCIW filled")
-\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "maxLogLines filled")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/test/cmd") "cmdSavePath filled")
-\i   TB_assert(TB_called_sourceDirsRefresh "sourceDirsRefresh called")
-\i   TB_assert(TB_called_skillReportRefresh "skillReportRefresh called")
-\i   TB_assert(TB_called_skillStatusFill "skillStatusFill called")
-\i   TB_assert(TB_called_cmdPresetsRefresh "cmdPresetsRefresh called")
-\i   TB_assert(not(TB_removeSourceButton_enabled) "removeSource disabled")
-\i   TB_assert(not(TB_removeScriptButton_enabled) "removeScript disabled")
-\i   TB_assert(not(TB_cmdRemoveButton_enabled) "cmdRemove disabled")
-\i   TB_assert(not(TB_cmdTransferButton_enabled) "cmdTransfer disabled")
-\i   TB_assert(not(TB_cmdInsertToMenuButton_enabled) "cmdInsert disabled")
-\i   TB_assert(not(TB_cmdRemoveFromMenuButton_enabled) "cmdRemoveMenu disabled")
-\i   TB_report("GLTf_fillConfigForm(full)")
-\i )
-\t TB_test_fillConfigForm_full
-\p > 
-\i procedure(TB_test_fillConfigForm_noLogConfig()
+\i   TB_assert(GLTi_strEqual(TB_configFileField_value "/cfg/test.cfg") "fill configFile")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/test/cache") "fill cacheDir")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/test/log") "fill logFile")
+\i   TB_assert(TB_logToFileCheck_value "fill logToFile")
+\i   TB_assert(not(TB_logToCIWCheck_value) "fill logToCIW")
+\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "fill maxLogLines")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/test/cmd") "fill cmdSavePath")
+\i   TB_assert(TB_called_sourceDirsRefresh "fill calls sourceDirs refresh")
+\i   TB_assert(TB_called_skillReportRefresh "fill calls skill report refresh")
+\i   TB_assert(TB_called_cmdPresetsRefresh "fill calls cmd preset refresh")
+\i   TB_assert(GLTi_strEqual(TB_skillStatusLabel_value "") "fill clears status label")
+\i   TB_assert(not(TB_removeSourceButton_enabled) "fill disables removeSource")
+\i   TB_assert(not(TB_removeScriptButton_enabled) "fill disables removeScript")
+\i   TB_assert(not(TB_cmdRemoveButton_enabled) "fill disables cmdRemove")
+\i   TB_assert(not(TB_cmdTransferButton_enabled) "fill disables cmdTransfer")
+\i   TB_assert(not(TB_cmdInsertToMenuButton_enabled) "fill disables cmdInsert")
+\i   TB_assert(not(TB_cmdRemoveFromMenuButton_enabled) "fill disables cmdRemoveMenu")
+\i   ; 无 logConfig：不覆盖日志字段、不报错
 \i   TB_reset()
-\i   TB_reset_window_lifecycle_flags()
 \i   GLTv_bootstrap = list(list('configFilePath "/cfg/test.cfg"))
 \i   GLTv_config = list(list('cacheDir "/c") list('cmdSavePath "/s"))
 \i   GLTf_fillConfigForm()
-\i   TB_assert(GLTi_strEqual(TB_configFileField_value "/cfg/test.cfg") "configFile filled")
-\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/c") "cacheDir filled")
-\i   TB_assert(GLTi_strEqual(TB_logFileField_value "") "no logConfig -> skip log fill")
-\i   TB_report("GLTf_fillConfigForm(noLogConfig)")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "") "no logConfig leaves log fields untouched")
+\i   TB_report("GLTf_collectConfigData/GLTf_fillConfigForm")
 \i )
-\t TB_test_fillConfigForm_noLogConfig
-\p > 
-\i procedure(TB_test_collectConfigData()
-\i   TB_reset()
-\i   TB_cacheDirField_value = "/test/cache"
-\i   TB_cmdSavePathField_value = "/test/cmd"
-\i   TB_logFileField_value = "/test/log"
-\i   TB_logToFileCheck_value = t
-\i   TB_logToCIWCheck_value = nil
-\i   TB_maxLogLinesField_value = "500"
-\i   GLTv_config = list(
-\i     list('logConfig list(
-\i       list('logFilePath "") list('logToFile t) list('logToCIW t) list('GLT_debug t)
-\i     ))
-\i     list('skillSourceDirs list(list("/a" t)))
-\i     list('skillScripts list(list(t "a.il" "unloaded" "/a.il")))
-\i     list('cmdPresets list(list("Test" "/t.il" 'file t nil 0 "")))
-\i   )
-\i   let((cfg ls)
-\i     cfg = GLTf_collectConfigData()
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cacheDir cfg)) "/test/cache") "collect cacheDir")
-\i     TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath cfg)) "/test/cmd") "collect cmdSavePath")
-\i     ls = cadr(assoc('logConfig cfg))
-\i     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "/test/log") "collect logFilePath")
-\i     TB_assert(cadr(assoc('logToFile ls)) "collect logToFile")
-\i     TB_assert(not(cadr(assoc('logToCIW ls))) "collect logToCIW")
-\i     TB_assert(eq(cadr(assoc('maxLogLines ls)) 500) "collect maxLogLines")
-\i     TB_assert(cadr(assoc('GLT_debug ls)) "collect debug=t")
-\i     TB_assert(eq(length(GLTi_assocGet('skillSourceDirs cfg)) 1) "collect sourceDirs")
-\i     TB_assert(eq(length(GLTi_assocGet('skillScripts cfg)) 1) "collect scripts")
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets cfg)) 1) "collect cmdPresets")
-\i   )
-\i   TB_report("GLTf_collectConfigData")
-\i )
-\t TB_test_collectConfigData
+\t TB_test_collectAndFillConfigData
 \p > 
 \i procedure(TB_test_defaultsCB()
+\i   printf("\n=== GLTf_defaultsCB ===\n")
 \i   TB_reset()
-\i   GLTv_bootstrap = list(list('defaults list(
-\i     list('cacheDir "/default/cache")
-\i     list('cmdSavePath "/default/cmd")
-\i     list('logConfig list(
-\i       list('logFilePath "/default/log")
-\i       list('logToFile t)
-\i       list('logToCIW t)
-\i       list('maxLogLines 500)
-\i     ))
-\i     list('skillSourceDirs list())
-\i     list('skillScripts list())
-\i     list('cmdPresets list())
-\i   )))
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath "/cfg/test.cfg")
+\i     list('loaderFilePath "/cfg/loader.il")
+\i     list('defaults GLTi_defaultConfig())
+\i   )
 \i   GLTv_config = list(
 \i     list('cacheDir "/user/cache")
 \i     list('cmdSavePath "/user/cmd")
@@ -716,522 +491,254 @@
 \i       list('logToCIW nil)
 \i       list('maxLogLines 123)
 \i     ))
-\i     list('skillSourceDirs list(list("/keep/" t)))
-\i     list('skillScripts list(list(t "keep" "loaded" "/keep.il")))
-\i     list('cmdPresets list(list("Keep" "/keep.il" 'file t nil 1 "same")))
+\i     list('skillSourceDirs list(list(list('path "/keep/") list('enabled t))))
+\i     list('skillScripts list(list(list('enabled t) list('name "keep") list('path "/keep.il"))))
+\i     list('cmdPresets list(TB_preset("Keep" "/keep.il" 1 "same" t)))
 \i   )
-\i   TB_makeFullWindowForm()
 \i   GLTf_defaultsCB(nil)
-\i   TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/user/cache") "defaults do not overwrite config")
-\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/default/cache") "defaults fill cacheDir field")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/default/cmd") "defaults fill cmdSavePath field")
-\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/default/log") "defaults fill logFile field")
-\i   TB_assert(TB_logToFileCheck_value "defaults fill logToFile")
-\i   TB_assert(TB_logToCIWCheck_value "defaults fill logToCIW")
-\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "defaults fill maxLogLines")
-\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "") "defaults clear sourceDir input")
-\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "") "defaults clear scriptPath input")
-\i   TB_assert(GLTi_strEqual(TB_cmdNameField_value "") "defaults clear cmd name")
-\i   TB_assert(not(TB_cmdReminderCheck_value) "defaults clear reminder check")
-\i   TB_assert(GLTi_strEqual(TB_cmdCommandField_value "") "defaults clear cmd content")
-\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "defaults fill cacheDir hint")
-\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "defaults fill logFile hint")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "defaults fill cmdSavePath hint")
+\i   TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/user/cache")
+\i     "defaults does not modify GLTv_config")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "./cache/") "defaults fills cacheDir")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "./cmd/") "defaults fills cmdSavePath")
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "./GLT.log") "defaults fills logFile")
+\i   TB_assert(TB_logToFileCheck_value "defaults fills logToFile")
+\i   TB_assert(TB_logToCIWCheck_value "defaults fills logToCIW")
+\i   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "defaults fills maxLogLines")
+\i   TB_assert(GLTi_strEqual(TB_sourceDirInputField_value "") "defaults clears source input")
+\i   TB_assert(GLTi_strEqual(TB_scriptPathField_value "") "defaults clears script input")
+\i   TB_assert(GLTi_strEqual(TB_cmdNameField_value "") "defaults clears cmd name")
+\i   TB_assert(not(TB_cmdReminderCheck_value) "defaults clears reminder check")
+\i   TB_assert(GLTi_strEqual(TB_cmdCommandField_value "") "defaults clears command input")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "defaults sets cache hint")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "defaults sets cmd hint")
 \i   TB_report("GLTf_defaultsCB")
 \i )
 \t TB_test_defaultsCB
 \p > 
-\i procedure(TB_test_submitCB_good()
+\i procedure(TB_test_submitCB()
+\i   printf("\n=== GLTf_submitCB ===\n")
 \i   TB_reset()
-\i   TB_reset_window_lifecycle_flags()
-\i   GLTv_logLineCount = nil
+\i   TB_reset_lifecycle_flags()
+\i   when(isFile(GLT_tb_configPath) deleteFile(GLT_tb_configPath))
 \i   GLTv_bootstrap = list(list('configFilePath GLT_tb_configPath))
 \i   GLTv_config = list(
 \i     list('cacheDir "/saved/cache")
 \i     list('cmdSavePath "/saved/cmd")
 \i     list('logConfig list(
-\i       list('logFilePath strcat(GLT_tb_envRoot "/temp/tb_submit_log.log"))
-\i       list('logToFile t)
+\i       list('GLT_debug nil)
+\i       list('logFilePath strcat(GLT_tb_envRoot "/temp/tb_lifecycle.log"))
+\i       list('logToFile nil)
 \i       list('logToCIW t)
-\i       list('maxLogLines 500)
+\i       list('maxLogLines 300)
 \i     ))
-\i     list('skillSourceDirs list())
-\i     list('skillScripts list())
-\i     list('cmdPresets list(list("TestCmd" "/t.il" 'file t nil 0 "")))
+\i     list('skillSourceDirs list(list(list('path "/src/") list('enabled t))))
+\i     list('skillScripts list(list(list('enabled nil) list('name "x") list('path "/x.il"))))
+\i     list('cmdPresets list(TB_preset("P" "/p.il" 0 "" t)))
 \i   )
 \i   TB_cacheDirField_value = "/sub/cache"
 \i   TB_cmdSavePathField_value = "/sub/cmd"
-\i   TB_logFileField_value = strcat(GLT_tb_envRoot "/temp/tb_submit_log.log")
-\i   TB_logToFileCheck_value = t
-\i   TB_logToCIWCheck_value = nil
+\i   TB_logFileField_value = strcat(GLT_tb_envRoot "/temp/tb_lifecycle.log")
+\i   TB_logToFileCheck_value = nil
+\i   TB_logToCIWCheck_value = t
 \i   TB_maxLogLinesField_value = "200"
 \i   GLTf_submitCB('TB_fakeForm)
-\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "submit clears cacheDir hint")
-\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "submit clears logFile hint")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "submit clears cmdSavePath hint")
 \i   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
-\i   TB_assert(not(TB_called_sourceDirsRefresh) "submit does NOT call sourceDirsRefresh")
-\i   TB_assert(not(TB_called_skillReportRefresh) "submit does NOT call skillReportRefresh")
-\i   TB_assert(not(TB_called_cmdPresetsRefresh) "submit does NOT call cmdPresetsRefresh")
-\i   TB_assert(TB_rebuildMenu_called "submit calls rebuildMenu")
-\i   TB_report("GLTf_submitCB(good)")
+\i   TB_assert(TB_rebuildMenu_called "submit rebuilds menu")
+\i   TB_assert(TB_refreshCmdItems_called "submit refreshes cmd menu items")
+\i   TB_assert(isFile(GLT_tb_configPath) "submit writes config file")
+\i   let((loadResult cfg)
+\i     loadResult = GLTi_loadConfig(GLT_tb_configPath)
+\i     TB_assert(equal(car(loadResult) t) "saved config loadable")
+\i     cfg = caddr(loadResult)
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir cfg) "/sub/cache/") "submitted cacheDir saved")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath cfg) "/sub/cmd/") "submitted cmdSavePath saved")
+\i     TB_assert(equal(GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig cfg)) 200)
+\i       "submitted maxLogLines saved")
+\i     TB_assert(equal(length(GLTi_assocGet('cmdPresets cfg)) 1) "cmdPresets saved")
+\i   )
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "submit refreshes cache hint")
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "submit refreshes log hint")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "submit refreshes cmd hint")
+\i   when(isFile(GLT_tb_configPath) deleteFile(GLT_tb_configPath))
+\i   TB_report("GLTf_submitCB")
 \i )
-\t TB_test_submitCB_good
+\t TB_test_submitCB
 \p > 
-\i procedure(TB_test_cancelCB_good()
+\i procedure(TB_test_cancelCB()
+\i   printf("\n=== GLTf_cancelCB ===\n")
 \i   TB_reset()
-\i   TB_reset_window_lifecycle_flags()
 \i   GLTv_windowForm = 'SomeForm
 \i   GLTv_doneInProgress = t
 \i   GLTf_cancelCB('SomeForm)
 \i   TB_assert(eq(GLTv_windowForm nil) "cancel clears window")
 \i   TB_assert(eq(GLTv_doneInProgress nil) "cancel clears done flag")
-\i   TB_report("GLTf_cancelCB(good)")
+\i   TB_report("GLTf_cancelCB")
 \i )
-\t TB_test_cancelCB_good
+\t TB_test_cancelCB
 \p > 
-\i ;; ===== GLTf_configMerge 单元测试 =====
-\i ;; (field 0 col) — 所有行第col列从old保留
-\i procedure(TB_test_configMerge_colAllRows()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "m1")
-\i         list("CmdB" "/b.il" "cmd" t nil 0 "m2")
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cacheDir "/old")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 3 "m1")
-\i         list("CmdB" "/b.il" "cmd" t nil 7 "m2")
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "col0: cacheDir from new")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "col0: CmdA count=3 from old")
-\i     TB_assert(eq(nth(5 cadr(GLTi_assocGet('cmdPresets result))) 7) "col0: CmdB count=7 from old")
-\i   )
-\i   TB_report("GLTf_configMerge(col all rows)")
+\i procedure(TB_run_window_lifecycle()
+\i   printf("\n########## f_window_lifecycle tests ##########\n")
+\i   TB_test_mergeCmdPresets()
+\i   TB_test_mergeDiskConfig()
+\i   TB_test_valConfigField()
+\i   TB_test_validateConfigData()
+\i   TB_test_collectAndFillConfigData()
+\i   TB_test_defaultsCB()
+\i   TB_test_submitCB()
+\i   TB_test_cancelCB()
+\i   TB_report("f_window_lifecycle")
 \i )
-\t TB_test_configMerge_colAllRows
-\p > 
-\i ;; (field row 0) — 第row行全部列从old保留
-\i procedure(TB_test_configMerge_row()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA_NEW" "/a.il" "cmd" t nil 0)
-\i         list("CmdB"     "/b.il" "cmd" t nil 0)
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA_OLD" "/old_a.il" "file" nil t 5)
-\i         list("CmdB"     "/b.il"     "cmd"   t   nil 7)
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 0)))
-\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA_OLD") "row: name from old")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "row: count from old")
-\i     ; 第2行不变
-\i     TB_assert(GLTi_strEqual(nth(0 cadr(GLTi_assocGet('cmdPresets result))) "CmdB") "row: row2 from new")
-\i   )
-\i   TB_report("GLTf_configMerge(row)")
-\i )
-\t TB_test_configMerge_row
-\p > 
-\i ;; (field row col) — 第row行第col列从old保留
-\i procedure(TB_test_configMerge_cell()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0)
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5)
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 1 6)))
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "cell: count from old")
-\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "CmdA") "cell: name from new")
-\i   )
-\i   TB_report("GLTf_configMerge(cell)")
-\i )
-\t TB_test_configMerge_cell
-\p > 
-\i ;; (field 0 0) — 整字段替换
-\i procedure(TB_test_configMerge_wholeField()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(list("NEW" "/n.il" "cmd" t nil 0)))
-\i     )
-\i     oldCfg = list(
-\i       list('cacheDir "/old")
-\i       list('cmdPresets list(list("OLD" "/o.il" "file" nil t 5)))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 0)))
-\i     TB_assert(GLTi_strEqual(nth(0 car(GLTi_assocGet('cmdPresets result))) "OLD") "whole: name from old")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "whole: count from old")
-\i   )
-\i   TB_report("GLTf_configMerge(whole field)")
-\i )
-\t TB_test_configMerge_wholeField
-\p > 
-\i ;; 多个三元组 — 同时保留 count(col6) + mtime(col7) + cmdSavePath(0 0)
-\i procedure(TB_test_configMerge_multiMask()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdSavePath "/new_save")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "2026-01-01")
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cacheDir "/old")
-\i       list('cmdSavePath "/old_save")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5 "2025-12-31")
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg
-\i       list(list('cmdSavePath 0 0) list('cmdPresets 0 6) list('cmdPresets 0 7)))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "multi: cacheDir from new")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cmdSavePath result) "/old_save") "multi: cmdSavePath from old")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 5) "multi: count from old")
-\i     TB_assert(GLTi_strEqual(nth(6 car(GLTi_assocGet('cmdPresets result))) "2025-12-31") "multi: mtime from old")
-\i   )
-\i   TB_report("GLTf_configMerge(multiMask)")
-\i )
-\t TB_test_configMerge_multiMask
-\p > 
-\i procedure(TB_test_configMerge_noOld()
-\i   TB_reset()
-\i   let((newCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 "")))
-\i     )
-\i     result = GLTf_configMerge(newCfg nil list(list('cmdPresets 0 6)))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "nil old: returns new")
-\i   )
-\i   TB_report("GLTf_configMerge(nil old)")
-\i )
-\t TB_test_configMerge_noOld
-\p > 
-\i procedure(TB_test_configMerge_noMask()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 0 "")))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(list("CmdA" "/a.il" "cmd" t nil 5 "")))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg nil)
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "nil mask: count from new")
-\i   )
-\i   TB_report("GLTf_configMerge(nil mask)")
-\i )
-\t TB_test_configMerge_noMask
-\p > 
-\i ;; colAllRows: old list 比 new 短（另一 session 新增 CMD）→ 超出部分取 new
-\i procedure(TB_test_configMerge_oldShorter()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0)
-\i         list("CmdB" "/b.il" "cmd" t nil 0)
-\i         list("CmdC" "/c.il" "cmd" t nil 0)  ; 新增
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 3)
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 3) "shortOld: 3 entries from new")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "shortOld: CmdA count=3 from old")
-\i     TB_assert(eq(nth(5 nth(1 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdB count=0 from new")
-\i     TB_assert(eq(nth(5 nth(2 GLTi_assocGet('cmdPresets result))) 0) "shortOld: CmdC count=0 from new")
-\i   )
-\i   TB_report("GLTf_configMerge(old shorter)")
-\i )
-\t TB_test_configMerge_oldShorter
-\p > 
-\i ;; colAllRows: old list 比 new 长（另一 session 删除 CMD）→ 多余 old 忽略
-\i procedure(TB_test_configMerge_oldLonger()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0)
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 3)
-\i         list("CmdB" "/b.il" "cmd" t nil 5)  ; 已删除
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 6)))
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "longerOld: 1 entry from new")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 3) "longerOld: CmdA count=3 from old")
-\i   )
-\i   TB_report("GLTf_configMerge(old longer)")
-\i )
-\t TB_test_configMerge_oldLonger
-\p > 
-\i ;; mask 的 field 在 old 中不存在 → new 不变
-\i procedure(TB_test_configMerge_fieldNotInOld()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cacheDir "/new")
-\i       list('other list(list("a" "b" "c")))
-\i     )
-\i     oldCfg = list(
-\i       list('cacheDir "/old")
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('other 0 2)))
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir result) "/new") "noOldField: cacheDir from new")
-\i   )
-\i   TB_report("GLTf_configMerge(field not in old)")
-\i )
-\t TB_test_configMerge_fieldNotInOld
-\p > 
-\i ;; row 索引超出 new list 范围 → new 不变
-\i procedure(TB_test_configMerge_rowOutOfRange()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0)
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5)
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 99 0)))
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "outRange: 1 entry")
-\i     TB_assert(eq(nth(5 car(GLTi_assocGet('cmdPresets result))) 0) "outRange: count from new")
-\i   )
-\i   TB_report("GLTf_configMerge(row out of range)")
-\i )
-\t TB_test_configMerge_rowOutOfRange
-\p > 
-\i ;; col 超出 newRow 长度 → replaceCell 返回 nil，覆盖后该列为 nil
-\i procedure(TB_test_configMerge_colOutOfRange()
-\i   TB_reset()
-\i   let((newCfg oldCfg result)
-\i     newCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 0 "m1")
-\i       ))
-\i     )
-\i     oldCfg = list(
-\i       list('cmdPresets list(
-\i         list("CmdA" "/a.il" "cmd" t nil 5 "m2")
-\i       ))
-\i     )
-\i     result = GLTf_configMerge(newCfg oldCfg list(list('cmdPresets 0 99)))
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets result)) 1) "colOOB: still 1 entry")
-\i   )
-\i   TB_report("GLTf_configMerge(col out of range)")
-\i )
-\t TB_test_configMerge_colOutOfRange
+\t TB_run_window_lifecycle
 \p > 
 \i TB_run_window_lifecycle()
 \o 
 \o ########## f_window_lifecycle tests ##########
-\o TB_BUILD 2026-06-08 13:58:24
 \o 
-\o --- excellent ---
-\o   [PASS] all valid returns t
-\o   [PASS] valid cacheDir kept
-\o   [PASS] valid cmdSavePath kept
-\o   [PASS] valid logFilePath kept
-\o   [PASS] valid maxLogLines kept
-\o   [PASS] debug=t preserved
+\o === GLTf_mergeCmdPresets ===
+\o   [PASS] merged list keeps disk order/entries
+\o   [PASS] same name+path keeps count
+\o   [PASS] same name+path keeps mtime
+\o   [PASS] disk menuEnabled preserved
+\o   [PASS] same name different path matched by path too
+\o   [PASS] different name matched
+\o   [PASS] new preset starts with disk count
+\o   [PASS] new preset keeps disk mtime
+\o 
+\o ===== GLTf_mergeCmdPresets =====
+\o Total: 8  Passed: 8  Failed: 0
+\o 
+\o === GLTf_mergeDiskConfig ===
+\o   [PASS] disk fields win
+\o   [PASS] disk preset list drives result
+\o   [PASS] runtime count preserved by name+path
+\o   [PASS] runtime mtime preserved by name+path
+\o   [PASS] no old config returns disk config
+\o 
+\o ===== GLTf_mergeDiskConfig =====
+\o Total: 5  Passed: 5  Failed: 0
+\o 
+\o === GLTf_valConfigField ===
+\o   [PASS] cacheDir valid abs
+\o   [PASS] cacheDir valid rel
+\o   [PASS] cacheDir invalid bare -> fallback
+\o   [PASS] cacheDir empty -> fallback
+\o   [PASS] cacheDir nil -> fallback
+\o   [PASS] cacheDir trims
+\o   [PASS] logFilePath valid
+\o   [PASS] logFilePath invalid bare -> fallback
+\o   [PASS] cmdSavePath invalid parent -> fallback
+\o   [PASS] maxLogLines valid 0
+\o   [PASS] maxLogLines valid 123
+\o   [PASS] maxLogLines negative fallback
+\o   [PASS] maxLogLines text fallback
+\o   [PASS] maxLogLines leading zero fallback
+\o   [PASS] maxLogLines integer valid
+\o   [PASS] maxLogLines integer zero valid
+\o   [PASS] maxLogLines negative integer fallback
+\o   [PASS] unknown field trims
+\o   [PASS] unknown field nil
+\o 
+\o ===== GLTf_valConfigField =====
+\o Total: 19  Passed: 19  Failed: 0
+\o 
+\o === GLTf_validateConfigData ===
+\o   [PASS] validation returns success
 \o   [PASS] invalid cacheDir falls back
-\o   [PASS] invalid cmdSavePath falls back
+\o   [PASS] valid cmdSavePath kept
 \o   [PASS] invalid logFilePath falls back
+\o   [PASS] invalid maxLogLines falls back
+\o   [PASS] boolean fields pass through
+\o   [PASS] GLT_debug passes through
 \o 
 \o ===== GLTf_validateConfigData =====
-\o Total: 9  Passed: 9  Failed: 0
+\o Total: 7  Passed: 7  Failed: 0
 \o 
-\o --- fillConfigForm ---
-\o   [PASS] configFile filled
-\o   [PASS] cacheDir filled
-\o   [PASS] logFile filled
-\o   [PASS] logToFile filled
-\o   [PASS] logToCIW filled
-\o   [PASS] maxLogLines filled
-\o   [PASS] cmdSavePath filled
-\o   [PASS] sourceDirsRefresh called
-\o   [PASS] skillReportRefresh called
-\o   [PASS] skillStatusFill called
-\o   [PASS] cmdPresetsRefresh called
-\o   [PASS] removeSource disabled
-\o   [PASS] removeScript disabled
-\o   [PASS] cmdRemove disabled
-\o   [PASS] cmdTransfer disabled
-\o   [PASS] cmdInsert disabled
-\o   [PASS] cmdRemoveMenu disabled
-\o 
-\o ===== GLTf_fillConfigForm(full) =====
-\o Total: 17  Passed: 17  Failed: 0
-\o   [PASS] configFile filled
-\o   [PASS] cacheDir filled
-\o   [PASS] no logConfig -> skip log fill
-\o 
-\o ===== GLTf_fillConfigForm(noLogConfig) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o 
-\o --- collectConfigData ---
+\o === GLTf_collectConfigData / GLTf_fillConfigForm ===
 \o   [PASS] collect cacheDir
 \o   [PASS] collect cmdSavePath
 \o   [PASS] collect logFilePath
 \o   [PASS] collect logToFile
 \o   [PASS] collect logToCIW
-\o   [PASS] collect maxLogLines
-\o   [PASS] collect debug=t
-\o   [PASS] collect sourceDirs
-\o   [PASS] collect scripts
+\o   [PASS] collect maxLogLines as int
+\o   [PASS] collect debug from existing config
+\o   [PASS] collect skillSourceDirs
+\o   [PASS] collect skillScripts
 \o   [PASS] collect cmdPresets
+\o   [PASS] fill configFile
+\o   [PASS] fill cacheDir
+\o   [PASS] fill logFile
+\o   [PASS] fill logToFile
+\o   [PASS] fill logToCIW
+\o   [PASS] fill maxLogLines
+\o   [PASS] fill cmdSavePath
+\o   [PASS] fill calls sourceDirs refresh
+\o   [PASS] fill calls skill report refresh
+\o   [PASS] fill calls cmd preset refresh
+\o   [PASS] fill clears status label
+\o   [PASS] fill disables removeSource
+\o   [PASS] fill disables removeScript
+\o   [PASS] fill disables cmdRemove
+\o   [PASS] fill disables cmdTransfer
+\o   [PASS] fill disables cmdInsert
+\o   [PASS] fill disables cmdRemoveMenu
+\o   [PASS] no logConfig leaves log fields untouched
 \o 
-\o ===== GLTf_collectConfigData =====
-\o Total: 10  Passed: 10  Failed: 0
+\o ===== GLTf_collectConfigData/GLTf_fillConfigForm =====
+\o Total: 1  Passed: 1  Failed: 0
 \o 
-\o --- defaultsCB ---
-\o   [PASS] defaults do not overwrite config
-\o   [PASS] defaults fill cacheDir field
-\o   [PASS] defaults fill cmdSavePath field
-\o   [PASS] defaults fill logFile field
-\o   [PASS] defaults fill logToFile
-\o   [PASS] defaults fill logToCIW
-\o   [PASS] defaults fill maxLogLines
-\o   [PASS] defaults clear sourceDir input
-\o   [PASS] defaults clear scriptPath input
-\o   [PASS] defaults clear cmd name
-\o   [PASS] defaults clear reminder check
-\o   [PASS] defaults clear cmd content
-\o   [PASS] defaults fill cacheDir hint
-\o   [PASS] defaults fill logFile hint
-\o   [PASS] defaults fill cmdSavePath hint
+\o === GLTf_defaultsCB ===
+\o   [PASS] defaults does not modify GLTv_config
+\o   [PASS] defaults fills cacheDir
+\o   [PASS] defaults fills cmdSavePath
+\o   [PASS] defaults fills logFile
+\o   [PASS] defaults fills logToFile
+\o   [PASS] defaults fills logToCIW
+\o   [PASS] defaults fills maxLogLines
+\o   [PASS] defaults clears source input
+\o   [PASS] defaults clears script input
+\o   [PASS] defaults clears cmd name
+\o   [PASS] defaults clears reminder check
+\o   [PASS] defaults clears command input
+\o   [PASS] defaults sets cache hint
+\o   [PASS] defaults sets cmd hint
 \o 
 \o ===== GLTf_defaultsCB =====
-\o Total: 15  Passed: 15  Failed: 0
+\o Total: 14  Passed: 14  Failed: 0
 \o 
-\o --- submitCB ---
-\o   [PASS] submit clears cacheDir hint
-\o   [PASS] submit clears logFile hint
-\o   [PASS] submit clears cmdSavePath hint
+\o === GLTf_submitCB ===
+\o [Dec 16 20:47:19 2026][INFO] Submit completed
 \o   [PASS] submit clears done flag
-\o   [PASS] submit does NOT call sourceDirsRefresh
-\o   [PASS] submit does NOT call skillReportRefresh
-\o   [PASS] submit does NOT call cmdPresetsRefresh
-\o   [PASS] submit calls rebuildMenu
+\o   [PASS] submit rebuilds menu
+\o   [PASS] submit refreshes cmd menu items
+\o   [PASS] submit writes config file
+\o   [PASS] saved config loadable
+\o   [PASS] submitted cacheDir saved
+\o   [PASS] submitted cmdSavePath saved
+\o   [PASS] submitted maxLogLines saved
+\o   [PASS] cmdPresets saved
+\o   [PASS] submit refreshes cache hint
+\o   [PASS] submit refreshes log hint
+\o   [PASS] submit refreshes cmd hint
 \o 
-\o ===== GLTf_submitCB(good) =====
-\o Total: 8  Passed: 8  Failed: 0
+\o ===== GLTf_submitCB =====
+\o Total: 12  Passed: 12  Failed: 0
 \o 
-\o --- cancelCB ---
+\o === GLTf_cancelCB ===
 \o   [PASS] cancel clears window
 \o   [PASS] cancel clears done flag
 \o 
-\o ===== GLTf_cancelCB(good) =====
+\o ===== GLTf_cancelCB =====
 \o Total: 2  Passed: 2  Failed: 0
 \o 
-\o --- configMerge ---
-\o   [PASS] col0: cacheDir from new
-\o   [PASS] col0: CmdA count=3 from old
-\o   [PASS] col0: CmdB count=7 from old
-\o 
-\o ===== GLTf_configMerge(col all rows) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] row: name from old
-\o   [PASS] row: count from old
-\o   [PASS] row: row2 from new
-\o 
-\o ===== GLTf_configMerge(row) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] cell: count from old
-\o   [PASS] cell: name from new
-\o 
-\o ===== GLTf_configMerge(cell) =====
+\o ===== f_window_lifecycle =====
 \o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] whole: name from old
-\o   [PASS] whole: count from old
-\o 
-\o ===== GLTf_configMerge(whole field) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] multi: cacheDir from new
-\o   [PASS] multi: cmdSavePath from old
-\o   [PASS] multi: count from old
-\o   [PASS] multi: mtime from old
-\o 
-\o ===== GLTf_configMerge(multiMask) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] nil old: returns new
-\o 
-\o ===== GLTf_configMerge(nil old) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] nil mask: count from new
-\o 
-\o ===== GLTf_configMerge(nil mask) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] shortOld: 3 entries from new
-\o   [PASS] shortOld: CmdA count=3 from old
-\o   [PASS] shortOld: CmdB count=0 from new
-\o   [PASS] shortOld: CmdC count=0 from new
-\o 
-\o ===== GLTf_configMerge(old shorter) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] longerOld: 1 entry from new
-\o   [PASS] longerOld: CmdA count=3 from old
-\o 
-\o ===== GLTf_configMerge(old longer) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] noOldField: cacheDir from new
-\o 
-\o ===== GLTf_configMerge(field not in old) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] outRange: 1 entry
-\o   [PASS] outRange: count from new
-\o 
-\o ===== GLTf_configMerge(row out of range) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] colOOB: still 1 entry
-\o 
-\o ===== GLTf_configMerge(col out of range) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o 
 \t t
 \p > 
 \a exit
 \o 
-\# Memory report: using         274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:57.938
 \# Lic Summary:
-\# [19:40:57.414641] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:57.938941] Feature usage summary:
-\# [19:40:57.938942] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:57.939
+\# [20:47:20.043713] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:20.043727] Feature usage summary:
+\# [20:47:20.043727] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:20.043
 \# Memory report: peak usage         274 MB, process size 2,012 MB

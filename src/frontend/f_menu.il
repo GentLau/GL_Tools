@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; f_menu.il — 菜单注册表与菜单运行时模块
 ;;
 ;; 职责：三栏注册表维护（system/cmd/plugins）、菜单重建、cmd_* 运行时行为
@@ -7,16 +6,14 @@
 ;; 持有变量：GLTv_registry、GLTv_menu
 ;; 读取变量：GLTv_config.cmdPresets
 ;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
-;; ===================================================================
 
 ;; 内部：构造菜单节点
-procedure(GLTf_menuBuildNode(id label type callback enabled children)
+procedure(GLTf_menuBuildNode(id label type callback children)
   list(
     list('id id)
     list('label label)
     list('type type)
     list('callback callback)
-    list('enabled enabled)
     list('children children)
   )
 )
@@ -101,7 +98,7 @@ procedure(GLTf_rebuildMenu()
     allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))
     when(GLTi_assocGet('plugins reg)
       allItems = append1(allItems
-        GLTf_menuBuildNode("sep_plugins" "" 'separator nil t nil))
+        GLTf_menuBuildNode("sep_plugins" "" 'separator nil nil))
     )
     allItems = append(allItems GLTi_assocGet('cmd reg))
     menuItems = GLTf_menuBuildRenderableItems(allItems)
@@ -144,8 +141,8 @@ procedure(GLTf_initSystemItems()
     systemItems = GLTi_assocGet('system reg)
     unless(systemItems
       systemItems = list(
-        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm t nil)
-        GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
+        GLTf_menuBuildNode("config" "config" 'item 'GLTf_openConfigForm nil)
+        GLTf_menuBuildNode("sep_cmd" "" 'separator nil nil)
       )
       reg = GLTi_assocSet('system systemItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
@@ -165,13 +162,13 @@ procedure(GLTf_refreshCmdItems()
     cmdItems = nil
     when(presets
       foreach(p presets
-        when(nth(3 p)  ; menuEnabled=t
+        when(GLTi_assocGet('menuEnabled p)  ; menuEnabled=t
           let((cmdName cmdPath)
-            cmdName = nth(0 p)
-            cmdPath = nth(1 p)
+            cmdName = GLTi_assocGet('name p)
+            cmdPath = GLTi_assocGet('path p)
             cmdItems = append1(cmdItems
               GLTf_menuBuildNode(sprintf(nil "cmd_%s" cmdName) cmdName 'item
-                list('GLTf_menuCmdCallback cmdPath) t nil))
+                list('GLTf_menuCmdCallback cmdPath) nil))
           )
         )
       )
@@ -193,7 +190,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
     ; 查找对应 preset
     found = nil
     foreach(p presets
-      when(GLTi_strEqual(nth(1 p) cmdPath)
+      when(GLTi_strEqual(GLTi_assocGet('path p) cmdPath)
         entry = p
         found = t
       )
@@ -210,7 +207,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
         GLTi_writeLog('DEBUG sprintf(nil "mtime unavailable, using old value: %s" cmdPath)))
       when(car(mtimeResult)
         newMtime = caddr(mtimeResult)
-        oldMtime = nth(6 entry)
+        oldMtime = GLTi_assocGet('lastModifiedTime entry)
         unless(GLTi_strEqual(newMtime oldMtime)
           ; 有变化 → 清零计数 + 更新时间
           GLTi_writeLog('DEBUG sprintf(nil "CMD modified, count reset: %s" cmdPath))
@@ -220,8 +217,8 @@ procedure(GLTf_menuCmdCallback(cmdPath)
       )
     )
     ; 2. 提醒检查
-    when(nth(4 entry) && nth(5 entry) > 0  ; reminderEnabled && executionCount > 0
-      answer = GLTf_askYesNoDialog("Confirm Re-run" sprintf(nil "This command has been executed %d time(s). Continue?" nth(5 entry)))
+    when(GLTi_assocGet('reminderEnabled entry) && GLTi_assocGet('executionCount entry) > 0  ; reminderEnabled && executionCount > 0
+      answer = GLTf_askYesNoDialog("Confirm Re-run" sprintf(nil "This command has been executed %d time(s). Continue?" GLTi_assocGet('executionCount entry)))
       unless(answer
         GLTi_writeLog('INFO sprintf(nil "CMD re-run cancelled: %s" cmdPath))
         return(nil)  ; 用户取消
@@ -234,7 +231,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
       if(cadr(r) then
         ; 成功 → 计数 +1
         GLTi_writeLog('INFO sprintf(nil "CMD executed: %s" cmdPath))
-        GLTf_menuUpdateCmdEntry(cmdPath t nth(6 entry))
+        GLTf_menuUpdateCmdEntry(cmdPath t GLTi_assocGet('lastModifiedTime entry))
       else
         ; 失败弹窗
         GLTi_writeLog('WARN sprintf(nil "CMD execution failed: %s" cmdPath))
@@ -250,7 +247,7 @@ procedure(GLTf_menuFindCmdEntry(cmdPath)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     found = nil
     foreach(p presets
-      when(GLTi_strEqual(nth(1 p) cmdPath)
+      when(GLTi_strEqual(GLTi_assocGet('path p) cmdPath)
         unless(found
           found = p
         )
@@ -266,12 +263,14 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     newPresets = nil
     foreach(p presets
-      if(GLTi_strEqual(nth(1 p) cmdPath) then
-        newPresets = cons(list(
-          nth(0 p) nth(1 p) nth(2 p) nth(3 p) nth(4 p)
-          if(incrementCount then nth(5 p) + 1 else 0)
-          if(newMtime then newMtime else nth(6 p)
-        )) newPresets)
+      if(GLTi_strEqual(GLTi_assocGet('path p) cmdPath) then
+        let((updated)
+          updated = GLTi_assocSet('executionCount
+            if(incrementCount then GLTi_assocGet('executionCount p) + 1 else 0) p)
+          updated = GLTi_assocSet('lastModifiedTime
+            if(newMtime then newMtime else GLTi_assocGet('lastModifiedTime p)) updated)
+          newPresets = cons(updated newPresets)
+        )
       else
         newPresets = cons(p newPresets)
       )

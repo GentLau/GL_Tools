@@ -1,24 +1,22 @@
-;; ===================================================================
 ;; f_ext_interface.il — GLT_* 第三方扩展接口 + 轻量插件
 ;;
 ;; 职责：菜单注册/注销 + 轻量化插件构建（自动生成 HI 表单）
-;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il、b_persistence.il
+;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il、b_file_io.il、b_persistence.il
 ;; 持有变量：GLTv_registry、GLTv_litePluginForms
 ;;
 ;; 公共 API：
-;;   GLT_addMenuItem(label [?callback] [?type] [?enabled] [?parent] [?id])
+;;   GLT_addMenuItem(label [?callback] [?type] [?parent] [?id])
 ;;     => list(t/nil, info, result)
 ;;   GLT_removeMenuItem(id)
 ;;     => list(t/nil, info, result)
 ;;   GLT_litePlugin(label funcName paramSpecs [parent])
 ;;     => list(t/nil, info, result)
+;;   GLT_getCacheDir()
 ;;   GLT_regGet(key [default])
 ;;   GLT_regSet(key value)
 ;;   GLT_regRemove(key)
 ;;   GLT_regKeys([prefix])
-;; ===================================================================
 
-;; ===== 内部原子函数 =====
 
 ;; 占位回调：当用户未提供 callback 时自动绑定
 procedure(GLTf_emptyCallback()
@@ -210,16 +208,7 @@ procedure(GLTf_replaceNodeChildren(nodes label newChildren)
     result = nil
     foreach(node nodes
       if(GLTi_strEqual(GLTi_assocGet('label node) label) then
-        result = append1(result
-          GLTf_menuBuildNode(
-            GLTi_assocGet('id node)
-            GLTi_assocGet('label node)
-            GLTi_assocGet('type node)
-            GLTi_assocGet('callback node)
-            GLTi_assocGet('enabled node)
-            newChildren
-          )
-        )
+        result = append1(result GLTi_assocSet('children newChildren node))
       else
         result = append1(result node)
       )
@@ -271,7 +260,7 @@ procedure(GLTf_ensurePathRecur(nodes segments pathPrefix newNode rootMenuItems)
       ; 节点不存在 → 创建 type='submenu 中间容器节点
       subId = GLTf_generateId(pathPrefix carSeg)
       subId = GLTf_resolveIdConflict(rootMenuItems subId nil nil)
-      subNode = GLTf_menuBuildNode(subId carSeg 'submenu nil t nil)
+      subNode = GLTf_menuBuildNode(subId carSeg 'submenu nil nil)
       newNodes = append1(nodes subNode)
       recResult = GLTf_ensurePathRecur(newNodes segments pathPrefix newNode rootMenuItems)
       return(recResult)
@@ -309,16 +298,7 @@ procedure(GLTf_removeFromTree(nodes id)
             children = GLTi_assocGet('children node)
             if(children then
               newChildren = GLTf_removeFromTree(children id)
-              result = append1(result
-                GLTf_menuBuildNode(
-                  GLTi_assocGet('id node)
-                  GLTi_assocGet('label node)
-                  GLTi_assocGet('type node)
-                  GLTi_assocGet('callback node)
-                  GLTi_assocGet('enabled node)
-                  newChildren
-                )
-              )
+              result = append1(result GLTi_assocSet('children newChildren node))
             else
               result = append1(result node)
             )
@@ -355,12 +335,10 @@ procedure(GLTf_invalidateLitePluginFormsInTree(nodes)
   t
 )
 
-;; ===== 内部：统一注册节点 =====
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
 ;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
-
-procedure(GLTf_registerNode(label type callback enabled parent id children)
+procedure(GLTf_registerNode(label type callback parent id children)
   prog((segments menuItems newNode ensureResult errorSeg oldNode)
     ; --- 归一化 parent ---
     parent = if(parent then parent else "/")
@@ -419,7 +397,7 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
       id = GLTf_resolveIdConflict(menuItems id parent label)
     )
     ; --- 构造新节点 ---
-    newNode = GLTf_menuBuildNode(id label type callback enabled children)
+    newNode = GLTf_menuBuildNode(id label type callback children)
     ; --- 路径确保 + 插入 ---
     ensureResult = GLTf_ensurePathExists(menuItems segments newNode)
     unless(cadr(ensureResult)
@@ -442,16 +420,13 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
   )
 )
 
-;; ===== 公共 API =====
 
 ;; GLT_addMenuItem — 第三方菜单注册。item / separator 类型。
 ;; GLT_litePlugin   — 轻量插件注册。type='litePlugin，children 存 spec。
 ;; 两者均委托 GLTf_registerNode 完成实际注册。
 ;; 注册仅更新注册表，不自动重建菜单。
 
-;; ===================================================================
 ;; litePlugin 内部函数
-;; ===================================================================
 
 ;; 运行时错误报告：写日志、打印 CIW，并在可用时弹警告框。
 ;; 用于 Run 阶段的参数/目标函数校验失败，避免向宿主裸抛异常。
@@ -668,7 +643,6 @@ procedure(GLTf_litePlugin_parseFloatValue(ps raw)
 )
 
 ;; 字段类型 → HI 控件
-
 procedure(GLTf_litePlugin_buildField(label type default fieldSym @optional options)
   case(type
     ('string
@@ -742,7 +716,6 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym @optional optio
 )
 
 ;; 表单创建
-
 procedure(GLTf_litePlugin_createForm(id spec)
   let((label funcName paramSpecs cv fields y idx fieldSyms runBtn form
        hasLibName hasCellName hasViewName needsAutoLib needsAutoCell
@@ -910,7 +883,6 @@ procedure(GLTf_litePlugin_createForm(id spec)
 )
 
 ;; 菜单回调：打开表单（统一入口）
-
 procedure(GLTf_litePluginCB(id)
   prog((node spec form)
     node = GLTf_findNodeById(
@@ -934,7 +906,6 @@ procedure(GLTf_litePluginCB(id)
 )
 
 ;; Run 按钮回调：收集参数 → 类型转换 → apply(funcName args)
-
 procedure(GLTf_litePluginRunCB(o_field g_scope)
   prog((form spec funcName paramSpecs args idx)
     form = hiGetCurrentForm()
@@ -994,7 +965,6 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
 )
 
 ;; 主函数：GLT_litePlugin — 委托 GLTf_registerNode 注册，仅做 id 预生成
-
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
   prog((segments id psErr)
     ;; 注册阶段校验 paramSpecs / options，非法声明直接拒绝
@@ -1013,21 +983,18 @@ procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
       GLTf_generateId(segments label) parent label)
 
     return(GLTf_registerNode(label 'litePlugin
-      list('GLTf_litePluginCB id) t parent id
+      list('GLTf_litePluginCB id) parent id
       list(list('funcName funcName) list('paramSpecs paramSpecs))))
   )
 )
 
-;; ===================================================================
 ;; 公共 API
-;; ===================================================================
-
-procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (enabled t) (parent "/") (id nil))
+procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item) (parent "/") (id nil))
   prog(()
     unless(type == 'item || type == 'separator
       return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
-    return(GLTf_registerNode(label type callback enabled parent id nil))
+    return(GLTf_registerNode(label type callback parent id nil))
   )
 )
 
@@ -1061,10 +1028,9 @@ procedure(GLT_removeMenuItem(id)
   )
 )
 
-;; ===== 轻量化数据注册表（GLT_reg*） =====
 
 ;; 内部：返回当前已初始化会话的主配置文件路径；未初始化返回 nil
-procedure(GLTf_dataRegistryConfigPath()
+procedure(GLTf_configFilePath()
   let((configPath)
     configPath = nil
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap
@@ -1083,6 +1049,32 @@ procedure(GLTf_dataRegistryKeyValid(key)
   )
 )
 
+;; 获取已绝对化且带尾随 / 的插件共享缓存目录；不存在时自动递归创建
+procedure(GLT_getCacheDir()
+  prog((configPath cacheDir path dirResult makePath)
+    configPath = GLTf_configFilePath()
+    unless(configPath
+      return(nil)
+    )
+    cacheDir = GLTi_assocGet('cacheDir GLTv_config)
+    path = GLTi_configCachePath(configPath cacheDir)
+    unless(path
+      return(nil)
+    )
+    makePath = if(GLTi_strEndsWith(path "/") then
+      substring(path 1 strlen(path) - 1)
+    else
+      path)
+    unless(GLTi_strEqual(makePath "")
+      dirResult = GLTi_ensureDirectory(makePath)
+      unless(car(dirResult)
+        return(nil)
+      )
+    )
+    return(path)
+  )
+)
+
 ;; 输入：key — 键名；default — 键不存在/非法/未初始化时的返回值
 ;; 输出：已存值或 default
 ;; 功能：读取轻量化数据注册表；任何读取或文件错误均按 default 返回，不抛异常。
@@ -1091,7 +1083,7 @@ procedure(GLT_regGet(key @optional default)
     unless(GLTf_dataRegistryKeyValid(key)
       return(default)
     )
-    configPath = GLTf_dataRegistryConfigPath()
+    configPath = GLTf_configFilePath()
     unless(configPath
       return(default)
     )
@@ -1119,7 +1111,7 @@ procedure(GLT_regSet(key value)
     unless(GLTi_dataRegistryValueValid(value)
       return(list(nil "value is not serializable (unsupported type)"))
     )
-    configPath = GLTf_dataRegistryConfigPath()
+    configPath = GLTf_configFilePath()
     unless(configPath
       return(list(nil "GL_Tools not initialized"))
     )
@@ -1148,7 +1140,7 @@ procedure(GLT_regRemove(key)
     when(GLTi_strStartsWith(key "GLT/")
       return(list(nil "key prefix 'GLT/' is reserved for framework internals"))
     )
-    configPath = GLTf_dataRegistryConfigPath()
+    configPath = GLTf_configFilePath()
     unless(configPath
       return(list(nil "GL_Tools not initialized"))
     )
@@ -1181,7 +1173,7 @@ procedure(GLT_regRemove(key)
 ;; 输出：键名列表（无条目返回 nil）
 procedure(GLT_regKeys(@optional prefix)
   prog((configPath loadResult keys key)
-    configPath = GLTf_dataRegistryConfigPath()
+    configPath = GLTf_configFilePath()
     unless(configPath
       return(nil)
     )
@@ -1201,8 +1193,6 @@ procedure(GLT_regKeys(@optional prefix)
   )
 )
 
-;; ===== 调试开关 =====
-
 procedure(GLT_debugOn()
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)
@@ -1213,7 +1203,6 @@ procedure(GLT_debugOn()
     t
   )
 )
-
 procedure(GLT_debugOff()
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)

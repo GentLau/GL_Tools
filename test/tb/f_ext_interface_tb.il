@@ -26,9 +26,6 @@ unless(boundp('GLTi_writeLog)
 unless(boundp('GLTi_readFileContent)
   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
 )
-unless(boundp('GLTi_decodeSkillScriptDiskEntry)
-  loadi(strcat(GLT_tb_envRoot "/src/utils/u_persistence_codec.il"))
-)
 unless(boundp('GLTi_loadConfig)
   loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
 )
@@ -141,9 +138,9 @@ procedure(TB_test_findNodeAtLevel()
   TB_reset()
   let((nodes found)
     nodes = list(
-      GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-      GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-      GLTf_menuBuildNode("c" "Gamma" 'submenu nil t nil))
+      GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+      GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+      GLTf_menuBuildNode("c" "Gamma" 'submenu nil nil))
     found = GLTf_findNodeAtLevel(nodes "Beta")
     TB_assert(neq(found nil) "found Beta")
     TB_assert(GLTi_strEqual(GLTi_assocGet('id found) "b") "id = b")
@@ -160,11 +157,9 @@ procedure(TB_test_findNodeByPath()
   TB_reset()
   let((nodes found)
     nodes = list(
-      GLTf_menuBuildNode("tools" "Tools" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("import" "Import" 'submenu nil t
-            list(
-              GLTf_menuBuildNode("gds" "GDSII" 'item 'cb t nil))))))
+      GLTf_menuBuildNode("tools" "Tools" 'submenu nil list(
+          GLTf_menuBuildNode("import" "Import" 'submenu nil list(
+              GLTf_menuBuildNode("gds" "GDSII" 'item 'cb nil))))))
     found = GLTf_findNodeByPath(nodes list("Tools"))
     TB_assert(neq(found nil) "found Tools")
     TB_assert(GLTi_strEqual(GLTi_assocGet('id found) "tools") "Tools id = tools")
@@ -189,7 +184,7 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 A2: parent=nil（reload 检测关闭，行为同旧版）===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb t nil))
+      GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb nil))
     ; A2-1: 无冲突 → 返回原始 id
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other" nil nil)
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "parent=nil: no conflict → unchanged")
@@ -198,16 +193,15 @@ procedure(TB_test_resolveIdConflict()
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "parent=nil: conflict → _2")
     ; A2-3: 多重冲突 → _3
     nodes = append1(nodes
-      GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb t nil))
+      GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb nil))
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "parent=nil: double conflict → _3")
   )
   ; A2-4: 深层冲突 → _2
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("group" "Group" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb t nil))))
+      GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+          GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb nil))))
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep" nil nil)
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "parent=nil: deep tree conflict → _2")
   )
@@ -215,7 +209,7 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 D2a: 根层级 reload（parent="/"）===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb t nil))
+      GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb nil))
     ; 目标位置同 label 同 id → reload（返回原始 id，不漂移）
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_MyTool" "/" "MyTool")
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_MyTool") "root: same label+id → reload (no suffix)")
@@ -224,7 +218,7 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 D2b: 根层级真冲突（同 parent、不同 label）===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb t nil))
+      GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb nil))
     ; 目标位置 label="Beta" ≠ "Alpha"，不匹配 → 真冲突 → _2
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Alpha" "/" "Beta")
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Alpha_2") "root: diff label → true conflict _2")
@@ -233,9 +227,8 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 D1a: 嵌套 reload（parent="/Group/"）===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("group" "Group" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb t nil))))
+      GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+          GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb nil))))
     ; 目标位置同 label 同 id → reload
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Child" "/Group/" "Child")
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Child") "nested: same label+id → reload (no suffix)")
@@ -244,9 +237,8 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 D1b: 嵌套真冲突（parent 存在、不同 label）===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("group" "Group" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb t nil))))
+      GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+          GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb nil))))
     ; 目标位置 label="Other" ≠ "Item" → 真冲突 → _2
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Item" "/Group/" "Other")
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Item_2") "nested: diff label → true conflict _2")
@@ -255,7 +247,7 @@ procedure(TB_test_resolveIdConflict()
   ;; === 分支 C2: 嵌套路径不存在、但有 id 冲突 ===
   let((nodes id)
     nodes = list(
-      GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb t nil))
+      GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb nil))
     ; "/NoExist/" 路径不存在 → findNodeByPath → nil → 跳过 reload 检测 → _2
     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Remote" "/NoExist/" "Remote")
     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Remote_2") "nested: path missing → true conflict _2")
@@ -269,10 +261,9 @@ procedure(TB_test_findNodeById()
   TB_reset()
   let((nodes node)
     nodes = list(
-      GLTf_menuBuildNode("A" "Alpha" 'item 'cb t nil)
-      GLTf_menuBuildNode("B" "Beta" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("B1" "Beta-1" 'item 'cb t nil))))
+      GLTf_menuBuildNode("A" "Alpha" 'item 'cb nil)
+      GLTf_menuBuildNode("B" "Beta" 'submenu nil list(
+          GLTf_menuBuildNode("B1" "Beta-1" 'item 'cb nil))))
     TB_assert(neq(GLTf_findNodeById(nodes "A") nil) "found at root")
     TB_assert(neq(GLTf_findNodeById(nodes "B1") nil) "found in deep children")
     TB_assert(eq(GLTf_findNodeById(nodes "noexist") nil) "not found")
@@ -287,9 +278,9 @@ procedure(TB_test_removeNodeByLabel()
   TB_reset()
   let((nodes r)
     nodes = list(
-      GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-      GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-      GLTf_menuBuildNode("c" "Gamma" 'item 'cb t nil))
+      GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+      GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+      GLTf_menuBuildNode("c" "Gamma" 'item 'cb nil))
     r = GLTf_removeNodeByLabel(nodes "Beta")
     TB_assert(eq(length(r) 2) "remove mid → 2 remain")
     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(r)) "a") "Alpha kept")
@@ -307,11 +298,10 @@ procedure(TB_test_replaceNodeChildren()
   TB_reset()
   let((nodes newKids result)
     nodes = list(
-      GLTf_menuBuildNode("a" "Alpha" 'item 'cbA t nil)
-      GLTf_menuBuildNode("b" "Beta" 'submenu nil t
-        list(GLTf_menuBuildNode("b1" "B1" 'item 'cbB t nil)))
-      GLTf_menuBuildNode("c" "Gamma" 'item 'cbC nil nil))
-    newKids = list(GLTf_menuBuildNode("new" "NewKid" 'item 'cbNew t nil))
+      GLTf_menuBuildNode("a" "Alpha" 'item 'cbA nil)
+      GLTf_menuBuildNode("b" "Beta" 'submenu nil list(GLTf_menuBuildNode("b1" "B1" 'item 'cbB nil)))
+      GLTf_menuBuildNode("c" "Gamma" 'item 'cbC nil))
+    newKids = list(GLTf_menuBuildNode("new" "NewKid" 'item 'cbNew nil))
     result = GLTf_replaceNodeChildren(nodes "Beta" newKids)
     TB_assert(eq(length(result) 3) "3 nodes remain")
     ; Beta replaced with new children
@@ -319,13 +309,11 @@ procedure(TB_test_replaceNodeChildren()
       TB_assert(GLTi_strEqual(GLTi_assocGet('label beta) "Beta") "label preserved")
       TB_assert(eq(GLTi_assocGet('type beta) 'submenu) "type preserved")
       TB_assert(eq(GLTi_assocGet('callback beta) nil) "callback preserved")
-      TB_assert(eq(GLTi_assocGet('enabled beta) t) "enabled preserved")
       TB_assert(eq(length(GLTi_assocGet('children beta)) 1) "children replaced")
       TB_assert(GLTi_strEqual(GLTi_assocGet('label car(GLTi_assocGet('children beta))) "NewKid") "new child"))
     ; Alpha untouched
     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(result)) "Alpha") "Alpha untouched")
-    ; Gamma untouched (enabled=nil preserved)
-    TB_assert(eq(GLTi_assocGet('enabled caddr(result)) nil) "Gamma enabled=nil preserved")
+    ; Gamma untouched
     ; Label not found → original list unchanged
     let((r2) r2 = GLTf_replaceNodeChildren(nodes "NoExist" nil)
       TB_assert(eq(length(r2) 3) "no match → all kept"))
@@ -338,14 +326,14 @@ procedure(TB_test_ensurePathExists_direct()
   TB_reset()
   ; 1. Root-level insert (segments=nil)
   let((r newNode)
-    newNode = GLTf_menuBuildNode("test" "Test" 'item 'cb t nil)
+    newNode = GLTf_menuBuildNode("test" "Test" 'item 'cb nil)
     r = GLTf_ensurePathExists(nil nil newNode)
     TB_assert(eq(cadr(r) t) "root insert → success")
     TB_assert(eq(length(car(r)) 1) "1 item")
     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(car(r))) "Test") "label correct"))
   ; 2. Two-level path auto-create
   let((r newNode items aNode)
-    newNode = GLTf_menuBuildNode("leaf" "Leaf" 'item 'cb t nil)
+    newNode = GLTf_menuBuildNode("leaf" "Leaf" 'item 'cb nil)
     r = GLTf_ensurePathExists(nil list("A" "B") newNode)
     TB_assert(eq(cadr(r) t) "2-level create → success")
     items = car(r)
@@ -357,15 +345,15 @@ procedure(TB_test_ensurePathExists_direct()
       TB_assert(GLTi_strEqual(GLTi_assocGet('label car(GLTi_assocGet('children bNode))) "Leaf") "Leaf inserted")))
   ; 3. Path blocked by non-submenu
   let((nodes newNode r)
-    nodes = list(GLTf_menuBuildNode("block" "Block" 'item 'cb t nil))
-    newNode = GLTf_menuBuildNode("kid" "Kid" 'item 'cb t nil)
+    nodes = list(GLTf_menuBuildNode("block" "Block" 'item 'cb nil))
+    newNode = GLTf_menuBuildNode("kid" "Kid" 'item 'cb nil)
     r = GLTf_ensurePathExists(nodes list("Block") newNode)
     TB_assert(eq(cadr(r) nil) "non-submenu → failure")
     TB_assert(GLTi_strEqual(caddr(r) "Block") "errorSegment = Block"))
   ; 4. Overwrite at target level
   let((nodes newNode r)
-    nodes = list(GLTf_menuBuildNode("old" "Target" 'item 'cb1 t nil))
-    newNode = GLTf_menuBuildNode("new" "Target" 'item 'cb2 t nil)
+    nodes = list(GLTf_menuBuildNode("old" "Target" 'item 'cb1 nil))
+    newNode = GLTf_menuBuildNode("new" "Target" 'item 'cb2 nil)
     r = GLTf_ensurePathExists(nodes nil newNode)
     TB_assert(eq(cadr(r) t) "overwrite → success")
     TB_assert(eq(length(car(r)) 1) "1 item after overwrite")
@@ -378,11 +366,10 @@ procedure(TB_test_removeFromTree_direct()
   TB_reset()
   let((nodes r)
     nodes = list(
-      GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-      GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-          GLTf_menuBuildNode("c" "Gamma" 'item 'cb t nil))))
+      GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+      GLTf_menuBuildNode("sub" "Sub" 'submenu nil list(
+          GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+          GLTf_menuBuildNode("c" "Gamma" 'item 'cb nil))))
     ; 1. Remove leaf → sibling preserved
     r = GLTf_removeFromTree(nodes "b")
     TB_assert(eq(length(r) 2) "root count unchanged after leaf removal")
@@ -498,7 +485,6 @@ procedure(TB_test_addMenuItem_root_item()
     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
     TB_assert(eq(GLTi_assocGet('type node) 'item) "type = item")
     TB_assert(eq(GLTi_assocGet('callback node) 'GLTf_emptyCallback) "callback = placeholder")
-    TB_assert(eq(GLTi_assocGet('enabled node) t) "enabled = t")
     TB_assert(eq(GLTi_assocGet('children node) nil) "no children")
   )
   TB_report("GLT_addMenuItem(root_item)")
@@ -1176,7 +1162,7 @@ procedure(TB_test_addMenuItem_explicit_id()
 )
 
 ;; ===================================================================
-;; @key 调用行为测试（顺序无关、enabled nil、parent nil 显式）
+;; @key 调用行为测试（顺序无关、parent nil 显式）
 ;; ===================================================================
 
 procedure(TB_test_addMenuItem_keyword_behavior()
@@ -1197,29 +1183,21 @@ procedure(TB_test_addMenuItem_keyword_behavior()
       TB_assert(eq(GLTi_assocGet('type cadr(children)) 'separator) "OrderB = separator")
     )
   )
-  ; 2. ?enabled nil 显式传 nil → 存储 nil（不再被默认值 t 覆盖）
-  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
-  let((ret node)
-    ret = GLT_addMenuItem("Disabled" ?enabled nil)
-    TB_assert(eq(car(ret) t) "disabled item → success")
-    node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
-    TB_assert(eq(GLTi_assocGet('enabled node) nil) "enabled = nil")
-  )
-  ; 3. ?parent nil 显式传 nil → 等价于根层级（"/"）
+  ; 2. ?parent nil 显式传 nil → 等价于根层级（"/"）
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   let((ret)
     ret = GLT_addMenuItem("RootViaNil" ?parent nil)
     TB_assert(eq(car(ret) t) "parent=nil → root")
     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_RootViaNil") "id shows root level")
   )
-  ; 4. ?parent "" 显式传空字符串 → 等价于根层级
+  ; 3. ?parent "" 显式传空字符串 → 等价于根层级
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   let((ret)
     ret = GLT_addMenuItem("RootViaEmpty" ?parent "")
     TB_assert(eq(car(ret) t) "parent='' → root")
     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_RootViaEmpty") "id shows root level")
   )
-  ; 5. 同时传 id + callback + parent → 全部生效
+  ; 4. 同时传 id + callback + parent → 全部生效
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   let((ret node)
     ret = GLT_addMenuItem("Full" ?id "GLT_Menu_ext_Full_CB"
@@ -1235,14 +1213,13 @@ procedure(TB_test_addMenuItem_keyword_behavior()
       TB_assert(GLTi_strEqual(GLTi_assocGet('id child) "GLT_Menu_ext_Full_CB") "id = custom id")
     )
   )
-  ; 6. 空 label + ?type 'separator + ?enabled nil → 三项 keyword 同时生效
+  ; 5. 空 label + ?type 'separator → keyword 同时生效
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   let((ret node)
-    ret = GLT_addMenuItem("" ?type 'separator ?enabled nil)
-    TB_assert(eq(car(ret) t) "separator with disabled → success")
+    ret = GLT_addMenuItem("" ?type 'separator)
+    TB_assert(eq(car(ret) t) "separator → success")
     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
     TB_assert(eq(GLTi_assocGet('type node) 'separator) "type = separator")
-    TB_assert(eq(GLTi_assocGet('enabled node) nil) "enabled = nil")
   )
   TB_report("GLT_addMenuItem(keyword_behavior)")
 )
@@ -2209,6 +2186,48 @@ procedure(TB_test_litePlugin_cache_invalidation()
 ;; 轻量化数据注册表（GLT_reg*）
 ;; ===================================================================
 
+procedure(TB_test_cacheDir()
+  printf("--- TB_test_cacheDir ---\n")
+  TB_reset()
+  GLTv_bootstrap = nil
+  TB_assert(eq(GLT_getCacheDir() nil) "uninitialized getCacheDir returns nil")
+
+  GLTv_bootstrap = list(
+    list('configFilePath GLT_tb_p007Config)
+    list('loaderFilePath "/tmp/tb_p007_loader.il")
+    list('defaults nil)
+  )
+  GLTv_config = nil
+  TB_assert(eq(GLT_getCacheDir() nil) "missing cacheDir returns nil")
+
+  let((relCache relDir absCache)
+    relCache = strcat(GLT_tb_p007Dir "/cache/")
+    relDir = strcat(GLT_tb_p007Dir "/nested/")
+    absCache = strcat(GLT_tb_envRoot "/temp/tb_p007_abs_cache/")
+    when(isDir(relCache) deleteDir(relCache))
+    when(isDir(relDir) deleteDir(relDir))
+    when(isDir(absCache) deleteDir(absCache))
+    GLTv_config = list(list('cacheDir "./cache/"))
+    TB_assert(GLTi_strEqual(GLT_getCacheDir() relCache) "relative cacheDir resolved to config dir")
+    TB_assert(isDir(relCache) "relative cache dir created")
+    when(isDir(relCache) deleteDir(relCache))
+
+    GLTv_config = list(list('cacheDir "./nested/cache/"))
+    TB_assert(GLTi_strEqual(GLT_getCacheDir()
+      strcat(GLT_tb_p007Dir "/nested/cache/")) "nested relative cacheDir resolved")
+    TB_assert(isDir(strcat(GLT_tb_p007Dir "/nested/cache/")) "nested cache dir created recursively")
+    when(isDir(strcat(GLT_tb_p007Dir "/nested/cache/")) deleteDir(strcat(GLT_tb_p007Dir "/nested/cache/")))
+    when(isDir(strcat(GLT_tb_p007Dir "/nested/")) deleteDir(strcat(GLT_tb_p007Dir "/nested/")))
+
+    GLTv_config = list(list('cacheDir absCache))
+    TB_assert(GLTi_strEqual(GLT_getCacheDir() absCache) "absolute cacheDir kept, trailing slash")
+    TB_assert(isDir(absCache) "absolute cache dir created")
+    when(isDir(absCache) deleteDir(absCache))
+  )
+  GLTv_bootstrap = nil
+  TB_report("GLT_getCacheDir")
+)
+
 procedure(TB_test_dataRegistry_uninitializedAndValidation()
   printf("--- TB_test_dataRegistry_uninitializedAndValidation ---\n")
   TB_reset()
@@ -2415,6 +2434,7 @@ procedure(TB_run_ext_interface()
   TB_test_cascade_rebuild()
   TB_test_stress()
   TB_test_menuApi_no_auto_rebuild()
+  TB_test_cacheDir()
   ;; 轻量化数据注册表
   TB_test_dataRegistry_uninitializedAndValidation()
   TB_test_dataRegistry_roundtrip()

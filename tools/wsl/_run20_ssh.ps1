@@ -1,4 +1,4 @@
-# _run20_ssh.ps1 — GL_Tools 构建 + 经 SSH 部署到 WSL + 运行 20 个主测试 + 回收日志
+# _run20_ssh.ps1 — GL_Tools 构建 + 经 SSH 部署到 WSL + 运行主测试 + 回收日志
 #
 # 与 _run20.ps1 的区别：不依赖 wsl.exe / \\wsl$ 共享，改用 `ssh wsl-gent`
 # （SSH 配置见 ~/.ssh/config；远端需能执行 virtuoso 且有可用 X display）。
@@ -75,10 +75,10 @@ echo SYNC_DONE
 }
 
 # ===================================================================
-# Phase 2: Run 20 test modules
+# Phase 2: Run test modules
 # ===================================================================
 if (-not $SkipRun) {
-  Write-Host "[run] 20 test modules via ssh ($Remote, parallel=$Parallel) ..." -ForegroundColor Cyan
+  Write-Host "[run] test modules via ssh ($Remote, parallel=$Parallel) ..." -ForegroundColor Cyan
   $raw = ssh -o BatchMode=yes $Remote "GLT_PARALLEL=$Parallel bash -l $RWSL_FLAT/_run20_ssh.sh" 2>&1
   $raw | Write-Host
   if ($LASTEXITCODE -ne 0) { Write-Host "[run] WARNING: ssh exit $LASTEXITCODE" -ForegroundColor Yellow }

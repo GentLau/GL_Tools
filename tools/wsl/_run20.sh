@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #=============================================================================
-# _run20.sh — 在 WSL 内并行运行 20 个 Virtuoso testbench 并输出统计
+# _run20.sh — 在 WSL 内并行运行主测试模块 Virtuoso testbench 并输出统计
 #
 # 仅负责测试执行，部署/日志回收由 _run20.ps1 在 Win 端完成。
 # 用法（必须在 PowerShell 中用 bash -l 调用以加载 EDA 许可证）：
@@ -12,10 +12,10 @@ set -euo pipefail
 WSL_ENV="/share/jtliu/GLT_env"
 WSL_LOGDIR="/share/jtliu/logs_v20"
 
-# 20 个测试模块  tb文件名:日志短名
-TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list u_validation_tb:u_val u_cmd_support_tb:u_cmd u_persistence_codec_tb:u_codec b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_menu_tb:f_menu f_special_promoted_tb:f_special"
+# 主测试模块  tb文件名:日志短名
+TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_menu_tb:f_menu f_special_promoted_tb:f_special"
 
-# ── 并行启动 20 个 virtuoso ───────────────────────────────
+# ── 并行启动主测试 virtuoso ───────────────────────────────
 rm -rf "${WSL_LOGDIR}"
 mkdir -p "${WSL_LOGDIR}"
 
@@ -26,7 +26,7 @@ for entry in ${TBS}; do
   virtuoso -nographE -replay "${tb}.il" -log "${WSL_LOGDIR}/${log}.log" &
 done
 
-echo "waiting for all 20..."
+echo "waiting for all..."
 wait
 echo "ALL_DONE"
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #=============================================================================
-# _run20_ssh.sh — 在 WSL 内通过 SSH 运行 20 个 Virtuoso testbench 并输出统计
+# _run20_ssh.sh — 在 WSL 内通过 SSH 运行主测试模块 Virtuoso testbench 并输出统计
 #
 # 与 _run20.sh 的区别：
 #   - 不依赖 Windows 侧的 wsl.exe / \\wsl$ 共享（使用 ssh wsl-gent）
@@ -22,8 +22,8 @@ WSL_ENV="${GLT_ENV_ROOT:-/share/jtliu/GLT_env}"
 LOG_DIR="${GLT_LOG_DIR:-/share/jtliu/logs_v20}"
 PAR="${GLT_PARALLEL:-5}"
 
-# 20 个测试模块  tb文件名:日志短名
-TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list u_validation_tb:u_val u_cmd_support_tb:u_cmd u_persistence_codec_tb:u_codec b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_menu_tb:f_menu f_special_promoted_tb:f_special"
+# 主测试模块  tb文件名:日志短名
+TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_menu_tb:f_menu f_special_promoted_tb:f_special"
 
 # ── X display：-nographE 仍需要 X，优先已有的 DISPLAY ─────────
 if [ -z "${DISPLAY:-}" ] || ! xset -display "${DISPLAY}" q >/dev/null 2>&1; then
@@ -44,7 +44,7 @@ echo "DISPLAY=${DISPLAY}"
 rm -rf "${LOG_DIR}"
 mkdir -p "${LOG_DIR}"
 
-# ── 并行启动 20 个 virtuoso ────────────────────────────────
+# ── 并行启动主测试 virtuoso ────────────────────────────────
 export WSL_ENV LOG_DIR
 printf '%s\n' ${TBS} | xargs -P "${PAR}" -I{} bash -c '
   entry="$1"

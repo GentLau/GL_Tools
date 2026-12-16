@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:51.888
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.888
+\# Program start time:     UTC 2026.12.16 12:47:13.167
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:13.167
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_cmd_tb.il -log /tmp/glt_p005_iso/logs/b_cmd.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_cmd_tb.il -log /tmp/glt_dev/logs/b_cmd.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x800000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xc00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,382 MB
-\# Available memory:	     25,914 MB
+\# Initial sbrk value:	      1,537 MB
+\# Available memory:	     24,614 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,929 MB
-\# Max mem available:	     26,034 MB
+\# Maximum memory size:	     26,774 MB
+\# Max mem available:	     24,735 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4047031
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		86666
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -55,12 +55,13 @@
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
 \o Loading ams.cxt 
+\# Memory report: using         227 MB, process size 1,958 MB at UTC 2026.12.16 12:47:15.010
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
+\# [20:47:13.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,42 +72,41 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.273
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
 \i ;; b_cmd_tb.il — b_cmd.il 全业务场景测试
-\# [19:40:53.285536] Periodic Lic check successful
-\# [19:40:53.285543] Feature usage summary:
-\# [19:40:53.285548] 111
 \i ;;
-\i ;; 覆盖：GLTi_presetReplace, GLTi_addSingleFileCmd, GLTi_addMultiFileCmd,
-\i ;;        GLTi_addCommandCmd, GLTi_executeFile, GLTi_executeExpr
-\i ;; overwrite/rename 验证：原地替换、列表顺序不变、menuEnabled 保留
+\# [20:47:15.249242] Periodic Lic check successful
+\# [20:47:15.773534] Feature usage summary:
+\# [20:47:15.773534] 111
+\i ;; 数据结构：preset = ((name ..) (path ..) (type ..) (menuEnabled ..)
+\i ;;                     (reminderEnabled ..) (executionCount ..) (lastModifiedTime ..))
+\i ;; 覆盖：冲突检测、preset 替换、三模式 Add、执行文件/表达式
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i GLT_tb_tempDir = strcat(GLT_tb_envRoot "/temp")
-\t "/tmp/glt_p005_iso/GLT_env/temp"
+\t "/tmp/glt_dev/GLT_env/temp"
 \p > 
 \i GLT_tb_existingFile = strcat(GLT_tb_tempDir "/existing.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/existing.il"
+\t "/tmp/glt_dev/GLT_env/temp/existing.il"
 \p > 
 \i GLT_tb_existingFile2 = strcat(GLT_tb_tempDir "/existing2.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/existing2.il"
+\t "/tmp/glt_dev/GLT_env/temp/existing2.il"
 \p > 
 \i GLT_tb_missingFile = strcat(GLT_tb_tempDir "/missing.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/missing.il"
+\t "/tmp/glt_dev/GLT_env/temp/missing.il"
 \p > 
 \i GLT_tb_missingFile2 = strcat(GLT_tb_tempDir "/missing2.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/missing2.il"
+\t "/tmp/glt_dev/GLT_env/temp/missing2.il"
 \p > 
 \i GLT_tb_badSyntaxFile = strcat(GLT_tb_tempDir "/bad_syntax.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/bad_syntax.il"
+\t "/tmp/glt_dev/GLT_env/temp/bad_syntax.il"
 \p > 
 \i GLT_tb_cmdSaveDir = strcat(GLT_tb_tempDir "/cmd_save")
-\t "/tmp/glt_p005_iso/GLT_env/temp/cmd_save"
+\t "/tmp/glt_dev/GLT_env/temp/cmd_save"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -128,11 +128,6 @@
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTi_buildAutoName)
-\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_cmd_support.il"))
-\i )
-\t t
-\p > 
 \i unless(boundp('GLTi_addCommandCmd)
 \i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_cmd.il"))
 \i )
@@ -145,7 +140,7 @@
 \p > 
 \i ;; ── 日志测试环境 ──
 \i GLT_tb_cmd_logPath = strcat(GLT_tb_tempDir "/tb_cmd_log.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_log.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_cmd_log.txt"
 \p > 
 \i GLTv_config = list(
 \i   list('logConfig list(
@@ -158,7 +153,7 @@
 \i )
 \t ((logConfig 
 \t 	((GLT_debug t) 
-\t 	    (logFilePath "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_log.txt") 
+\t 	    (logFilePath "/tmp/glt_dev/GLT_env/temp/tb_cmd_log.txt") 
 \t 	    (logToFile t) 
 \t 	    (logToCIW nil) 
 \t 	    (maxLogLines 0)
@@ -169,9 +164,6 @@
 \i GLTv_logLineCount = nil
 \t nil
 \p > 
-\i ;; ===================================================================
-\i ;; 简单断言
-\i ;; ===================================================================
 \i TB_total = 0
 \t 0
 \p > 
@@ -199,6 +191,30 @@
 \i )
 \t TB_report
 \p > 
+\i procedure(GLT_tb_preset(name path type menuEnabled)
+\i   list(
+\i     list('name name)
+\i     list('path path)
+\i     list('type type)
+\i     list('menuEnabled menuEnabled)
+\i     list('reminderEnabled nil)
+\i     list('executionCount 0)
+\i     list('lastModifiedTime "")
+\i   )
+\i )
+\t GLT_tb_preset
+\p > 
+\i procedure(GLT_tb_presetCount(presets name)
+\i   let((found)
+\i     found = nil
+\i     foreach(p presets
+\i       when(GLTi_strEqual(GLTi_assocGet('name p) name) found = p)
+\i     )
+\i     found
+\i   )
+\i )
+\t GLT_tb_presetCount
+\p > 
 \i ;; ===================================================================
 \i ;; 环境准备
 \i ;; ===================================================================
@@ -214,1286 +230,458 @@
 \i )
 \t t
 \p > 
+\i procedure(GLT_tb_test_buildAutoName()
+\i   printf("\n=== GLTi_buildAutoName ===\n")
+\i   TB_assert(GLTi_strEqual(GLTi_buildAutoName("/a/b/my_tool.il") "my_tool")
+\i     "path -> sanitized stem")
+\i   TB_assert(GLTi_strEqual(GLTi_buildAutoName("/a/b/my-tool.ils") "my-tool")
+\i     "dash kept (valid name char)")
+\i   TB_assert(GLTi_strEqual(GLTi_buildAutoName("plain.il") "plain")
+\i     "bare filename stem")
+\i   TB_report("GLTi_buildAutoName")
+\i )
+\t GLT_tb_test_buildAutoName
+\p > 
+\i procedure(GLT_tb_test_buildCmdPreset()
+\i   printf("\n=== GLTi_buildCmdPreset ===\n")
+\i   let((preset)
+\i     preset = GLTi_buildCmdPreset("P" "/tmp/p.il" 'file t "mtime")
+\i     TB_assert(equal(GLTi_assocGet('name preset) "P") "name stored")
+\i     TB_assert(equal(GLTi_assocGet('path preset) "/tmp/p.il") "path stored")
+\i     TB_assert(eq(GLTi_assocGet('type preset) 'file) "type stored")
+\i     TB_assert(equal(GLTi_assocGet('menuEnabled preset) t) "menuEnabled defaults t")
+\i     TB_assert(equal(GLTi_assocGet('reminderEnabled preset) t) "reminderEnabled stored")
+\i     TB_assert(equal(GLTi_assocGet('executionCount preset) 0) "executionCount starts 0")
+\i     TB_assert(equal(GLTi_assocGet('lastModifiedTime preset) "mtime") "mtime stored")
+\i   )
+\i   TB_report("GLTi_buildCmdPreset")
+\i )
+\t GLT_tb_test_buildCmdPreset
+\p > 
+\i procedure(GLT_tb_test_detectConflict()
+\i   printf("\n=== GLTi_detectCmdConflict ===\n")
+\i   let((presets)
+\i     presets = list(GLT_tb_preset("P" "/p.il" 'file t))
+\i     TB_assert(eq(GLTi_detectCmdConflict(presets "Other" "/other.il") nil) "no conflict")
+\i     TB_assert(eq(GLTi_detectCmdConflict(presets "P" "/x.il") 'nameConflict) "name conflict")
+\i     TB_assert(eq(GLTi_detectCmdConflict(presets "X" "/p.il") 'pathConflict) "path conflict")
+\i     TB_assert(eq(GLTi_detectCmdConflict(presets "P" "/p.il") 'bothConflict) "both conflict")
+\i   )
+\i   TB_report("GLTi_detectCmdConflict")
+\i )
+\t GLT_tb_test_detectConflict
+\p > 
+\i procedure(GLT_tb_test_presetReplace()
+\i   printf("\n=== GLTi_presetReplace ===\n")
+\i   let((presets replaced entry)
+\i     presets = list(
+\i       GLT_tb_preset("A" "/a.il" 'file t)
+\i       GLT_tb_preset("B" "/b.il" 'file t)
+\i       GLT_tb_preset("C" "/c.il" 'file t)
+\i     )
+\i     entry = GLT_tb_preset("B2" "/b.il" 'file nil)
+\i     replaced = GLTi_presetReplace(presets 'name "B" entry)
+\i     TB_assert(equal(length(replaced) 3) "count unchanged")
+\i     TB_assert(equal(GLTi_assocGet('name nth(0 replaced)) "A") "order A kept")
+\i     TB_assert(equal(GLTi_assocGet('name nth(1 replaced)) "B2") "B replaced in place")
+\i     TB_assert(equal(GLTi_assocGet('name nth(2 replaced)) "C") "order C kept")
+\i     entry = GLT_tb_preset("X" "/b.il" 'file t)
+\i     replaced = GLTi_presetReplace(presets 'path "/b.il" entry)
+\i     TB_assert(equal(GLTi_assocGet('name nth(1 replaced)) "X") "replace by path")
+\i     replaced = GLTi_presetReplace(presets 'name "NOPE" entry)
+\i     TB_assert(equal(replaced presets) "no match leaves list unchanged")
+\i   )
+\i   TB_report("GLTi_presetReplace")
+\i )
+\t GLT_tb_test_presetReplace
+\p > 
+\i procedure(GLT_tb_test_singleFile_success()
+\i   printf("\n=== GLTi_addSingleFileCmd success ===\n")
+\i   let((result info presets p)
+\i     result = GLTi_addSingleFileCmd(list()
+\i       list(list('name "TestCmd") list('content GLT_tb_existingFile) list('reminderEnabled nil))
+\i       list(list('validateFileExistence t) list('action nil)))
+\i     info = cadr(result)
+\i     presets = caddr(result)
+\i     TB_assert(equal(car(result) t) "success flag")
+\i     TB_assert(equal(length(presets) 1) "one preset")
+\i     p = car(presets)
+\i     TB_assert(equal(GLTi_assocGet('name p) "TestCmd") "name stored")
+\i     TB_assert(equal(GLTi_assocGet('path p) GLT_tb_existingFile) "path stored")
+\i     TB_assert(eq(GLTi_assocGet('type p) 'file) "type=file")
+\i     TB_assert(equal(GLTi_assocGet('menuEnabled p) t) "menuEnabled defaults t")
+\i     TB_assert(neq(GLTi_assocGet('hint info) "") "hint populated")
+\i   )
+\i   TB_report("GLTi_addSingleFileCmd(success)")
+\i )
+\t GLT_tb_test_singleFile_success
+\p > 
+\i procedure(GLT_tb_test_singleFile_autoName()
+\i   printf("\n=== GLTi_addSingleFileCmd autoName ===\n")
+\i   let((result p)
+\i     result = GLTi_addSingleFileCmd(list()
+\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
+\i       list(list('validateFileExistence nil) list('action nil)))
+\i     p = car(caddr(result))
+\i     TB_assert(equal(GLTi_assocGet('name p) "existing") "auto-name from basename")
+\i     TB_assert(index(GLTi_assocGet('hint cadr(result)) "auto-named") "hint mentions auto-name")
+\i   )
+\i   TB_report("GLTi_addSingleFileCmd(autoName)")
+\i )
+\t GLT_tb_test_singleFile_autoName
+\p > 
+\i procedure(GLT_tb_test_singleFile_missing()
+\i   printf("\n=== GLTi_addSingleFileCmd missing file ===\n")
+\i   let((result info)
+\i     result = GLTi_addSingleFileCmd(list()
+\i       list(list('name "") list('content GLT_tb_missingFile) list('reminderEnabled nil))
+\i       list(list('validateFileExistence t) list('action nil)))
+\i     info = cadr(result)
+\i     TB_assert(eq(car(result) nil) "missing file rejected")
+\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "popupType=yes")
+\i     TB_assert(index(GLTi_assocGet('popupMessage info) "Continue adding?") "popup message asks continue")
+\i     TB_assert(eq(GLTi_assocGet('hint info) "File does not exist") "hint text")
+\i     TB_assert(eq(caddr(result) nil) "no presets returned")
+\i   )
+\i   TB_report("GLTi_addSingleFileCmd(missing)")
+\i )
+\t GLT_tb_test_singleFile_missing
+\p > 
+\i procedure(GLT_tb_test_singleFile_conflicts()
+\i   printf("\n=== GLTi_addSingleFileCmd conflicts ===\n")
+\i   let((base result info presets p)
+\i     base = list(GLT_tb_preset("Orig" GLT_tb_existingFile 'file nil))
+\i     ; bothConflict（同名同路径）
+\i     result = GLTi_addSingleFileCmd(base
+\i       list(list('name "Orig") list('content GLT_tb_existingFile) list('reminderEnabled nil))
+\i       list(list('validateFileExistence nil) list('action nil)))
+\i     TB_assert(eq(car(result) nil) "both conflict rejected")
+\i     TB_assert(index(GLTi_assocGet('hint cadr(result)) "already exists") "both conflict hint")
+\i     ; nameConflict
+\i     result = GLTi_addSingleFileCmd(base
+\i       list(list('name "Orig") list('content GLT_tb_existingFile2) list('reminderEnabled nil))
+\i       list(list('validateFileExistence nil) list('action nil)))
+\i     TB_assert(eq(GLTi_assocGet('popupType cadr(result)) 'overwrite) "name conflict asks overwrite")
+\i     ; pathConflict
+\i     result = GLTi_addSingleFileCmd(base
+\i       list(list('name "NewName") list('content GLT_tb_existingFile) list('reminderEnabled nil))
+\i       list(list('validateFileExistence nil) list('action nil)))
+\i     TB_assert(eq(GLTi_assocGet('popupType cadr(result)) 'rename) "path conflict asks rename")
+\i     ; nameConflict + overwrite → 原地替换，menuEnabled 保留，count 重置
+\i     base = list(
+\i       GLTi_assocSet('executionCount 5
+\i         GLTi_assocSet('menuEnabled nil GLT_tb_preset("Orig" GLT_tb_existingFile 'file nil)))
+\i     )
+\i     result = GLTi_addSingleFileCmd(base
+\i       list(list('name "Orig") list('content GLT_tb_existingFile2) list('reminderEnabled t))
+\i       list(list('validateFileExistence nil) list('action 'overwrite)))
+\i     presets = caddr(result)
+\i     p = car(presets)
+\i     TB_assert(equal(car(result) t) "overwrite success")
+\i     TB_assert(equal(length(presets) 1) "overwrite keeps count")
+\i     TB_assert(equal(GLTi_assocGet('path p) GLT_tb_existingFile2) "overwrite replaces path")
+\i     TB_assert(eq(GLTi_assocGet('menuEnabled p) nil) "overwrite preserves menuEnabled")
+\i     TB_assert(equal(GLTi_assocGet('executionCount p) 0) "overwrite resets count")
+\i     ; pathConflict + rename → 新名同名路径，保留顺序
+\i     result = GLTi_addSingleFileCmd(list(GLT_tb_preset("A" GLT_tb_existingFile 'file t))
+\i       list(list('name "NewName") list('content GLT_tb_existingFile) list('reminderEnabled t))
+\i       list(list('validateFileExistence nil) list('action 'rename)))
+\i     presets = caddr(result)
+\i     p = car(presets)
+\i     TB_assert(equal(car(result) t) "rename success")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('name p) "NewName") "non-conflicting name kept")
+\i     TB_assert(equal(GLTi_assocGet('path p) GLT_tb_existingFile) "rename keeps path")
+\i   )
+\i   TB_report("GLTi_addSingleFileCmd(conflicts)")
+\i )
+\t GLT_tb_test_singleFile_conflicts
+\p > 
+\i procedure(GLT_tb_test_multiFile()
+\i   printf("\n=== GLTi_addMultiFileCmd ===\n")
+\i   let((result info presets)
+\i     result = GLTi_addMultiFileCmd(list()
+\i       list(list('name "") list('content strcat(GLT_tb_existingFile "\n" GLT_tb_existingFile2))
+\i            list('reminderEnabled nil))
+\i       list(list('validateFileExistence nil) list('action nil)))
+\i     presets = caddr(result)
+\i     info = cadr(result)
+\i     TB_assert(equal(car(result) t) "multi-file all success")
+\i     TB_assert(equal(length(presets) 2) "two presets added")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('hint info) "2 succeeded") "multi hint all success")
+\i     ; 部分文件不存在
+\i     result = GLTi_addMultiFileCmd(list()
+\i       list(list('name "") list('content strcat(GLT_tb_existingFile "\n" GLT_tb_missingFile))
+\i            list('reminderEnabled nil))
+\i       list(list('validateFileExistence t) list('action nil)))
+\i     info = cadr(result)
+\i     TB_assert(equal(car(result) t) "partial success flag")
+\i     TB_assert(equal(length(caddr(result)) 1) "only existing file added")
+\i     TB_assert(index(GLTi_assocGet('hint info) "1 succeeded, 1 file not found") "partial hint")
+\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "missing file -> popup yes")
+\i     ; 全部不存在
+\i     result = GLTi_addMultiFileCmd(list()
+\i       list(list('name "") list('content strcat(GLT_tb_missingFile "\n" GLT_tb_missingFile2))
+\i            list('reminderEnabled nil))
+\i       list(list('validateFileExistence t) list('action nil)))
+\i     TB_assert(eq(car(result) nil) "all missing -> nil")
+\i     TB_assert(eq(caddr(result) nil) "all missing -> no presets")
+\i   )
+\i   TB_report("GLTi_addMultiFileCmd")
+\i )
+\t GLT_tb_test_multiFile
+\p > 
+\i procedure(GLT_tb_test_commandMode()
+\i   printf("\n=== GLTi_addCommandCmd ===\n")
+\i   let((result info presets p1 conflictResult)
+\i     ; 正常命令模式：写盘 + preset
+\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list()
+\i       list(list('name "MyCmd") list('content "println(1)") list('reminderEnabled nil))
+\i       list(list('action nil)))
+\i     presets = caddr(result)
+\i     p1 = car(presets)
+\i     TB_assert(equal(car(result) t) "command add success")
+\i     TB_assert(isFile(strcat(GLT_tb_cmdSaveDir "/MyCmd.il")) "cmd file written")
+\i     TB_assert(eq(GLTi_assocGet('type p1) 'cmd) "preset type=cmd")
+\i     TB_assert(equal(GLTi_assocGet('path p1) strcat(GLT_tb_cmdSaveDir "/MyCmd.il")) "preset path")
+\i     ; 同名冲突、无 action
+\i     conflictResult = GLTi_addCommandCmd(GLT_tb_cmdSaveDir presets
+\i       list(list('name "MyCmd") list('content "println(2)") list('reminderEnabled nil))
+\i       list(list('action nil)))
+\i     TB_assert(eq(car(conflictResult) nil) "name conflict rejected")
+\i     TB_assert(eq(GLTi_assocGet('popupType cadr(conflictResult)) 'overwrite) "name conflict asks overwrite")
+\i     ; nameConflict + overwrite
+\i     conflictResult = GLTi_addCommandCmd(GLT_tb_cmdSaveDir presets
+\i       list(list('name "MyCmd") list('content "println(3)") list('reminderEnabled t))
+\i       list(list('action 'overwrite)))
+\i     TB_assert(equal(car(conflictResult) t) "name overwrite success")
+\i     TB_assert(equal(length(caddr(conflictResult)) 1) "overwrite keeps count")
+\i     ; pathConflict + overwrite（现有 preset 路径=目标写盘路径，名字不同）
+\i     conflictResult = GLTi_addCommandCmd(GLT_tb_cmdSaveDir
+\i       list(GLT_tb_preset("OldName" strcat(GLT_tb_cmdSaveDir "/Other.il") 'cmd nil))
+\i       list(list('name "Other") list('content "println(4)") list('reminderEnabled nil))
+\i       list(list('action 'overwrite)))
+\i     info = cadr(conflictResult)
+\i     presets = caddr(conflictResult)
+\i     TB_assert(equal(car(conflictResult) t) "path conflict + overwrite success")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('hint info) "CMD Other updated successfully") "structured hint")
+\i     TB_assert(equal(length(presets) 1) "path overwrite keeps single preset")
+\i     TB_assert(equal(GLTi_assocGet('name car(presets)) "Other") "path overwrite replaces old preset")
+\i     TB_assert(eq(GLTi_assocGet('menuEnabled car(presets)) nil) "path overwrite preserves menuEnabled")
+\i   )
+\i   TB_report("GLTi_addCommandCmd")
+\i )
+\t GLT_tb_test_commandMode
+\p > 
+\i procedure(GLT_tb_test_executeFile()
+\i   printf("\n=== GLTi_executeFile ===\n")
+\i   let((result)
+\i     result = GLTi_executeFile(GLT_tb_existingFile)
+\i     TB_assert(equal(car(result) t) "single success flag")
+\i     TB_assert(GLTi_strEqual(cadr(result) "1 succeeded, 0 failed") "single success hint")
+\i     TB_assert(equal(length(caddr(result)) 1) "single result row")
+\i     result = GLTi_executeFile(GLT_tb_badSyntaxFile)
+\i     TB_assert(eq(car(result) nil) "failure flag")
+\i     TB_assert(index(cadr(result) "0 succeeded, 1 failed") "failure hint")
+\i     result = GLTi_executeFile(strcat(GLT_tb_existingFile "\n" GLT_tb_missingFile))
+\i     TB_assert(equal(car(result) t) "mixed success flag")
+\i     TB_assert(index(cadr(result) "1 succeeded, 1 failed") "mixed hint")
+\i     TB_assert(equal(length(caddr(result)) 2) "mixed two results")
+\i   )
+\i   TB_report("GLTi_executeFile")
+\i )
+\t GLT_tb_test_executeFile
+\p > 
+\i procedure(GLT_tb_test_executeExpr()
+\i   printf("\n=== GLTi_executeExpr ===\n")
+\i   let((result)
+\i     result = GLTi_executeExpr("3")
+\i     TB_assert(equal(car(result) t) "expr success flag")
+\i     TB_assert(GLTi_strEqual(cadr(result) "Execution completed, check CIW for result") "expr success hint")
+\i     result = GLTi_executeExpr("<bad syntax")
+\i     TB_assert(eq(car(result) nil) "expr failure flag")
+\i     TB_assert(GLTi_strEqual(cadr(result) "Execution failed, check CIW for details") "expr failure hint")
+\i   )
+\i   TB_report("GLTi_executeExpr")
+\i )
+\t GLT_tb_test_executeExpr
+\p > 
 \i ;; ===================================================================
 \i ;; 入口
 \i ;; ===================================================================
 \i procedure(TB_run_b_cmd()
 \i   printf("\n########## b_cmd tests ##########\n")
-\i   printf("TB_BUILD 2026-06-12 00:00:00\n")
-\i   printf("\n--- GLTi_presetReplace ---\n")
-\i   TB_test_presetReplace_byName()
-\i   TB_test_presetReplace_byPath()
-\i   TB_test_presetReplace_noMatch()
-\i   TB_test_presetReplace_single()
-\i   TB_test_presetReplace_emptyList()
-\i   printf("\n--- GLTi_generateUniqueName ---\n")
-\i   TB_test_generateUniqueName_chain()
-\i   printf("\n--- GLTi_addSingleFileCmd: success ---\n")
-\i   TB_test_singleFile_success()
-\i   TB_test_singleFile_autoName()
-\i   printf("\n--- GLTi_addSingleFileCmd: missing ---\n")
-\i   TB_test_singleFile_missing()
-\i   TB_test_singleFile_emptyName_missing()
-\i   printf("\n--- GLTi_addSingleFileCmd: overwrite ---\n")
-\i   TB_test_singleFile_overwrite_menuEnabled()
-\i   TB_test_singleFile_overwrite_order()
-\i   TB_test_singleFile_overwrite_noAction()
-\i   printf("\n--- GLTi_addSingleFileCmd: rename ---\n")
-\i   TB_test_singleFile_rename_menuEnabled()
-\i   TB_test_singleFile_rename_order()
-\i   TB_test_singleFile_rename_noAction()
-\i   printf("\n--- GLTi_addSingleFileCmd: bothConflict ---\n")
-\i   TB_test_singleFile_bothConflict()
-\i   TB_test_singleFile_bothConflictWithAction()
-\i   printf("\n--- GLTi_addMultiFileCmd ---\n")
-\i   TB_test_multiFile_allSuccess()
-\i   TB_test_multiFile_partialSuccess()
-\i   TB_test_multiFile_allFail()
-\i   TB_test_multiFile_allFileNotFound()
-\i   printf("\n--- GLTi_addMultiFileCmd: conflicts ---\n")
-\i   TB_test_multiFile_nameConflict()
-\i   TB_test_multiFile_pathConflict()
-\i   TB_test_multiFile_fileNotFoundAndNameConflict()
-\i   TB_test_multiFile_conflictOnly_popupInfo()
-\i   TB_test_multiFile_allFailWithConflict()
-\i   printf("\n--- GLTi_addMultiFileCmd: zero-succeeded info ---\n")
-\i   TB_test_multiFile_conflictOnly_allFail_popupInfo()
-\i   TB_test_multiFile_retryMixed()
-\i   printf("\n--- GLTi_addSingleFileCmd: spec edge ---\n")
-\i   TB_test_singleFile_emptyName_pathConflict()
-\i   TB_test_singleFile_emptyName_nameConflict()
-\i   TB_test_singleFile_emptyName_rename()
-\i   printf("\n--- GLTi_executeFile: edge ---\n")
-\i   TB_test_executeFile_emptyContent()
-\i   printf("\n--- GLTi_addCommandCmd: success ---\n")
-\i   TB_test_command_success()
-\i   TB_test_command_relPath()
-\i   printf("\n--- GLTi_addCommandCmd: overwrite ---\n")
-\i   TB_test_command_overwrite_menuEnabled()
-\i   TB_test_command_overwrite_order()
-\i   TB_test_command_overwrite_bothConflict()
-\i   TB_test_command_overwrite_noAction()
-\i   TB_test_command_writeFail()
-\i   TB_test_command_pathConflict_noAction()
-\i   printf("\n--- GLTi_executeExpr ---\n")
-\i   TB_test_executeExpr_success()
-\i   TB_test_executeExpr_fail()
-\i   printf("\n--- GLTi_executeFile ---\n")
-\i   TB_test_executeFile_allSuccess()
-\i   TB_test_executeFile_partialFail()
-\i   TB_test_executeFile_allFail()
-\i   TB_test_executeFile_syntaxError()
-\i   TB_test_executeFile_relPath()
-\i   printf("\n")
+\i   GLT_tb_test_buildAutoName()
+\i   GLT_tb_test_buildCmdPreset()
+\i   GLT_tb_test_detectConflict()
+\i   GLT_tb_test_presetReplace()
+\i   GLT_tb_test_singleFile_success()
+\i   GLT_tb_test_singleFile_autoName()
+\i   GLT_tb_test_singleFile_missing()
+\i   GLT_tb_test_singleFile_conflicts()
+\i   GLT_tb_test_multiFile()
+\i   GLT_tb_test_commandMode()
+\i   GLT_tb_test_executeFile()
+\i   GLT_tb_test_executeExpr()
+\i   TB_report("b_cmd")
 \i )
 \t TB_run_b_cmd
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_presetReplace
-\i ;; ===================================================================
-\i procedure(TB_test_presetReplace_byName()
-\i   let((presets r)
-\i     presets = list(
-\i       list("A" "/a.il" 'file t nil 0 "")
-\i       list("B" "/b.il" 'file t nil 0 "")
-\i       list("C" "/c.il" 'file t nil 0 ""))
-\i     r = GLTi_presetReplace(presets 0 "B" list("B2" "/b2.il" 'file t nil 1 "now"))
-\i     TB_assert(eq(length(r) 3) "length preserved")
-\i     TB_assert(GLTi_strEqual(nth(0 nth(1 r)) "B2") "B replaced by B2")
-\i     TB_assert(GLTi_strEqual(nth(1 nth(1 r)) "/b2.il") "path updated")
-\i     TB_assert(GLTi_strEqual(nth(0 car(r)) "A") "A unchanged")
-\i     TB_assert(GLTi_strEqual(nth(0 nth(2 r)) "C") "C unchanged")
-\i   )
-\i   TB_report("GLTi_presetReplace(byName)")
-\i )
-\t TB_test_presetReplace_byName
-\p > 
-\i procedure(TB_test_presetReplace_byPath()
-\i   let((presets r)
-\i     presets = list(
-\i       list("A" "/a.il" 'file t nil 0 "")
-\i       list("B" "/b.il" 'file t nil 0 "")
-\i       list("C" "/c.il" 'file t nil 0 ""))
-\i     r = GLTi_presetReplace(presets 1 "/b.il" list("B2" "/b.il" 'file t nil 2 "now"))
-\i     TB_assert(eq(length(r) 3) "length preserved")
-\i     TB_assert(GLTi_strEqual(nth(0 nth(1 r)) "B2") "B name updated")
-\i     TB_assert(GLTi_strEqual(nth(1 nth(1 r)) "/b.il") "path same")
-\i     TB_assert(eq(nth(5 nth(1 r)) 2) "count updated")
-\i   )
-\i   TB_report("GLTi_presetReplace(byPath)")
-\i )
-\t TB_test_presetReplace_byPath
-\p > 
-\i procedure(TB_test_presetReplace_noMatch()
-\i   let((presets r)
-\i     presets = list(list("A" "/a.il" 'file t nil 0 ""))
-\i     r = GLTi_presetReplace(presets 0 "NOEXIST" list("X" "/x.il" 'file t nil 0 ""))
-\i     TB_assert(eq(length(r) 1) "no match -> length same")
-\i     TB_assert(GLTi_strEqual(nth(0 car(r)) "A") "no match -> unchanged")
-\i   )
-\i   TB_report("GLTi_presetReplace(noMatch)")
-\i )
-\t TB_test_presetReplace_noMatch
-\p > 
-\i procedure(TB_test_presetReplace_single()
-\i   let((presets r)
-\i     presets = list(list("ONLY" "/only.il" 'file t nil 0 ""))
-\i     r = GLTi_presetReplace(presets 0 "ONLY" list("ONLY2" "/only2.il" 'file t nil 0 ""))
-\i     TB_assert(eq(length(r) 1) "single element replaced")
-\i     TB_assert(GLTi_strEqual(nth(0 car(r)) "ONLY2") "name replaced")
-\i   )
-\i   TB_report("GLTi_presetReplace(single)")
-\i )
-\t TB_test_presetReplace_single
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: success
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_success()
-\i   let((result presets)
-\i     result = GLTi_addSingleFileCmd(list() list(list('name "TestCmd") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(car(result) "success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "one preset added")
-\i     TB_assert(GLTi_strEqual(nth(0 car(presets)) "TestCmd") "name correct")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(success)")
-\i )
-\t TB_test_singleFile_success
-\p > 
-\i procedure(TB_test_singleFile_autoName()
-\i   let((result presets)
-\i     result = GLTi_addSingleFileCmd(list() list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "auto-name success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "one preset added")
-\i     TB_assert(GLTi_strEqual(nth(0 car(presets)) "existing") "auto-name from path")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(autoName)")
-\i )
-\t TB_test_singleFile_autoName
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: missing
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_missing()
-\i   let((result info)
-\i     result = GLTi_addSingleFileCmd(list() list(list('name "") list('content GLT_tb_missingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(not(car(result)) "missing -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "popupType=yes")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('hint info) "File does not exist") "hint correct")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(missing)")
-\i )
-\t TB_test_singleFile_missing
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: overwrite (4b)
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_overwrite_menuEnabled()
-\i   ; [Ow(/f1, menuEnabled=t), Other(/f2)] → overwrite Ow 的新 path /f3 → menuEnabled 保留 t
-\i   let((result presets p)
-\i     result = GLTi_addSingleFileCmd(list(
-\i       list("Ow" GLT_tb_existingFile 'file t nil 0 "")
-\i       list("Other" GLT_tb_existingFile2 'file t nil 0 ""))
-\i       list(list('name "Ow") list('content strcat(GLT_tb_tempDir "/new_path.il")) list('reminderEnabled t))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(car(result) "overwrite success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 2) "still 2 entries")
-\i     p = car(presets)
-\i     TB_assert(GLTi_strEqual(nth(0 p) "Ow") "name unchanged")
-\i     TB_assert(GLTi_strEqual(nth(1 p) strcat(GLT_tb_tempDir "/new_path.il")) "path replaced")
-\i     TB_assert(nth(3 p) "menuEnabled stays t")
-\i     TB_assert(eq(nth(5 p) 0) "count reset to 0")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(overwrite_menuEnabled)")
-\i )
-\t TB_test_singleFile_overwrite_menuEnabled
-\p > 
-\i procedure(TB_test_singleFile_overwrite_order()
-\i   ; [A, B, C] → overwrite B → 顺序保持 [A, B2, C]
-\i   let((result presets newPath)
-\i     newPath = strcat(GLT_tb_tempDir "/new_overwrite.il")
-\i     result = GLTi_addSingleFileCmd(list(
-\i       list("A" GLT_tb_existingFile 'file t nil 5 "")
-\i       list("B" GLT_tb_existingFile 'file t nil 3 "")
-\i       list("C" GLT_tb_existingFile2 'file nil nil 0 ""))
-\i       list(list('name "B") list('content newPath) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(car(result) "success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 3) "3 entries")
-\i     TB_assert(GLTi_strEqual(nth(0 car(presets)) "A") "A stays first")
-\i     TB_assert(GLTi_strEqual(nth(0 cadr(presets)) "B") "B stays second")
-\i     TB_assert(GLTi_strEqual(nth(1 cadr(presets)) newPath) "B path replaced")
-\i     TB_assert(GLTi_strEqual(nth(0 caddr(presets)) "C") "C stays third")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(overwrite_order)")
-\i )
-\t TB_test_singleFile_overwrite_order
-\p > 
-\i procedure(TB_test_singleFile_overwrite_noAction()
-\i   let((result info)
-\i     result = GLTi_addSingleFileCmd(list(list("A" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "A") list('content GLT_tb_existingFile2) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "no action -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'overwrite) "popupType=overwrite")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(overwrite_noAction)")
-\i )
-\t TB_test_singleFile_overwrite_noAction
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: rename (4c)
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_rename_menuEnabled()
-\i   ; [A(/f1, menuEnabled=nil)] → 同路径不同名 rename → menuEnabled 保留 nil
-\i   let((result presets p)
-\i     GLTi_addSingleFileCmd(list() list(list('name "Orig") list('content GLT_tb_existingFile) list('reminderEnabled t))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     ; 先手动改 menuEnabled 为 nil
-\i     presets = list(list("Orig" GLT_tb_existingFile 'file nil t 0 ""))
-\i     result = GLTi_addSingleFileCmd(presets
-\i       list(list('name "NewName") list('content GLT_tb_existingFile) list('reminderEnabled t))
-\i       list(list('validateFileExistence nil) list('action 'rename)))
-\i     TB_assert(car(result) "rename success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "still 1 entry")
-\i     p = car(presets)
-\i     TB_assert(GLTi_strEqual(nth(1 p) GLT_tb_existingFile) "path unchanged")
-\i     TB_assert(not(GLTi_strEqual(nth(0 p) "Orig")) "name changed from Orig")
-\i     TB_assert(not(nth(3 p)) "menuEnabled stays nil")
-\i     TB_assert(eq(nth(5 p) 0) "count reset")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(rename_menuEnabled)")
-\i )
-\t TB_test_singleFile_rename_menuEnabled
-\p > 
-\i procedure(TB_test_singleFile_rename_order()
-\i   ; [A(/f1), B(/f2), C(/f3)] → rename B的同路径 → 顺序保持
-\i   let((result presets)
-\i     result = GLTi_addSingleFileCmd(list(
-\i       list("A" GLT_tb_existingFile 'file t nil 0 "")
-\i       list("B" GLT_tb_existingFile2 'file t nil 0 "")
-\i       list("C" "/other.il" 'file t nil 0 ""))
-\i       list(list('name "B2") list('content GLT_tb_existingFile2) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'rename)))
-\i     TB_assert(car(result) "success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 3) "3 entries")
-\i     TB_assert(GLTi_strEqual(nth(0 car(presets)) "A") "A stays first")
-\i     TB_assert(GLTi_strEqual(nth(1 cadr(presets)) GLT_tb_existingFile2) "B path same, name changed")
-\i     TB_assert(GLTi_strEqual(nth(0 caddr(presets)) "C") "C stays third")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(rename_order)")
-\i )
-\t TB_test_singleFile_rename_order
-\p > 
-\i procedure(TB_test_singleFile_rename_noAction()
-\i   let((result info)
-\i     result = GLTi_addSingleFileCmd(list(list("A" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "B") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "no action -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'rename) "popupType=rename")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(rename_noAction)")
-\i )
-\t TB_test_singleFile_rename_noAction
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: bothConflict
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_bothConflict()
-\i   let((result info presets)
-\i     ; A = same-name-and-path → 直接加两次会有 bothConflict
-\i     GLTi_addSingleFileCmd(list() list(list('name "Dup") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addSingleFileCmd(list(list("Dup" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "Dup") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "bothConflict -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) nil) "bothConflict -> no popup")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(bothConflict)")
-\i )
-\t TB_test_singleFile_bothConflict
-\p > 
-\i procedure(TB_test_singleFile_bothConflictWithAction()
-\i   ; bothConflict 即使带 action 也应该直接拒绝
-\i   let((result)
-\i     GLTi_addSingleFileCmd(list() list(list('name "Dup2") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addSingleFileCmd(list(list("Dup2" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "Dup2") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(not(car(result)) "bothConflict+action -> still rejected")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(bothConflictWithAction)")
-\i )
-\t TB_test_singleFile_bothConflictWithAction
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addMultiFileCmd
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_allSuccess()
-\i   let((result presets)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_existingFile "\n" GLT_tb_existingFile2)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 2) "two presets added")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(allSuccess)")
-\i )
-\t TB_test_multiFile_allSuccess
-\p > 
-\i procedure(TB_test_multiFile_partialSuccess()
-\i   let((result presets info)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_existingFile "\n" GLT_tb_missingFile)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(car(result) "partial -> success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "one added (one missing)")
-\i     info = cadr(result)
-\i     TB_assert(neq(GLTi_assocGet('remaining info) nil) "remaining not nil")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(partialSuccess)")
-\i )
-\t TB_test_multiFile_partialSuccess
-\p > 
-\i procedure(TB_test_multiFile_allFail()
-\i   let((result)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_missingFile "\n" GLT_tb_missingFile2)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(not(car(result)) "all fail -> success=nil")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(allFail)")
-\i )
-\t TB_test_multiFile_allFail
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addMultiFileCmd: conflicts
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_nameConflict()
-\i   ; 同一文件路径两次 → 第二次产生 nameConflict（自动命名相同）
-\i   let((result info remaining)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_existingFile "\n" GLT_tb_existingFile)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "success=t")
-\i     info = cadr(result)
-\i     remaining = GLTi_assocGet('remaining info)
-\i     TB_assert(neq(remaining nil) "remaining not nil")
-\i     ; same-file-bothConflict ∈ [pathConflict]
-\i     TB_assert(neq(GLTi_assocGet('pathConflict remaining) nil) "same-file conflict -> pathConflict")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(nameConflict)")
-\i )
-\t TB_test_multiFile_nameConflict
-\p > 
-\i procedure(TB_test_multiFile_pathConflict()
-\i   ; 一条成功 + 一条路径冲突 → partial success
-\i   let((result basePresets info remaining)
-\i     GLTi_addSingleFileCmd(list() list(list('name "MPC") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     basePresets = list(list("MPC" GLT_tb_existingFile 'file t nil 0 ""))
-\i     result = GLTi_addMultiFileCmd(basePresets list(list('name "") list('content strcat(GLT_tb_existingFile2 "\n" GLT_tb_existingFile)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "partial -> success=t")
-\i     info = cadr(result)
-\i     remaining = GLTi_assocGet('remaining info)
-\i     TB_assert(neq(GLTi_assocGet('pathConflict remaining) nil) "pathConflict exists")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(pathConflict)")
-\i )
-\t TB_test_multiFile_pathConflict
-\p > 
-\i procedure(TB_test_multiFile_fileNotFoundAndNameConflict()
-\i   ; 混入缺失文件和重复路径 → remaining 含 fileNotFound + nameConflict
-\i   let((result info remaining)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_missingFile "\n" GLT_tb_existingFile "\n" GLT_tb_existingFile)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(car(result) "partial -> success=t")
-\i     info = cadr(result)
-\i     remaining = GLTi_assocGet('remaining info)
-\i     TB_assert(neq(GLTi_assocGet('fileNotFound remaining) nil) "fileNotFound exists")
-\i     TB_assert(neq(GLTi_assocGet('pathConflict remaining) nil) "same-file conflict -> pathConflict")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(fileNotFound+nameConflict)")
-\i )
-\t TB_test_multiFile_fileNotFoundAndNameConflict
-\p > 
-\i procedure(TB_test_multiFile_conflictOnly_popupInfo()
-\i   ; validate=nil 跳过文件校验，仅冲突 → popupType='info'
-\i   let((result info)
-\i     GLTi_addSingleFileCmd(list() list(list('name "MPCI") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addMultiFileCmd(list(list("MPCI" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'info) "conflict only -> popupType=info")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(conflictOnly_popupInfo)")
-\i )
-\t TB_test_multiFile_conflictOnly_popupInfo
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: spec 边界
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_emptyName_pathConflict()
-\i   ; spec#7: 空名 + 路径冲突 + 无action → popupType='rename'
-\i   let((result info)
-\i     GLTi_addSingleFileCmd(list() list(list('name "EPC") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addSingleFileCmd(list(list("EPC" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     info = cadr(result)
-\i     TB_assert(not(car(result)) "pathConflict -> success=nil")
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'rename) "popupType=rename")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(emptyName_pathConflict)")
-\i )
-\t TB_test_singleFile_emptyName_pathConflict
-\p > 
-\i procedure(TB_test_singleFile_emptyName_nameConflict()
-\i   ; spec#8: 空名 + 自动生成的名称已被占用 → popupType=nil
-\i   let((result info)
-\i     GLTi_addSingleFileCmd(list() list(list('name "existing") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     ; "existing" 名已被占用，再用空名导入同名文件 → auto-name="existing" → 名称冲突
-\i     result = GLTi_addSingleFileCmd(list(list("existing" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     info = cadr(result)
-\i     TB_assert(not(car(result)) "name conflict -> success=nil")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(emptyName_nameConflict)")
-\i )
-\t TB_test_singleFile_emptyName_nameConflict
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_executeFile: edge
-\i ;; ===================================================================
-\i procedure(TB_test_executeFile_emptyContent()
-\i   let((result hint resultList)
-\i     result = GLTi_executeFile("")
-\i     TB_assert(not(car(result)) "empty -> 0 succeeded -> success=nil")
-\i     hint = cadr(result)
-\i     TB_assert(neq(index(hint "0 succeeded") nil) "hint shows 0 succeeded")
-\i     resultList = caddr(result)
-\i     TB_assert(eq(length(resultList) 0) "empty content -> 0 result entries")
-\i   )
-\i   TB_report("GLTi_executeFile(emptyContent)")
-\i )
-\t TB_test_executeFile_emptyContent
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addCommandCmd: success
-\i ;; ===================================================================
-\i procedure(TB_test_command_success()
-\i   let((result presets)
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list() list(list('name "tbCmd") list('content "println(1)") list('reminderEnabled t))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "command success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "one preset added")
-\i     TB_assert(eq(nth(2 car(presets)) 'cmd) "type=cmd")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(success)")
-\i )
-\t TB_test_command_success
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addCommandCmd: overwrite (§4.4 4b)
-\i ;; ===================================================================
-\i procedure(TB_test_command_overwrite_menuEnabled()
-\i   ; 先加一个 menuEnabled=nil 的，再 overwrite → menuEnabled 保留 nil
-\i   let((result presets p)
-\i     GLTi_addCommandCmd(GLT_tb_cmdSaveDir list() list(list('name "cmdOw") list('content "println(1)") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     ; 手动调 presetReplace-like 来设 menuEnabled=nil? 不，直接调 real function overwrite
-\i     ; 构造 preset list 时 menuEnabled 默认 t，先改掉:
-\i     presets = list(list("cmdOw" strcat(GLT_tb_cmdSaveDir "/cmdOw.il") 'cmd nil nil 3 "old"))
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir presets
-\i       list(list('name "cmdOw") list('content "println(2)") list('reminderEnabled t))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(car(result) "overwrite success=t")
-\i     presets = caddr(result)
-\i     p = car(presets)
-\i     TB_assert(eq(length(presets) 1) "still 1 entry")
-\i     TB_assert(GLTi_strEqual(nth(0 p) "cmdOw") "name unchanged")
-\i     TB_assert(not(nth(3 p)) "menuEnabled stays nil")
-\i     TB_assert(eq(nth(5 p) 0) "count reset")
-\i     TB_assert(nth(4 p) "reminderEnabled updated")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(overwrite_menuEnabled)")
-\i )
-\t TB_test_command_overwrite_menuEnabled
-\p > 
-\i procedure(TB_test_command_overwrite_order()
-\i   ; [A, B, C] → overwrite B → 顺序保持 [A, B2, C]
-\i   let((result presets)
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list(
-\i       list("cmdA" strcat(GLT_tb_cmdSaveDir "/cmdA.il") 'cmd t nil 1 "")
-\i       list("cmdB" strcat(GLT_tb_cmdSaveDir "/cmdB.il") 'cmd t nil 2 "")
-\i       list("cmdC" strcat(GLT_tb_cmdSaveDir "/cmdC.il") 'cmd nil nil 0 ""))
-\i       list(list('name "cmdB") list('content "println(2)") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(car(result) "success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 3) "3 entries")
-\i     TB_assert(GLTi_strEqual(nth(0 car(presets)) "cmdA") "A stays first")
-\i     TB_assert(GLTi_strEqual(nth(0 cadr(presets)) "cmdB") "B stays second")
-\i     TB_assert(GLTi_strEqual(nth(0 caddr(presets)) "cmdC") "C stays third")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(overwrite_order)")
-\i )
-\t TB_test_command_overwrite_order
-\p > 
-\i procedure(TB_test_command_overwrite_bothConflict()
-\i   ; 同名同路径 overlay → bothConflict，overwrite 应原地替换
-\i   let((result presets cmdPath)
-\i     cmdPath = strcat(GLT_tb_cmdSaveDir "/bothOw.il")
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list(
-\i       list("bothOw" cmdPath 'cmd t nil 5 "old"))
-\i       list(list('name "bothOw") list('content "println(3)") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'overwrite)))
-\i     TB_assert(car(result) "bothConflict+overwrite success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "still 1 entry")
-\i     TB_assert(eq(nth(5 car(presets)) 0) "count reset")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(overwrite_bothConflict)")
-\i )
-\t TB_test_command_overwrite_bothConflict
-\p > 
-\i procedure(TB_test_command_overwrite_noAction()
-\i   let((result)
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list(list("cmdNo" strcat(GLT_tb_cmdSaveDir "/cmdNo.il") 'cmd t nil 0 ""))
-\i       list(list('name "cmdNo") list('content "println(1)") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "no action -> success=nil")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(overwrite_noAction)")
-\i )
-\t TB_test_command_overwrite_noAction
-\p > 
-\i procedure(TB_test_command_writeFail()
-\i   ; 写到不存在的目录 → 写物理文件失败
-\i   let((result)
-\i     result = GLTi_addCommandCmd("/__tb_nosuch_dir__/" list() list(list('name "test") list('content "x") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "write fail -> success=nil")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(writeFail)")
-\i )
-\t TB_test_command_writeFail
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_executeExpr
-\i ;; ===================================================================
-\i procedure(TB_test_executeExpr_success()
-\i   let((result)
-\i     result = GLTi_executeExpr("3")
-\i     TB_assert(car(result) "success=t")
-\i     TB_assert(GLTi_strEqual(cadr(result) "Execution completed, check CIW for result") "hint correct")
-\i   )
-\i   TB_report("GLTi_executeExpr(success)")
-\i )
-\t TB_test_executeExpr_success
-\p > 
-\i procedure(TB_test_executeExpr_fail()
-\i   let((result)
-\i     result = GLTi_executeExpr("<<<bad>>>")
-\i     TB_assert(not(car(result)) "fail -> success=nil")
-\i     TB_assert(GLTi_strEqual(cadr(result) "Execution failed, check CIW for details") "hint correct")
-\i     TB_assert(caddr(result) "caddr has error detail")
-\i   )
-\i   TB_report("GLTi_executeExpr(fail)")
-\i )
-\t TB_test_executeExpr_fail
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_executeFile
-\i ;; ===================================================================
-\i procedure(TB_test_executeFile_allSuccess()
-\i   let((result hint resultList r logResult logContent)
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i     result = GLTi_executeFile(GLT_tb_existingFile)
-\i     TB_assert(car(result) "all success=t")
-\i     hint = cadr(result)
-\i     TB_assert(GLTi_strEqual(hint "1 succeeded, 0 failed") "hint no CIW suffix")
-\i     resultList = caddr(result)
-\i     TB_assert(eq(length(resultList) 1) "one result entry")
-\i     r = car(resultList)
-\i     TB_assert(cadr(r) "entry marked success")
-\i     TB_assert(GLTi_strEqual(car(r) GLT_tb_existingFile) "path correct")
-\i     TB_assert(caddr(r) "reason = t")
-\i     ; B5 日志
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "Executed:") "log: Executed")
-\i     TB_assert(not(index(logContent "Execute failed:")) "log: no Execute failed")
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i   )
-\i   TB_report("GLTi_executeFile(allSuccess)")
-\i )
-\t TB_test_executeFile_allSuccess
-\p > 
-\i procedure(TB_test_executeFile_partialFail()
-\i   let((result hint resultList ok bad logResult logContent)
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i     result = GLTi_executeFile(strcat(GLT_tb_existingFile "\n" GLT_tb_missingFile))
-\i     TB_assert(car(result) "partial -> success=t")
-\i     hint = cadr(result)
-\i     TB_assert(neq(index(hint "check CIW") nil) "hint has CIW suffix")
-\i     resultList = caddr(result)
-\i     TB_assert(eq(length(resultList) 2) "two result entries")
-\i     ok = nth(0 resultList)
-\i     bad = nth(1 resultList)
-\i     TB_assert(cadr(ok) "first entry success")
-\i     TB_assert(eq(caddr(ok) t) "caddr(ok) = t")
-\i     TB_assert(not(cadr(bad)) "second entry failure")
-\i     TB_assert(caddr(bad) "caddr(bad) non-nil")
-\i     TB_assert(stringp(caddr(bad)) "caddr(bad) is string")
-\i     TB_assert(neq(caddr(bad) "") "caddr(bad) not empty")
-\i     ; B5 + B6 日志 + 交叉检查
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "Executed:") "log: B5 Executed")
-\i     TB_assert(index(logContent "Execute failed:") "log: B6 Execute failed")
-\i     TB_assert(not(index(logContent "Loaded:")) "log: no Loaded cross-talk")
-\i     TB_assert(not(index(logContent "Skipping:")) "log: no Skipping cross-talk")
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i   )
-\i   TB_report("GLTi_executeFile(partialFail)")
-\i )
-\t TB_test_executeFile_partialFail
-\p > 
-\i procedure(TB_test_executeFile_allFail()
-\i   let((result hint resultList r logResult logContent)
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i     result = GLTi_executeFile(GLT_tb_missingFile)
-\i     TB_assert(not(car(result)) "all fail -> success=nil")
-\i     hint = cadr(result)
-\i     TB_assert(neq(index(hint "check CIW") nil) "hint has CIW suffix")
-\i     resultList = caddr(result)
-\i     TB_assert(eq(length(resultList) 1) "one result entry")
-\i     r = car(resultList)
-\i     TB_assert(not(cadr(r)) "entry marked failure")
-\i     TB_assert(GLTi_strEqual(car(r) GLT_tb_missingFile) "path correct")
-\i     TB_assert(caddr(r) "caddr(r) non-nil")
-\i     TB_assert(stringp(caddr(r)) "caddr(r) is string")
-\i     TB_assert(neq(caddr(r) "") "caddr(r) not empty")
-\i     ; B6 日志
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "Execute failed:") "log: Execute failed")
-\i     TB_assert(not(index(logContent "Executed:")) "log: no Executed")
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i   )
-\i   TB_report("GLTi_executeFile(allFail)")
-\i )
-\t TB_test_executeFile_allFail
-\p > 
-\i procedure(TB_test_executeFile_syntaxError()
-\i   let((result resultList r logResult logContent)
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i     result = GLTi_executeFile(GLT_tb_badSyntaxFile)
-\i     TB_assert(not(car(result)) "syntax error -> success=nil")
-\i     resultList = caddr(result)
-\i     TB_assert(eq(length(resultList) 1) "one result entry")
-\i     r = car(resultList)
-\i     TB_assert(not(cadr(r)) "entry marked failure")
-\i     TB_assert(caddr(r) "caddr(r) non-nil")
-\i     TB_assert(stringp(caddr(r)) "caddr(r) is string")
-\i     TB_assert(neq(caddr(r) "") "caddr(r) not empty")
-\i     ; 日志验证
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "Execute failed:") "log: Execute failed")
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i   )
-\i   TB_report("GLTi_executeFile(syntaxError)")
-\i )
-\t TB_test_executeFile_syntaxError
-\p > 
-\i procedure(TB_test_presetReplace_emptyList()
-\i   let((r)
-\i     r = GLTi_presetReplace(list() 0 "X" list("X" "/x.il" 'file t nil 0 ""))
-\i     TB_assert(eq(r nil) "empty list -> nil")
-\i   )
-\i   TB_report("GLTi_presetReplace(emptyList)")
-\i )
-\t TB_test_presetReplace_emptyList
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_generateUniqueName: _N chain
-\i ;; ===================================================================
-\i procedure(TB_test_generateUniqueName_chain()
-\i   let((presets result)
-\i     presets = list(list("N" "/a.il" 'file t nil 0 "") list("N_1" "/b.il" 'file t nil 0 "") list("N_2" "/c.il" 'file t nil 0 ""))
-\i     result = GLTi_addSingleFileCmd_generateUniqueName(presets "N" "/d.il")
-\i     TB_assert(GLTi_strEqual(result "N_3") "N,N_1,N_2 occupied -> N_3")
-\i   )
-\i   TB_report("GLTi_generateUniqueName(chain)")
-\i )
-\t TB_test_generateUniqueName_chain
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addMultiFileCmd: zero-succeeded spec#2/#6
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_allFailWithConflict()
-\i   let((result info)
-\i     GLTi_addSingleFileCmd(list() list(list('name "AFWC") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addMultiFileCmd(list(list("AFWC" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "") list('content strcat(GLT_tb_missingFile "\n" GLT_tb_missingFile2 "\n" GLT_tb_existingFile)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(not(car(result)) "all fail + conflict -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "popupType=yes")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(allFailWithConflict)")
-\i )
-\t TB_test_multiFile_allFailWithConflict
-\p > 
-\i procedure(TB_test_multiFile_conflictOnly_allFail_popupInfo()
-\i   let((result info)
-\i     GLTi_addSingleFileCmd(list() list(list('name "COAF2") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addMultiFileCmd(list(list("COAF2" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(not(car(result)) "all conflict -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'info) "popupType=info")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(conflictOnly_allFail)")
-\i )
-\t TB_test_multiFile_conflictOnly_allFail_popupInfo
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addCommandCmd: 相对路径 cmdSavePath="./" → 写入 config 目录
-\i ;; ===================================================================
-\i procedure(TB_test_command_relPath()
-\i   let((result presets presetPath)
-\i     GLTv_bootstrap = list(
-\i       list('configFilePath strcat(GLT_tb_tempDir "/tb_cfg_test.cfg"))
-\i     )
-\i     result = GLTi_addCommandCmd("./" list()
-\i       list(list('name "relCmd") list('content "println(99)") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "rel cmdSuccess success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "rel one preset added")
-\i     ; 用 preset 返回的路径验证，避免手动拼路径对不齐
-\i     presetPath = nth(1 car(presets))
-\i     unless(caddr(GLTi_fileExists(presetPath))
-\i       printf("DEBUG relPath FAIL: GLTv_bootstrap=%L\n" GLTv_bootstrap)
-\i       printf("DEBUG relPath FAIL: presetPath=%s\n" presetPath)
-\i       printf("DEBUG relPath FAIL: GLTi_fileExists result=%L\n" GLTi_fileExists(presetPath))
-\i       printf("DEBUG relPath FAIL: GLT_tb_tempDir=%s\n" GLT_tb_tempDir)
-\i       printf("DEBUG relPath FAIL: GLT_tb_envRoot=%s\n" GLT_tb_envRoot)
-\i     )
-\i     TB_assert(caddr(GLTi_fileExists(presetPath)) "rel file written to config dir")
-\i     when(isFile(presetPath) deleteFile(presetPath))
-\i   )
-\i   TB_report("GLTi_addCommandCmd(relPath)")
-\i )
-\t TB_test_command_relPath
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_executeFile: 相对路径 load
-\i ;; ===================================================================
-\i procedure(TB_test_executeFile_relPath()
-\i   let((result absPath)
-\i     GLTv_bootstrap = list(
-\i       list('configFilePath strcat(GLT_tb_tempDir "/tb_cfg_test.cfg"))
-\i     )
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i     ; existing.il 位于 temp/，相对路径 ./existing.il 经转换后指向 temp/existing.il
-\i     result = GLTi_executeFile("./existing.il")
-\i     TB_assert(car(result) "rel execute success=t")
-\i     TB_assert(eq(length(caddr(result)) 1) "rel one result")
-\i     TB_assert(cadr(car(caddr(result))) "rel entry success")
-\i     when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i     GLTv_logLineCount = nil
-\i   )
-\i   TB_report("GLTi_executeFile(relPath)")
-\i )
-\t TB_test_executeFile_relPath
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addCommandCmd: pathConflict edge
-\i ;; ===================================================================
-\i procedure(TB_test_command_pathConflict_noAction()
-\i   let((result)
-\i     result = GLTi_addCommandCmd(GLT_tb_cmdSaveDir list(list("OtherName" GLT_tb_existingFile 'file t nil 0 ""))
-\i       list(list('name "PCNE") list('content "x") list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "no conflict -> success")
-\i   )
-\i   TB_report("GLTi_addCommandCmd(pathConflict_noAction)")
-\i )
-\t TB_test_command_pathConflict_noAction
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: empty name + file not found (spec#1 空名变体)
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_emptyName_missing()
-\i   let((result info)
-\i     result = GLTi_addSingleFileCmd(list() list(list('name "") list('content GLT_tb_missingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(not(car(result)) "emptyName+missing -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "popupType=yes")
-\i     TB_assert(GLTi_strEqual(GLTi_assocGet('hint info) "File does not exist") "hint correct")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(emptyName_missing)")
-\i )
-\t TB_test_singleFile_emptyName_missing
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addSingleFileCmd: empty name + pathConflict + rename (spec#7 retry)
-\i ;; ===================================================================
-\i procedure(TB_test_singleFile_emptyName_rename()
-\i   let((result presets p)
-\i     GLTi_addSingleFileCmd(list() list(list('name "OrigName") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     result = GLTi_addSingleFileCmd(list(list("OrigName" GLT_tb_existingFile 'file t nil 3 "old"))
-\i       list(list('name "") list('content GLT_tb_existingFile) list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action 'rename)))
-\i     TB_assert(car(result) "rename success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 1) "still 1 entry")
-\i     p = car(presets)
-\i     TB_assert(GLTi_strEqual(nth(1 p) GLT_tb_existingFile) "path unchanged")
-\i     TB_assert(not(GLTi_strEqual(nth(0 p) "OrigName")) "name changed from OrigName")
-\i     TB_assert(eq(nth(5 p) 0) "count reset")
-\i   )
-\i   TB_report("GLTi_addSingleFileCmd(emptyName_rename)")
-\i )
-\t TB_test_singleFile_emptyName_rename
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addMultiFileCmd: all fileNotFound, no existing presets (spec#4)
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_allFileNotFound()
-\i   let((result info remaining)
-\i     result = GLTi_addMultiFileCmd(list() list(list('name "") list('content strcat(GLT_tb_missingFile "\n" GLT_tb_missingFile2)) list('reminderEnabled nil))
-\i       list(list('validateFileExistence t) list('action nil)))
-\i     TB_assert(not(car(result)) "all fileNotFound -> success=nil")
-\i     info = cadr(result)
-\i     TB_assert(eq(GLTi_assocGet('popupType info) 'yes) "popupType=yes")
-\i     remaining = GLTi_assocGet('remaining info)
-\i     TB_assert(eq(length(GLTi_assocGet('fileNotFound remaining)) 2) "2 fileNotFound")
-\i     TB_assert(eq(GLTi_assocGet('nameConflict remaining) nil) "no nameConflict")
-\i     TB_assert(eq(GLTi_assocGet('pathConflict remaining) nil) "no pathConflict")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(allFileNotFound)")
-\i )
-\t TB_test_multiFile_allFileNotFound
-\p > 
-\i ;; ===================================================================
-\i ;; GLTi_addMultiFileCmd: retry with '(nil nil) + mixed remaining
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_retryMixed()
-\i   let((basePresets result presets info remaining)
-\i     basePresets = list(list("Base" GLT_tb_existingFile 'file nil nil 0 ""))
-\i     result = GLTi_addMultiFileCmd(basePresets list(list('name "")
-\i       list('content strcat(GLT_tb_missingFile "\n" GLT_tb_missingFile2 "\n" GLT_tb_existingFile))
-\i       list('reminderEnabled nil))
-\i       list(list('validateFileExistence nil) list('action nil)))
-\i     TB_assert(car(result) "retry -> success=t")
-\i     presets = caddr(result)
-\i     TB_assert(eq(length(presets) 3) "3 presets: 1 base + 2 new")
-\i     info = cadr(result)
-\i     remaining = GLTi_assocGet('remaining info)
-\i     TB_assert(neq(GLTi_assocGet('pathConflict remaining) nil) "pathConflict exists")
-\i     TB_assert(eq(GLTi_assocGet('fileNotFound remaining) nil) "no fileNotFound (existence skipped)")
-\i   )
-\i   TB_report("GLTi_addMultiFileCmd(retryMixed)")
-\i )
-\t TB_test_multiFile_retryMixed
 \p > 
 \i TB_run_b_cmd()
 \o 
 \o ########## b_cmd tests ##########
-\o TB_BUILD 2026-06-12 00:00:00
 \o 
-\o --- GLTi_presetReplace ---
-\o   [PASS] length preserved
-\o   [PASS] B replaced by B2
-\o   [PASS] path updated
-\o   [PASS] A unchanged
-\o   [PASS] C unchanged
+\o === GLTi_buildAutoName ===
+\o   [PASS] path -> sanitized stem
+\o   [PASS] dash kept (valid name char)
+\o   [PASS] bare filename stem
 \o 
-\o ===== GLTi_presetReplace(byName) =====
-\o Total: 5  Passed: 5  Failed: 0
-\o   [PASS] length preserved
-\o   [PASS] B name updated
-\o   [PASS] path same
-\o   [PASS] count updated
+\o ===== GLTi_buildAutoName =====
+\o Total: 3  Passed: 3  Failed: 0
 \o 
-\o ===== GLTi_presetReplace(byPath) =====
-\o Total: 9  Passed: 9  Failed: 0
-\o   [PASS] no match -> length same
-\o   [PASS] no match -> unchanged
+\o === GLTi_buildCmdPreset ===
+\o   [PASS] name stored
+\o   [PASS] path stored
+\o   [PASS] type stored
+\o   [PASS] menuEnabled defaults t
+\o   [PASS] reminderEnabled stored
+\o   [PASS] executionCount starts 0
+\o   [PASS] mtime stored
 \o 
-\o ===== GLTi_presetReplace(noMatch) =====
-\o Total: 11  Passed: 11  Failed: 0
-\o   [PASS] single element replaced
-\o   [PASS] name replaced
+\o ===== GLTi_buildCmdPreset =====
+\o Total: 10  Passed: 10  Failed: 0
 \o 
-\o ===== GLTi_presetReplace(single) =====
-\o Total: 13  Passed: 13  Failed: 0
-\o   [PASS] empty list -> nil
+\o === GLTi_detectCmdConflict ===
+\o   [PASS] no conflict
+\o   [PASS] name conflict
+\o   [PASS] path conflict
+\o   [PASS] both conflict
 \o 
-\o ===== GLTi_presetReplace(emptyList) =====
+\o ===== GLTi_detectCmdConflict =====
 \o Total: 14  Passed: 14  Failed: 0
 \o 
-\o --- GLTi_generateUniqueName ---
-\o   [PASS] N,N_1,N_2 occupied -> N_3
+\o === GLTi_presetReplace ===
+\o   [PASS] count unchanged
+\o   [PASS] order A kept
+\o   [PASS] B replaced in place
+\o   [PASS] order C kept
+\o   [PASS] replace by path
+\o   [PASS] no match leaves list unchanged
 \o 
-\o ===== GLTi_generateUniqueName(chain) =====
-\o Total: 15  Passed: 15  Failed: 0
+\o ===== GLTi_presetReplace =====
+\o Total: 20  Passed: 20  Failed: 0
 \o 
-\o --- GLTi_addSingleFileCmd: success ---
-\o   [PASS] success=t
-\o   [PASS] one preset added
-\o   [PASS] name correct
+\o === GLTi_addSingleFileCmd success ===
+\o   [PASS] success flag
+\o   [PASS] one preset
+\o   [PASS] name stored
+\o   [PASS] path stored
+\o   [PASS] type=file
+\o   [PASS] menuEnabled defaults t
+\o   [PASS] hint populated
 \o 
 \o ===== GLTi_addSingleFileCmd(success) =====
-\o Total: 18  Passed: 18  Failed: 0
-\o   [PASS] auto-name success=t
-\o   [PASS] one preset added
-\o   [PASS] auto-name from path
-\o 
-\o ===== GLTi_addSingleFileCmd(autoName) =====
-\o Total: 21  Passed: 21  Failed: 0
-\o 
-\o --- GLTi_addSingleFileCmd: missing ---
-\o   [PASS] missing -> success=nil
-\o   [PASS] popupType=yes
-\o   [PASS] hint correct
-\o 
-\o ===== GLTi_addSingleFileCmd(missing) =====
-\o Total: 24  Passed: 24  Failed: 0
-\o   [PASS] emptyName+missing -> success=nil
-\o   [PASS] popupType=yes
-\o   [PASS] hint correct
-\o 
-\o ===== GLTi_addSingleFileCmd(emptyName_missing) =====
 \o Total: 27  Passed: 27  Failed: 0
 \o 
-\o --- GLTi_addSingleFileCmd: overwrite ---
-\o   [PASS] overwrite success=t
-\o   [PASS] still 2 entries
-\o   [PASS] name unchanged
-\o   [PASS] path replaced
-\o   [PASS] menuEnabled stays t
-\o   [PASS] count reset to 0
+\o === GLTi_addSingleFileCmd autoName ===
+\o   [PASS] auto-name from basename
+\o   [PASS] hint mentions auto-name
 \o 
-\o ===== GLTi_addSingleFileCmd(overwrite_menuEnabled) =====
-\o Total: 33  Passed: 33  Failed: 0
-\o   [PASS] success=t
-\o   [PASS] 3 entries
-\o   [PASS] A stays first
-\o   [PASS] B stays second
-\o   [PASS] B path replaced
-\o   [PASS] C stays third
+\o ===== GLTi_addSingleFileCmd(autoName) =====
+\o Total: 29  Passed: 29  Failed: 0
 \o 
-\o ===== GLTi_addSingleFileCmd(overwrite_order) =====
-\o Total: 39  Passed: 39  Failed: 0
-\o   [PASS] no action -> success=nil
-\o   [PASS] popupType=overwrite
-\o 
-\o ===== GLTi_addSingleFileCmd(overwrite_noAction) =====
-\o Total: 41  Passed: 41  Failed: 0
-\o 
-\o --- GLTi_addSingleFileCmd: rename ---
-\o   [PASS] rename success=t
-\o   [PASS] still 1 entry
-\o   [PASS] path unchanged
-\o   [PASS] name changed from Orig
-\o   [PASS] menuEnabled stays nil
-\o   [PASS] count reset
-\o 
-\o ===== GLTi_addSingleFileCmd(rename_menuEnabled) =====
-\o Total: 47  Passed: 47  Failed: 0
-\o   [PASS] success=t
-\o   [PASS] 3 entries
-\o   [PASS] A stays first
-\o   [PASS] B path same, name changed
-\o   [PASS] C stays third
-\o 
-\o ===== GLTi_addSingleFileCmd(rename_order) =====
-\o Total: 52  Passed: 52  Failed: 0
-\o   [PASS] no action -> success=nil
-\o   [PASS] popupType=rename
-\o 
-\o ===== GLTi_addSingleFileCmd(rename_noAction) =====
-\o Total: 54  Passed: 54  Failed: 0
-\o 
-\o --- GLTi_addSingleFileCmd: bothConflict ---
-\o   [PASS] bothConflict -> success=nil
-\o   [PASS] bothConflict -> no popup
-\o 
-\o ===== GLTi_addSingleFileCmd(bothConflict) =====
-\o Total: 56  Passed: 56  Failed: 0
-\o   [PASS] bothConflict+action -> still rejected
-\o 
-\o ===== GLTi_addSingleFileCmd(bothConflictWithAction) =====
-\o Total: 57  Passed: 57  Failed: 0
-\o 
-\o --- GLTi_addMultiFileCmd ---
-\o   [PASS] success=t
-\o   [PASS] two presets added
-\o 
-\o ===== GLTi_addMultiFileCmd(allSuccess) =====
-\o Total: 59  Passed: 59  Failed: 0
-\o   [PASS] partial -> success=t
-\o   [PASS] one added (one missing)
-\o   [PASS] remaining not nil
-\o 
-\o ===== GLTi_addMultiFileCmd(partialSuccess) =====
-\o Total: 62  Passed: 62  Failed: 0
-\o   [PASS] all fail -> success=nil
-\o 
-\o ===== GLTi_addMultiFileCmd(allFail) =====
-\o Total: 63  Passed: 63  Failed: 0
-\o   [PASS] all fileNotFound -> success=nil
+\o === GLTi_addSingleFileCmd missing file ===
+\o   [PASS] missing file rejected
 \o   [PASS] popupType=yes
-\o   [PASS] 2 fileNotFound
-\o   [PASS] no nameConflict
-\o   [PASS] no pathConflict
+\o   [PASS] popup message asks continue
+\o   [PASS] hint text
+\o   [PASS] no presets returned
 \o 
-\o ===== GLTi_addMultiFileCmd(allFileNotFound) =====
+\o ===== GLTi_addSingleFileCmd(missing) =====
+\o Total: 34  Passed: 34  Failed: 0
+\o 
+\o === GLTi_addSingleFileCmd conflicts ===
+\o   [PASS] both conflict rejected
+\o   [PASS] both conflict hint
+\o   [PASS] name conflict asks overwrite
+\o   [PASS] path conflict asks rename
+\o   [PASS] overwrite success
+\o   [PASS] overwrite keeps count
+\o   [PASS] overwrite replaces path
+\o   [PASS] overwrite preserves menuEnabled
+\o   [PASS] overwrite resets count
+\o   [PASS] rename success
+\o   [PASS] non-conflicting name kept
+\o   [PASS] rename keeps path
+\o 
+\o ===== GLTi_addSingleFileCmd(conflicts) =====
+\o Total: 46  Passed: 46  Failed: 0
+\o 
+\o === GLTi_addMultiFileCmd ===
+\o   [PASS] multi-file all success
+\o   [PASS] two presets added
+\o   [PASS] multi hint all success
+\o   [PASS] partial success flag
+\o   [PASS] only existing file added
+\o   [PASS] partial hint
+\o   [PASS] missing file -> popup yes
+\o   [PASS] all missing -> nil
+\o   [PASS] all missing -> no presets
+\o 
+\o ===== GLTi_addMultiFileCmd =====
+\o Total: 55  Passed: 55  Failed: 0
+\o 
+\o === GLTi_addCommandCmd ===
+\o   [PASS] command add success
+\o   [PASS] cmd file written
+\o   [PASS] preset type=cmd
+\o   [PASS] preset path
+\o   [PASS] name conflict rejected
+\o   [PASS] name conflict asks overwrite
+\o   [PASS] name overwrite success
+\o   [PASS] overwrite keeps count
+\o   [PASS] path conflict + overwrite success
+\o   [PASS] structured hint
+\o   [PASS] path overwrite keeps single preset
+\o   [PASS] path overwrite replaces old preset
+\o   [PASS] path overwrite preserves menuEnabled
+\o 
+\o ===== GLTi_addCommandCmd =====
 \o Total: 68  Passed: 68  Failed: 0
 \o 
-\o --- GLTi_addMultiFileCmd: conflicts ---
-\o   [PASS] success=t
-\o   [PASS] remaining not nil
-\o   [PASS] same-file conflict -> pathConflict
-\o 
-\o ===== GLTi_addMultiFileCmd(nameConflict) =====
-\o Total: 71  Passed: 71  Failed: 0
-\o   [PASS] partial -> success=t
-\o   [PASS] pathConflict exists
-\o 
-\o ===== GLTi_addMultiFileCmd(pathConflict) =====
-\o Total: 73  Passed: 73  Failed: 0
-\o   [PASS] partial -> success=t
-\o   [PASS] fileNotFound exists
-\o   [PASS] same-file conflict -> pathConflict
-\o 
-\o ===== GLTi_addMultiFileCmd(fileNotFound+nameConflict) =====
-\o Total: 76  Passed: 76  Failed: 0
-\o   [PASS] conflict only -> popupType=info
-\o 
-\o ===== GLTi_addMultiFileCmd(conflictOnly_popupInfo) =====
-\o Total: 77  Passed: 77  Failed: 0
-\o   [PASS] all fail + conflict -> success=nil
-\o   [PASS] popupType=yes
-\o 
-\o ===== GLTi_addMultiFileCmd(allFailWithConflict) =====
-\o Total: 79  Passed: 79  Failed: 0
-\o 
-\o --- GLTi_addMultiFileCmd: zero-succeeded info ---
-\o   [PASS] all conflict -> success=nil
-\o   [PASS] popupType=info
-\o 
-\o ===== GLTi_addMultiFileCmd(conflictOnly_allFail) =====
-\o Total: 81  Passed: 81  Failed: 0
-\o   [PASS] retry -> success=t
-\o   [PASS] 3 presets: 1 base + 2 new
-\o   [PASS] pathConflict exists
-\o   [PASS] no fileNotFound (existence skipped)
-\o 
-\o ===== GLTi_addMultiFileCmd(retryMixed) =====
-\o Total: 85  Passed: 85  Failed: 0
-\o 
-\o --- GLTi_addSingleFileCmd: spec edge ---
-\o   [PASS] pathConflict -> success=nil
-\o   [PASS] popupType=rename
-\o 
-\o ===== GLTi_addSingleFileCmd(emptyName_pathConflict) =====
-\o Total: 87  Passed: 87  Failed: 0
-\o   [PASS] name conflict -> success=nil
-\o 
-\o ===== GLTi_addSingleFileCmd(emptyName_nameConflict) =====
-\o Total: 88  Passed: 88  Failed: 0
-\o   [PASS] rename success=t
-\o   [PASS] still 1 entry
-\o   [PASS] path unchanged
-\o   [PASS] name changed from OrigName
-\o   [PASS] count reset
-\o 
-\o ===== GLTi_addSingleFileCmd(emptyName_rename) =====
-\o Total: 93  Passed: 93  Failed: 0
-\o 
-\o --- GLTi_executeFile: edge ---
-\o   [PASS] empty -> 0 succeeded -> success=nil
-\o   [PASS] hint shows 0 succeeded
-\o   [PASS] empty content -> 0 result entries
-\o 
-\o ===== GLTi_executeFile(emptyContent) =====
-\o Total: 96  Passed: 96  Failed: 0
-\o 
-\o --- GLTi_addCommandCmd: success ---
-\o   [PASS] command success=t
-\o   [PASS] one preset added
-\o   [PASS] type=cmd
-\o 
-\o ===== GLTi_addCommandCmd(success) =====
-\o Total: 99  Passed: 99  Failed: 0
-\o   [PASS] rel cmdSuccess success=t
-\o   [PASS] rel one preset added
-\o   [PASS] rel file written to config dir
-\o 
-\o ===== GLTi_addCommandCmd(relPath) =====
-\o Total: 102  Passed: 102  Failed: 0
-\o 
-\o --- GLTi_addCommandCmd: overwrite ---
-\o   [PASS] overwrite success=t
-\o   [PASS] still 1 entry
-\o   [PASS] name unchanged
-\o   [PASS] menuEnabled stays nil
-\o   [PASS] count reset
-\o   [PASS] reminderEnabled updated
-\o 
-\o ===== GLTi_addCommandCmd(overwrite_menuEnabled) =====
-\o Total: 108  Passed: 108  Failed: 0
-\o   [PASS] success=t
-\o   [PASS] 3 entries
-\o   [PASS] A stays first
-\o   [PASS] B stays second
-\o   [PASS] C stays third
-\o 
-\o ===== GLTi_addCommandCmd(overwrite_order) =====
-\o Total: 113  Passed: 113  Failed: 0
-\o   [PASS] bothConflict+overwrite success=t
-\o   [PASS] still 1 entry
-\o   [PASS] count reset
-\o 
-\o ===== GLTi_addCommandCmd(overwrite_bothConflict) =====
-\o Total: 116  Passed: 116  Failed: 0
-\o   [PASS] no action -> success=nil
-\o 
-\o ===== GLTi_addCommandCmd(overwrite_noAction) =====
-\o Total: 117  Passed: 117  Failed: 0
-\o   [PASS] write fail -> success=nil
-\o 
-\o ===== GLTi_addCommandCmd(writeFail) =====
-\o Total: 118  Passed: 118  Failed: 0
-\o   [PASS] no conflict -> success
-\o 
-\o ===== GLTi_addCommandCmd(pathConflict_noAction) =====
-\o Total: 119  Passed: 119  Failed: 0
-\o 
-\o --- GLTi_executeExpr ---
-\o   [PASS] success=t
-\o   [PASS] hint correct
-\o 
-\o ===== GLTi_executeExpr(success) =====
-\o Total: 121  Passed: 121  Failed: 0
-\o   [PASS] fail -> success=nil
-\o   [PASS] hint correct
-\o   [PASS] caddr has error detail
-\o 
-\o ===== GLTi_executeExpr(fail) =====
-\o Total: 124  Passed: 124  Failed: 0
-\o 
-\o --- GLTi_executeFile ---
+\o === GLTi_executeFile ===
 \o "existing"
-\o   [PASS] all success=t
-\o   [PASS] hint no CIW suffix
-\o   [PASS] one result entry
-\o   [PASS] entry marked success
-\o   [PASS] path correct
-\o   [PASS] reason = t
-\o   [PASS] log: Executed
-\o   [PASS] log: no Execute failed
-\o 
-\o ===== GLTi_executeFile(allSuccess) =====
-\o Total: 132  Passed: 132  Failed: 0
-\o "existing"
-\o   [PASS] partial -> success=t
-\o   [PASS] hint has CIW suffix
-\o   [PASS] two result entries
-\o   [PASS] first entry success
-\o   [PASS] caddr(ok) = t
-\o   [PASS] second entry failure
-\o   [PASS] caddr(bad) non-nil
-\o   [PASS] caddr(bad) is string
-\o   [PASS] caddr(bad) not empty
-\o   [PASS] log: B5 Executed
-\o   [PASS] log: B6 Execute failed
-\o   [PASS] log: no Loaded cross-talk
-\o   [PASS] log: no Skipping cross-talk
-\o 
-\o ===== GLTi_executeFile(partialFail) =====
-\o Total: 145  Passed: 145  Failed: 0
-\o   [PASS] all fail -> success=nil
-\o   [PASS] hint has CIW suffix
-\o   [PASS] one result entry
-\o   [PASS] entry marked failure
-\o   [PASS] path correct
-\o   [PASS] caddr(r) non-nil
-\o   [PASS] caddr(r) is string
-\o   [PASS] caddr(r) not empty
-\o   [PASS] log: Execute failed
-\o   [PASS] log: no Executed
-\o 
-\o ===== GLTi_executeFile(allFail) =====
-\o Total: 155  Passed: 155  Failed: 0
+\o   [PASS] single success flag
+\o   [PASS] single success hint
+\o   [PASS] single result row
 \e *Error* tb_syntax_test
-\o   [PASS] syntax error -> success=nil
-\o   [PASS] one result entry
-\o   [PASS] entry marked failure
-\o   [PASS] caddr(r) non-nil
-\o   [PASS] caddr(r) is string
-\o   [PASS] caddr(r) not empty
-\o   [PASS] log: Execute failed
-\o 
-\o ===== GLTi_executeFile(syntaxError) =====
-\o Total: 162  Passed: 162  Failed: 0
+\o   [PASS] failure flag
+\o   [PASS] failure hint
 \o "existing"
-\o   [PASS] rel execute success=t
-\o   [PASS] rel one result
-\o   [PASS] rel entry success
+\o   [PASS] mixed success flag
+\o   [PASS] mixed hint
+\o   [PASS] mixed two results
 \o 
-\o ===== GLTi_executeFile(relPath) =====
-\o Total: 165  Passed: 165  Failed: 0
+\o ===== GLTi_executeFile =====
+\o Total: 76  Passed: 76  Failed: 0
 \o 
+\o === GLTi_executeExpr ===
+\o   [PASS] expr success flag
+\o   [PASS] expr success hint
+\o   [PASS] expr failure flag
+\o   [PASS] expr failure hint
+\o 
+\o ===== GLTi_executeExpr =====
+\o Total: 80  Passed: 80  Failed: 0
+\o 
+\o ===== b_cmd =====
+\o Total: 80  Passed: 80  Failed: 0
 \t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [19:40:54.328712] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:54.328717] Feature usage summary:
-\# [19:40:54.328718] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.328
+\# [20:47:16.272201] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:16.796502] Feature usage summary:
+\# [20:47:16.796503] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:16.796
 \# Memory report: peak usage         274 MB, process size 2,012 MB

@@ -1,18 +1,13 @@
-;; ==============================================================================
 ;; GLT_debug_tools.il — GL_Tools 插件：全局变量查看器 + Debug开关
 ;;
 ;; 菜单路径: debug panel
 ;; 依赖: GL_Tools 已加载
 ;; 用法: load "GLT_debug_tools.il"
-;; ==============================================================================
 
 GLT_debugTools_form = nil
 GLT_debugTools_version = "V1.0Alpha"
 
-;; ==============================================================================
 ;; 表单创建
-;; ==============================================================================
-
 procedure(GLT_debugTools_createForm()
   let((L R colW boxH y fields
         bFX bFY bFW bFH cFX cFY cFW cFH
@@ -124,10 +119,7 @@ procedure(GLT_debugTools_createForm()
   )
 )
 
-;; ==============================================================================
 ;; 递归格式化 — 缩进嵌套结构，每行一条
-;; ==============================================================================
-
 procedure(GLT_debugTools_pprint(data @optional (indent 0))
   let((pad result)
     pad = GLT_debugTools_mkPad(indent)
@@ -156,7 +148,6 @@ procedure(GLT_debugTools_pprint(data @optional (indent 0))
     )
   )
 )
-
 procedure(GLT_debugTools_mkPad(n)
   let((s i)
     s = ""
@@ -165,10 +156,7 @@ procedure(GLT_debugTools_mkPad(n)
   )
 )
 
-;; ==============================================================================
 ;; 表单回填
-;; ==============================================================================
-
 procedure(GLT_debugTools_refreshForm()
   let((form)
     form = GLT_debugTools_form
@@ -188,10 +176,7 @@ procedure(GLT_debugTools_refreshForm()
   )
 )
 
-;; ==============================================================================
 ;; 插件列表
-;; ==============================================================================
-
 procedure(GLT_debugTools_listPlugins()
   let((lines)
     lines = ""
@@ -205,10 +190,7 @@ procedure(GLT_debugTools_listPlugins()
   )
 )
 
-;; ==============================================================================
 ;; Debug 状态
-;; ==============================================================================
-
 procedure(GLT_debugTools_readDebugState()
   let((logSub)
     logSub = GLTi_assocGet('logConfig GLTv_config)
@@ -216,10 +198,7 @@ procedure(GLT_debugTools_readDebugState()
   )
 )
 
-;; ==============================================================================
 ;; 回调
-;; ==============================================================================
-
 procedure(GLT_debugTools_openForm()
   if(GLT_debugTools_form then
     GLT_debugTools_refreshForm()
@@ -229,7 +208,6 @@ procedure(GLT_debugTools_openForm()
     hiDisplayForm(GLT_debugTools_form)
   )
 )
-
 procedure(GLT_debugTools_refreshCB(o_field g_scope)
   GLT_debugTools_refreshForm()
 )
@@ -239,9 +217,7 @@ procedure(GLT_debugTools_debugToggleCB(value)
   if(value then GLT_debugOn() else GLT_debugOff())
 )
 
-;; ==============================================================================
 ;; 注册菜单
-;; ==============================================================================
 
 let((ret)
   ret = GLT_addMenuItem("debug panel" ?callback 'GLT_debugTools_openForm)

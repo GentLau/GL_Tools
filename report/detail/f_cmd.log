@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:51.925
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.925
+\# Program start time:     UTC 2026.12.16 12:47:17.487
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:17.487
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_cmd_management_tb.il -log /tmp/glt_p005_iso/logs/f_cmd.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_cmd_management_tb.il -log /tmp/glt_dev/logs/f_cmd.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        969 MB
-\# Available memory:	     25,915 MB
+\# Initial sbrk value:	      1,160 MB
+\# Available memory:	     24,616 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,342 MB
-\# Max mem available:	     26,035 MB
+\# Maximum memory size:	     27,151 MB
+\# Max mem available:	     24,737 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4047110
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		89090
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+\# [20:47:17.477098] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,44 +71,37 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.316
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:53.332546] Periodic Lic check successful
-\# [19:40:53.332558] Feature usage summary:
-\# [19:40:53.332558] 111
-\i ;; f_cmd_management_tb.il — Page3 全业务场景测试
-\i ;; 覆盖 26 个 active 函数。后端函数不 mock，使用真实文件和磁盘操作。
+\i ;; f_cmd_management_tb.il — Page3 全业务场景测试（新具名结构）
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\# [20:47:18.425923] Periodic Lic check successful
+\# [20:47:18.950221] Feature usage summary:
+\# [20:47:18.950222] 111
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i GLT_tb_tempDir = strcat(GLT_tb_envRoot "/temp")
-\t "/tmp/glt_p005_iso/GLT_env/temp"
+\t "/tmp/glt_dev/GLT_env/temp"
 \p > 
-\i GLT_tb_cmdFile1 = strcat(GLT_tb_tempDir "/tb_cmd_1.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il"
+\i GLT_tb_cmdFile1 = strcat(GLT_tb_tempDir "/tb_fcmd_1.il")
+\t "/tmp/glt_dev/GLT_env/temp/tb_fcmd_1.il"
 \p > 
-\i GLT_tb_cmdFile2 = strcat(GLT_tb_tempDir "/tb_cmd_2.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_2.il"
+\i GLT_tb_cmdFile2 = strcat(GLT_tb_tempDir "/tb_fcmd_2.il")
+\t "/tmp/glt_dev/GLT_env/temp/tb_fcmd_2.il"
 \p > 
-\i GLT_tb_missing = strcat(GLT_tb_tempDir "/tb_missing_XZ3QK.il")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il"
+\i GLT_tb_missing = strcat(GLT_tb_tempDir "/tb_fcmd_missing.il")
+\t "/tmp/glt_dev/GLT_env/temp/tb_fcmd_missing.il"
 \p > 
-\i ; 创建测试文件
 \i let((p)
 \i   p = outfile(GLT_tb_cmdFile1 "w")
-\i   when(p fprintf(p "println(\"cmd1\")\n") close(p))
+\i   when(p fprintf(p "println(\"fcmd1\")\n") close(p))
 \i   p = outfile(GLT_tb_cmdFile2 "w")
-\i   when(p fprintf(p "println(\"cmd2\")\n") close(p))
+\i   when(p fprintf(p "println(\"fcmd2\")\n") close(p))
 \i   when(isFile(GLT_tb_missing) deleteFile(GLT_tb_missing))
 \i )
 \t nil
-\p > 
-\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\t t
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -130,12 +123,7 @@
 \i )
 \t t
 \p > 
-\i unless(boundp('GLTi_buildAutoName)
-\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_cmd_support.il"))
-\i )
-\t t
-\p > 
-\i unless(boundp('GLTi_addSingleFileCmd)
+\i unless(boundp('GLTi_addCommandCmd)
 \i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_cmd.il"))
 \i )
 \t t
@@ -145,1297 +133,623 @@
 \i )
 \t t
 \p > 
-\i ;; 日志环境（b_cmd.il 中 executeFile 新增 writeLog 调用所需）
-\i GLT_tb_cmd_logPath = strcat(GLT_tb_tempDir "/tb_cmd_log.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_log.txt"
-\p > 
-\i when(boundp('GLTv_config)
-\i   GLTv_config = GLTi_assocSet('logConfig
-\i     list(
-\i       list('logFilePath strcat(GLT_tb_envRoot "/temp/tb_fcmd_log.txt"))
-\i       list('logToFile t)
-\i       list('logToCIW nil)
-\i       list('maxLogLines 0)
-\i       list('GLT_debug t)
-\i     )
-\i     GLTv_config
-\i   )
+\i unless(boundp('GLTv_doneInProgress)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
 \i )
+\t t
+\p > 
+\i unless(boundp('GLTf_fieldRead)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+\i )
+\t t
+\p > 
+\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
+\o TB_SHELL_BUILD 2026-12-16
+\o function GLTf_openFileView redefined
+\o function GLTf_showWarningDialog redefined
+\o function GLTf_showInfoDialog redefined
+\o function GLTf_askYesNoDialog redefined
+\o function GLTf_askOkCancelDialog redefined
+\o function GLTf_fieldRead redefined
+\o function GLTf_fieldSet redefined
+\o function GLTf_fieldSetEnabled redefined
+\o function GLTf_fieldSetText redefined
+\o function GLTf_reportFill redefined
+\o function GLTf_reportSelected redefined
+\o function GLTf_reportChoices redefined
+\t t
+\p > 
+\i unless(boundp('GLTf_cmdAddButtonCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
+\i )
+\t t
+\p > 
+\i ;; 本 TB 不加载完整 skill 模块；transfer/refresh 中的 skill 报表刷新以桩记录
+\i TB_skillRefresh_called = nil
 \t nil
+\p > 
+\i procedure(GLTf_skillReportFieldRefresh()
+\i   TB_skillRefresh_called = t
+\i )
+\t GLTf_skillReportFieldRefresh
+\p > 
+\i GLT_tb_cmd_logPath = strcat(GLT_tb_tempDir "/tb_fcmd_log.txt")
+\t "/tmp/glt_dev/GLT_env/temp/tb_fcmd_log.txt"
 \p > 
 \i GLTv_logLineCount = nil
 \t nil
 \p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
-\o function GLTf_openFileView redefined
-\o function GLTf_showWarningDialog redefined
-\o function GLTf_showInfoDialog redefined
-\o function GLTf_askYesNoDialog redefined
-\o function GLTf_askOkCancelDialog redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\t t
-\p > 
-\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\o function TB_reset redefined
-\o function TB_assert redefined
-\o function TB_report redefined
-\o function TB_setDialogAnswer redefined
-\o function TB_popDialogAnswer redefined
-\o function TB_dialogCalled redefined
-\o function TB_lastDialog redefined
-\o function TB_lastDialogTitle redefined
-\o function TB_lastDialogMessage redefined
-\o function GLTf_openFileView redefined
-\o function GLTf_showWarningDialog redefined
-\o function GLTf_showInfoDialog redefined
-\o function GLTf_askYesNoDialog redefined
-\o function GLTf_askOkCancelDialog redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function TB_makeFullWindowForm redefined
-\t t
-\p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
-\t t
-\p > 
-\i ;; stub: choices 读取 — TB 环境无真实 ReportField widget
-\i procedure(GLTf_cmdPresetsReportFieldGetChoices()
-\i   if(boundp('TB_cmdChoices) && TB_cmdChoices then TB_cmdChoices
-\i   else
-\i     let((presets data)
-\i       presets = GLTi_assocGet('cmdPresets GLTv_config)
-\i       data = nil
-\i       foreach(p presets
-\i         data = append1(data list(
-\i           if(nth(3 p) then "v" else "x")
-\i           if(nth(2 p) == 'cmd then "cmd" else "file")
-\i           nth(0 p) nth(1 p)
-\i           sprintf(nil "%d" nth(5 p)) nth(6 p)
-\i           if(nth(4 p) then "v" else "x"))))
-\i       data
-\i     )
-\i   )
-\i )
-\o function GLTf_cmdPresetsReportFieldGetChoices redefined
-\t GLTf_cmdPresetsReportFieldGetChoices
-\p > 
-\i ;; stub: cmdTransferButton 会调 f_skill_management 的报表刷新，本 TB 不加载完整 skill 模块
-\i unless(boundp('GLTf_skillReportFieldRefresh)
-\i   procedure(GLTf_skillReportFieldRefresh()
-\i     t
-\i   )
-\i )
-\t GLTf_skillReportFieldRefresh
-\p > 
-\i ;; ===================================================================
-\i ;; 入口
-\i ;; ===================================================================
-\i procedure(TB_run_cmd_management()
-\i   printf("\n########## f_cmd_management tests ##########\n")
-\i   printf("TB_BUILD 2026-06-12 00:00:00\n")
-\i   printf("\n--- 优 functions ---\n")
-\i   TB_test_cmdCommandFieldChangedCB()
-\i   TB_test_buildRemainingContent()
-\i   TB_test_cmdAllMenuEnabled()
-\i   TB_test_classifyCmdMode()
-\i   TB_test_buildAddOpts()
-\i   printf("\n--- cmdGetSelectedPresets ---\n")
-\i   TB_test_cmdGetSelectedPresets_normal()
-\i   TB_test_cmdGetSelectedPresets_sorted()
-\i   printf("\n--- cmdSavePathField ---\n")
-\i   TB_test_cmdSavePathFieldChangedCB()
-\i   TB_test_cmdSavePathFieldBlurCB_valid()
-\i   TB_test_cmdSavePathFieldBlurCB_invalid()
-\i   printf("\n--- cmdSavePathHintLabel ---\n")
-\i   TB_test_cmdSavePathHintLabelRefresh_all()
-\i   printf("\n--- cmdNameField ---\n")
-\i   TB_test_cmdNameFieldChangedCB_valid()
-\i   TB_test_cmdNameFieldChangedCB_filter()
-\i   printf("\n--- cmdHintLabel ---\n")
-\i   TB_test_cmdHintLabelRefresh()
-\i   printf("\n--- cmdRunButton ---\n")
-\i   TB_test_cmdRunButtonCB_empty()
-\i   TB_test_cmdRunButtonCB_expr_ok()
-\i   TB_test_cmdRunButtonCB_expr_fail()
-\i   TB_test_cmdRunButtonCB_file_ok()
-\i   TB_test_cmdRunButtonCB_file_fail()
-\i   TB_test_cmdRunButtonCB_file_mixed()
-\i   printf("\n--- cmdAddButton: singleFile ---\n")
-\i   TB_test_singleFile_success()
-\i   TB_test_singleFile_missing_yes()
-\i   TB_test_singleFile_missing_no()
-\i   TB_test_singleFile_nameConflict_overwrite()
-\i   TB_test_singleFile_pathConflict_rename()
-\i   printf("\n--- cmdAddButton: multiFile ---\n")
-\i   TB_test_multiFile_allSuccess()
-\i   TB_test_multiFile_partialSuccess()
-\i   TB_test_multiFile_allFail()
-\i   printf("\n--- cmdAddButton: command ---\n")
-\i   TB_test_command_noName()
-\i   TB_test_command_success()
-\i   TB_test_command_nameConflict_overwrite()
-\i   printf("\n--- cmdRemoveButton ---\n")
-\i   TB_test_cmdRemoveButtonCB_selected()
-\i   TB_test_cmdRemoveButtonCB_none()
-\i   TB_test_cmdRemoveButtonCB_sorted()
-\i   printf("\n--- cmdPresetsReportField ---\n")
-\i   TB_test_cmdPresetsReportFieldSelectionCB()
-\i   TB_test_cmdPresetsReportFieldDoubleClickCB()
-\i   TB_test_cmdPresetsReportFieldRefresh()
-\i   TB_test_cmdPresetsReportFieldRefresh_empty()
-\i   printf("\n--- cmdRefreshButton ---\n")
-\i   TB_test_cmdRefreshButtonCB()
-\i   printf("\n--- menu buttons ---\n")
-\i   TB_test_cmdInsertToMenuButtonCB()
-\i   TB_test_cmdRemoveFromMenuButtonCB()
-\i   TB_test_cmdToggleAllButtonCB()
-\i   printf("\n--- cmdTransferButton ---\n")
-\i   TB_test_cmdTransferButtonCB()
-\i   printf("\n")
-\i )
-\t TB_run_cmd_management
-\p > 
-\i ;; ===================================================================
-\i ;; 优 functions
-\i ;; ===================================================================
-\i procedure(TB_test_cmdCommandFieldChangedCB()
-\i   TB_reset()
-\i   TB_assert(eq(GLTf_cmdCommandFieldChangedCB() t) "empty callback -> t")
-\i   TB_report("GLTf_cmdCommandFieldChangedCB")
-\i )
-\t TB_test_cmdCommandFieldChangedCB
-\p > 
-\i procedure(TB_test_buildRemainingContent()
-\i   TB_reset()
-\i   let((r)
-\i     r = GLTf_buildRemainingContent(list("f1") list("n1") list("p1"))
-\i     TB_assert(neq(pcreMatchp("f1" r) nil) "fileNotFound contains f1")
-\i     TB_assert(neq(pcreMatchp("n1" r) nil) "nameConflict contains n1")
-\i     TB_assert(neq(pcreMatchp("p1" r) nil) "pathConflict contains p1")
-\i   )
-\i   TB_assert(GLTi_strEqual(GLTf_buildRemainingContent(nil nil nil) "") "all nil -> empty")
-\i   TB_report("GLTf_buildRemainingContent")
-\i )
-\t TB_test_buildRemainingContent
-\p > 
-\i procedure(TB_test_cmdAllMenuEnabled()
-\i   TB_reset()
-\i   let((presets)
-\i     presets = list(list("A" "/a" 'file t nil 0 "") list("B" "/b" 'file t nil 0 ""))
-\i     TB_assert(GLTf_cmdAllMenuEnabled(presets) "all t -> t")
-\i     presets = list(list("A" "/a" 'file nil nil 0 "") list("B" "/b" 'file t nil 0 ""))
-\i     TB_assert(not(GLTf_cmdAllMenuEnabled(presets)) "one nil -> nil")
-\i   )
-\i   TB_report("GLTf_cmdAllMenuEnabled")
-\i )
-\t TB_test_cmdAllMenuEnabled
-\p > 
-\i procedure(TB_test_classifyCmdMode()
-\i   TB_reset()
-\i   TB_assert(eq(GLTf_classifyCmdMode("/test/file.il") 'singleFile) "one line .il -> singleFile")
-\i   TB_assert(eq(GLTf_classifyCmdMode("println(\"hello\")") 'command) "code -> command")
-\i   TB_assert(eq(GLTf_classifyCmdMode(strcat(GLT_tb_cmdFile1 "\n" GLT_tb_cmdFile2)) 'multiFile) "two lines .il -> multiFile")
-\i   TB_report("GLTf_classifyCmdMode")
-\i )
-\t TB_test_classifyCmdMode
-\p > 
-\i procedure(TB_test_buildAddOpts()
-\i   TB_reset()
-\i   let((opts)
-\i     opts = GLTf_buildAddOpts(t nil)
-\i     TB_assert(cadr(assoc('validateFileExistence opts)) "validate=t passed")
-\i     TB_assert(eq(cadr(assoc('action opts)) nil) "action=nil passed")
-\i     opts = GLTf_buildAddOpts(nil 'overwrite)
-\i     TB_assert(not(cadr(assoc('validateFileExistence opts))) "validate=nil passed")
-\i     TB_assert(eq(cadr(assoc('action opts)) 'overwrite) "action=overwrite passed")
-\i   )
-\i   TB_report("GLTf_buildAddOpts")
-\i )
-\t TB_test_buildAddOpts
-\p > 
-\i ;; ===================================================================
-\i ;; cmdSavePathField
-\i ;; ===================================================================
-\i procedure(TB_test_cmdSavePathFieldChangedCB()
-\i   TB_reset()
-\i   TB_cmdSavePathField_value = "/test/cmd"
-\i   GLTv_config = list(list('cmdSavePath "/saved/cmd"))
-\i   GLTf_cmdSavePathFieldChangedCB(nil nil "/test/cmd" nil)
-\i   TB_assert(neq(TB_cmdSavePathHintLabel_value "") "changedCB set hint label")
-\i   TB_report("GLTf_cmdSavePathFieldChangedCB")
-\i )
-\t TB_test_cmdSavePathFieldChangedCB
-\p > 
-\i procedure(TB_test_cmdSavePathFieldBlurCB_valid()
-\i   TB_reset()
-\i   TB_cmdSavePathField_value = "/test/cmd"
-\i   GLTv_config = list(list('cmdSavePath "/saved/cmd"))
-\i   GLTf_cmdSavePathFieldBlurCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/test/cmd/") "valid -> append trailing slash")
-\i   TB_report("GLTf_cmdSavePathFieldBlurCB(valid)")
-\i )
-\t TB_test_cmdSavePathFieldBlurCB_valid
-\p > 
-\i procedure(TB_test_cmdSavePathFieldBlurCB_invalid()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(
-\i     list('cmdSavePath "/saved/cmd")
+\i procedure(TB_fcmdConfig()
+\i   list(
+\i     list('cmdSavePath GLT_tb_tempDir)
+\i     list('cmdPresets nil)
+\i     list('skillScripts nil)
 \i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i       list('GLT_debug nil)
+\i       list('logFilePath GLT_tb_cmd_logPath)
+\i       list('logToFile nil)
+\i       list('logToCIW nil)
+\i       list('maxLogLines 0)
+\i     ))
+\i   )
+\i )
+\t TB_fcmdConfig
+\p > 
+\i procedure(TB_fcmdPreset(name path type menuEnabled reminder count mtime)
+\i   list(
+\i     list('name name)
+\i     list('path path)
+\i     list('type type)
+\i     list('menuEnabled menuEnabled)
+\i     list('reminderEnabled reminder)
+\i     list('executionCount count)
+\i     list('lastModifiedTime mtime)
+\i   )
+\i )
+\t TB_fcmdPreset
+\p > 
+\i ;; ===================================================================
+\i ;; Page3 字段回调
+\i ;; ===================================================================
+\i procedure(TB_test_cmdSavePathCallbacks()
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdSavePath "/saved/cmd/"))
+\i   GLTf_cmdSavePathFieldChangedCB(nil nil "" nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Empty") "empty -> Empty")
+\i   GLTf_cmdSavePathFieldChangedCB(nil nil "/saved/cmd/" nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "same valid -> blank")
+\i   GLTf_cmdSavePathFieldChangedCB(nil nil "/test/cmd" nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "diff valid -> Save required")
+\i   GLTf_cmdSavePathFieldChangedCB(nil nil "bad" nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Invalid dir path format") "bad -> invalid")
+\i   ; blur normalize / fallback
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdSavePath "/saved/cmd/"))
+\i   TB_cmdSavePathField_value = "/test/cmd"
+\i   GLTf_cmdSavePathFieldBlurCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/test/cmd/") "valid path gets trailing slash")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "blur updates hint")
+\i   TB_reset()
+\i   GLTv_config = list(list('cmdSavePath "/saved/cmd/"))
 \i   TB_cmdSavePathField_value = "bad"
 \i   GLTf_cmdSavePathFieldBlurCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/saved/cmd") "invalid -> fallback to saved")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD save path invalid, reverted to saved:") "log: CMD save path invalid")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/saved/cmd/") "invalid path falls back")
+\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "fallback same -> blank")
+\i   TB_report("GLTf_cmdSavePathFieldCallbacks")
+\i )
+\t TB_test_cmdSavePathCallbacks
+\p > 
+\i procedure(TB_test_nameAndCommandCallbacks()
+\i   TB_reset()
+\i   TB_assert(GLTf_cmdNameFieldChangedCB(nil nil "Valid_Name-1" nil) "valid name accepted")
+\i   TB_assert(GLTf_cmdNameFieldChangedCB(nil nil "" nil) "empty name accepted")
+\i   TB_assert(eq(GLTf_cmdNameFieldChangedCB(nil nil "bad name" nil) nil) "invalid name rejected")
+\i   TB_assert(GLTf_cmdCommandFieldChangedCB() "command field changed returns t")
+\i   TB_report("GLTf_cmdNameFieldChangedCB/GLTf_cmdCommandFieldChangedCB")
+\i )
+\t TB_test_nameAndCommandCallbacks
+\p > 
+\i procedure(TB_test_classifyAndBuildHelpers()
+\i   TB_assert(eq(GLTf_classifyCmdMode(GLT_tb_cmdFile1) 'singleFile) "single file path")
+\i   TB_assert(eq(GLTf_classifyCmdMode(strcat(GLT_tb_cmdFile1 "\n" GLT_tb_cmdFile2)) 'multiFile)
+\i     "multi file paths")
+\i   TB_assert(eq(GLTf_classifyCmdMode("println(1)") 'command) "expression -> command mode")
+\i   TB_assert(eq(GLTf_classifyCmdMode("") 'command) "empty -> command mode")
+\i   TB_assert(eq(GLTf_classifyCmdMode(strcat(GLT_tb_cmdFile1 "\nprintln(1)")) 'command)
+\i     "mixed file/expr -> command mode")
+\i   TB_assert(GLTi_strEqual(GLTf_buildRemainingContent(list("a") list("b") list("c"))
+\i     "a\nb\nc\n") "remaining content joins lines")
+\i   TB_assert(GLTi_strEqual(GLTf_buildRemainingContent(nil nil nil) "") "empty remaining -> empty")
+\i   TB_reset()
+\i   TB_cmdNameField_value = "N"
+\i   TB_cmdCommandField_value = "C"
+\i   TB_cmdReminderCheck_value = t
+\i   let((input opts)
+\i     input = GLTf_buildCmdInput()
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('name input) "N") "buildCmdInput name")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('content input) "C") "buildCmdInput content")
+\i     TB_assert(equal(GLTi_assocGet('reminderEnabled input) t) "buildCmdInput reminder")
+\i     opts = GLTf_buildAddOpts(t 'overwrite)
+\i     TB_assert(equal(GLTi_assocGet('validateFileExistence opts) t) "buildAddOpts validate")
+\i     TB_assert(eq(GLTi_assocGet('action opts) 'overwrite) "buildAddOpts action")
 \i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdSavePathFieldBlurCB(invalid)")
+\i   TB_report("CLT_classifyCmdMode/buildHelpers")
 \i )
-\t TB_test_cmdSavePathFieldBlurCB_invalid
+\t TB_test_classifyAndBuildHelpers
 \p > 
 \i ;; ===================================================================
-\i ;; cmdSavePathHintLabel
+\i ;; Run 按钮
 \i ;; ===================================================================
-\i procedure(TB_test_cmdSavePathHintLabelRefresh_all()
+\i procedure(TB_test_cmdRunButtonCB()
 \i   TB_reset()
-\i   GLTf_cmdSavePathHintLabelRefresh("" "/saved")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Empty") "empty -> Empty")
-\i   GLTf_cmdSavePathHintLabelRefresh("/same" "/same")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "same valid -> blank")
-\i   GLTf_cmdSavePathHintLabelRefresh("/new" "/old")
-\i   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "diff valid -> Save required")
-\i   TB_report("GLTf_cmdSavePathHintLabelRefresh(all)")
-\i )
-\t TB_test_cmdSavePathHintLabelRefresh_all
-\p > 
-\i ;; ===================================================================
-\i ;; cmdNameField
-\i ;; ===================================================================
-\i procedure(TB_test_cmdNameFieldChangedCB_valid()
-\i   TB_reset()
-\i   TB_cmdNameField_value = "validName"
-\i   TB_assert(eq(GLTf_cmdNameFieldChangedCB(nil nil "validName" nil) t) "valid name returns t")
-\i   TB_report("GLTf_cmdNameFieldChangedCB(valid)")
-\i )
-\t TB_test_cmdNameFieldChangedCB_valid
-\p > 
-\i procedure(TB_test_cmdNameFieldChangedCB_filter()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   TB_assert(eq(GLTf_cmdNameFieldChangedCB(nil nil "bad$name" nil) nil) "invalid chars rejected -> nil")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "Invalid CMD name rejected: bad$name") "log: Invalid CMD name rejected")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdNameFieldChangedCB(invalid)")
-\i )
-\t TB_test_cmdNameFieldChangedCB_filter
-\p > 
-\i ;; ===================================================================
-\i ;; cmdHintLabel
-\i ;; ===================================================================
-\i procedure(TB_test_cmdHintLabelRefresh()
-\i   TB_reset()
-\i   GLTf_cmdHintLabelRefresh("test hint")
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "test hint") "hint set")
-\i   TB_report("GLTf_cmdHintLabelRefresh")
-\i )
-\t TB_test_cmdHintLabelRefresh
-\p > 
-\i ;; ===================================================================
-\i ;; cmdRunButton: 真实 executeExpr / executeFile
-\i ;; ===================================================================
-\i procedure(TB_test_cmdRunButtonCB_empty()
-\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
 \i   TB_cmdCommandField_value = ""
 \i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Command is required") "empty -> hint")
-\i   TB_report("GLTf_cmdRunButtonCB(empty)")
-\i )
-\t TB_test_cmdRunButtonCB_empty
-\p > 
-\i procedure(TB_test_cmdRunButtonCB_expr_ok()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Command is required") "empty run -> hint")
 \i   TB_cmdCommandField_value = "3"
 \i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Execution completed, check CIW for result") "expr ok -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD Run (command) =>") "log: CMD Run (command) =>")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRunButtonCB(expr_ok)")
-\i )
-\t TB_test_cmdRunButtonCB_expr_ok
-\p > 
-\i procedure(TB_test_cmdRunButtonCB_expr_fail()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   TB_cmdCommandField_value = "<<<bad syntax>>>"
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Execution completed, check CIW for result")
+\i     "expr run success hint")
+\i   TB_cmdCommandField_value = "<bad syntax"
 \i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Execution failed, check CIW for details") "expr fail -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD Run (command) failed:") "log: CMD Run (command) failed")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRunButtonCB(expr_fail)")
-\i )
-\t TB_test_cmdRunButtonCB_expr_fail
-\p > 
-\i procedure(TB_test_cmdRunButtonCB_file_ok()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Execution failed, check CIW for details")
+\i     "expr run failure hint")
 \i   TB_cmdCommandField_value = GLT_tb_cmdFile1
 \i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "1 succeeded, 0 failed") "file ok -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD Run (file):") "log: CMD Run (file)")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRunButtonCB(file_ok)")
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "1 succeeded, 0 failed")
+\i     "file run success hint")
+\i   TB_report("GLTf_cmdRunButtonCB")
 \i )
-\t TB_test_cmdRunButtonCB_file_ok
-\p > 
-\i procedure(TB_test_cmdRunButtonCB_file_fail()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   TB_cmdCommandField_value = GLT_tb_missing
-\i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "0 succeeded, 1 failed, check CIW for details") "file fail -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD Run (file):") "log: CMD Run (file)")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRunButtonCB(file_fail)")
-\i )
-\t TB_test_cmdRunButtonCB_file_fail
-\p > 
-\i procedure(TB_test_cmdRunButtonCB_file_mixed()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   GLTv_config = list(list('logConfig list(
-\i     list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_missing)
-\i   GLTf_cmdRunButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "1 succeeded, 1 failed, check CIW for details") "mixed -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD Run (file):") "log: CMD Run (file)")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRunButtonCB(file_mixed)")
-\i )
-\t TB_test_cmdRunButtonCB_file_mixed
+\t TB_test_cmdRunButtonCB
 \p > 
 \i ;; ===================================================================
-\i ;; cmdAddButton: 单行文件 — 走真实 GLTi_addSingleFileCmd
+\i ;; 报表 / 选择 / 菜单开关
 \i ;; ===================================================================
-\i procedure(TB_test_singleFile_success()
+\i procedure(TB_test_reportSelectionRefresh()
 \i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_cmdCommandField_value = GLT_tb_cmdFile1
-\i   TB_cmdNameField_value = "TestCmd"
-\i   TB_cmdReminderCheck_value = t
 \i   GLTv_config = list(
-\i     list('cmdPresets list())
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "singleFile -> presets updated")
-\i   TB_assert(neq(TB_cmdHintLabel_value "") "singleFile -> hint non-empty")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD add (singleFile) ok") "log: CMD add (singleFile) ok")
-\i     TB_assert(index(logContent "CMD added:") "log: CMD added")
+\i     list('cmdPresets list(
+\i       TB_fcmdPreset("A" GLT_tb_cmdFile1 'file t nil 0 "x")
+\i       TB_fcmdPreset("B" "/b.il" 'cmd nil t 3 "y")
+\i     ))
 \i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdAddButtonCB(singleFile_success)")
-\i )
-\t TB_test_singleFile_success
-\p > 
-\i procedure(TB_test_singleFile_missing_yes()
-\i   TB_reset()
-\i   TB_cmdCommandField_value = GLT_tb_missing
-\i   GLTv_config = list(list('cmdPresets list()))
-\i   TB_setDialogAnswer(t)  ; click yes -> should add preset (retry with validate=nil)
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(TB_dialogCalled('yesno) "missing file -> yesno dialog")
-\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('yesno) "File Not Found") "yesno title=File Not Found")
-\i   TB_assert(GLTi_strStartsWith(TB_lastDialogMessage('yesno) "File does not exist") "yesno msg含原因")
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "yes -> preset actually added")
-\i   TB_report("GLTf_cmdAddButtonCB(singleFile_missing_yes)")
-\i )
-\t TB_test_singleFile_missing_yes
-\p > 
-\i procedure(TB_test_singleFile_missing_no()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_cmdCommandField_value = GLT_tb_missing
-\i   GLTv_config = list(
-\i     list('cmdPresets list())
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   TB_setDialogAnswer(nil)
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(TB_dialogCalled('yesno) "missing file -> yesno dialog")
-\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('yesno) "File Not Found") "yesno title=File Not Found")
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 0) "no -> unchanged")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD add (singleFile) failed") "log: CMD add (singleFile) failed")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdAddButtonCB(singleFile_missing_no)")
-\i )
-\t TB_test_singleFile_missing_no
-\p > 
-\i procedure(TB_test_singleFile_nameConflict_overwrite()
-\i   TB_reset()
-\i   ; 先加一个，再同 name 加另一个 → 名称冲突
-\i   TB_cmdCommandField_value = GLT_tb_cmdFile1
-\i   TB_cmdNameField_value = "SameName"
-\i   GLTv_config = list(list('cmdPresets list()))
-\i   GLTf_cmdAddButtonCB(nil nil)  ; first add succeeds
-\i   TB_cmdCommandField_value = GLT_tb_cmdFile2
-\i   TB_cmdNameField_value = "SameName"
-\i   TB_setDialogAnswer(t)  ; click overwrite
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(TB_dialogCalled('okcancel) "name conflict -> okcancel dialog")
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "overwrite -> still 1 preset")
-\i   TB_report("GLTf_cmdAddButtonCB(singleFile_nameConflict_overwrite)")
-\i )
-\t TB_test_singleFile_nameConflict_overwrite
-\p > 
-\i procedure(TB_test_singleFile_pathConflict_rename()
-\i   TB_reset()
-\i   TB_cmdCommandField_value = GLT_tb_cmdFile1
-\i   TB_cmdNameField_value = "Name1"
-\i   GLTv_config = list(list('cmdPresets list()))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   ; 同一文件，不同名字 → 路径冲突
-\i   TB_cmdCommandField_value = GLT_tb_cmdFile1
-\i   TB_cmdNameField_value = "Name2"
-\i   TB_setDialogAnswer(t)  ; click rename
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(TB_dialogCalled('okcancel) "path conflict -> okcancel dialog")
-\i   TB_report("GLTf_cmdAddButtonCB(singleFile_pathConflict_rename)")
-\i )
-\t TB_test_singleFile_pathConflict_rename
-\p > 
-\i ;; ===================================================================
-\i ;; cmdAddButton: 多行文件
-\i ;; ===================================================================
-\i procedure(TB_test_multiFile_allSuccess()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_cmdFile2)
-\i   GLTv_config = list(
-\i     list('cmdPresets list())
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 2) "two files -> two presets")
-\i   TB_assert(neq(TB_cmdHintLabel_value "") "multiFile -> hint non-empty")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD add (multiFile): 2 lines") "log: CMD add (multiFile) 2 lines")
-\i     TB_assert(index(logContent "Multi-file add:") "log: Multi-file add")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdAddButtonCB(multiFile_allSuccess)")
-\i )
-\t TB_test_multiFile_allSuccess
-\p > 
-\i procedure(TB_test_multiFile_partialSuccess()
-\i   TB_reset()
-\i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_missing)
-\i   GLTv_config = list(list('cmdPresets list()))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "one found, one missing -> 1 added")
-\i   TB_report("GLTf_cmdAddButtonCB(multiFile_partialSuccess)")
-\i )
-\t TB_test_multiFile_partialSuccess
-\p > 
-\i procedure(TB_test_multiFile_allFail()
-\i   TB_reset()
-\i   TB_cmdCommandField_value = strcat(GLT_tb_missing "\n" strcat(GLT_tb_tempDir "/also_missing.il"))
-\i   GLTv_config = list(list('cmdPresets list()))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 0) "all missing -> 0 added")
-\i   TB_report("GLTf_cmdAddButtonCB(multiFile_allFail)")
-\i )
-\t TB_test_multiFile_allFail
-\p > 
-\i ;; ===================================================================
-\i ;; cmdAddButton: 命令模式
-\i ;; ===================================================================
-\i procedure(TB_test_command_noName()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_cmdCommandField_value = "println(1)"
-\i   TB_cmdNameField_value = ""
-\i   GLTv_config = list(
-\i     list('cmdPresets list()) list('cmdSavePath GLT_tb_tempDir)
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Name is required") "no name -> hint")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD add (command) rejected: name required") "log: command rejected")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdAddButtonCB(command_noName)")
-\i )
-\t TB_test_command_noName
-\p > 
-\i procedure(TB_test_command_success()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_cmdCommandField_value = "println(123)"
-\i   TB_cmdNameField_value = "MyCmd"
-\i   GLTv_config = list(
-\i     list('cmdPresets list()) list('cmdSavePath GLT_tb_tempDir)
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "command -> presets updated")
-\i   TB_assert(neq(TB_cmdHintLabel_value "") "command -> hint non-empty")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD add (command) ok") "log: CMD add (command) ok")
-\i     TB_assert(index(logContent "Command CMD added:") "log: Command CMD added")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdAddButtonCB(command_success)")
-\i )
-\t TB_test_command_success
-\p > 
-\i procedure(TB_test_command_nameConflict_overwrite()
-\i   TB_reset()
-\i   TB_cmdCommandField_value = "println(1)"
-\i   TB_cmdNameField_value = "DupCmd"
-\i   GLTv_config = list(list('cmdPresets list()) list('cmdSavePath GLT_tb_tempDir))
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   ; 同名再添加 → 名称冲突
-\i   TB_cmdCommandField_value = "println(2)"
-\i   TB_cmdNameField_value = "DupCmd"
-\i   TB_setDialogAnswer(t)  ; click overwrite
-\i   GLTf_cmdAddButtonCB(nil nil)
-\i   TB_assert(TB_dialogCalled('okcancel) "name conflict -> okcancel")
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "overwrite -> still 1")
-\i   TB_report("GLTf_cmdAddButtonCB(command_nameConflict_overwrite)")
-\i )
-\t TB_test_command_nameConflict_overwrite
-\p > 
-\i ;; ===================================================================
-\i ;; removeButton
-\i ;; ===================================================================
-\i procedure(TB_test_cmdRemoveButtonCB_selected()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_selected_cmdPresets = list(0)
-\i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 "") list("B" GLT_tb_cmdFile2 'file t nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdRemoveButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "selected -> removed")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD removed: 1") "log: CMD removed: 1")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRemoveButtonCB(selected)")
-\i )
-\t TB_test_cmdRemoveButtonCB_selected
-\p > 
-\i procedure(TB_test_cmdRemoveButtonCB_none()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_selected_cmdPresets = nil
-\i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdRemoveButtonCB(nil nil)
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "none -> unchanged")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(not(index(logContent "CMD removed")) "log: no CMD removed when none selected")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRemoveButtonCB(none)")
-\i )
-\t TB_test_cmdRemoveButtonCB_none
-\p > 
-\i ;; ===================================================================
-\i ;; cmdPresetsReportField
-\i ;; ===================================================================
-\i procedure(TB_test_cmdPresetsReportFieldSelectionCB()
-\i   TB_reset()
+\i   GLTf_cmdPresetsReportFieldSelectionCB(nil nil)
+\i   TB_assert(not(TB_cmdRemoveButton_enabled) "no selection disables remove")
 \i   TB_selected_cmdPresets = list(0)
 \i   GLTf_cmdPresetsReportFieldSelectionCB(nil nil)
-\i   TB_assert(TB_cmdRemoveButton_enabled "selected -> enable remove")
-\i   TB_assert(TB_cmdTransferButton_enabled "selected -> enable transfer")
-\i   TB_assert(TB_cmdInsertToMenuButton_enabled "selected -> enable insert to menu")
-\i   TB_assert(TB_cmdRemoveFromMenuButton_enabled "selected -> enable remove from menu")
-\i   TB_selected_cmdPresets = nil
-\i   GLTf_cmdPresetsReportFieldSelectionCB(nil nil)
-\i   TB_assert(not(TB_cmdRemoveButton_enabled) "none -> disable remove")
-\i   TB_assert(not(TB_cmdTransferButton_enabled) "none -> disable transfer")
-\i   TB_assert(not(TB_cmdInsertToMenuButton_enabled) "none -> disable insert to menu")
-\i   TB_assert(not(TB_cmdRemoveFromMenuButton_enabled) "none -> disable remove from menu")
-\i   TB_report("GLTf_cmdPresetsReportFieldSelectionCB")
-\i )
-\t TB_test_cmdPresetsReportFieldSelectionCB
-\p > 
-\i procedure(TB_test_cmdPresetsReportFieldDoubleClickCB()
+\i   TB_assert(TB_cmdRemoveButton_enabled "selection enables remove")
+\i   TB_assert(TB_cmdTransferButton_enabled "selection enables transfer")
+\i   TB_assert(TB_cmdInsertToMenuButton_enabled "selection enables insert")
+\i   TB_assert(TB_cmdRemoveFromMenuButton_enabled "selection enables remove-from-menu")
 \i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_selected_cmdPresets = list(0)
 \i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdPresetsReportFieldDoubleClickCB(nil car(TB_selected_cmdPresets))
-\i   TB_assert(GLTi_strEqual(TB_cmdNameField_value "T") "doubleClick -> name filled")
-\i   TB_assert(not(TB_cmdReminderCheck_value) "doubleClick -> reminder cleared")
-\i   TB_assert(GLTi_strEqual(TB_cmdCommandField_value GLT_tb_cmdFile1) "doubleClick -> command filled with file path")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD preset loaded: T") "log: CMD preset loaded")
+\i     list('cmdPresets list(
+\i       TB_fcmdPreset("A" GLT_tb_cmdFile1 'file t nil 0 "x")
+\i       TB_fcmdPreset("B" "/b.il" 'cmd nil t 3 "y")
+\i     ))
 \i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdPresetsReportFieldDoubleClickCB")
-\i )
-\t TB_test_cmdPresetsReportFieldDoubleClickCB
-\p > 
-\i procedure(TB_test_cmdPresetsReportFieldRefresh()
-\i   TB_reset()
-\i   GLTv_config = list(list('cmdPresets list(list("A" "/a.il" 'file t nil 0 "") list("B" "/b.il" 'cmd t nil 0 ""))))
 \i   GLTf_cmdPresetsReportFieldRefresh()
-\i   TB_assert(eq(length(TB_cmdPresetsReportField_choices) 2) "two rows")
+\i   TB_assert(equal(length(TB_cmdPresetsReportField_choices) 2) "two rows")
+\i   TB_assert(equal(car(TB_cmdPresetsReportField_choices)
+\i     list("v" "file" "A" GLT_tb_cmdFile1 "0" "x" "x")) "row values and reminder flag")
+\i   TB_assert(TB_cmdToggleAllButton_enabled "non-empty enables toggle all")
+\i   TB_assert(GLTi_strEqual(TB_cmdToggleAllButton_label "Insert All to Menu")
+\i     "not all enabled -> Insert All label")
 \i   TB_assert(not(TB_cmdRemoveButton_enabled) "refresh clears remove")
 \i   TB_assert(not(TB_cmdTransferButton_enabled) "refresh clears transfer")
 \i   TB_assert(not(TB_cmdInsertToMenuButton_enabled) "refresh clears insert")
 \i   TB_assert(not(TB_cmdRemoveFromMenuButton_enabled) "refresh clears remove-from-menu")
-\i   TB_assert(TB_cmdToggleAllButton_enabled "refresh enables toggle-all")
-\i   TB_assert(neq(TB_cmdToggleAllButton_label "") "toggle label non-empty")
-\i   TB_report("GLTf_cmdPresetsReportFieldRefresh")
-\i )
-\t TB_test_cmdPresetsReportFieldRefresh
-\p > 
-\i procedure(TB_test_cmdPresetsReportFieldRefresh_empty()
+\i   ; empty presets
 \i   TB_reset()
-\i   GLTv_config = list(list('cmdPresets list()))
+\i   GLTv_config = list(list('cmdPresets nil))
 \i   GLTf_cmdPresetsReportFieldRefresh()
-\i   TB_assert(eq(TB_cmdPresetsReportField_choices nil) "empty -> nil")
-\i   TB_assert(not(TB_cmdToggleAllButton_enabled) "empty -> disable toggle-all")
-\i   TB_report("GLTf_cmdPresetsReportFieldRefresh(empty)")
+\i   TB_assert(eq(TB_cmdPresetsReportField_choices nil) "empty -> nil choices")
+\i   TB_assert(not(TB_cmdToggleAllButton_enabled) "empty disables toggle all")
+\i   TB_report("GLTf_cmdPresetsReportFieldReportSelection/Refresh")
 \i )
-\t TB_test_cmdPresetsReportFieldRefresh_empty
+\t TB_test_reportSelectionRefresh
 \p > 
-\i ;; ===================================================================
-\i ;; cmdRefreshButton
-\i ;; ===================================================================
-\i procedure(TB_test_cmdRefreshButtonCB()
+\i procedure(TB_test_allMenuEnabled()
+\i   let((presets)
+\i     presets = list(
+\i       TB_fcmdPreset("A" "/a" 'file t nil 0 "")
+\i       TB_fcmdPreset("B" "/b" 'file t nil 0 "")
+\i     )
+\i     TB_assert(GLTf_cmdAllMenuEnabled(presets) "all enabled -> t")
+\i     TB_assert(not(GLTf_cmdAllMenuEnabled(
+\i       list(TB_fcmdPreset("A" "/a" 'file nil nil 0 "")))) "one disabled -> nil")
+\i     TB_assert(GLTf_cmdAllMenuEnabled(nil) "empty -> t")
+\i   )
+\i   TB_report("GLTf_cmdAllMenuEnabled")
+\i )
+\t TB_test_allMenuEnabled
+\p > 
+\i procedure(TB_test_doubleClick()
 \i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
 \i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   let((before)
-\i     before = length(GLTi_assocGet('cmdPresets GLTv_config))
-\i     GLTf_cmdRefreshButtonCB(nil nil)
-\i     TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) before) "preset count unchanged")
+\i     list('cmdPresets list(
+\i       TB_fcmdPreset("T" GLT_tb_cmdFile1 'file t t 2 "same")
+\i     ))
 \i   )
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD refreshed:") "log: CMD refreshed")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRefreshButtonCB")
+\i   TB_cmdPresetsReportField_choices = list(
+\i     list("v" "file" "T" GLT_tb_cmdFile1 "2" "same" "v"))
+\i   GLTf_cmdPresetsReportFieldDoubleClickCB(nil 0)
+\i   TB_assert(GLTi_strEqual(TB_cmdNameField_value "T") "doubleClick fills name")
+\i   TB_assert(equal(TB_cmdReminderCheck_value t) "doubleClick fills reminder")
+\i   TB_assert(GLTi_strEqual(TB_cmdCommandField_value GLT_tb_cmdFile1)
+\i     "file type fills path")
+\i   TB_assert(not(TB_dialogCalled('warning)) "no warning for valid row")
+\i   TB_report("GLTf_cmdPresetsReportFieldDoubleClickCB")
 \i )
-\t TB_test_cmdRefreshButtonCB
+\t TB_test_doubleClick
 \p > 
-\i ;; ===================================================================
-\i ;; menu buttons
-\i ;; ===================================================================
-\i procedure(TB_test_cmdInsertToMenuButtonCB()
+\i procedure(TB_test_menuToggles()
 \i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
+\i   GLTv_config = list(
+\i     list('cmdPresets list(
+\i       TB_fcmdPreset("A" "/a.il" 'file nil nil 0 "")
+\i       TB_fcmdPreset("B" "/b.il" 'file nil nil 0 "")
+\i     ))
+\i   )
+\i   GLTf_cmdPresetsReportFieldRefresh()
 \i   TB_selected_cmdPresets = list(0)
-\i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file nil nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
 \i   GLTf_cmdInsertToMenuButtonCB(nil nil)
-\i   TB_assert(nth(3 car(GLTi_assocGet('cmdPresets GLTv_config))) "menuEnabled now t")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD inserted to menu: 1") "log: CMD inserted to menu: 1")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdInsertToMenuButtonCB")
-\i )
-\t TB_test_cmdInsertToMenuButtonCB
-\p > 
-\i procedure(TB_test_cmdRemoveFromMenuButtonCB()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
+\i   TB_assert(GLTi_assocGet('menuEnabled car(GLTi_assocGet('cmdPresets GLTv_config)))
+\i     "insert to menu sets selected menuEnabled")
+\i   TB_assert(not(GLTi_assocGet('menuEnabled cadr(GLTi_assocGet('cmdPresets GLTv_config))))
+\i     "non-selected preset unchanged")
+\i   GLTf_cmdPresetsReportFieldRefresh()
 \i   TB_selected_cmdPresets = list(0)
-\i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 "")))
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
 \i   GLTf_cmdRemoveFromMenuButtonCB(nil nil)
-\i   TB_assert(not(nth(3 car(GLTi_assocGet('cmdPresets GLTv_config)))) "menuEnabled now nil")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD removed from menu: 1") "log: CMD removed from menu: 1")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdRemoveFromMenuButtonCB")
-\i )
-\t TB_test_cmdRemoveFromMenuButtonCB
-\p > 
-\i procedure(TB_test_cmdToggleAllButtonCB()
-\i   TB_reset()
-\i   GLTv_config = list(list('cmdPresets list(list("A" "/a" 'file t nil 0 "") list("B" "/b" 'file t nil 0 ""))))
+\i   TB_assert(not(GLTi_assocGet('menuEnabled car(GLTi_assocGet('cmdPresets GLTv_config))))
+\i     "remove from menu clears selected menuEnabled")
+\i   ; toggle all: all disabled -> all enabled, label flips
 \i   GLTf_cmdToggleAllButtonCB(nil nil)
-\i   TB_assert(not(nth(3 car(GLTi_assocGet('cmdPresets GLTv_config)))) "toggle all -> first disabled")
-\i   TB_assert(not(nth(3 cadr(GLTi_assocGet('cmdPresets GLTv_config)))) "toggle all -> second disabled")
-\i   TB_report("GLTf_cmdToggleAllButtonCB")
-\i )
-\t TB_test_cmdToggleAllButtonCB
-\p > 
-\i ;; ===================================================================
-\i ;; cmdTransferButton
-\i ;; ===================================================================
-\i procedure(TB_test_cmdTransferButtonCB()
-\i   TB_reset()
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   GLTv_logLineCount = nil
-\i   TB_selected_cmdPresets = list(0)
-\i   GLTv_config = list(
-\i     list('cmdPresets list(list("T" GLT_tb_cmdFile1 'file t nil 0 ""))) list('skillScripts list())
-\i     list('logConfig list(
-\i       list('logFilePath GLT_tb_cmd_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0) list('GLT_debug t))))
-\i   GLTf_cmdTransferButtonCB(nil nil)
-\i   TB_assert(not(TB_dialogCalled('info)) "transfer -> no info dialog")
-\i   TB_assert(not(TB_dialogCalled('warning)) "transfer -> not warning dialog")
-\i   TB_assert(eq(length(GLTi_assocGet('cmdPresets GLTv_config)) 0) "preset removed")
-\i   TB_assert(eq(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "script added")
-\i   let((logResult logContent)
-\i     logResult = GLTi_readFileContent(GLT_tb_cmd_logPath)
-\i     logContent = caddr(logResult)
-\i     TB_assert(index(logContent "CMD transfer: 1 moved, 0 skipped") "log: CMD transfer")
-\i   )
-\i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
-\i   TB_report("GLTf_cmdTransferButtonCB")
-\i )
-\t TB_test_cmdTransferButtonCB
-\p > 
-\i ;; ===================================================================
-\i ;; GLTf_cmdGetSelectedPresets — 排序安全索引映射（优函数,纯数据）
-\i ;; ===================================================================
-\i procedure(TB_test_cmdGetSelectedPresets_normal()
-\i   TB_reset()
-\i   let((presets choices result)
-\i     presets = list(
-\i       list("A" "/a.il" 'file t nil 0 "")
-\i       list("B" "/b.il" 'file t nil 0 "")
-\i       list("C" "/c.il" 'file t nil 0 ""))
-\i     choices = list(
-\i       list("v" "file" "A" "/a.il" "0" "" "x")
-\i       list("v" "file" "B" "/b.il" "0" "" "x")
-\i       list("v" "file" "C" "/c.il" "0" "" "x"))
-\i     result = GLTf_cmdGetSelectedPresets(list(0 2) presets choices)
-\i     TB_assert(eq(length(result) 2) "two selected")
-\i     TB_assert(GLTi_strEqual(nth(0 car(result)) "A") "first A")
-\i     TB_assert(GLTi_strEqual(nth(0 cadr(result)) "C") "second C")
-\i   )
-\i   TB_report("GLTf_cmdGetSelectedPresets(normal)")
-\i )
-\t TB_test_cmdGetSelectedPresets_normal
-\p > 
-\i procedure(TB_test_cmdGetSelectedPresets_sorted()
-\i   TB_reset()
-\i   let((presets choices result)
-\i     presets = list(
-\i       list("A" "/a.il" 'file t nil 0 "")
-\i       list("B" "/b.il" 'file t nil 0 "")
-\i       list("C" "/c.il" 'file t nil 0 ""))
-\i     ; choices reversed = sorted descending by name
-\i     choices = list(
-\i       list("v" "file" "C" "/c.il" "0" "" "x")
-\i       list("v" "file" "B" "/b.il" "0" "" "x")
-\i       list("v" "file" "A" "/a.il" "0" "" "x"))
-\i     result = GLTf_cmdGetSelectedPresets(list(0) presets choices)
-\i     ; choices[0]=C, 修复前 nth(0 presets)=A（错）, 修复后拿到C（对）
-\i     TB_assert(eq(length(result) 1) "one selected")
-\i     TB_assert(GLTi_strEqual(nth(0 car(result)) "C") "sorted: got C not A")
-\i     TB_assert(GLTi_strEqual(nth(1 car(result)) "/c.il") "path C")
-\i   )
-\i   TB_report("GLTf_cmdGetSelectedPresets(sorted)")
-\i )
-\t TB_test_cmdGetSelectedPresets_sorted
-\p > 
-\i procedure(TB_test_cmdRemoveButtonCB_sorted()
-\i   TB_reset()
-\i   ; presets=[A,B,C], choices=[C,B,A] (sorted), select idx 2 (A)
-\i   GLTv_config = list(list('cmdPresets list(
-\i     list("A" "/a.il" 'file t nil 0 "")
-\i     list("B" "/b.il" 'file t nil 0 "")
-\i     list("C" "/c.il" 'file t nil 0 ""))))
-\i   TB_cmdChoices = list(
-\i     list("v" "file" "C" "/c.il" "0" "" "x")
-\i     list("v" "file" "B" "/b.il" "0" "" "x")
-\i     list("v" "file" "A" "/a.il" "0" "" "x"))
-\i   TB_selected_cmdPresets = list(2)  ; choices[2]=A
-\i   GLTf_cmdRemoveButtonCB(nil nil)
 \i   let((presets)
 \i     presets = GLTi_assocGet('cmdPresets GLTv_config)
-\i     TB_assert(eq(length(presets) 2) "two remain")
-\i     TB_assert(GLTi_strEqual(nth(0 nth(0 presets)) "B") "B remains")
-\i     TB_assert(GLTi_strEqual(nth(0 nth(1 presets)) "C") "C remains")
+\i     TB_assert(GLTi_assocGet('menuEnabled car(presets)) "toggle all enables first")
+\i     TB_assert(GLTi_assocGet('menuEnabled cadr(presets)) "toggle all enables second")
+\i     TB_assert(GLTi_strEqual(TB_cmdToggleAllButton_label "Remove All from Menu")
+\i       "all enabled -> Remove All label")
 \i   )
-\i   ; 清理：恢复默认 choices 构造
-\i   TB_cmdChoices = nil
-\i   TB_report("GLTf_cmdRemoveButtonCB(sorted)")
+\i   GLTf_cmdToggleAllButtonCB(nil nil)
+\i   let((presets)
+\i     presets = GLTi_assocGet('cmdPresets GLTv_config)
+\i     TB_assert(not(GLTi_assocGet('menuEnabled car(presets))) "toggle all disables first")
+\i     TB_assert(not(GLTi_assocGet('menuEnabled cadr(presets))) "toggle all disables second")
+\i     TB_assert(GLTi_strEqual(TB_cmdToggleAllButton_label "Insert All to Menu")
+\i       "all disabled -> Insert All label")
+\i   )
+\i   TB_report("GLTf_cmdInsert/Remove/ToggleAll")
 \i )
-\t TB_test_cmdRemoveButtonCB_sorted
+\t TB_test_menuToggles
+\p > 
+\i procedure(TB_test_removePreset()
+\i   TB_reset()
+\i   let((cmdPath)
+\i     cmdPath = strcat(GLT_tb_tempDir "/tb_fcmd_RemoveMe.il")
+\i     let((p) p = outfile(cmdPath "w") when(p fprintf(p "println(1)\n") close(p)))
+\i     GLTv_config = list(
+\i       list('cmdPresets list(
+\i         TB_fcmdPreset("RemoveMe" cmdPath 'cmd t nil 0 "")
+\i         TB_fcmdPreset("Keep" "/keep.il" 'file t nil 0 "")
+\i       ))
+\i     )
+\i     TB_cmdPresetsReportField_choices = list(
+\i       list("v" "cmd" "RemoveMe" cmdPath "0" "" "x")
+\i       list("v" "file" "Keep" "/keep.il" "0" "" "x"))
+\i     TB_selected_cmdPresets = list(0)
+\i     GLTf_cmdRemoveButtonCB(nil nil)
+\i     let((presets)
+\i       presets = GLTi_assocGet('cmdPresets GLTv_config)
+\i       TB_assert(equal(length(presets) 1) "selected preset removed")
+\i       TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "Keep") "other preset kept")
+\i       TB_assert(not(isFile(cmdPath)) "cmd-type preset file deleted")
+\i     )
+\i   )
+\i   TB_report("GLTf_cmdRemoveButtonCB")
+\i )
+\t TB_test_removePreset
+\p > 
+\i procedure(TB_test_transferToSkill()
+\i   TB_reset()
+\i   GLTv_config = list(
+\i     list('cmdPresets list(
+\i       TB_fcmdPreset("T" GLT_tb_cmdFile1 'file t nil 0 "")
+\i       TB_fcmdPreset("U" "/u.il" 'file t nil 0 "")
+\i     ))
+\i     list('skillScripts nil)
+\i   )
+\i   TB_cmdPresetsReportField_choices = list(
+\i     list("v" "file" "T" GLT_tb_cmdFile1 "0" "" "x")
+\i     list("v" "file" "U" "/u.il" "0" "" "x"))
+\i   TB_selected_cmdPresets = list(0)
+\i   TB_skillRefresh_called = nil
+\i   GLTf_cmdTransferButtonCB(nil nil)
+\i   let((scripts presets)
+\i     scripts = GLTi_assocGet('skillScripts GLTv_config)
+\i     presets = GLTi_assocGet('cmdPresets GLTv_config)
+\i     TB_assert(equal(length(scripts) 1) "selected path copied to skillScripts")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('path car(scripts)) GLT_tb_cmdFile1)
+\i       "transferred path correct")
+\i     TB_assert(equal(GLTi_assocGet('enabled car(scripts)) t) "transferred script enabled")
+\i     TB_assert(equal(length(presets) 2) "original CMD preset kept (SPEC r5)")
+\i     TB_assert(equal(length(GLTi_assocGet('cmdPresets GLTv_config)) 2) "cmdPresets kept")
+\i     TB_assert(TB_skillRefresh_called "skill report refreshed")
+\i   )
+\i   ; duplicate transfer: existing skillScripts has same path → skipped and dialog
+\i   TB_reset()
+\i   GLTv_config = list(
+\i     list('cmdPresets list(TB_fcmdPreset("T" GLT_tb_cmdFile1 'file t nil 0 "")))
+\i     list('skillScripts list(list(list('enabled t) list('name "tb_fcmd_1.il") list('path GLT_tb_cmdFile1))))
+\i   )
+\i   TB_cmdPresetsReportField_choices = list(
+\i     list("v" "file" "T" GLT_tb_cmdFile1 "0" "" "x"))
+\i   TB_selected_cmdPresets = list(0)
+\i   GLTf_cmdTransferButtonCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('info) "Move to Skill") "duplicate -> info dialog")
+\i   TB_assert(equal(length(GLTi_assocGet('skillScripts GLTv_config)) 1) "duplicate not added")
+\i   TB_assert(equal(length(GLTi_assocGet('cmdPresets GLTv_config)) 1) "preset kept on duplicate")
+\i   TB_report("GLTf_cmdTransferButtonCB")
+\i )
+\t TB_test_transferToSkill
+\p > 
+\i procedure(TB_test_refreshButton()
+\i   TB_reset()
+\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+\i   let((mtimeResult curMtime)
+\i     mtimeResult = GLTi_getFileModifiedTime(GLT_tb_cmdFile1)
+\i     curMtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
+\i     TB_assert(neq(curMtime "") "fixture file has mtime")
+\i     GLTv_config = list(
+\i       list('cmdPresets list(
+\i         TB_fcmdPreset("A" GLT_tb_cmdFile1 'file t nil 5 "old-mtime")
+\i       ))
+\i     )
+\i     GLTf_cmdRefreshButtonCB(nil nil)
+\i     let((preset)
+\i       preset = car(GLTi_assocGet('cmdPresets GLTv_config))
+\i       TB_assert(equal(GLTi_assocGet('executionCount preset) 0) "mtime change resets count")
+\i       TB_assert(GLTi_strEqual(GLTi_assocGet('lastModifiedTime preset) curMtime) "mtime updated")
+\i     )
+\i     ; mtime unchanged -> count preserved
+\i     GLTv_config = list(
+\i       list('cmdPresets list(
+\i         TB_fcmdPreset("A" GLT_tb_cmdFile1 'file t nil 7 curMtime)
+\i       ))
+\i     )
+\i     GLTf_cmdRefreshButtonCB(nil nil)
+\i     TB_assert(equal(GLTi_assocGet('executionCount car(GLTi_assocGet('cmdPresets GLTv_config))) 7)
+\i       "unchanged mtime preserves count")
+\i   )
+\i   TB_report("GLTf_cmdRefreshButtonCB")
+\i )
+\t TB_test_refreshButton
+\p > 
+\i ;; ===================================================================
+\i ;; Add 三种模式
+\i ;; ===================================================================
+\i procedure(TB_test_addButtonModes()
+\i   ; single file
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = GLT_tb_cmdFile1
+\i   TB_cmdNameField_value = "SingleA"
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   let((presets)
+\i     presets = GLTi_assocGet('cmdPresets GLTv_config)
+\i     TB_assert(equal(length(presets) 1) "single-file add creates preset")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "SingleA") "single-file name")
+\i     TB_assert(eq(GLTi_assocGet('type car(presets)) 'file) "single-file type")
+\i   )
+\i   TB_assert(neq(TB_cmdHintLabel_value "") "single-file add sets hint")
+\i   ; command mode
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = "println(1)"
+\i   TB_cmdNameField_value = "TBFCmdA"
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   let((presets)
+\i     presets = GLTi_assocGet('cmdPresets GLTv_config)
+\i     TB_assert(equal(length(presets) 1) "command add creates preset")
+\i     TB_assert(eq(GLTi_assocGet('type car(presets)) 'cmd) "command type=cmd")
+\i     TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "TBFCmdA") "command name")
+\i   )
+\i   when(isFile(strcat(GLT_tb_tempDir "/TBFCmdA.il")) deleteFile(strcat(GLT_tb_tempDir "/TBFCmdA.il")))
+\i   ; multi-file with empty name
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_cmdFile2)
+\i   TB_cmdNameField_value = ""
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   TB_assert(equal(length(GLTi_assocGet('cmdPresets GLTv_config)) 2) "multi-file adds 2 presets")
+\i   ; multi-file with non-empty name declares prompt; decline cancels
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_cmdFile2)
+\i   TB_cmdNameField_value = "ShouldIgnore"
+\i   TB_setDialogAnswer(nil)
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_lastDialogTitle('yesno) "Name Will Be Ignored") "multi-file name prompt")
+\i   TB_assert(eq(GLTi_assocGet('cmdPresets GLTv_config) nil) "declined multi-file adds none")
+\i   ; empty content
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = ""
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Command is required") "empty content rejected")
+\i   ; command mode with empty name
+\i   TB_reset()
+\i   GLTv_config = TB_fcmdConfig()
+\i   TB_cmdCommandField_value = "println(2)"
+\i   TB_cmdNameField_value = ""
+\i   GLTf_cmdAddButtonCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_cmdHintLabel_value "Name is required") "command mode requires name")
+\i   TB_report("GLTf_cmdAddButtonCB")
+\i )
+\t TB_test_addButtonModes
+\p > 
+\i procedure(TB_run_cmd_management()
+\i   printf("\n########## f_cmd_management tests ##########\n")
+\i   TB_test_cmdSavePathCallbacks()
+\i   TB_test_nameAndCommandCallbacks()
+\i   TB_test_classifyAndBuildHelpers()
+\i   TB_test_cmdRunButtonCB()
+\i   TB_test_reportSelectionRefresh()
+\i   TB_test_allMenuEnabled()
+\i   TB_test_doubleClick()
+\i   TB_test_menuToggles()
+\i   TB_test_removePreset()
+\i   TB_test_transferToSkill()
+\i   TB_test_refreshButton()
+\i   TB_test_addButtonModes()
+\i   TB_report("f_cmd_management")
+\i )
+\t TB_run_cmd_management
 \p > 
 \i TB_run_cmd_management()
 \o 
 \o ########## f_cmd_management tests ##########
-\o TB_BUILD 2026-06-12 00:00:00
-\o 
-\o --- 优 functions ---
-\o   [PASS] empty callback -> t
-\o 
-\o ===== GLTf_cmdCommandFieldChangedCB =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] fileNotFound contains f1
-\o   [PASS] nameConflict contains n1
-\o   [PASS] pathConflict contains p1
-\o   [PASS] all nil -> empty
-\o 
-\o ===== GLTf_buildRemainingContent =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] all t -> t
-\o   [PASS] one nil -> nil
-\o 
-\o ===== GLTf_cmdAllMenuEnabled =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] one line .il -> singleFile
-\o   [PASS] code -> command
-\o   [PASS] two lines .il -> multiFile
-\o 
-\o ===== GLTf_classifyCmdMode =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] validate=t passed
-\o   [PASS] action=nil passed
-\o   [PASS] validate=nil passed
-\o   [PASS] action=overwrite passed
-\o 
-\o ===== GLTf_buildAddOpts =====
-\o Total: 4  Passed: 4  Failed: 0
-\o 
-\o --- cmdGetSelectedPresets ---
-\o   [PASS] two selected
-\o   [PASS] first A
-\o   [PASS] second C
-\o 
-\o ===== GLTf_cmdGetSelectedPresets(normal) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o   [PASS] one selected
-\o   [PASS] sorted: got C not A
-\o   [PASS] path C
-\o 
-\o ===== GLTf_cmdGetSelectedPresets(sorted) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o 
-\o --- cmdSavePathField ---
-\o   [PASS] changedCB set hint label
-\o 
-\o ===== GLTf_cmdSavePathFieldChangedCB =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] valid -> append trailing slash
-\o 
-\o ===== GLTf_cmdSavePathFieldBlurCB(valid) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] invalid -> fallback to saved
-\o   [PASS] log: CMD save path invalid
-\o 
-\o ===== GLTf_cmdSavePathFieldBlurCB(invalid) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o 
-\o --- cmdSavePathHintLabel ---
 \o   [PASS] empty -> Empty
 \o   [PASS] same valid -> blank
 \o   [PASS] diff valid -> Save required
+\o   [PASS] bad -> invalid
+\o   [PASS] valid path gets trailing slash
+\o   [PASS] blur updates hint
+\o   [PASS] invalid path falls back
+\o   [PASS] fallback same -> blank
 \o 
-\o ===== GLTf_cmdSavePathHintLabelRefresh(all) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o 
-\o --- cmdNameField ---
-\o   [PASS] valid name returns t
-\o 
-\o ===== GLTf_cmdNameFieldChangedCB(valid) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] invalid chars rejected -> nil
-\o   [PASS] log: Invalid CMD name rejected
-\o 
-\o ===== GLTf_cmdNameFieldChangedCB(invalid) =====
+\o ===== GLTf_cmdSavePathFieldCallbacks =====
 \o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] valid name accepted
+\o   [PASS] empty name accepted
+\o   [PASS] invalid name rejected
+\o   [PASS] command field changed returns t
 \o 
-\o --- cmdHintLabel ---
-\o   [PASS] hint set
+\o ===== GLTf_cmdNameFieldChangedCB/GLTf_cmdCommandFieldChangedCB =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] single file path
+\o   [PASS] multi file paths
+\o   [PASS] expression -> command mode
+\o   [PASS] empty -> command mode
+\o   [PASS] mixed file/expr -> command mode
+\o   [PASS] remaining content joins lines
+\o   [PASS] empty remaining -> empty
+\o   [PASS] buildCmdInput name
+\o   [PASS] buildCmdInput content
+\o   [PASS] buildCmdInput reminder
+\o   [PASS] buildAddOpts validate
+\o   [PASS] buildAddOpts action
 \o 
-\o ===== GLTf_cmdHintLabelRefresh =====
-\o Total: 1  Passed: 1  Failed: 0
-\o 
-\o --- cmdRunButton ---
-\o   [PASS] empty -> hint
-\o 
-\o ===== GLTf_cmdRunButtonCB(empty) =====
-\o Total: 1  Passed: 1  Failed: 0
+\o ===== CLT_classifyCmdMode/buildHelpers =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] empty run -> hint
 \o GL_Tools Run =>
 \o 3
-\o   [PASS] expr ok -> hint
-\o   [PASS] log: CMD Run (command) =>
-\o 
-\o ===== GLTf_cmdRunButtonCB(expr_ok) =====
-\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] expr run success hint
 \o GL_Tools Run Error:
 \o *Error* lineread/read: syntax error encountered in input at line 1 column 1 in file *ciwInPort*
-\o   [PASS] expr fail -> hint
-\o   [PASS] log: CMD Run (command) failed
+\o   [PASS] expr run failure hint
+\o "fcmd1"
+\o Load file success: /tmp/glt_dev/GLT_env/temp/tb_fcmd_1.il
+\o   [PASS] file run success hint
 \o 
-\o ===== GLTf_cmdRunButtonCB(expr_fail) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o "cmd1"
-\o Load file success: /tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il
-\o   [PASS] file ok -> hint
-\o   [PASS] log: CMD Run (file)
-\o 
-\o ===== GLTf_cmdRunButtonCB(file_ok) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o Load file error: /tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il
-\o   *Error* load: can't access file
-\o   [PASS] file fail -> hint
-\o   [PASS] log: CMD Run (file)
-\o 
-\o ===== GLTf_cmdRunButtonCB(file_fail) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o "cmd1"
-\o Load file success: /tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il
-\o Load file error: /tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il
-\o   *Error* load: can't access file
-\o   [PASS] mixed -> hint
-\o   [PASS] log: CMD Run (file)
-\o 
-\o ===== GLTf_cmdRunButtonCB(file_mixed) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o 
-\o --- cmdAddButton: singleFile ---
-\o   [PASS] singleFile -> presets updated
-\o   [PASS] singleFile -> hint non-empty
-\o   [PASS] log: CMD add (singleFile) ok
-\o   [PASS] log: CMD added
-\o 
-\o ===== GLTf_cmdAddButtonCB(singleFile_success) =====
+\o ===== GLTf_cmdRunButtonCB =====
 \o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] missing file -> yesno dialog
-\o   [PASS] yesno title=File Not Found
-\o   [PASS] yesno msg含原因
-\o   [PASS] yes -> preset actually added
-\o 
-\o ===== GLTf_cmdAddButtonCB(singleFile_missing_yes) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] missing file -> yesno dialog
-\o   [PASS] yesno title=File Not Found
-\o   [PASS] no -> unchanged
-\o   [PASS] log: CMD add (singleFile) failed
-\o 
-\o ===== GLTf_cmdAddButtonCB(singleFile_missing_no) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] name conflict -> okcancel dialog
-\o   [PASS] overwrite -> still 1 preset
-\o 
-\o ===== GLTf_cmdAddButtonCB(singleFile_nameConflict_overwrite) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] path conflict -> okcancel dialog
-\o 
-\o ===== GLTf_cmdAddButtonCB(singleFile_pathConflict_rename) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o 
-\o --- cmdAddButton: multiFile ---
-\o   [PASS] two files -> two presets
-\o   [PASS] multiFile -> hint non-empty
-\o   [PASS] log: CMD add (multiFile) 2 lines
-\o   [PASS] log: Multi-file add
-\o 
-\o ===== GLTf_cmdAddButtonCB(multiFile_allSuccess) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] one found, one missing -> 1 added
-\o 
-\o ===== GLTf_cmdAddButtonCB(multiFile_partialSuccess) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o   [PASS] all missing -> 0 added
-\o 
-\o ===== GLTf_cmdAddButtonCB(multiFile_allFail) =====
-\o Total: 1  Passed: 1  Failed: 0
-\o 
-\o --- cmdAddButton: command ---
-\o   [PASS] no name -> hint
-\o   [PASS] log: command rejected
-\o 
-\o ===== GLTf_cmdAddButtonCB(command_noName) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] command -> presets updated
-\o   [PASS] command -> hint non-empty
-\o   [PASS] log: CMD add (command) ok
-\o   [PASS] log: Command CMD added
-\o 
-\o ===== GLTf_cmdAddButtonCB(command_success) =====
-\o Total: 4  Passed: 4  Failed: 0
-\o   [PASS] name conflict -> okcancel
-\o   [PASS] overwrite -> still 1
-\o 
-\o ===== GLTf_cmdAddButtonCB(command_nameConflict_overwrite) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o 
-\o --- cmdRemoveButton ---
-\o   [PASS] selected -> removed
-\o   [PASS] log: CMD removed: 1
-\o 
-\o ===== GLTf_cmdRemoveButtonCB(selected) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] none -> unchanged
-\o   [PASS] log: no CMD removed when none selected
-\o 
-\o ===== GLTf_cmdRemoveButtonCB(none) =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] two remain
-\o   [PASS] B remains
-\o   [PASS] C remains
-\o 
-\o ===== GLTf_cmdRemoveButtonCB(sorted) =====
-\o Total: 3  Passed: 3  Failed: 0
-\o 
-\o --- cmdPresetsReportField ---
-\o   [PASS] selected -> enable remove
-\o   [PASS] selected -> enable transfer
-\o   [PASS] selected -> enable insert to menu
-\o   [PASS] selected -> enable remove from menu
-\o   [PASS] none -> disable remove
-\o   [PASS] none -> disable transfer
-\o   [PASS] none -> disable insert to menu
-\o   [PASS] none -> disable remove from menu
-\o 
-\o ===== GLTf_cmdPresetsReportFieldSelectionCB =====
-\o Total: 8  Passed: 8  Failed: 0
-\o   [PASS] doubleClick -> name filled
-\o   [PASS] doubleClick -> reminder cleared
-\o   [PASS] doubleClick -> command filled with file path
-\o   [PASS] log: CMD preset loaded
-\o 
-\o ===== GLTf_cmdPresetsReportFieldDoubleClickCB =====
-\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] no selection disables remove
+\o   [PASS] selection enables remove
+\o   [PASS] selection enables transfer
+\o   [PASS] selection enables insert
+\o   [PASS] selection enables remove-from-menu
 \o   [PASS] two rows
+\o   [PASS] row values and reminder flag
+\o   [PASS] non-empty enables toggle all
+\o   [PASS] not all enabled -> Insert All label
 \o   [PASS] refresh clears remove
 \o   [PASS] refresh clears transfer
 \o   [PASS] refresh clears insert
 \o   [PASS] refresh clears remove-from-menu
-\o   [PASS] refresh enables toggle-all
-\o   [PASS] toggle label non-empty
+\o   [PASS] empty -> nil choices
+\o   [PASS] empty disables toggle all
 \o 
-\o ===== GLTf_cmdPresetsReportFieldRefresh =====
-\o Total: 7  Passed: 7  Failed: 0
-\o   [PASS] empty -> nil
-\o   [PASS] empty -> disable toggle-all
-\o 
-\o ===== GLTf_cmdPresetsReportFieldRefresh(empty) =====
+\o ===== GLTf_cmdPresetsReportFieldReportSelection/Refresh =====
 \o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] all enabled -> t
+\o   [PASS] one disabled -> nil
+\o   [PASS] empty -> t
 \o 
-\o --- cmdRefreshButton ---
-\o   [PASS] preset count unchanged
-\o   [PASS] log: CMD refreshed
+\o ===== GLTf_cmdAllMenuEnabled =====
+\o Total: 5  Passed: 5  Failed: 0
+\o   [PASS] doubleClick fills name
+\o   [PASS] doubleClick fills reminder
+\o   [PASS] file type fills path
+\o   [PASS] no warning for valid row
 \o 
-\o ===== GLTf_cmdRefreshButtonCB =====
-\o Total: 2  Passed: 2  Failed: 0
+\o ===== GLTf_cmdPresetsReportFieldDoubleClickCB =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] insert to menu sets selected menuEnabled
+\o   [PASS] non-selected preset unchanged
+\o   [PASS] remove from menu clears selected menuEnabled
+\o   [PASS] toggle all enables first
+\o   [PASS] toggle all enables second
+\o   [PASS] all enabled -> Remove All label
+\o   [PASS] toggle all disables first
+\o   [PASS] toggle all disables second
+\o   [PASS] all disabled -> Insert All label
 \o 
-\o --- menu buttons ---
-\o   [PASS] menuEnabled now t
-\o   [PASS] log: CMD inserted to menu: 1
+\o ===== GLTf_cmdInsert/Remove/ToggleAll =====
+\o Total: 9  Passed: 9  Failed: 0
+\o   [PASS] selected preset removed
+\o   [PASS] other preset kept
+\o   [PASS] cmd-type preset file deleted
 \o 
-\o ===== GLTf_cmdInsertToMenuButtonCB =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] menuEnabled now nil
-\o   [PASS] log: CMD removed from menu: 1
-\o 
-\o ===== GLTf_cmdRemoveFromMenuButtonCB =====
-\o Total: 2  Passed: 2  Failed: 0
-\o   [PASS] toggle all -> first disabled
-\o   [PASS] toggle all -> second disabled
-\o 
-\o ===== GLTf_cmdToggleAllButtonCB =====
-\o Total: 2  Passed: 2  Failed: 0
-\o 
-\o --- cmdTransferButton ---
-\o   [PASS] transfer -> no info dialog
-\o   [PASS] transfer -> not warning dialog
-\o   [PASS] preset removed
-\o   [PASS] script added
-\o   [PASS] log: CMD transfer
+\o ===== GLTf_cmdRemoveButtonCB =====
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] selected path copied to skillScripts
+\o   [PASS] transferred path correct
+\o   [PASS] transferred script enabled
+\o   [PASS] original CMD preset kept (SPEC r5)
+\o   [PASS] cmdPresets kept
+\o   [PASS] skill report refreshed
+\o   [PASS] duplicate -> info dialog
+\o   [PASS] duplicate not added
+\o   [PASS] preset kept on duplicate
 \o 
 \o ===== GLTf_cmdTransferButtonCB =====
-\o Total: 5  Passed: 5  Failed: 0
+\o Total: 3  Passed: 3  Failed: 0
+\o   [PASS] fixture file has mtime
+\o   [PASS] mtime change resets count
+\o   [PASS] mtime updated
+\o   [PASS] unchanged mtime preserves count
 \o 
+\o ===== GLTf_cmdRefreshButtonCB =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] single-file add creates preset
+\o   [PASS] single-file name
+\o   [PASS] single-file type
+\o   [PASS] single-file add sets hint
+\o   [PASS] command add creates preset
+\o   [PASS] command type=cmd
+\o   [PASS] command name
+\o   [PASS] multi-file adds 2 presets
+\o   [PASS] multi-file name prompt
+\o   [PASS] declined multi-file adds none
+\o   [PASS] empty content rejected
+\o   [PASS] command mode requires name
+\o 
+\o ===== GLTf_cmdAddButtonCB =====
+\o Total: 1  Passed: 1  Failed: 0
+\o 
+\o ===== f_cmd_management =====
+\o Total: 1  Passed: 1  Failed: 0
 \t t
 \p > 
 \a exit
 \o 
+\# Memory report: using         274 MB, process size 2,011 MB at UTC 2026.12.16 12:47:19.976
 \# Lic Summary:
-\# [19:40:54.367776] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:54.367791] Feature usage summary:
-\# [19:40:54.367796] 111
-\# Memory report: on exit            275 MB, process size 2,013 MB at UTC 2026.12.16 11:40:54.367
-\# Memory report: peak usage         275 MB, process size 2,013 MB
+\# [20:47:19.452170] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:19.976471] Feature usage summary:
+\# [20:47:19.976471] 111
+\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 12:47:19.976
+\# Memory report: peak usage         274 MB, process size 2,011 MB

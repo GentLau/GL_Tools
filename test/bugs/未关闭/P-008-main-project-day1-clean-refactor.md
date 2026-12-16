@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P1 |
 | 归属 | 主设计 |
-| 当前责任人 | 主设计 |
-| 状态 | 待实现 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | src/frontend/、src/backend/、src/utils/、test/tb/、tools/ |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -64,10 +64,39 @@
 
 ## 验收清单
 
-- [ ] 主配置切换为 `doc3 §3` 具名结构，`u_persistence_codec.il` 已删除，无旧格式兼容残留
-- [ ] 空壳 `enabled`、死函数、重复建目录/hint 逻辑与冗余机械包装已剥离干净
-- [ ] 4 处边界偏差修复到位，双装配脚本已收口并重编 `release/GL_Tools.il`
-- [ ] `主测试` 按新设计完成 TB 同步更新与全量回归（0 FAIL）后转 `销卡侧` 关闭
+- [x] 主配置切换为 `doc3 §3` 具名结构，`u_persistence_codec.il` 已删除，无旧格式兼容残留
+- [x] 空壳 `enabled`、死函数、重复建目录/hint 逻辑与冗余机械包装已剥离干净
+- [x] 4 处边界偏差修复到位，双装配脚本已收口并重编 `release/GL_Tools.il`
+- [x] `主测试` 按新设计完成 TB 同步更新与全量回归（0 FAIL）后转 `销卡侧` 关闭
+
+## 实现与自测记录（主设计，2026-12-16）
+
+- **具名同构**：`skillSourceDirs` / `skillScripts` / `cmdPresets` 在内存与磁盘统一为具名记录；删除 `u_persistence_codec.il`、`u_cmd_support.il`、`u_validation.il` 及对应旧 TB，功能分别内聚到 `b_persistence.il`、`b_cmd.il`、`f_window_lifecycle.il`（`GLTf_valConfigField`）；`b_persistence.il` 补齐缺失 `logConfig`/子键，`skillScripts` 运行期状态不落盘。
+- **减法收口**：`f_widget_wrappers.il` 收口为通用字段/报表/文件/对话框 helper；删除菜单 `enabled` 字段；删除 `b_cmd` 死函数、重复建目录/父路径/hint/选中映射逻辑与废弃回调注释；`f_window_lifecycle.il` 的旧 mask 行列合并替换为按 `(name, path)` 合并。
+- **体量**：`src/` 现为 21 文件 5606 行；基线 `84ae6f5` 为 23 文件 5689 行，P-008 收口前快照 `1d8cd41` 为 24 文件 6441 行，净减 835 行且低于基线。
+- **边界偏差**：`f_window_lifecycle` 运行期字段按 `(name,path)` 保留；`b_script` 失败原因取真实 `errset` 信息；`b_cmd` 命令模式已补 `pathConflict + overwrite` 分支并结构化返回；`Move to Skill` 仅复制路径到 `skillScripts`，保留原 CMD 预设与文件，按路径去重并提示。
+- **装配**：`tools/ftp/assemble.py` 已删除，`tools/wsl/build.py` 为唯一装配源，ORDER 去除三个已删除文件；`release/GL_Tools.il` 重新装配为 17 文件 / 4914 行。
+- **自测**：
+  - `GLT_PARALLEL=5 bash -l /share/jtliu/_run20_ssh.sh`：17 个模块 **1574 PASS / 0 FAIL**；22 个预期 CIW 错误为环境 `virtuoso_setup.il` 缺失（17）、`b_script` 故意加载坏脚本（4）与 `b_cmd` 语法错误用例（1）。
+  - `release/GL_Tools.il` 单文件加载 + `GLT_init` 冒烟：`RELEASE_LOADED version="V0.94Beta"`、`GLT_init` 返回 `t`、配置键 6 项、`GLT_getCacheDir()` 返回已创建路径。
+
+## 主测试复验记录（2026-12-16）
+
+1. **测试体系同步**：
+   - 删除 `u_validation_tb`、`u_cmd_support_tb`、`u_persistence_codec_tb`；运行器 `TBS` 从 20 缩减为 17 模块，同步更新 `test/README.md`、`test/docs/tb_dependency_matrix.md`、`test/docs/测试流程.md`。
+   - 删除旧逐字段包装桩：`tb_util.il` 改为按 `(page field)` 的通用 mock（`GLTf_fieldRead/Set/SetEnabled/SetText/reportFill/reportSelected/reportChoices`）；删除旧包装函数、旧 choices getter 桩、`TB_comboTestsEnabled` 与非条件跳过分支。
+   - 配置类测试全面改用新具名记录（`skillSourceDirs` / `skillScripts` / `cmdPresets`），删除位置下标断言与 status 落盘断言；`f_skill_management_tb` 按 `loadedPaths` 派生 status 重写；`b_cmd_tb`、`f_cmd_management_tb`、`f_window_lifecycle_tb`、`f_menu_tb` 同步重写/精简；删除 `?enabled` 断言。
+2. **必测项结果**：
+   - `b_persistence_tb` 93 PASS：具名配置往返、缺失 `logConfig` 及子键按默认值补齐、`skillScripts` 运行期状态不落盘（磁盘无 status/loaded/unloaded 字段）。
+   - `f_window_lifecycle_tb` 95 PASS：`GLTf_mergeCmdPresets` / `GLTf_mergeDiskConfig` 按 `(name,path)` 合并 executionCount / mtime；用不同顺序的 old/new 列表 + 新增/删除项验证不串项；并覆盖 `GLTf_valConfigField`、collect/fill/defaults/submit/cancel。
+   - `b_script_tb` 73 PASS：失败原因非硬编码 `"load failed"`，携带宿主真实错误 `error while loading file`；覆盖 `loadedPaths` 去重、forceReload、disabled 跳过。
+   - `b_cmd_tb` 80 PASS：命令模式 `pathConflict + overwrite` 返回结构化结果并保留旧 menuEnabled；三模式 Add、冲突裁决与执行结果覆盖。
+   - `f_cmd_management_tb` 87 PASS：`Move to Skill` 按 SPEC r5 保留原 CMD 预设、将路径复制到 `skillScripts`，按路径去重并提示。
+3. **全量回归**：17 个主测试模块 **1574 PASS / 0 FAIL**；错误项仅 17 条环境 `virtuoso_setup.il` 缺失、`b_script` 4 条预期坏脚本、`b_cmd` 1 条预期语法错误、`f_cmd` 1 条预期负向表达式语法输出。
+4. **release 冒烟**：`python tools/wsl/build.py` 输出 17 文件 / 4914 行；隔离环境 `loadi(release)` + `GLT_init` 返回 `t`，`GLTv_version="V0.94Beta"`，配置加载、`GLT_getCacheDir()`、`GLT_reg*` 正常，无解析警告。
+5. **旧兼容清理确认**：`src/utils/u_persistence_codec.il`、`u_cmd_support.il`、`u_validation.il` 已删除且无引用；`GLT_addMenuItem` / 菜单节点无 `enabled`；`f_widget_wrappers` 无逐字段包装；`tb_util` 无旧桩；`test/tb` 无位置元组旧断言。
+
+**复验结论：通过，转销卡侧处理。**
 
 ---
 

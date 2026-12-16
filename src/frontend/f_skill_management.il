@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; f_skill_management.il — Page2 Skill Management
 ;;
 ;; 记录结构：
@@ -6,8 +5,6 @@
 ;;   skillScripts:    ((enabled bool) (name string) (path string))
 ;; 运行期 status 由 GLTv_registry.loadedPaths（已成功加载绝对路径集合）派生
 ;; 依赖：u_string.il、u_path.il、b_script.il、b_log.il、f_widget_wrappers.il
-;; ===================================================================
-
 procedure(GLTf_skillSourceDirExists(path)
   let((found)
     foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
@@ -16,7 +13,6 @@ procedure(GLTf_skillSourceDirExists(path)
     found
   )
 )
-
 procedure(GLTf_skillScriptPathExists(path scripts)
   let((found)
     foreach(s scripts
@@ -37,7 +33,6 @@ procedure(GLTf_skillUpdateListItem(lst idx newItem)
 )
 
 ;; ---------- 源目录 ----------
-
 procedure(GLTf_addSourceButtonCB(o_field g_scope)
   let((value normalized)
     value = GLTf_fieldRead('tabPage_Skill_Management 'sourceDirInputField)
@@ -65,7 +60,6 @@ procedure(GLTf_addSourceButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_removeSourceButtonCB(o_field g_scope)
   let((selected dirs choices selDirs newDirs)
     selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
@@ -89,14 +83,12 @@ procedure(GLTf_removeSourceButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_sourceDirsReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
     selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
     GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton (selected && length(selected) > 0))
   )
 )
-
 procedure(GLTf_sourceDirsReportFieldDoubleClickCB(fieldName itemIndex)
   let((choices dirs rowItems path entry dirsNew)
     choices = GLTf_reportChoices('tabPage_Skill_Management 'sourceDirsReportField)
@@ -110,7 +102,7 @@ procedure(GLTf_sourceDirsReportFieldDoubleClickCB(fieldName itemIndex)
       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
       dirsNew = mapcar(lambda((d)
         if(GLTi_strEqual(GLTi_assocGet('path d) path) then
-          GLTi_assocSet('enabled (if(GLTi_assocGet('enabled d) then nil else t) d)
+          GLTi_assocSet('enabled if(GLTi_assocGet('enabled d) then nil else t) d)
         else d)) dirs)
       GLTv_config = GLTi_assocSet('skillSourceDirs dirsNew GLTv_config)
       GLTf_sourceDirsReportFieldRefresh()
@@ -118,7 +110,6 @@ procedure(GLTf_sourceDirsReportFieldDoubleClickCB(fieldName itemIndex)
     )
   )
 )
-
 procedure(GLTf_sourceDirsReportFieldRefresh()
   let((data)
     foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
@@ -132,7 +123,6 @@ procedure(GLTf_sourceDirsReportFieldRefresh()
 )
 
 ;; ---------- 扫描与脚本列表 ----------
-
 procedure(GLTf_scanButtonCB(o_field g_scope)
   let((sourceDirs existingScripts selfPath result newScripts info sk msg names)
     sourceDirs = GLTi_assocGet('skillSourceDirs GLTv_config)
@@ -166,11 +156,9 @@ procedure(GLTf_scanButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_skillStatusLabelRefresh(info)
   GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel GLTi_assocGet('hint info))
 )
-
 procedure(GLTf_addScriptButtonCB(o_field g_scope)
   let((value scripts)
     value = GLTf_fieldRead('tabPage_Skill_Management 'scriptPathField)
@@ -195,7 +183,6 @@ procedure(GLTf_addScriptButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_removeScriptButtonCB(o_field g_scope)
   let((selected scripts choices selScripts newScripts)
     selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
@@ -221,7 +208,6 @@ procedure(GLTf_removeScriptButtonCB(o_field g_scope)
 )
 
 ;; ---------- 加载 ----------
-
 procedure(GLTf_skillLoadScripts(force action)
   let((scripts result info failures loaded)
     scripts = GLTi_assocGet('skillScripts GLTv_config)
@@ -242,15 +228,12 @@ procedure(GLTf_skillLoadScripts(force action)
     )
   )
 )
-
 procedure(GLTf_skillApplyButtonCB(o_field g_scope)
   GLTf_skillLoadScripts(nil "Apply")
 )
-
 procedure(GLTf_reloadAllButtonCB(o_field g_scope)
   GLTf_skillLoadScripts(t "Reload All")
 )
-
 procedure(GLTf_skillShowLoadResult(action failures)
   let((msg)
     msg = sprintf(nil "%s completed with %d failure(s):\n" action length(failures))
@@ -262,14 +245,12 @@ procedure(GLTf_skillShowLoadResult(action failures)
 )
 
 ;; ---------- 脚本报表 ----------
-
 procedure(GLTf_skillReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
     selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
     GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton (selected && length(selected) > 0))
   )
 )
-
 procedure(GLTf_skillReportFieldDoubleClickCB(fieldName itemIndex)
   let((choices entry scripts scriptsNew path)
     choices = GLTf_reportChoices('tabPage_Skill_Management 'skillReportField)
@@ -282,7 +263,7 @@ procedure(GLTf_skillReportFieldDoubleClickCB(fieldName itemIndex)
       scripts = GLTi_assocGet('skillScripts GLTv_config)
       scriptsNew = mapcar(lambda((s)
         if(GLTi_strEqual(GLTi_assocGet('path s) path) then
-          GLTi_assocSet('enabled (if(GLTi_assocGet('enabled s) then nil else t) s)
+          GLTi_assocSet('enabled if(GLTi_assocGet('enabled s) then nil else t) s)
         else s)) scripts)
       GLTv_config = GLTi_assocSet('skillScripts scriptsNew GLTv_config)
       GLTf_skillReportFieldRefresh()
@@ -290,7 +271,6 @@ procedure(GLTf_skillReportFieldDoubleClickCB(fieldName itemIndex)
     )
   )
 )
-
 procedure(GLTf_skillReportFieldRefresh()
   let((data)
     foreach(s GLTi_assocGet('skillScripts GLTv_config)
@@ -304,7 +284,6 @@ procedure(GLTf_skillReportFieldRefresh()
     GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton nil)
   )
 )
-
 procedure(GLTf_skillGetStatus(script)
   if(member(GLTi_pathToAbsolute(GLTi_assocGet('path script))
            GLTi_assocGet('loadedPaths GLTv_registry))

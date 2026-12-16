@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:51.918
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.918
+\# Program start time:     UTC 2026.12.16 12:47:13.206
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:13.206
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_tb.il -log /tmp/glt_p005_iso/logs/f_basic.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_tb.il -log /tmp/glt_dev/logs/f_basic.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,407 MB
-\# Available memory:	     25,915 MB
+\# Initial sbrk value:	        852 MB
+\# Available memory:	     24,615 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,904 MB
-\# Max mem available:	     26,035 MB
+\# Maximum memory size:	     27,459 MB
+\# Max mem available:	     24,735 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4047050
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		86704
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -55,12 +55,13 @@
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
 \o Loading ams.cxt 
+\# Memory report: using         227 MB, process size 1,958 MB at UTC 2026.12.16 12:47:15.012
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+\# [20:47:13.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,20 +72,19 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.327
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:53.340099] Periodic Lic check successful
-\# [19:40:53.340111] Feature usage summary:
-\# [19:40:53.340111] 111
+\# [20:47:15.203745] Periodic Lic check successful
+\# [20:47:15.728047] Feature usage summary:
+\# [20:47:15.728047] 111
 \i ;; f_basic_config_tb.il - Page1 tests (10 good functions)
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o TB_SHELL_BUILD 2026-12-16
 \t t
 \p > 
 \i unless(boundp('GLTi_strEqual)
@@ -113,51 +113,17 @@
 \o function GLTf_showInfoDialog redefined
 \o function GLTf_askYesNoDialog redefined
 \o function GLTf_askOkCancelDialog redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
+\o function GLTf_fieldRead redefined
+\o function GLTf_fieldSet redefined
+\o function GLTf_fieldSetEnabled redefined
+\o function GLTf_fieldSetText redefined
+\o function GLTf_reportFill redefined
+\o function GLTf_reportSelected redefined
+\o function GLTf_reportChoices redefined
 \t t
 \p > 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o TB_SHELL_BUILD 2026-12-16
 \o function TB_reset redefined
 \o function TB_assert redefined
 \o function TB_report redefined
@@ -172,47 +138,14 @@
 \o function GLTf_showInfoDialog redefined
 \o function GLTf_askYesNoDialog redefined
 \o function GLTf_askOkCancelDialog redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
+\o function TB_textValue redefined
+\o function GLTf_fieldRead redefined
+\o function GLTf_fieldSet redefined
+\o function GLTf_fieldSetEnabled redefined
+\o function GLTf_fieldSetText redefined
+\o function GLTf_reportFill redefined
+\o function GLTf_reportSelected redefined
+\o function GLTf_reportChoices redefined
 \o function TB_makeFullWindowForm redefined
 \t t
 \p > 
@@ -225,7 +158,7 @@
 \t t
 \p > 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_basic_log.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_basic_log.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_basic_log.txt"
 \p > 
 \i procedure(TB_run_basic_config()
 \i   printf("\n########## f_basic_config tests ##########\n")
@@ -354,13 +287,13 @@
 \i ;; ===================================================================
 \i procedure(TB_test_cacheDirHintLabelRefresh_all()
 \i   TB_reset()
-\i   GLTf_cacheDirHintLabelRefresh("" "/saved")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "" "/saved" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Empty") "empty -> Empty")
-\i   GLTf_cacheDirHintLabelRefresh("/same" "/same")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "/same" "/same" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "same valid -> empty")
-\i   GLTf_cacheDirHintLabelRefresh("/new" "/old")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "/new" "/old" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "diff valid -> Save required")
-\i   GLTf_cacheDirHintLabelRefresh("bad" "/saved")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "bad" "/saved" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Invalid path format") "bad path -> Invalid")
 \i   TB_report("GLTf_cacheDirHintLabelRefresh(all)")
 \i )
@@ -415,13 +348,13 @@
 \i ;; ===================================================================
 \i procedure(TB_test_logFileHintLabelRefresh_all()
 \i   TB_reset()
-\i   GLTf_logFileHintLabelRefresh("" "/saved")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "" "/saved" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Empty") "empty -> Empty")
-\i   GLTf_logFileHintLabelRefresh("/same" "/same")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "/same" "/same" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "same valid -> empty")
-\i   GLTf_logFileHintLabelRefresh("/new" "/old")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "/new" "/old" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "diff valid -> Save required")
-\i   GLTf_logFileHintLabelRefresh("bad" "/saved")
+\i   GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "bad" "/saved" "Invalid path format")
 \i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Invalid path format") "bad path -> Invalid")
 \i   TB_report("GLTf_logFileHintLabelRefresh(all)")
 \i )
@@ -664,8 +597,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [19:40:54.366680] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:54.366701] Feature usage summary:
-\# [19:40:54.366701] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.366
+\# [20:47:16.220882] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:16.745180] Feature usage summary:
+\# [20:47:16.745180] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:16.745
 \# Memory report: peak usage         274 MB, process size 2,012 MB

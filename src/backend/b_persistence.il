@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; b_persistence.il — 主配置与轻量化数据注册表持久化
 ;;
 ;; 职责：具名主配置读写、S-expression 语法预检、GLT_registry.dat 读写
@@ -12,10 +11,8 @@
 ;;   GLTi_dataRegistryValueValid(value)       — 可序列化值白名单校验
 ;;   GLTi_dataRegistryLoad(configFilePath)    — 读取数据注册表
 ;;   GLTi_dataRegistrySave(configFilePath, entries) — 保存数据注册表
-;; ===================================================================
 
 ;; ---------- 默认配置 ----------
-
 procedure(GLTi_defaultLogConfig()
   list(
     list('GLT_debug nil)
@@ -25,7 +22,6 @@ procedure(GLTi_defaultLogConfig()
     list('maxLogLines 500)
   )
 )
-
 procedure(GLTi_defaultConfig()
   list(
     list('cacheDir "./cache/")
@@ -292,9 +288,7 @@ procedure(GLTi_configCachePath(configFilePath cacheDir)
   )
 )
 
-;; ===================================================================
 ;; 轻量化数据注册表（GLT_registry.dat）
-;; ===================================================================
 
 ;; 推导主配置同目录下的 GLT_registry.dat 路径
 procedure(GLTi_dataRegistryPath(configFilePath)

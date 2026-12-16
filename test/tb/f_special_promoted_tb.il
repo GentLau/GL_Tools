@@ -18,6 +18,9 @@
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
 
+unless(boundp('GLTf_fieldRead)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+)
 unless(boundp('TB_reset)
   load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 )
@@ -26,9 +29,6 @@ unless(boundp('GLTi_strEqual)
 )
 unless(boundp('GLTi_assocGet)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
-)
-unless(boundp('GLTi_valConfigField)
-  loadi(strcat(GLT_tb_envRoot "/src/utils/u_validation.il"))
 )
 unless(boundp('GLTi_loadConfig)
   loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
@@ -48,7 +48,7 @@ unless(boundp('GLTi_loadScripts)
 unless(boundp('GLTv_menu)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
 )
-unless(boundp('GLTf_registerLoadedPaths)
+unless(boundp('GLTf_skillReportFieldRefresh)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_skill_management.il"))
 )
 unless(boundp('GLTf_initSystemItems)
@@ -75,7 +75,7 @@ TB_promoted_configPath = "/tmp/glt_promoted_tb_config.il"
 TB_promoted_loaderPath = "/tmp/glt_promoted_loader.il"
 
 procedure(TB_promotedBuildDefaults()
-  GLTf_bootstrapBuildDefaults()
+  GLTi_defaultConfig()
 )
 
 procedure(TB_promotedBuildConfig(cacheDir cmdSavePath)

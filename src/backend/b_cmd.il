@@ -1,14 +1,11 @@
-;; ===================================================================
 ;; b_cmd.il — CMD 规则与执行
 ;;
 ;; 职责：三模式 Add 规则、冲突判定、preset 构造、文件/表达式执行
 ;; 依赖：u_string.il、u_path.il、u_list_assoc.il、b_file_io.il、b_log.il
 ;; preset 记录：((name s) (path s) (type file|cmd) (menuEnabled bool)
 ;;               (reminderEnabled bool) (executionCount int) (lastModifiedTime s|nil))
-;; ===================================================================
 
 ;; ---------- CMD 支撑 ----------
-
 procedure(GLTi_buildAutoName(path)
   let((basename stem result ch i len hasValidChar)
     basename = GLTi_pathBasename(path)
@@ -28,7 +25,6 @@ procedure(GLTi_buildAutoName(path)
     if(GLTi_strEqual(result "") || !hasValidChar then "untitled" else result)
   )
 )
-
 procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
   list(
     list('name name)
@@ -40,7 +36,6 @@ procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
     list('lastModifiedTime lastModifiedTime)
   )
 )
-
 procedure(GLTi_detectCmdConflict(existingPresets name path)
   let((nameHit pathHit)
     nameHit = nil
@@ -57,7 +52,6 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
     )
   )
 )
-
 procedure(GLTi_presetReplace(presets field value newEntry)
   let((result)
     foreach(p presets
@@ -82,13 +76,11 @@ procedure(GLTi_presetMenuEnabled(presets name path)
     menu
   )
 )
-
 procedure(GLTi_cmdInfo(opts hint popupMessage popupType)
   list(list('opts opts) list('hint hint) list('popupMessage popupMessage) list('popupType popupType))
 )
 
 ;; ---------- 三模式 Add ----------
-
 procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
   prog((name content reminderEnabled validateFileExistence action filePath autoName
         conflictKind mtime preset existsResult popupType msg hint mtimeResult menu)
@@ -168,7 +160,6 @@ procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
     )
   )
 )
-
 procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
   let((candidate counter hasNameConflict)
     candidate = baseName
@@ -189,7 +180,6 @@ procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
     candidate
   )
 )
-
 procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
   prog((reminderEnabled validateFileExistence action lines workingPresets
         fileNotFound nameConflict pathConflict succeededCount i len filePath
@@ -252,7 +242,6 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
     )
   )
 )
-
 procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
   prog((name content reminderEnabled action conflictKind filePath writeResult
         mtime preset mtimeResult menu)
@@ -306,7 +295,6 @@ procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
 )
 
 ;; ---------- 执行 ----------
-
 procedure(GLTi_executeFile(content)
   let((lines i len filePath loadResult errInfo successCount failCount results)
     lines = GLTi_strSplitLines(content)
@@ -336,7 +324,6 @@ procedure(GLTi_executeFile(content)
       results)
   )
 )
-
 procedure(GLTi_executeExpr(content)
   let((result)
     result = errset(evalstring(content) nil)

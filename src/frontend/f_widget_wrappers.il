@@ -1,18 +1,14 @@
-;; ===================================================================
 ;; f_widget_wrappers.il — 通用表单/对话框/报告字段帮助函数
 ;;
 ;; 职责：表单字段通用读写与使能、报告字段摘要、路径 Hint 刷新、选中项映射、
 ;;       文件查看与对话框薄封装（不再为每个控件写单行包装）
 ;; 依赖：f_globals.il、u_string.il、u_path.il
-;; ===================================================================
 
 ;; ---------- 对话框/文件薄封装 ----------
-
 procedure(GLTf_openFileView(path)
   errset(view(GLTi_pathToAbsolute(path)) nil)
   nil
 )
-
 procedure(GLTf_showWarningDialog(title message)
   hiDisplayAppDBox(?name 'GLT_WarningDialog
     ?dialogType hicWarningDialog
@@ -20,7 +16,6 @@ procedure(GLTf_showWarningDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_showInfoDialog(title message)
   hiDisplayAppDBox(?name 'GLT_InfoDialog
     ?dialogType hicInformationDialog
@@ -28,7 +23,6 @@ procedure(GLTf_showInfoDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_askYesNoDialog(title message)
   hiDisplayAppDBox(?name 'GLT_YesNoDialog
     ?dialogType hicQuestionDialog
@@ -36,7 +30,6 @@ procedure(GLTf_askYesNoDialog(title message)
     ?dboxBanner title
     ?dboxText message)
 )
-
 procedure(GLTf_askOkCancelDialog(title message okText)
   eq(hiDisplayUserDBox(
     ?name 'GLT_OkCancelDialog
@@ -50,7 +43,6 @@ procedure(GLTf_askOkCancelDialog(title message okText)
 
 ;; ---------- 配置窗口字段通用访问 ----------
 ;; page 为 configTab 下的 tabPage_* 符号，field 为控件字段名符号。
-
 procedure(GLTf_fieldGet(page field)
   let((form tabPage)
     form = GLTv_windowForm
@@ -62,35 +54,30 @@ procedure(GLTf_fieldGet(page field)
     )
   )
 )
-
 procedure(GLTf_fieldRead(page field)
   let((f)
     f = GLTf_fieldGet(page field)
     if(f then f->value else nil)
   )
 )
-
 procedure(GLTf_fieldSet(page field value)
   let((f)
     f = GLTf_fieldGet(page field)
     when(f f->value = value)
   )
 )
-
 procedure(GLTf_fieldSetEnabled(page field flag)
   let((f)
     f = GLTf_fieldGet(page field)
     when(f f->enabled = flag)
   )
 )
-
 procedure(GLTf_fieldSetText(page field text)
   let((f)
     f = GLTf_fieldGet(page field)
     when(f f->buttonText = text)
   )
 )
-
 procedure(GLTf_reportFill(page field data)
   let((f)
     f = GLTf_fieldGet(page field)
@@ -100,14 +87,12 @@ procedure(GLTf_reportFill(page field data)
     )
   )
 )
-
 procedure(GLTf_reportSelected(page field)
   let((f)
     f = GLTf_fieldGet(page field)
     if(f hiReportGetSelectedItems(f) else nil)
   )
 )
-
 procedure(GLTf_reportChoices(page field)
   let((f)
     f = GLTf_fieldGet(page field)
@@ -151,7 +136,7 @@ procedure(GLTf_selectedRecords(selected choices records keys cols)
       row = nth(idx choices)
       foreach(rec records
         matched = t
-        let((i))
+        let((i)
           for(i 0 length(keys) - 1
             unless(GLTi_strEqual(GLTi_assocGet(nth(i keys) rec) nth(nth(i cols) row))
               matched = nil)

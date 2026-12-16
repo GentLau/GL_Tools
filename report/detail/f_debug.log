@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:51.889
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.889
+\# Program start time:     UTC 2026.12.16 12:47:13.206
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:13.206
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_debug_tb.il -log /tmp/glt_p005_iso/logs/f_debug.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_debug_tb.il -log /tmp/glt_dev/logs/f_debug.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1000000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,522 MB
-\# Available memory:	     25,914 MB
+\# Initial sbrk value:	      1,181 MB
+\# Available memory:	     24,615 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,790 MB
-\# Max mem available:	     26,034 MB
+\# Maximum memory size:	     27,130 MB
+\# Max mem available:	     24,735 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4047053
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		86712
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -57,9 +57,10 @@
 \o Loading ams.cxt 
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
+\# Memory report: using         233 MB, process size 1,963 MB at UTC 2026.12.16 12:47:15.016
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:13.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,21 +72,16 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.295
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:53.311424] Periodic Lic check successful
-\# [19:40:53.311438] Feature usage summary:
-\# [19:40:53.311439] 111
-\i ;; f_basic_config_debug_tb.il - targeted debug for hint label path
+\# [20:47:15.190617] Periodic Lic check successful
+\# [20:47:15.714918] Feature usage summary:
+\# [20:47:15.714918] 111
+\i ;; f_basic_config_debug_tb.il — Page1 路径 Hint / 规范化回归
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
-\p > 
-\i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\t t
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -107,302 +103,200 @@
 \i )
 \t t
 \p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
-\o function GLTf_openFileView redefined
-\o function GLTf_showWarningDialog redefined
-\o function GLTf_showInfoDialog redefined
-\o function GLTf_askYesNoDialog redefined
-\o function GLTf_askOkCancelDialog redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
+\i unless(boundp('GLTi_writeLog)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_log.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTv_doneInProgress)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
+\i )
+\t t
+\p > 
+\i unless(boundp('GLTf_fieldRead)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
+\i )
 \t t
 \p > 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
-\o function TB_reset redefined
-\o function TB_assert redefined
-\o function TB_report redefined
-\o function TB_setDialogAnswer redefined
-\o function TB_popDialogAnswer redefined
-\o function TB_dialogCalled redefined
-\o function TB_lastDialog redefined
-\o function TB_lastDialogTitle redefined
-\o function TB_lastDialogMessage redefined
+\o TB_SHELL_BUILD 2026-12-16
 \o function GLTf_openFileView redefined
 \o function GLTf_showWarningDialog redefined
 \o function GLTf_showInfoDialog redefined
 \o function GLTf_askYesNoDialog redefined
 \o function GLTf_askOkCancelDialog redefined
-\o function GLTf_cacheDirFieldRead redefined
-\o function GLTf_logFileFieldRead redefined
-\o function GLTf_logToFileCheckRead redefined
-\o function GLTf_logToCIWCheckRead redefined
-\o function GLTf_maxLogLinesFieldRead redefined
-\o function GLTf_configFileFieldFill redefined
-\o function GLTf_cacheDirFieldFill redefined
-\o function GLTf_cacheDirHintLabelFill redefined
-\o function GLTf_logFileFieldFill redefined
-\o function GLTf_logFileHintLabelFill redefined
-\o function GLTf_logToFileCheckFill redefined
-\o function GLTf_logToCIWCheckFill redefined
-\o function GLTf_maxLogLinesFieldFill redefined
-\o function GLTf_sourceDirInputFieldRead redefined
-\o function GLTf_scriptPathFieldRead redefined
-\o function GLTf_sourceDirInputFieldFill redefined
-\o function GLTf_sourceDirsReportFieldFill redefined
-\o function GLTf_skillStatusLabelFill redefined
-\o function GLTf_scriptPathFieldFill redefined
-\o function GLTf_skillReportFieldFill redefined
-\o function GLTf_removeSourceButtonSetEnabled redefined
-\o function GLTf_removeScriptButtonSetEnabled redefined
-\o function GLTf_sourceDirsReportFieldReadSelectedItems redefined
-\o function GLTf_skillReportFieldReadSelectedItems redefined
-\o function GLTf_cmdSavePathFieldRead redefined
-\o function GLTf_cmdNameFieldRead redefined
-\o function GLTf_cmdReminderCheckRead redefined
-\o function GLTf_cmdCommandFieldRead redefined
-\o function GLTf_cmdSavePathFieldFill redefined
-\o function GLTf_cmdSavePathHintLabelFill redefined
-\o function GLTf_cmdNameFieldFill redefined
-\o function GLTf_cmdReminderCheckFill redefined
-\o function GLTf_cmdCommandFieldFill redefined
-\o function GLTf_cmdHintLabelFill redefined
-\o function GLTf_cmdPresetsReportFieldFill redefined
-\o function GLTf_cmdRemoveButtonSetEnabled redefined
-\o function GLTf_cmdInsertToMenuButtonSetEnabled redefined
-\o function GLTf_cmdRemoveFromMenuButtonSetEnabled redefined
-\o function GLTf_cmdToggleAllButtonSetEnabled redefined
-\o function GLTf_cmdTransferButtonSetEnabled redefined
-\o function GLTf_cmdPresetsReportFieldReadSelectedItems redefined
-\o function TB_makeFullWindowForm redefined
+\o function GLTf_fieldRead redefined
+\o function GLTf_fieldSet redefined
+\o function GLTf_fieldSetEnabled redefined
+\o function GLTf_fieldSetText redefined
+\o function GLTf_reportFill redefined
+\o function GLTf_reportSelected redefined
+\o function GLTf_reportChoices redefined
 \t t
 \p > 
-\i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
+\i unless(boundp('GLTf_cacheDirFieldBlurCB)
+\i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
+\i )
 \t t
 \p > 
-\i ;; Local debug overrides for this module only.
-\i procedure(GLTf_cacheDirFieldRead()
-\i   printf("DEBUG Read cacheDirField => %L\n" TB_cacheDirField_value)
-\i   TB_cacheDirField_value
-\i )
-\o function GLTf_cacheDirFieldRead redefined
-\t GLTf_cacheDirFieldRead
-\p > 
-\i procedure(GLTf_cacheDirHintLabelFill(value)
-\i   printf("DEBUG Fill cacheDirHintLabel <= %L\n" value)
-\i   TB_cacheDirHintLabel_value = value
-\i )
-\o function GLTf_cacheDirHintLabelFill redefined
-\t GLTf_cacheDirHintLabelFill
-\p > 
-\i procedure(GLTf_logFileFieldRead()
-\i   printf("DEBUG Read logFileField => %L\n" TB_logFileField_value)
-\i   TB_logFileField_value
-\i )
-\o function GLTf_logFileFieldRead redefined
-\t GLTf_logFileFieldRead
-\p > 
-\i procedure(GLTf_logFileHintLabelFill(value)
-\i   printf("DEBUG Fill logFileHintLabel <= %L\n" value)
-\i   TB_logFileHintLabel_value = value
-\i )
-\o function GLTf_logFileHintLabelFill redefined
-\t GLTf_logFileHintLabelFill
-\p > 
-\i procedure(TB_debug_cacheDirFieldChangedCB()
-\i   printf("\n===== DEBUG cacheDirFieldChangedCB =====\n")
+\i procedure(TB_basiccfgEnv()
 \i   TB_reset()
+\i   GLTv_config = list(
+\i     list('cacheDir "/saved/cache")
+\i     list('logConfig list(
+\i       list('logFilePath "/saved/log")
+\i       list('logToFile nil)
+\i       list('logToCIW nil)
+\i       list('maxLogLines 500)
+\i     ))
+\i   )
+\i   GLTv_bootstrap = list(
+\i     list('defaults list(
+\i       list('logConfig list(
+\i         list('GLT_debug nil)
+\i         list('logFilePath "./GLT.log")
+\i         list('logToFile t)
+\i         list('logToCIW t)
+\i         list('maxLogLines 500)
+\i       ))
+\i     ))
+\i   )
+\i )
+\t TB_basiccfgEnv
+\p > 
+\i procedure(TB_test_cacheDirHintCB()
+\i   TB_basiccfgEnv()
+\i   GLTf_cacheDirFieldChangedCB(nil nil "" nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Empty") "empty -> Empty")
+\i   GLTf_cacheDirFieldChangedCB(nil nil "/saved/cache" nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "same valid -> empty")
+\i   GLTf_cacheDirFieldChangedCB(nil nil "/new/cache" nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "diff valid -> Save required")
+\i   GLTf_cacheDirFieldChangedCB(nil nil "bad" nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Invalid path format") "bad path -> Invalid")
+\i   TB_report("GLTf_cacheDirFieldChangedCB")
+\i )
+\t TB_test_cacheDirHintCB
+\p > 
+\i procedure(TB_test_cacheDirBlurCB()
+\i   TB_basiccfgEnv()
 \i   TB_cacheDirField_value = "/test/cache"
-\i   GLTv_config = list(list('cacheDir "/saved/cache"))
-\i   printf("DEBUG before: current=%L saved=%L\n"
-\i     TB_cacheDirField_value
-\i     GLTi_assocGet('cacheDir GLTv_config)
-\i   )
-\i   let((result)
-\i     result = GLTf_cacheDirFieldChangedCB(nil nil "/test/cache" nil)
-\i     printf("DEBUG result => %L\n" result)
-\i   )
-\i   printf("DEBUG final TB_cacheDirHintLabel_value => %L\n" TB_cacheDirHintLabel_value)
+\i   GLTf_cacheDirFieldBlurCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/test/cache/") "valid dir gets trailing slash")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "different valid -> Save required")
+\i   TB_basiccfgEnv()
+\i   TB_cacheDirField_value = "bad"
+\i   GLTf_cacheDirFieldBlurCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_cacheDirField_value "/saved/cache") "invalid -> fallback to saved")
+\i   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "fallback same as saved -> empty")
+\i   TB_report("GLTf_cacheDirFieldBlurCB")
 \i )
-\t TB_debug_cacheDirFieldChangedCB
+\t TB_test_cacheDirBlurCB
 \p > 
-\i procedure(TB_debug_cacheDirHintLabelRefresh_all()
-\i   printf("\n===== DEBUG cacheDirHintLabelRefresh(all) =====\n")
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_cacheDirHintLabelRefresh("" "/saved")
-\i     printf("DEBUG empty => %L\n" result)
-\i     printf("DEBUG empty label => %L\n" TB_cacheDirHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_cacheDirHintLabelRefresh("/same" "/same")
-\i     printf("DEBUG same => %L\n" result)
-\i     printf("DEBUG same label => %L\n" TB_cacheDirHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_cacheDirHintLabelRefresh("/new" "/old")
-\i     printf("DEBUG diff => %L\n" result)
-\i     printf("DEBUG diff label => %L\n" TB_cacheDirHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_cacheDirHintLabelRefresh("bad" "/saved")
-\i     printf("DEBUG bad => %L\n" result)
-\i     printf("DEBUG bad label => %L\n" TB_cacheDirHintLabel_value)
-\i   )
+\i procedure(TB_test_logFileHintCB()
+\i   TB_basiccfgEnv()
+\i   GLTf_logFileFieldChangedCB(nil nil "" nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Empty") "empty -> Empty")
+\i   GLTf_logFileFieldChangedCB(nil nil "/saved/log" nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "same valid -> empty")
+\i   GLTf_logFileFieldChangedCB(nil nil "/new/log" nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "diff valid -> Save required")
+\i   GLTf_logFileFieldChangedCB(nil nil "bad" nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Invalid path format") "bad path -> Invalid")
+\i   TB_report("GLTf_logFileFieldChangedCB")
 \i )
-\t TB_debug_cacheDirHintLabelRefresh_all
+\t TB_test_logFileHintCB
 \p > 
-\i procedure(TB_debug_logFileFieldChangedCB()
-\i   printf("\n===== DEBUG logFileFieldChangedCB =====\n")
-\i   TB_reset()
+\i procedure(TB_test_logFileBlurCB()
+\i   TB_basiccfgEnv()
 \i   TB_logFileField_value = "/test/log"
-\i   GLTv_config = list(list('logConfig list(list('logFilePath "/saved/log"))))
-\i   printf("DEBUG before: current=%L saved=%L\n"
-\i     TB_logFileField_value
-\i     GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
-\i   )
-\i   let((result)
-\i     result = GLTf_logFileFieldChangedCB(nil nil "/test/log" nil)
-\i     printf("DEBUG result => %L\n" result)
-\i   )
-\i   printf("DEBUG final TB_logFileHintLabel_value => %L\n" TB_logFileHintLabel_value)
+\i   GLTf_logFileFieldBlurCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/test/log") "valid log path kept")
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "different valid -> Save required")
+\i   TB_basiccfgEnv()
+\i   TB_logFileField_value = "bad"
+\i   GLTf_logFileFieldBlurCB(nil nil)
+\i   TB_assert(GLTi_strEqual(TB_logFileField_value "/saved/log") "invalid log path -> fallback")
+\i   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "fallback same as saved -> empty")
+\i   TB_report("GLTf_logFileFieldBlurCB")
 \i )
-\t TB_debug_logFileFieldChangedCB
+\t TB_test_logFileBlurCB
 \p > 
-\i procedure(TB_debug_logFileHintLabelRefresh_all()
-\i   printf("\n===== DEBUG logFileHintLabelRefresh(all) =====\n")
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_logFileHintLabelRefresh("" "/saved")
-\i     printf("DEBUG empty => %L\n" result)
-\i     printf("DEBUG empty label => %L\n" TB_logFileHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_logFileHintLabelRefresh("/same" "/same")
-\i     printf("DEBUG same => %L\n" result)
-\i     printf("DEBUG same label => %L\n" TB_logFileHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_logFileHintLabelRefresh("/new" "/old")
-\i     printf("DEBUG diff => %L\n" result)
-\i     printf("DEBUG diff label => %L\n" TB_logFileHintLabel_value)
-\i   )
-\i   TB_reset()
-\i   let((result)
-\i     result = GLTf_logFileHintLabelRefresh("bad" "/saved")
-\i     printf("DEBUG bad => %L\n" result)
-\i     printf("DEBUG bad label => %L\n" TB_logFileHintLabel_value)
-\i   )
+\i procedure(TB_test_maxLogLinesCB()
+\i   TB_basiccfgEnv()
+\i   TB_assert(GLTf_maxLogLinesFieldChangedCB(nil nil "0" nil) "0 valid")
+\i   TB_assert(GLTf_maxLogLinesFieldChangedCB(nil nil "123" nil) "123 valid")
+\i   TB_assert(eq(GLTf_maxLogLinesFieldChangedCB(nil nil "-1" nil) nil) "negative rejected")
+\i   TB_assert(eq(GLTf_maxLogLinesFieldChangedCB(nil nil "abc" nil) nil) "text rejected")
+\i   TB_assert(eq(GLTf_maxLogLinesFieldChangedCB(nil nil "007" nil) nil) "leading zero rejected")
+\i   TB_assert(equal(GLTf_maxLogLinesFieldChangedCB(nil nil "" nil) 500) "empty returns defaults")
+\i   TB_report("GLTf_maxLogLinesFieldChangedCB")
 \i )
-\t TB_debug_logFileHintLabelRefresh_all
+\t TB_test_maxLogLinesCB
 \p > 
 \i procedure(TB_run_basic_config_debug()
 \i   printf("\n########## f_basic_config debug ##########\n")
-\i   printf("TB_DEBUG_BUILD 2026-06-08 14:35:00\n")
-\i   TB_debug_cacheDirFieldChangedCB()
-\i   TB_debug_cacheDirHintLabelRefresh_all()
-\i   TB_debug_logFileFieldChangedCB()
-\i   TB_debug_logFileHintLabelRefresh_all()
-\i   printf("\n")
+\i   printf("TB_DEBUG_BUILD 2026-12-16\n")
+\i   TB_test_cacheDirHintCB()
+\i   TB_test_cacheDirBlurCB()
+\i   TB_test_logFileHintCB()
+\i   TB_test_logFileBlurCB()
+\i   TB_test_maxLogLinesCB()
+\i   TB_report("f_basic_config_debug")
 \i )
 \t TB_run_basic_config_debug
 \p > 
 \i TB_run_basic_config_debug()
 \o 
 \o ########## f_basic_config debug ##########
-\o TB_DEBUG_BUILD 2026-06-08 14:35:00
+\o TB_DEBUG_BUILD 2026-12-16
+\o   [PASS] empty -> Empty
+\o   [PASS] same valid -> empty
+\o   [PASS] diff valid -> Save required
+\o   [PASS] bad path -> Invalid
 \o 
-\o ===== DEBUG cacheDirFieldChangedCB =====
-\o DEBUG before: current="/test/cache" saved="/saved/cache"
-\o DEBUG Fill cacheDirHintLabel <= "Save required"
-\o DEBUG result => t
-\o DEBUG final TB_cacheDirHintLabel_value => "Save required"
+\o ===== GLTf_cacheDirFieldChangedCB =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] valid dir gets trailing slash
+\o   [PASS] different valid -> Save required
+\o   [PASS] invalid -> fallback to saved
+\o   [PASS] fallback same as saved -> empty
 \o 
-\o ===== DEBUG cacheDirHintLabelRefresh(all) =====
-\o DEBUG Fill cacheDirHintLabel <= "Empty"
-\o DEBUG empty => "Empty"
-\o DEBUG empty label => "Empty"
-\o DEBUG Fill cacheDirHintLabel <= ""
-\o DEBUG same => ""
-\o DEBUG same label => ""
-\o DEBUG Fill cacheDirHintLabel <= "Save required"
-\o DEBUG diff => "Save required"
-\o DEBUG diff label => "Save required"
-\o DEBUG Fill cacheDirHintLabel <= "Invalid path format"
-\o DEBUG bad => "Invalid path format"
-\o DEBUG bad label => "Invalid path format"
+\o ===== GLTf_cacheDirFieldBlurCB =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] empty -> Empty
+\o   [PASS] same valid -> empty
+\o   [PASS] diff valid -> Save required
+\o   [PASS] bad path -> Invalid
 \o 
-\o ===== DEBUG logFileFieldChangedCB =====
-\o DEBUG before: current="/test/log" saved="/saved/log"
-\o DEBUG Fill logFileHintLabel <= "Save required"
-\o DEBUG result => t
-\o DEBUG final TB_logFileHintLabel_value => "Save required"
+\o ===== GLTf_logFileFieldChangedCB =====
+\o Total: 4  Passed: 4  Failed: 0
+\o   [PASS] valid log path kept
+\o   [PASS] different valid -> Save required
+\o   [PASS] invalid log path -> fallback
+\o   [PASS] fallback same as saved -> empty
 \o 
-\o ===== DEBUG logFileHintLabelRefresh(all) =====
-\o DEBUG Fill logFileHintLabel <= "Empty"
-\o DEBUG empty => "Empty"
-\o DEBUG empty label => "Empty"
-\o DEBUG Fill logFileHintLabel <= ""
-\o DEBUG same => ""
-\o DEBUG same label => ""
-\o DEBUG Fill logFileHintLabel <= "Save required"
-\o DEBUG diff => "Save required"
-\o DEBUG diff label => "Save required"
-\o DEBUG Fill logFileHintLabel <= "Invalid path format"
-\o DEBUG bad => "Invalid path format"
-\o DEBUG bad label => "Invalid path format"
+\o ===== GLTf_logFileFieldBlurCB =====
+\o Total: 2  Passed: 2  Failed: 0
+\o   [PASS] 0 valid
+\o   [PASS] 123 valid
+\o   [PASS] negative rejected
+\o   [PASS] text rejected
+\o   [PASS] leading zero rejected
+\o   [PASS] empty returns defaults
 \o 
+\o ===== GLTf_maxLogLinesFieldChangedCB =====
+\o Total: 6  Passed: 6  Failed: 0
+\o 
+\o ===== f_basic_config_debug =====
+\o Total: 6  Passed: 6  Failed: 0
 \t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [19:40:54.326113] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:54.326119] Feature usage summary:
-\# [19:40:54.326124] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.326
+\# [20:47:16.199218] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:16.723516] Feature usage summary:
+\# [20:47:16.723516] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:16.723
 \# Memory report: peak usage         274 MB, process size 2,012 MB

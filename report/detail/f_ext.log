@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:55.074
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:55.074
+\# Program start time:     UTC 2026.12.16 12:47:17.551
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:17.551
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_ext_interface_tb.il -log /tmp/glt_p005_iso/logs/f_ext.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_ext_interface_tb.il -log /tmp/glt_dev/logs/f_ext.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        652 MB
-\# Available memory:	     25,905 MB
+\# Initial sbrk value:	        794 MB
+\# Available memory:	     24,608 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,659 MB
-\# Max mem available:	     26,025 MB
+\# Maximum memory size:	     27,517 MB
+\# Max mem available:	     24,729 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4049648
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		89193
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:55.477122] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
+\# [20:47:17.477098] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -74,18 +74,18 @@
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:56.348025] Periodic Lic check successful
-\# [19:40:56.872326] Feature usage summary:
-\# [19:40:56.872326] 111
 \i ;; f_ext_interface_tb.il — Ext Interface 测试（新 API：parent 路径 + 自动 id）
+\# [20:47:18.002225] Periodic Lic check successful
+\# [20:47:18.002238] Feature usage summary:
+\# [20:47:18.002238] 111
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i unless(boundp('TB_reset)
 \i   loadi(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \i )
-\o TB_SHELL_BUILD 2026-06-08 14:18:00
+\o TB_SHELL_BUILD 2026-12-16
 \t t
 \p > 
 \i unless(boundp('GLTi_strEqual)
@@ -121,13 +121,27 @@
 \i )
 \t t
 \p > 
+\i unless(boundp('GLTi_loadConfig)
+\i   loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
+\i )
+\t t
+\p > 
 \i unless(boundp('GLTf_menuBuildNode)
 \i   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
 \i )
 \t t
 \p > 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_ext_log.txt")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_ext_log.txt"
+\t "/tmp/glt_dev/GLT_env/temp/tb_ext_log.txt"
+\p > 
+\i GLT_tb_p007Dir = strcat(GLT_tb_envRoot "/temp/tb_p007_registry")
+\t "/tmp/glt_dev/GLT_env/temp/tb_p007_registry"
+\p > 
+\i GLT_tb_p007Config = strcat(GLT_tb_p007Dir "/config.cfg")
+\t "/tmp/glt_dev/GLT_env/temp/tb_p007_registry/config.cfg"
+\p > 
+\i GLT_tb_p007Registry = strcat(GLT_tb_p007Dir "/GLT_registry.dat")
+\t "/tmp/glt_dev/GLT_env/temp/tb_p007_registry/GLT_registry.dat"
 \p > 
 \i ;; P-004 回归：菜单注册/注销只更新注册表，不应自动调用 GLTf_rebuildMenu
 \i TB_ext_rebuildMenu_called = nil
@@ -229,6 +243,7 @@
 \i   ; double-slash → root
 \i   TB_assert(eq(GLTf_parseParentPath("//") nil) "// → root")
 \i   TB_report("GLTf_parseParentPath")
+\# Memory report: using         274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:19.012
 \i )
 \t TB_test_parseParentPath
 \p > 
@@ -237,9 +252,9 @@
 \i   TB_reset()
 \i   let((nodes found)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("c" "Gamma" 'submenu nil t nil))
+\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+\i       GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+\i       GLTf_menuBuildNode("c" "Gamma" 'submenu nil nil))
 \i     found = GLTf_findNodeAtLevel(nodes "Beta")
 \i     TB_assert(neq(found nil) "found Beta")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('id found) "b") "id = b")
@@ -257,11 +272,9 @@
 \i   TB_reset()
 \i   let((nodes found)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("tools" "Tools" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("import" "Import" 'submenu nil t
-\i             list(
-\i               GLTf_menuBuildNode("gds" "GDSII" 'item 'cb t nil))))))
+\i       GLTf_menuBuildNode("tools" "Tools" 'submenu nil list(
+\i           GLTf_menuBuildNode("import" "Import" 'submenu nil list(
+\i               GLTf_menuBuildNode("gds" "GDSII" 'item 'cb nil))))))
 \i     found = GLTf_findNodeByPath(nodes list("Tools"))
 \i     TB_assert(neq(found nil) "found Tools")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('id found) "tools") "Tools id = tools")
@@ -286,7 +299,7 @@
 \i   ;; === 分支 A2: parent=nil（reload 检测关闭，行为同旧版）===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Test" "Test" 'item 'cb nil))
 \i     ; A2-1: 无冲突 → 返回原始 id
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Other" nil nil)
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Other") "parent=nil: no conflict → unchanged")
@@ -295,23 +308,22 @@
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_2") "parent=nil: conflict → _2")
 \i     ; A2-3: 多重冲突 → _3
 \i     nodes = append1(nodes
-\i       GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Test_2" "Test2" 'item 'cb nil))
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Test" nil nil)
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Test_3") "parent=nil: double conflict → _3")
 \i   )
 \i   ; A2-4: 深层冲突 → _2
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb t nil))))
+\i       GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Deep" "Deep" 'item 'cb nil))))
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Deep" nil nil)
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Deep_2") "parent=nil: deep tree conflict → _2")
 \i   )
 \i   ;; === 分支 D2a: 根层级 reload（parent="/"）===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("GLT_Menu_ext_MyTool" "MyTool" 'item 'cb nil))
 \i     ; 目标位置同 label 同 id → reload（返回原始 id，不漂移）
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_MyTool" "/" "MyTool")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_MyTool") "root: same label+id → reload (no suffix)")
@@ -319,7 +331,7 @@
 \i   ;; === 分支 D2b: 根层级真冲突（同 parent、不同 label）===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Alpha" "Alpha" 'item 'cb nil))
 \i     ; 目标位置 label="Beta" ≠ "Alpha"，不匹配 → 真冲突 → _2
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Alpha" "/" "Beta")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Alpha_2") "root: diff label → true conflict _2")
@@ -327,9 +339,8 @@
 \i   ;; === 分支 D1a: 嵌套 reload（parent="/Group/"）===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb t nil))))
+\i       GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Child" "Child" 'item 'cb nil))))
 \i     ; 目标位置同 label 同 id → reload
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Child" "/Group/" "Child")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Child") "nested: same label+id → reload (no suffix)")
@@ -337,9 +348,8 @@
 \i   ;; === 分支 D1b: 嵌套真冲突（parent 存在、不同 label）===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("group" "Group" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb t nil))))
+\i       GLTf_menuBuildNode("group" "Group" 'submenu nil list(
+\i           GLTf_menuBuildNode("GLT_Menu_ext_Group_Item" "Item" 'item 'cb nil))))
 \i     ; 目标位置 label="Other" ≠ "Item" → 真冲突 → _2
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Group_Item" "/Group/" "Other")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Group_Item_2") "nested: diff label → true conflict _2")
@@ -347,7 +357,7 @@
 \i   ;; === 分支 C2: 嵌套路径不存在、但有 id 冲突 ===
 \i   let((nodes id)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("GLT_Menu_ext_Remote" "Remote" 'item 'cb nil))
 \i     ; "/NoExist/" 路径不存在 → findNodeByPath → nil → 跳过 reload 检测 → _2
 \i     id = GLTf_resolveIdConflict(nodes "GLT_Menu_ext_Remote" "/NoExist/" "Remote")
 \i     TB_assert(GLTi_strEqual(id "GLT_Menu_ext_Remote_2") "nested: path missing → true conflict _2")
@@ -361,10 +371,9 @@
 \i   TB_reset()
 \i   let((nodes node)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("A" "Alpha" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("B" "Beta" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("B1" "Beta-1" 'item 'cb t nil))))
+\i       GLTf_menuBuildNode("A" "Alpha" 'item 'cb nil)
+\i       GLTf_menuBuildNode("B" "Beta" 'submenu nil list(
+\i           GLTf_menuBuildNode("B1" "Beta-1" 'item 'cb nil))))
 \i     TB_assert(neq(GLTf_findNodeById(nodes "A") nil) "found at root")
 \i     TB_assert(neq(GLTf_findNodeById(nodes "B1") nil) "found in deep children")
 \i     TB_assert(eq(GLTf_findNodeById(nodes "noexist") nil) "not found")
@@ -380,9 +389,9 @@
 \i   TB_reset()
 \i   let((nodes r)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("c" "Gamma" 'item 'cb t nil))
+\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+\i       GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+\i       GLTf_menuBuildNode("c" "Gamma" 'item 'cb nil))
 \i     r = GLTf_removeNodeByLabel(nodes "Beta")
 \i     TB_assert(eq(length(r) 2) "remove mid → 2 remain")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('id car(r)) "a") "Alpha kept")
@@ -401,11 +410,10 @@
 \i   TB_reset()
 \i   let((nodes newKids result)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cbA t nil)
-\i       GLTf_menuBuildNode("b" "Beta" 'submenu nil t
-\i         list(GLTf_menuBuildNode("b1" "B1" 'item 'cbB t nil)))
-\i       GLTf_menuBuildNode("c" "Gamma" 'item 'cbC nil nil))
-\i     newKids = list(GLTf_menuBuildNode("new" "NewKid" 'item 'cbNew t nil))
+\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cbA nil)
+\i       GLTf_menuBuildNode("b" "Beta" 'submenu nil list(GLTf_menuBuildNode("b1" "B1" 'item 'cbB nil)))
+\i       GLTf_menuBuildNode("c" "Gamma" 'item 'cbC nil))
+\i     newKids = list(GLTf_menuBuildNode("new" "NewKid" 'item 'cbNew nil))
 \i     result = GLTf_replaceNodeChildren(nodes "Beta" newKids)
 \i     TB_assert(eq(length(result) 3) "3 nodes remain")
 \i     ; Beta replaced with new children
@@ -413,13 +421,11 @@
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('label beta) "Beta") "label preserved")
 \i       TB_assert(eq(GLTi_assocGet('type beta) 'submenu) "type preserved")
 \i       TB_assert(eq(GLTi_assocGet('callback beta) nil) "callback preserved")
-\i       TB_assert(eq(GLTi_assocGet('enabled beta) t) "enabled preserved")
 \i       TB_assert(eq(length(GLTi_assocGet('children beta)) 1) "children replaced")
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('label car(GLTi_assocGet('children beta))) "NewKid") "new child"))
 \i     ; Alpha untouched
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(result)) "Alpha") "Alpha untouched")
-\i     ; Gamma untouched (enabled=nil preserved)
-\i     TB_assert(eq(GLTi_assocGet('enabled caddr(result)) nil) "Gamma enabled=nil preserved")
+\i     ; Gamma untouched
 \i     ; Label not found → original list unchanged
 \i     let((r2) r2 = GLTf_replaceNodeChildren(nodes "NoExist" nil)
 \i       TB_assert(eq(length(r2) 3) "no match → all kept"))
@@ -433,14 +439,14 @@
 \i   TB_reset()
 \i   ; 1. Root-level insert (segments=nil)
 \i   let((r newNode)
-\i     newNode = GLTf_menuBuildNode("test" "Test" 'item 'cb t nil)
+\i     newNode = GLTf_menuBuildNode("test" "Test" 'item 'cb nil)
 \i     r = GLTf_ensurePathExists(nil nil newNode)
 \i     TB_assert(eq(cadr(r) t) "root insert → success")
 \i     TB_assert(eq(length(car(r)) 1) "1 item")
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label car(car(r))) "Test") "label correct"))
 \i   ; 2. Two-level path auto-create
 \i   let((r newNode items aNode)
-\i     newNode = GLTf_menuBuildNode("leaf" "Leaf" 'item 'cb t nil)
+\i     newNode = GLTf_menuBuildNode("leaf" "Leaf" 'item 'cb nil)
 \i     r = GLTf_ensurePathExists(nil list("A" "B") newNode)
 \i     TB_assert(eq(cadr(r) t) "2-level create → success")
 \i     items = car(r)
@@ -452,15 +458,15 @@
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('label car(GLTi_assocGet('children bNode))) "Leaf") "Leaf inserted")))
 \i   ; 3. Path blocked by non-submenu
 \i   let((nodes newNode r)
-\i     nodes = list(GLTf_menuBuildNode("block" "Block" 'item 'cb t nil))
-\i     newNode = GLTf_menuBuildNode("kid" "Kid" 'item 'cb t nil)
+\i     nodes = list(GLTf_menuBuildNode("block" "Block" 'item 'cb nil))
+\i     newNode = GLTf_menuBuildNode("kid" "Kid" 'item 'cb nil)
 \i     r = GLTf_ensurePathExists(nodes list("Block") newNode)
 \i     TB_assert(eq(cadr(r) nil) "non-submenu → failure")
 \i     TB_assert(GLTi_strEqual(caddr(r) "Block") "errorSegment = Block"))
 \i   ; 4. Overwrite at target level
 \i   let((nodes newNode r)
-\i     nodes = list(GLTf_menuBuildNode("old" "Target" 'item 'cb1 t nil))
-\i     newNode = GLTf_menuBuildNode("new" "Target" 'item 'cb2 t nil)
+\i     nodes = list(GLTf_menuBuildNode("old" "Target" 'item 'cb1 nil))
+\i     newNode = GLTf_menuBuildNode("new" "Target" 'item 'cb2 nil)
 \i     r = GLTf_ensurePathExists(nodes nil newNode)
 \i     TB_assert(eq(cadr(r) t) "overwrite → success")
 \i     TB_assert(eq(length(car(r)) 1) "1 item after overwrite")
@@ -474,11 +480,10 @@
 \i   TB_reset()
 \i   let((nodes r)
 \i     nodes = list(
-\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb t nil)
-\i       GLTf_menuBuildNode("sub" "Sub" 'submenu nil t
-\i         list(
-\i           GLTf_menuBuildNode("b" "Beta" 'item 'cb t nil)
-\i           GLTf_menuBuildNode("c" "Gamma" 'item 'cb t nil))))
+\i       GLTf_menuBuildNode("a" "Alpha" 'item 'cb nil)
+\i       GLTf_menuBuildNode("sub" "Sub" 'submenu nil list(
+\i           GLTf_menuBuildNode("b" "Beta" 'item 'cb nil)
+\i           GLTf_menuBuildNode("c" "Gamma" 'item 'cb nil))))
 \i     ; 1. Remove leaf → sibling preserved
 \i     r = GLTf_removeFromTree(nodes "b")
 \i     TB_assert(eq(length(r) 2) "root count unchanged after leaf removal")
@@ -598,7 +603,6 @@
 \i     TB_assert(GLTi_strEqual(GLTi_assocGet('label node) "MyTool") "label = MyTool")
 \i     TB_assert(eq(GLTi_assocGet('type node) 'item) "type = item")
 \i     TB_assert(eq(GLTi_assocGet('callback node) 'GLTf_emptyCallback) "callback = placeholder")
-\i     TB_assert(eq(GLTi_assocGet('enabled node) t) "enabled = t")
 \i     TB_assert(eq(GLTi_assocGet('children node) nil) "no children")
 \i   )
 \i   TB_report("GLT_addMenuItem(root_item)")
@@ -1303,7 +1307,7 @@
 \t TB_test_addMenuItem_explicit_id
 \p > 
 \i ;; ===================================================================
-\i ;; @key 调用行为测试（顺序无关、enabled nil、parent nil 显式）
+\i ;; @key 调用行为测试（顺序无关、parent nil 显式）
 \i ;; ===================================================================
 \i procedure(TB_test_addMenuItem_keyword_behavior()
 \i   TB_reset()
@@ -1323,29 +1327,21 @@
 \i       TB_assert(eq(GLTi_assocGet('type cadr(children)) 'separator) "OrderB = separator")
 \i     )
 \i   )
-\i   ; 2. ?enabled nil 显式传 nil → 存储 nil（不再被默认值 t 覆盖）
-\i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
-\i   let((ret node)
-\i     ret = GLT_addMenuItem("Disabled" ?enabled nil)
-\i     TB_assert(eq(car(ret) t) "disabled item → success")
-\i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
-\i     TB_assert(eq(GLTi_assocGet('enabled node) nil) "enabled = nil")
-\i   )
-\i   ; 3. ?parent nil 显式传 nil → 等价于根层级（"/"）
+\i   ; 2. ?parent nil 显式传 nil → 等价于根层级（"/"）
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   let((ret)
 \i     ret = GLT_addMenuItem("RootViaNil" ?parent nil)
 \i     TB_assert(eq(car(ret) t) "parent=nil → root")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_RootViaNil") "id shows root level")
 \i   )
-\i   ; 4. ?parent "" 显式传空字符串 → 等价于根层级
+\i   ; 3. ?parent "" 显式传空字符串 → 等价于根层级
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   let((ret)
 \i     ret = GLT_addMenuItem("RootViaEmpty" ?parent "")
 \i     TB_assert(eq(car(ret) t) "parent='' → root")
 \i     TB_assert(GLTi_strStartsWith(caddr(ret) "GLT_Menu_ext_RootViaEmpty") "id shows root level")
 \i   )
-\i   ; 5. 同时传 id + callback + parent → 全部生效
+\i   ; 4. 同时传 id + callback + parent → 全部生效
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   let((ret node)
 \i     ret = GLT_addMenuItem("Full" ?id "GLT_Menu_ext_Full_CB"
@@ -1361,14 +1357,13 @@
 \i       TB_assert(GLTi_strEqual(GLTi_assocGet('id child) "GLT_Menu_ext_Full_CB") "id = custom id")
 \i     )
 \i   )
-\i   ; 6. 空 label + ?type 'separator + ?enabled nil → 三项 keyword 同时生效
+\i   ; 5. 空 label + ?type 'separator → keyword 同时生效
 \i   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
 \i   let((ret node)
-\i     ret = GLT_addMenuItem("" ?type 'separator ?enabled nil)
-\i     TB_assert(eq(car(ret) t) "separator with disabled → success")
+\i     ret = GLT_addMenuItem("" ?type 'separator)
+\i     TB_assert(eq(car(ret) t) "separator → success")
 \i     node = car(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)))
 \i     TB_assert(eq(GLTi_assocGet('type node) 'separator) "type = separator")
-\i     TB_assert(eq(GLTi_assocGet('enabled node) nil) "enabled = nil")
 \i   )
 \i   TB_report("GLT_addMenuItem(keyword_behavior)")
 \i )
@@ -2312,6 +2307,162 @@
 \t TB_test_litePlugin_cache_invalidation
 \p > 
 \i ;; ===================================================================
+\i ;; 轻量化数据注册表（GLT_reg*）
+\i ;; ===================================================================
+\i procedure(TB_test_cacheDir()
+\i   printf("--- TB_test_cacheDir ---\n")
+\i   TB_reset()
+\i   GLTv_bootstrap = nil
+\i   TB_assert(eq(GLT_getCacheDir() nil) "uninitialized getCacheDir returns nil")
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath GLT_tb_p007Config)
+\i     list('loaderFilePath "/tmp/tb_p007_loader.il")
+\i     list('defaults nil)
+\i   )
+\i   GLTv_config = nil
+\i   TB_assert(eq(GLT_getCacheDir() nil) "missing cacheDir returns nil")
+\i   let((relCache relDir absCache)
+\i     relCache = strcat(GLT_tb_p007Dir "/cache/")
+\i     relDir = strcat(GLT_tb_p007Dir "/nested/")
+\i     absCache = strcat(GLT_tb_envRoot "/temp/tb_p007_abs_cache/")
+\i     when(isDir(relCache) deleteDir(relCache))
+\i     when(isDir(relDir) deleteDir(relDir))
+\i     when(isDir(absCache) deleteDir(absCache))
+\i     GLTv_config = list(list('cacheDir "./cache/"))
+\i     TB_assert(GLTi_strEqual(GLT_getCacheDir() relCache) "relative cacheDir resolved to config dir")
+\i     TB_assert(isDir(relCache) "relative cache dir created")
+\i     when(isDir(relCache) deleteDir(relCache))
+\i     GLTv_config = list(list('cacheDir "./nested/cache/"))
+\i     TB_assert(GLTi_strEqual(GLT_getCacheDir()
+\i       strcat(GLT_tb_p007Dir "/nested/cache/")) "nested relative cacheDir resolved")
+\i     TB_assert(isDir(strcat(GLT_tb_p007Dir "/nested/cache/")) "nested cache dir created recursively")
+\i     when(isDir(strcat(GLT_tb_p007Dir "/nested/cache/")) deleteDir(strcat(GLT_tb_p007Dir "/nested/cache/")))
+\i     when(isDir(strcat(GLT_tb_p007Dir "/nested/")) deleteDir(strcat(GLT_tb_p007Dir "/nested/")))
+\i     GLTv_config = list(list('cacheDir absCache))
+\i     TB_assert(GLTi_strEqual(GLT_getCacheDir() absCache) "absolute cacheDir kept, trailing slash")
+\i     TB_assert(isDir(absCache) "absolute cache dir created")
+\i     when(isDir(absCache) deleteDir(absCache))
+\i   )
+\i   GLTv_bootstrap = nil
+\i   TB_report("GLT_getCacheDir")
+\i )
+\t TB_test_cacheDir
+\p > 
+\i procedure(TB_test_dataRegistry_uninitializedAndValidation()
+\i   printf("--- TB_test_dataRegistry_uninitializedAndValidation ---\n")
+\i   TB_reset()
+\i   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   GLTv_bootstrap = nil
+\i   when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+\i   TB_assert(GLTi_strEqual(GLT_regGet("k" "DEF") "DEF") "uninitialized regGet returns default")
+\i   TB_assert(eq(car(GLT_regSet("k" 1)) nil) "uninitialized regSet rejected")
+\i   TB_assert(eq(car(GLT_regRemove("k")) nil) "uninitialized regRemove rejected")
+\i   TB_assert(eq(GLT_regKeys() nil) "uninitialized regKeys nil")
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath GLT_tb_p007Config)
+\i     list('loaderFilePath "/tmp/tb_p007_loader.il")
+\i     list('defaults nil)
+\i   )
+\i   TB_assert(eq(car(GLT_regSet(nil 1)) nil) "nil key rejected")
+\i   TB_assert(eq(car(GLT_regSet("" 1)) nil) "empty key rejected")
+\i   TB_assert(eq(car(GLT_regSet("   " 1)) nil) "blank key rejected")
+\i   TB_assert(eq(car(GLT_regSet(42 1)) nil) "non-string key rejected")
+\i   TB_assert(eq(car(GLT_regSet("GLT/internal" 1)) nil) "reserved prefix write rejected")
+\i   TB_assert(eq(car(GLT_regRemove("GLT/internal")) nil) "reserved prefix remove rejected")
+\i   TB_assert(GLTi_strEqual(GLT_regGet(nil "DEF") "DEF") "invalid key regGet returns default")
+\i   TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "DEF") "missing reserved key returns default")
+\i   TB_assert(eq(car(GLT_regSet("bad/value" makeTable("tb_p007_table" nil))) nil)
+\i     "table value rejected")
+\i   TB_assert(eq(car(GLT_regSet("bad/value" lambda((x) x))) nil)
+\i     "function value rejected")
+\i   TB_assert(eq(isFile(GLT_tb_p007Registry) nil) "rejected writes do not create registry file")
+\i   GLTv_bootstrap = nil
+\i   TB_report("GLT_reg*(uninitialized/validation)")
+\i )
+\t TB_test_dataRegistry_uninitializedAndValidation
+\p > 
+\i procedure(TB_test_dataRegistry_roundtrip()
+\i   printf("--- TB_test_dataRegistry_roundtrip ---\n")
+\i   TB_reset()
+\i   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath GLT_tb_p007Config)
+\i     list('loaderFilePath "/tmp/tb_p007_loader.il")
+\i     list('defaults nil)
+\i   )
+\i   when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+\i   let((ret keys)
+\i     ret = GLT_regSet("p007/str" "hello")
+\i     TB_assert(eq(car(ret) t) "set string OK")
+\i     TB_assert(GLTi_strEqual(cadr(ret) "") "set returns empty info")
+\i     TB_assert(eq(car(GLT_regSet("p007/int" 7)) t) "set int OK")
+\i     TB_assert(eq(car(GLT_regSet("p007/float" 3.25)) t) "set float OK")
+\i     TB_assert(eq(car(GLT_regSet("p007/nil" nil)) t) "set nil OK")
+\i     TB_assert(eq(car(GLT_regSet("other/x" t)) t) "set t OK")
+\i     TB_assert(GLTi_strEqual(GLT_regGet("p007/str") "hello") "get string")
+\i     TB_assert(eq(GLT_regGet("p007/int") 7) "get int")
+\i     TB_assert(equal(GLT_regGet("p007/float") 3.25) "get float")
+\i     TB_assert(eq(GLT_regGet("p007/nil" "D") nil) "nil value wins over default")
+\i     TB_assert(eq(GLT_regGet("other/x") t) "get t")
+\i     TB_assert(GLTi_strEqual(GLT_regGet("missing" "DEF") "DEF") "missing key returns default")
+\i     keys = GLT_regKeys()
+\i     TB_assert(eq(length(keys) 5) "all keys count")
+\i     TB_assert(neq(member("p007/str" keys) nil) "all keys contains p007/str")
+\i     TB_assert(neq(member("other/x" keys) nil) "all keys contains other/x")
+\i     keys = GLT_regKeys("p007/")
+\i     TB_assert(eq(length(keys) 4) "prefix keys count")
+\i     TB_assert(eq(member("other/x" keys) nil) "prefix filters other key")
+\i     TB_assert(eq(GLT_regKeys("nomatch/") nil) "no prefix match returns nil")
+\i     TB_assert(isFile(GLT_tb_p007Registry) "registry file created")
+\i     TB_assert(equal(GLTi_dataRegistryPath(GLT_tb_p007Config) GLT_tb_p007Registry)
+\i       "registry file is sibling of config")
+\i     TB_assert(eq(GLTi_pathIsFileLine(GLT_tb_p007Registry) nil)
+\i       "registry .dat not a scan candidate")
+\i     TB_assert(eq(car(GLT_regSet("p007/int" 8)) t) "overwrite OK")
+\i     TB_assert(eq(GLT_regGet("p007/int") 8) "overwrite persists")
+\i     TB_assert(eq(car(GLT_regRemove("p007/int")) t) "remove OK")
+\i     TB_assert(eq(car(GLT_regRemove("p007/int")) t) "remove missing idempotent")
+\i     TB_assert(GLTi_strEqual(GLT_regGet("p007/int" "DEF") "DEF") "removed key returns default")
+\i   )
+\i   let((saveRet)
+\i     saveRet = GLTi_dataRegistrySave(GLT_tb_p007Config list(list("GLT/internal" "fw")))
+\i     TB_assert(eq(car(saveRet) t) "framework reserved key saved internally")
+\i     TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "fw") "reserved key readable")
+\i     TB_assert(eq(car(GLT_regSet("GLT/internal" "user")) nil) "reserved key external write blocked")
+\i     TB_assert(eq(car(GLT_regRemove("GLT/internal")) nil) "reserved key external remove blocked")
+\i     TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "fw") "reserved key preserved")
+\i   )
+\i   when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+\i   GLTv_bootstrap = nil
+\i   TB_report("GLT_reg*(roundtrip/prefix)")
+\i )
+\t TB_test_dataRegistry_roundtrip
+\p > 
+\i procedure(TB_test_dataRegistry_corruptFile()
+\i   printf("--- TB_test_dataRegistry_corruptFile ---\n")
+\i   TB_reset()
+\i   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+\i   GLTv_bootstrap = list(
+\i     list('configFilePath GLT_tb_p007Config)
+\i     list('loaderFilePath "/tmp/tb_p007_loader.il")
+\i     list('defaults nil)
+\i   )
+\i   when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+\i   TB_assert(eq(car(GLT_regSet("p007/seed" 1)) t) "seed set OK")
+\i   let((p)
+\i     p = outfile(GLT_tb_p007Registry "w")
+\i     when(p fprintf(p "(\"broken\" 1\n") close(p))
+\i   )
+\i   TB_assert(GLTi_strEqual(GLT_regGet("p007/seed" "DEF") "DEF") "corrupt file regGet returns default")
+\i   TB_assert(eq(car(GLT_regSet("p007/new" 1)) nil) "corrupt file regSet rejected")
+\i   TB_assert(eq(GLT_regKeys() nil) "corrupt file regKeys nil")
+\i   when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+\i   GLTv_bootstrap = nil
+\i   TB_report("GLT_reg*(corrupt file)")
+\i )
+\t TB_test_dataRegistry_corruptFile
+\p > 
+\i ;; ===================================================================
 \i ;; 调试开关（保留）
 \i ;; ===================================================================
 \i procedure(TB_test_debugOn_debugOff()
@@ -2404,6 +2555,11 @@
 \i   TB_test_cascade_rebuild()
 \i   TB_test_stress()
 \i   TB_test_menuApi_no_auto_rebuild()
+\i   TB_test_cacheDir()
+\i   ;; 轻量化数据注册表
+\i   TB_test_dataRegistry_uninitializedAndValidation()
+\i   TB_test_dataRegistry_roundtrip()
+\i   TB_test_dataRegistry_corruptFile()
 \i   ;; 调试
 \i   TB_test_debugOn_debugOff()
 \i   printf("\n")
@@ -2515,15 +2671,13 @@
 \o   [PASS] label preserved
 \o   [PASS] type preserved
 \o   [PASS] callback preserved
-\o   [PASS] enabled preserved
 \o   [PASS] children replaced
 \o   [PASS] new child
 \o   [PASS] Alpha untouched
-\o   [PASS] Gamma enabled=nil preserved
 \o   [PASS] no match → all kept
 \o 
 \o ===== GLTf_replaceNodeChildren =====
-\o Total: 10  Passed: 10  Failed: 0
+\o Total: 8  Passed: 8  Failed: 0
 \o --- TB_test_ensurePathExists_direct ---
 \o   [PASS] root insert → success
 \o   [PASS] 1 item
@@ -2590,11 +2744,10 @@
 \o   [PASS] label = MyTool
 \o   [PASS] type = item
 \o   [PASS] callback = placeholder
-\o   [PASS] enabled = t
 \o   [PASS] no children
 \o 
 \o ===== GLT_addMenuItem(root_item) =====
-\o Total: 10  Passed: 10  Failed: 0
+\o Total: 9  Passed: 9  Failed: 0
 \o   [PASS] root separator → status=t
 \o   [PASS] id has correct prefix
 \o   [PASS] type = separator
@@ -2739,8 +2892,6 @@
 \o   [PASS] another reorder → success
 \o   [PASS] OrderA = separator
 \o   [PASS] OrderB = separator
-\o   [PASS] disabled item → success
-\o   [PASS] enabled = nil
 \o   [PASS] parent=nil → root
 \o   [PASS] id shows root level
 \o   [PASS] parent='' → root
@@ -2750,12 +2901,11 @@
 \o   [PASS] submenu created
 \o   [PASS] callback = myCb
 \o   [PASS] id = custom id
-\o   [PASS] separator with disabled → success
+\o   [PASS] separator → success
 \o   [PASS] type = separator
-\o   [PASS] enabled = nil
 \o 
 \o ===== GLT_addMenuItem(keyword_behavior) =====
-\o Total: 18  Passed: 18  Failed: 0
+\o Total: 15  Passed: 15  Failed: 0
 \o --- TB_test_addMenuItem_callback_execution ---
 \o   [PASS] string callback registered
 \o   [PASS] stored callback is string
@@ -3228,6 +3378,80 @@
 \o 
 \o ===== GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild) =====
 \o Total: 7  Passed: 7  Failed: 0
+\o --- TB_test_cacheDir ---
+\o   [PASS] uninitialized getCacheDir returns nil
+\o   [PASS] missing cacheDir returns nil
+\o   [PASS] relative cacheDir resolved to config dir
+\o   [PASS] relative cache dir created
+\o   [PASS] nested relative cacheDir resolved
+\o   [PASS] nested cache dir created recursively
+\o   [PASS] absolute cacheDir kept, trailing slash
+\o   [PASS] absolute cache dir created
+\o 
+\o ===== GLT_getCacheDir =====
+\o Total: 8  Passed: 8  Failed: 0
+\o --- TB_test_dataRegistry_uninitializedAndValidation ---
+\o   [PASS] uninitialized regGet returns default
+\o   [PASS] uninitialized regSet rejected
+\o   [PASS] uninitialized regRemove rejected
+\o   [PASS] uninitialized regKeys nil
+\o   [PASS] nil key rejected
+\o   [PASS] empty key rejected
+\o   [PASS] blank key rejected
+\o   [PASS] non-string key rejected
+\o   [PASS] reserved prefix write rejected
+\o   [PASS] reserved prefix remove rejected
+\o   [PASS] invalid key regGet returns default
+\o   [PASS] missing reserved key returns default
+\o   [PASS] table value rejected
+\o   [PASS] function value rejected
+\o   [PASS] rejected writes do not create registry file
+\o 
+\o ===== GLT_reg*(uninitialized/validation) =====
+\o Total: 15  Passed: 15  Failed: 0
+\o --- TB_test_dataRegistry_roundtrip ---
+\o   [PASS] set string OK
+\o   [PASS] set returns empty info
+\o   [PASS] set int OK
+\o   [PASS] set float OK
+\o   [PASS] set nil OK
+\o   [PASS] set t OK
+\o   [PASS] get string
+\o   [PASS] get int
+\o   [PASS] get float
+\o   [PASS] nil value wins over default
+\o   [PASS] get t
+\o   [PASS] missing key returns default
+\o   [PASS] all keys count
+\o   [PASS] all keys contains p007/str
+\o   [PASS] all keys contains other/x
+\o   [PASS] prefix keys count
+\o   [PASS] prefix filters other key
+\o   [PASS] no prefix match returns nil
+\o   [PASS] registry file created
+\o   [PASS] registry file is sibling of config
+\o   [PASS] registry .dat not a scan candidate
+\o   [PASS] overwrite OK
+\o   [PASS] overwrite persists
+\o   [PASS] remove OK
+\o   [PASS] remove missing idempotent
+\o   [PASS] removed key returns default
+\o   [PASS] framework reserved key saved internally
+\o   [PASS] reserved key readable
+\o   [PASS] reserved key external write blocked
+\o   [PASS] reserved key external remove blocked
+\o   [PASS] reserved key preserved
+\o 
+\o ===== GLT_reg*(roundtrip/prefix) =====
+\o Total: 31  Passed: 31  Failed: 0
+\o --- TB_test_dataRegistry_corruptFile ---
+\o   [PASS] seed set OK
+\o   [PASS] corrupt file regGet returns default
+\o   [PASS] corrupt file regSet rejected
+\o   [PASS] corrupt file regKeys nil
+\o 
+\o ===== GLT_reg*(corrupt file) =====
+\o Total: 4  Passed: 4  Failed: 0
 \o   [PASS] debugOn returns t
 \o   [PASS] debugOn sets debug=t
 \o   [PASS] debugOff returns t
@@ -3240,10 +3464,9 @@
 \p > 
 \a exit
 \o 
-\# Memory report: using         276 MB, process size 2,014 MB at UTC 2026.12.16 11:40:57.981
 \# Lic Summary:
-\# [19:40:57.457235] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:57.981533] Feature usage summary:
-\# [19:40:57.981533] 111
-\# Memory report: on exit            276 MB, process size 2,014 MB at UTC 2026.12.16 11:40:57.981
-\# Memory report: peak usage         276 MB, process size 2,014 MB
+\# [20:47:20.107354] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:20.107367] Feature usage summary:
+\# [20:47:20.107367] 111
+\# Memory report: on exit            277 MB, process size 2,014 MB at UTC 2026.12.16 12:47:20.107
+\# Memory report: peak usage         277 MB, process size 2,014 MB

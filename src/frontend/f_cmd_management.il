@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; f_cmd_management.il — Page3 CMD Management 控件模块
 ;;
 ;; 职责：模式判定、三种 Add、Run、Remove、Refresh、Transfer、menuEnabled 切换、报表回填
@@ -10,14 +9,11 @@
 ;;       u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
 ;; 持有数据：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
-;; ===================================================================
-
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
     t_latestTextValue GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
   t
 )
-
 procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
     savedValue = GLTi_assocGet('cmdSavePath GLTv_config)
@@ -27,8 +23,6 @@ procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
       finalValue savedValue "Invalid dir path format")
   )
 )
-
-;; ===== cmdNameField =====
 
 procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)
@@ -42,15 +36,10 @@ procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
   )
 )
 
-;; ===== cmdReminderCheck =====
-
-;; ===== cmdCommandField =====
 
 procedure(GLTf_cmdCommandFieldChangedCB()
   t
 )
-
-;; ===== cmdRunButton =====
 
 procedure(GLTf_cmdRunButtonCB(o_field g_scope)
   let((content mode result)
@@ -87,8 +76,6 @@ procedure(GLTf_cmdRunButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ===== cmdAddButton =====
 
 procedure(GLTf_cmdAddButtonCB(o_field g_scope)
   prog((content mode name cmdInput opts result answer)
@@ -393,24 +380,22 @@ procedure(GLTf_buildRemainingContent(fileNotFound nameConflict pathConflict)
   )
 )
 
-;; ===== cmdRemoveButton =====
-
 procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            when(nth(2 p) == 'cmd
-              GLTi_deleteCmdFile(nth(1 p)))
+            when(GLTi_assocGet('type p) == 'cmd
+              GLTi_deleteCmdFile(GLTi_assocGet('path p)))
           else
             newPresets = cons(p newPresets)
           )
@@ -425,26 +410,6 @@ procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdPresetsReportField =====
-
-;; 将 ReportField（可能已排序）的选择索引转为 presets 条目
-;; 方法：从 choices 行取 name+path，回 presets 搜匹配项，排序后也正确
-procedure(GLTf_cmdGetSelectedPresets(selected presets choices)
-  let((result row name path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      name = nth(2 row)
-      path = nth(3 row)
-      foreach(p presets
-        when(GLTi_strEqual(nth(0 p) name) && GLTi_strEqual(nth(1 p) path)
-          result = append1(result p))
-      )
-    )
-    result
-  )
-)
-
 procedure(GLTf_cmdPresetsReportFieldSelectionCB(fieldName selectedItems)
   let((selected hasSelection)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
@@ -455,7 +420,6 @@ procedure(GLTf_cmdPresetsReportFieldSelectionCB(fieldName selectedItems)
     GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton hasSelection)
   )
 )
-
 procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
   let((choices presets row entry name path)
     choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
@@ -469,17 +433,17 @@ procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       entry = nil
       foreach(p presets
-        when(GLTi_strEqual(nth(0 p) name) && GLTi_strEqual(nth(1 p) path)
+        when(GLTi_strEqual(GLTi_assocGet('name p) name) && GLTi_strEqual(GLTi_assocGet('path p) path)
           entry = p))
       unless(entry
         GLTi_writeLog('WARN sprintf(nil "CMD entry not found on double-click: %s" name))
       )
       when(entry
-        GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField nth(0 entry))
-        GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nth(4 entry))
-        if(nth(2 entry) == 'cmd then
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField GLTi_assocGet('name entry))
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck GLTi_assocGet('reminderEnabled entry))
+        if(GLTi_assocGet('type entry) == 'cmd then
           let((readResult)
-            readResult = GLTi_readFileContent(nth(1 entry))
+            readResult = GLTi_readFileContent(GLTi_assocGet('path entry))
             if(car(readResult) then
               GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField caddr(readResult))
             else
@@ -487,27 +451,26 @@ procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
             )
           )
         else
-          GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField nth(1 entry))
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField GLTi_assocGet('path entry))
         )
         GLTi_writeLog('INFO sprintf(nil "CMD preset loaded: %s" name))
       )
     )
   )
 )
-
 procedure(GLTf_cmdPresetsReportFieldRefresh()
   let((presets data)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     data = nil
     foreach(p presets
       data = append1(data list(
-        if(nth(3 p) then "v" else "x")
-        if(nth(2 p) == 'cmd then "cmd" else "file")
-        nth(0 p)
-        nth(1 p)
-        sprintf(nil "%d" nth(5 p))
-        nth(6 p)
-        if(nth(4 p) then "v" else "x")
+        if(GLTi_assocGet('menuEnabled p) then "v" else "x")
+        if(GLTi_assocGet('type p) == 'cmd then "cmd" else "file")
+        GLTi_assocGet('name p)
+        GLTi_assocGet('path p)
+        sprintf(nil "%d" GLTi_assocGet('executionCount p))
+        GLTi_assocGet('lastModifiedTime p)
+        if(GLTi_assocGet('reminderEnabled p) then "v" else "x")
       ))
     )
     GLTf_reportFill('tabPage_CMD_Management 'cmdPresetsReportField data)
@@ -515,25 +478,21 @@ procedure(GLTf_cmdPresetsReportFieldRefresh()
     GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdTransferButton nil)
     GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdInsertToMenuButton nil)
     GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton nil)
-    GLTf_cmdToggleAllButtonSetEnabled(
-      length(presets) > 0
-      if(GLTf_cmdAllMenuEnabled(presets) then "Remove All from Menu" else "Insert All to Menu")
-    )
+    GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdToggleAllButton length(presets) > 0)
+    GLTf_fieldSetText('tabPage_CMD_Management 'cmdToggleAllButton
+      if(GLTf_cmdAllMenuEnabled(presets) then "Remove All from Menu" else "Insert All to Menu"))
   )
 )
-
 procedure(GLTf_cmdAllMenuEnabled(presets)
   let((allEnabled)
     allEnabled = t
     foreach(p presets
-      unless(nth(3 p)
+      unless(GLTi_assocGet('menuEnabled p)
         allEnabled = nil)
     )
     allEnabled
   )
 )
-
-;; ===== cmdRefreshButton =====
 
 procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
   let((presets newPresets)
@@ -541,14 +500,15 @@ procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
     newPresets = nil
     foreach(p presets
       let((mtimeResult newMtime)
-        mtimeResult = GLTi_getFileModifiedTime(nth(1 p))
+        mtimeResult = GLTi_getFileModifiedTime(GLTi_assocGet('path p))
         unless(car(mtimeResult)
-          GLTi_writeLog('DEBUG sprintf(nil "Refresh: mtime unavailable for %s" nth(1 p))))
-        newMtime = if(car(mtimeResult) then caddr(mtimeResult) else nth(6 p))
-        if(GLTi_strEqual(newMtime nth(6 p)) then
+          GLTi_writeLog('DEBUG sprintf(nil "Refresh: mtime unavailable for %s" GLTi_assocGet('path p))))
+        newMtime = if(car(mtimeResult) then caddr(mtimeResult) else GLTi_assocGet('lastModifiedTime p))
+        if(GLTi_strEqual(newMtime GLTi_assocGet('lastModifiedTime p)) then
           newPresets = cons(p newPresets)
         else
-          newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) nth(3 p) nth(4 p) 0 newMtime) newPresets)
+          newPresets = cons(GLTi_assocSet('lastModifiedTime newMtime
+            GLTi_assocSet('executionCount 0 p)) newPresets)
         )
       )
     )
@@ -558,23 +518,21 @@ procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdInsertToMenuButton =====
-
 procedure(GLTf_cmdInsertToMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) t nth(4 p) nth(5 p) nth(6 p)) newPresets)
+            newPresets = cons(GLTi_assocSet('menuEnabled t p) newPresets)
           else
             newPresets = cons(p newPresets)
           )
@@ -589,23 +547,21 @@ procedure(GLTf_cmdInsertToMenuButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdRemoveFromMenuButton =====
-
 procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) nil nth(4 p) nth(5 p) nth(6 p)) newPresets)
+            newPresets = cons(GLTi_assocSet('menuEnabled nil p) newPresets)
           else
             newPresets = cons(p newPresets)
           )
@@ -620,16 +576,14 @@ procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdToggleAllButton =====
-
 procedure(GLTf_cmdToggleAllButtonCB(o_field g_scope)
   let((presets allEnabled newPresets)
     presets = GLTi_assocGet('cmdPresets GLTv_config)
     allEnabled = GLTf_cmdAllMenuEnabled(presets)
     newPresets = nil
     foreach(p presets
-      newPresets = cons(list(nth(0 p) nth(1 p) nth(2 p) if(allEnabled then nil else t)
-        nth(4 p) nth(5 p) nth(6 p)) newPresets)
+      newPresets = cons(GLTi_assocSet('menuEnabled
+        if(allEnabled then nil else t) p) newPresets)
     )
     GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
     GLTf_cmdPresetsReportFieldRefresh()
@@ -638,45 +592,37 @@ procedure(GLTf_cmdToggleAllButtonCB(o_field g_scope)
   )
 )
 
-;; ===== cmdTransferButton =====
-
 procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
-  let((selected presets choices selPresets newPresets scripts dups path)
+  let((selected presets choices selPresets scripts dups path)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
-      selPresets = GLTf_cmdGetSelectedPresets(selected presets choices)
+      selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      newPresets = nil
       dups = nil
       foreach(p presets
         let((found)
           found = nil
-          foreach(sp selPresets when(GLTi_strEqual(nth(0 p) nth(0 sp))
-            && GLTi_strEqual(nth(1 p) nth(1 sp)) found = t))
+          foreach(sp selPresets when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name sp))
+            && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
-            path = nth(1 p)
+            path = GLTi_assocGet('path p)
             let((dup)
               dup = nil
-              foreach(s scripts when(GLTi_strEqual(nth(3 s) path) dup = t))
+              foreach(s scripts when(GLTi_strEqual(GLTi_assocGet('path s) path) dup = t))
               if(dup then
-                dups = append1(dups nth(0 p))
-                newPresets = cons(p newPresets)
+                dups = append1(dups GLTi_assocGet('name p))
               else
-                scripts = append1(scripts list(t GLTi_pathBasename(path) "unloaded" path))
+                scripts = append1(scripts list(list('enabled t) list('name GLTi_pathBasename(path)) list('path path)))
               )
             )
-          else
-            newPresets = cons(p newPresets)
           )
         )
       )
-      GLTv_config = GLTi_assocSet('cmdPresets reverse(newPresets) GLTv_config)
       GLTv_config = GLTi_assocSet('skillScripts scripts GLTv_config)
-      GLTf_cmdPresetsReportFieldRefresh()
       GLTf_skillReportFieldRefresh()
-      GLTi_writeLog('INFO sprintf(nil "CMD transfer: %d moved, %d skipped"
+      GLTi_writeLog('INFO sprintf(nil "CMD copied to Skill: %d added, %d skipped"
         length(selPresets) - length(dups) length(dups)))
       when(dups
         let((msg)
@@ -690,8 +636,6 @@ procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
     )
   )
 )
-
-;; ===== CMD Add 辅助函数 =====
 
 procedure(GLTf_classifyCmdMode(content)
   let((lines nonEmptyLines count allFileLines)
@@ -719,7 +663,6 @@ procedure(GLTf_classifyCmdMode(content)
     )
   )
 )
-
 procedure(GLTf_buildCmdInput()
   list(
     list('name GLTf_fieldRead('tabPage_CMD_Management 'cmdNameField))
@@ -727,7 +670,6 @@ procedure(GLTf_buildCmdInput()
     list('reminderEnabled GLTf_fieldRead('tabPage_CMD_Management 'cmdReminderCheck))
   )
 )
-
 procedure(GLTf_buildAddOpts(validateFileExistence action)
   list(
     list('validateFileExistence validateFileExistence)

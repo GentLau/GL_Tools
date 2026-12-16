@@ -1,4 +1,3 @@
-;; ==============================================================================
 ;; GLT_extract_connectivity.il — GL_Tools 插件：原理图连接关系提取
 ;;
 ;; 菜单路径: Extract > connectivity
@@ -11,16 +10,13 @@
 ;;   P <port1>:<dir1>,<port2>:<dir2>,...
 ;;   I <cellRef>,<instName>,<pin1>=<net1>,<pin2>=<net2>,...
 ;;   E
-;; ==============================================================================
 
 ;; ---- 全局变量: 窗口句柄 ----
 GLT_extConn_form = nil
 ;; ---- 版本号（全局常量，参照主程序 GLTv_version） ----
 GLT_extConn_version = "V1.0Alpha"
 
-;; ==============================================================================
 ;; 窗口创建
-;; ==============================================================================
 procedure(GLT_extConn_createForm(@optional (cv nil))
   let((fields
         libField cellField viewField
@@ -136,9 +132,7 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
   )
 )
 
-;; ==============================================================================
 ;; 菜单回调: 打开配置窗口
-;; ==============================================================================
 procedure(GLT_extConn_openForm()
   let((cv)
     ;; 安全获取当前 cellView（无 schematic 窗口时 errset 静默返回 nil）
@@ -163,9 +157,7 @@ procedure(GLT_extConn_openForm()
   )
 )
 
-;; ==============================================================================
 ;; 表单回填：将当前 cellView 的默认值写入已有窗口字段
-;; ==============================================================================
 procedure(GLT_extConn_fillForm(cv)
   let((defaultLib defaultCell defaultView defaultOutPath)
     defaultLib  = if(cv then cv~>libName  else "")
@@ -183,11 +175,9 @@ procedure(GLT_extConn_fillForm(cv)
   )
 )
 
-;; ==============================================================================
 ;; Cell 变更回调：Cell 切换时自动更新 Output File 路径
 ;; 由 ddHiCreateCellComboField ?callback 以 string 形式注册：
 ;;   "GLT_extConn_cellChangedCB( GLT_extConn_form )"
-;; ==============================================================================
 procedure(GLT_extConn_cellChangedCB(form)
   let((cellName)
     cellName = form->cellField->value
@@ -198,9 +188,7 @@ procedure(GLT_extConn_cellChangedCB(form)
   )
 )
 
-;; ==============================================================================
 ;; View 回调: 用 view() 打开当前输出路径中的文件
-;; ==============================================================================
 ;; 签名遵循 hiCreateButton callback 规范: (o_field g_scope)
 procedure(GLT_extConn_viewCB(o_field g_scope)
   let((outPath)
@@ -219,9 +207,7 @@ procedure(GLT_extConn_viewCB(o_field g_scope)
   )
 )
 
-;; ==============================================================================
 ;; Run 回调: 读取窗口参数 → 打开 cellView → 执行提取
-;; ==============================================================================
 ;; 签名遵循 hiCreateButton callback 规范: (o_field g_scope)
 procedure(GLT_extConn_runCB(o_field g_scope)
   let((cv libName cellName viewName filterStr libFilterStr outPath
@@ -396,9 +382,7 @@ procedure(GLT_extConn_runCB(o_field g_scope)
   )
 )
 
-;; ==============================================================================
 ;; 辅助函数
-;; ==============================================================================
 
 ;; 解析空格/制表符分隔的过滤列表 → list
 procedure(GLT_extConn_parseFilterList(str)
@@ -454,9 +438,7 @@ procedure(GLT_extConn_strInListNoCase(str lst)
   )
 )
 
-;; ==============================================================================
 ;; 向 GL_Tools 注册菜单 (Extract > connectivity)
-;; ==============================================================================
 let((ret)
   ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
   if(car(ret) then

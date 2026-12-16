@@ -366,29 +366,23 @@ procedure(NT_test_registrySimulation()
       list('cmd nil)
       list('plugins list(
       ;; 内置项: config
-      GLTf_menuBuildNode("config" "config" 'item 'NT_sim_callback t nil)
+      GLTf_menuBuildNode("config" "config" 'item 'NT_sim_callback nil)
       ;; 分隔线
-      GLTf_menuBuildNode("sep_cmd" "" 'separator nil t nil)
+      GLTf_menuBuildNode("sep_cmd" "" 'separator nil nil)
       ;; ★ 一级子菜单: Tools (含 2 个 item)
-      GLTf_menuBuildNode("toolsGroup" "Tools" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("toolA" "Tool-A" 'item 'NT_sim_callback t nil)
-          GLTf_menuBuildNode("toolB" "Tool-B" 'item 'NT_sim_callback t nil)
-        )
-      )
+      GLTf_menuBuildNode("toolsGroup" "Tools" 'submenu nil list(
+          GLTf_menuBuildNode("toolA" "Tool-A" 'item 'NT_sim_callback nil)
+          GLTf_menuBuildNode("toolB" "Tool-B" 'item 'NT_sim_callback nil)
+        ))
       ;; ★ 二级子菜单: More (含 1 个更深子菜单 + 1 个独立 item)
-      GLTf_menuBuildNode("moreGroup" "More Tools" 'submenu nil t
-        list(
+      GLTf_menuBuildNode("moreGroup" "More Tools" 'submenu nil list(
           ;; nested: 三级嵌套子菜单
-          GLTf_menuBuildNode("nested" "Advanced" 'submenu nil t
-            list(
-              GLTf_menuBuildNode("deepA" "Deep-A" 'item 'NT_sim_callback t nil)
-              GLTf_menuBuildNode("deepB" "Deep-B" 'item 'NT_sim_callback t nil)
-            )
-          )
-          GLTf_menuBuildNode("standalone" "Standalone" 'item 'NT_sim_callback t nil)
-        )
-      )
+          GLTf_menuBuildNode("nested" "Advanced" 'submenu nil list(
+              GLTf_menuBuildNode("deepA" "Deep-A" 'item 'NT_sim_callback nil)
+              GLTf_menuBuildNode("deepB" "Deep-B" 'item 'NT_sim_callback nil)
+            ))
+          GLTf_menuBuildNode("standalone" "Standalone" 'item 'NT_sim_callback nil)
+        ))
     )))
     list('loadedPaths nil)
   )
@@ -612,13 +606,11 @@ procedure(NT_test_currentVsExpected()
       list('system nil)
       list('cmd nil)
       list('plugins list(
-      GLTf_menuBuildNode("cfg" "config" 'item 'NT_cmp_callback t nil)
-      GLTf_menuBuildNode("grp" "Group" 'submenu nil t
-        list(
-          GLTf_menuBuildNode("gA" "Item-A" 'item 'NT_cmp_callback t nil)
-          GLTf_menuBuildNode("gB" "Item-B" 'item 'NT_cmp_callback t nil)
-        )
-      )
+      GLTf_menuBuildNode("cfg" "config" 'item 'NT_cmp_callback nil)
+      GLTf_menuBuildNode("grp" "Group" 'submenu nil list(
+          GLTf_menuBuildNode("gA" "Item-A" 'item 'NT_cmp_callback nil)
+          GLTf_menuBuildNode("gB" "Item-B" 'item 'NT_cmp_callback nil)
+        ))
     ))))
     list('loadedPaths nil)
   )

@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 11:40:47.944
-\# Local time: CST (UTC+08:00) 2026.12.16 19:40:47.944
+\# Program start time:     UTC 2026.12.16 12:47:13.144
+\# Local time: CST (UTC+08:00) 2026.12.16 20:47:13.144
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_persistence_tb.il -log /tmp/glt_p005_iso/logs/b_persist.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_persistence_tb.il -log /tmp/glt_dev/logs/b_persist.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -18,19 +18,19 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        976 MB
-\# Available memory:	     25,898 MB
+\# Initial sbrk value:	        774 MB
+\# Available memory:	     24,614 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,335 MB
-\# Max mem available:	     26,018 MB
+\# Maximum memory size:	     27,537 MB
+\# Max mem available:	     24,734 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
-\# Process Id:		4044229
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_dev/GLT_env/tb
+\# Process Id:		86628
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -55,12 +55,13 @@
 \o Loading seismic.cxt 
 \o Loading ci.cxt 
 \o Loading ams.cxt 
+\# Memory report: using         227 MB, process size 1,958 MB at UTC 2026.12.16 12:47:15.014
 \o Loading adexlDM.cxt 
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:40:47.477130] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+\# [20:47:13.477066] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,37 +72,45 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:50.122
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [19:40:50.143488] Periodic Lic check successful
-\# [19:40:50.143502] Feature usage summary:
-\# [19:40:50.143503] 111
+\# [20:47:15.215609] Periodic Lic check successful
+\# [20:47:15.739910] Feature usage summary:
+\# [20:47:15.739911] 111
 \i ;; b_persistence_tb.il — b_persistence.il 模块 testbench
 \i ;;
 \i ;; 测试条件：
-\i ;; 1. 需先加载 u_string.il、u_list_assoc.il、u_persistence_codec.il、b_persistence.il
-\i ;; 2. 使用 /tmp/glt_p005_iso/GLT_env/temp/tb_config.cfg 作为临时配置文件
-\i ;; 3. 覆盖：round-trip、status 剥离/恢复、空列表、缺失文件、错误文件
+\i ;; 1. 需先加载 u_string.il、u_list_assoc.il、b_persistence.il
+\i ;; 2. 使用 /tmp/glt_dev/GLT_env/temp/tb_config.cfg 作为临时配置文件
+\i ;; 3. 覆盖：具名配置 round-trip、运行期状态不落盘、缺失 logConfig 补齐、空列表、缺失/错误文件
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
-\t "/tmp/glt_p005_iso/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_dev/GLT_env"
+\t "/tmp/glt_dev/GLT_env"
 \p > 
 \i GLT_tb_configFile = strcat(GLT_tb_envRoot "/temp/tb_config.cfg")
-\t "/tmp/glt_p005_iso/GLT_env/temp/tb_config.cfg"
+\t "/tmp/glt_dev/GLT_env/temp/tb_config.cfg"
 \p > 
 \i GLT_tb_roDir = strcat(GLT_tb_envRoot "/tb_ro")
-\t "/tmp/glt_p005_iso/GLT_env/tb_ro"
+\t "/tmp/glt_dev/GLT_env/tb_ro"
 \p > 
 \i GLT_tb_roConfig = strcat(GLT_tb_roDir "/tb_save_test.cfg")
-\t "/tmp/glt_p005_iso/GLT_env/tb_ro/tb_save_test.cfg"
+\t "/tmp/glt_dev/GLT_env/tb_ro/tb_save_test.cfg"
 \p > 
 \i GLT_tb_naDir = strcat(GLT_tb_envRoot "/tb_na")
-\t "/tmp/glt_p005_iso/GLT_env/tb_na"
+\t "/tmp/glt_dev/GLT_env/tb_na"
 \p > 
 \i GLT_tb_naConfig = strcat(GLT_tb_naDir "/test_config.cfg")
-\t "/tmp/glt_p005_iso/GLT_env/tb_na/test_config.cfg"
+\t "/tmp/glt_dev/GLT_env/tb_na/test_config.cfg"
+\p > 
+\i GLT_tb_regCaseDir = strcat(GLT_tb_envRoot "/temp/tb_registry_case")
+\t "/tmp/glt_dev/GLT_env/temp/tb_registry_case"
+\p > 
+\i GLT_tb_regConfig = strcat(GLT_tb_regCaseDir "/config.cfg")
+\t "/tmp/glt_dev/GLT_env/temp/tb_registry_case/config.cfg"
+\p > 
+\i GLT_tb_regFile = strcat(GLT_tb_regCaseDir "/GLT_registry.dat")
+\t "/tmp/glt_dev/GLT_env/temp/tb_registry_case/GLT_registry.dat"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -115,11 +124,6 @@
 \p > 
 \i unless(boundp('GLTi_pathToAbsolute)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
-\i )
-\t t
-\p > 
-\i unless(boundp('GLTi_decodeSkillScriptDiskEntry)
-\i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_persistence_codec.il"))
 \i )
 \t t
 \p > 
@@ -187,13 +191,20 @@
 \i       list('logToCIW nil)
 \i       list('maxLogLines 123)
 \i     ))
-\i     list('skillSourceDirs list(list("/dir1/" t) list("/dir2/" nil)))
+\i     list('skillSourceDirs list(
+\i       list(list('path "/dir1/") list('enabled t))
+\i       list(list('path "/dir2/") list('enabled nil))
+\i     ))
 \i     list('skillScripts list(
-\i       list(t "a.il" "loaded" "/dir1/a.il")
-\i       list(nil "b.il" "unloaded" "/dir2/b.il")
+\i       list(list('enabled t) list('name "a.il") list('path "/dir1/a.il"))
+\i       list(list('enabled nil) list('name "b.il") list('path "/dir2/b.il"))
 \i     ))
 \i     list('cmdPresets list(
-\i       list("Cmd1" "/tmp/cmd/Cmd1.il" 'cmd t nil 0 "2026-01-01")
+\i       list(
+\i         list('name "Cmd1") list('path "/tmp/cmd/Cmd1.il") list('type 'cmd)
+\i         list('menuEnabled t) list('reminderEnabled nil)
+\i         list('executionCount 0) list('lastModifiedTime "2026-01-01")
+\i       )
 \i     ))
 \i   )
 \i )
@@ -225,8 +236,12 @@
 \i     TB_assert(equal(car(saveResult) t) "save success")
 \i     rawText = GLT_tb_read_file_text(GLT_tb_configFile)
 \i     TB_assert(equal(GLTi_strEqual(rawText "") nil) "written file not empty")
-\i     TB_assert(equal(pcreMatchp("\"loaded\"" rawText) nil) "disk strips loaded status")
-\i     TB_assert(equal(pcreMatchp("\"unloaded\"" rawText) nil) "disk strips unloaded status")
+\i     TB_assert(index(rawText "(skillSourceDirs") "disk writes named skillSourceDirs")
+\i     TB_assert(index(rawText "(skillScripts") "disk writes named skillScripts")
+\i     TB_assert(index(rawText "(cmdPresets") "disk writes named cmdPresets")
+\i     TB_assert(equal(pcreMatchp("\"status\"" rawText) nil) "disk has no runtime status field")
+\i     TB_assert(equal(pcreMatchp("\"loaded\"" rawText) nil) "disk has no loaded status")
+\i     TB_assert(equal(pcreMatchp("\"unloaded\"" rawText) nil) "disk has no unloaded status")
 \i     loadResult = GLTi_loadConfig(GLT_tb_configFile)
 \i     TB_assert(equal(car(loadResult) t) "load success")
 \i     loaded = caddr(loadResult)
@@ -237,14 +252,54 @@
 \i     skillScripts = GLTi_assocGet('skillScripts loaded)
 \i     TB_assert(equal(length(skillScripts) 2) "skillScripts count")
 \i     when(skillScripts
-\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(0 skillScripts)) "unloaded") t) "decoded first status unloaded")
-\i       TB_assert(equal(GLTi_strEqual(nth(2 nth(1 skillScripts)) "unloaded") t) "decoded second status unloaded")
-\i       TB_assert(equal(GLTi_strEqual(nth(3 nth(0 skillScripts)) "/dir1/a.il") t) "decoded path preserved")
+\i       TB_assert(equal(GLTi_assocGet('enabled nth(0 skillScripts)) t) "script 0 enabled preserved")
+\i       TB_assert(equal(GLTi_assocGet('name nth(0 skillScripts)) "a.il") "script 0 name preserved")
+\i       TB_assert(equal(GLTi_assocGet('path nth(0 skillScripts)) "/dir1/a.il") "script 0 path preserved")
+\i       TB_assert(equal(GLTi_assocGet('enabled nth(1 skillScripts)) nil) "script 1 enabled preserved")
+\i       TB_assert(equal(GLTi_assocGet('status nth(0 skillScripts)) nil) "runtime status not stored in config")
+\i     )
+\i     let((sources presets)
+\i       sources = GLTi_assocGet('skillSourceDirs loaded)
+\i       presets = GLTi_assocGet('cmdPresets loaded)
+\i       TB_assert(equal(GLTi_assocGet('path nth(0 sources)) "/dir1/") "source 0 path preserved")
+\i       TB_assert(equal(GLTi_assocGet('enabled nth(1 sources)) nil) "source 1 enabled preserved")
+\i       TB_assert(equal(GLTi_assocGet('name nth(0 presets)) "Cmd1") "preset name preserved")
+\i       TB_assert(equal(GLTi_assocGet('path nth(0 presets)) "/tmp/cmd/Cmd1.il") "preset path preserved")
+\i       TB_assert(eq(GLTi_assocGet('type nth(0 presets)) 'cmd) "preset type preserved")
 \i     )
 \i   )
 \i   TB_report("GLT_tb_test_save_and_load_config")
 \i )
 \t GLT_tb_test_save_and_load_config
+\p > 
+\i procedure(GLT_tb_test_loadConfig_logDefaultsFill()
+\i   printf("=== GLTi_loadConfig missing logConfig / subkeys fill ===\n")
+\i   when(isFile(GLT_tb_configFile) deleteFile(GLT_tb_configFile))
+\i   let((p result logSub)
+\i     p = outfile(GLT_tb_configFile "w")
+\i     when(p fprintf(p "(cacheDir \"/c\")\n") close(p))
+\i     result = GLTi_loadConfig(GLT_tb_configFile)
+\i     TB_assert(car(result) "load config without logConfig succeeds")
+\i     logSub = GLTi_assocGet('logConfig caddr(result))
+\i     TB_assert(neq(logSub nil) "missing logConfig filled with defaults")
+\i     TB_assert(equal(GLTi_assocGet('logFilePath logSub) "./GLT.log") "default logFilePath filled")
+\i     TB_assert(equal(GLTi_assocGet('maxLogLines logSub) 500) "default maxLogLines filled")
+\i     TB_assert(equal(GLTi_assocGet('logToFile logSub) t) "default logToFile filled")
+\i     TB_assert(equal(GLTi_assocGet('logToCIW logSub) t) "default logToCIW filled")
+\i     when(isFile(GLT_tb_configFile) deleteFile(GLT_tb_configFile))
+\i     p = outfile(GLT_tb_configFile "w")
+\i     when(p fprintf(p "(logConfig ((logFilePath \"/x.log\") (maxLogLines 42)))\n") close(p))
+\i     result = GLTi_loadConfig(GLT_tb_configFile)
+\i     logSub = GLTi_assocGet('logConfig caddr(result))
+\i     TB_assert(equal(GLTi_assocGet('logFilePath logSub) "/x.log") "partial logConfig keeps logFilePath")
+\i     TB_assert(equal(GLTi_assocGet('maxLogLines logSub) 42) "partial logConfig keeps maxLogLines")
+\i     TB_assert(equal(GLTi_assocGet('logToFile logSub) t) "partial logConfig fills logToFile")
+\i     TB_assert(equal(GLTi_assocGet('logToCIW logSub) t) "partial logConfig fills logToCIW")
+\i   )
+\i   when(isFile(GLT_tb_configFile) deleteFile(GLT_tb_configFile))
+\i   TB_report("GLT_tb_test_loadConfig_logDefaultsFill")
+\i )
+\t GLT_tb_test_loadConfig_logDefaultsFill
 \p > 
 \i procedure(GLT_tb_test_save_and_load_minimal_config()
 \i   printf("=== GLTi_saveConfig + GLTi_loadConfig minimal/empty lists ===\n")
@@ -348,13 +403,143 @@
 \i )
 \t GLT_tb_test_saveConfig_readOnly
 \p > 
+\i procedure(GLT_tb_test_dataRegistryPath()
+\i   TB_assert(equal(GLTi_dataRegistryPath("/tmp/proj/config.cfg")
+\i     "/tmp/proj/GLT_registry.dat") "registry path is sibling of config")
+\i   TB_assert(equal(GLTi_pathIsFileLine(GLTi_dataRegistryPath("/tmp/proj/config.cfg")) nil)
+\i     "registry .dat is not a scan candidate")
+\i   TB_assert(equal(GLTi_dataRegistryPath("/config.cfg") "/GLT_registry.dat")
+\i     "registry path at root config directory")
+\i   TB_report("data registry path")
+\i )
+\t GLT_tb_test_dataRegistryPath
+\p > 
+\i procedure(GLT_tb_test_dataRegistryValueValid()
+\i   TB_assert(GLTi_dataRegistryValueValid("text") "string allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid(42) "integer allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid(3.25) "float allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid(t) "t allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid(nil) "nil allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid('sym) "symbol allowed")
+\i   TB_assert(GLTi_dataRegistryValueValid(list("a" 1 2.5 t nil 'b list("n" 0)))
+\i     "nested pure list allowed")
+\i   TB_assert(eq(GLTi_dataRegistryValueValid(makeTable("tb_reg_table" nil)) nil)
+\i     "table rejected")
+\i   TB_assert(eq(GLTi_dataRegistryValueValid(lambda((x) x)) nil)
+\i     "function object rejected")
+\i   TB_report("data registry value whitelist")
+\i )
+\t GLT_tb_test_dataRegistryValueValid
+\p > 
+\i procedure(GLT_tb_test_dataRegistryRoundtrip()
+\i   printf("=== data registry roundtrip ===\n")
+\i   when(isFile(GLT_tb_regFile) deleteFile(GLT_tb_regFile))
+\i   let((entries saveResult loadResult loaded)
+\i     entries = list(
+\i       list("p/a" "hello")
+\i       list("p/b" 42)
+\i       list("p/c" 3.25)
+\i       list("p/d" t)
+\i       list("p/e" nil)
+\i       list("p/f" 'sym)
+\i       list("p/g" list("nested" 1 list(2.0 t nil)))
+\i     )
+\i     saveResult = GLTi_dataRegistrySave(GLT_tb_regConfig entries)
+\i     TB_assert(equal(car(saveResult) t) "registry save success")
+\i     TB_assert(isFile(GLT_tb_regFile) "registry file created at sibling path")
+\i     loadResult = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(loadResult) t) "registry load success")
+\i     loaded = caddr(loadResult)
+\i     TB_assert(equal(length(loaded) 7) "registry entry count")
+\i     TB_assert(equal(cadr(assoc("p/a" loaded)) "hello") "string round-trip")
+\i     TB_assert(equal(cadr(assoc("p/b" loaded)) 42) "int round-trip")
+\i     TB_assert(equal(cadr(assoc("p/c" loaded)) 3.25) "float round-trip")
+\i     TB_assert(equal(cadr(assoc("p/d" loaded)) t) "t round-trip")
+\i     TB_assert(equal(assoc("p/e" loaded) list("p/e" nil)) "nil value keeps key")
+\i     TB_assert(equal(cadr(assoc("p/f" loaded)) 'sym) "symbol round-trip")
+\i     TB_assert(equal(cadr(assoc("p/g" loaded)) list("nested" 1 list(2.0 t nil)))
+\i       "nested list round-trip")
+\i   )
+\i   TB_report("data registry roundtrip")
+\i )
+\t GLT_tb_test_dataRegistryRoundtrip
+\p > 
+\i procedure(GLT_tb_test_dataRegistryEmptyAndCorrupt()
+\i   when(isFile(GLT_tb_regFile) deleteFile(GLT_tb_regFile))
+\i   let((result p)
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) t) "missing registry file success")
+\i     TB_assert(equal(caddr(result) nil) "missing registry file empty entries")
+\i     p = outfile(GLT_tb_regFile "w")
+\i     when(p close(p))
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) t) "empty registry file success")
+\i     TB_assert(equal(caddr(result) nil) "empty registry file empty entries")
+\i     p = outfile(GLT_tb_regFile "w")
+\i     when(p fprintf(p "(\"bad\" 1\n") close(p))
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) nil) "missing close paren rejected")
+\i     TB_assert(neq(index(cadr(result) "syntax") nil) "missing close paren syntax msg")
+\i     p = outfile(GLT_tb_regFile "w")
+\i     when(p fprintf(p "(\"bad\" 1))\n") close(p))
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) nil) "extra close paren rejected")
+\i     p = outfile(GLT_tb_regFile "w")
+\i     when(p fprintf(p "(\"bad\")\n") close(p))
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) nil) "non-pair entry rejected")
+\i     p = outfile(GLT_tb_regFile "w")
+\i     when(p fprintf(p "(bad 1)\n") close(p))
+\i     result = GLTi_dataRegistryLoad(GLT_tb_regConfig)
+\i     TB_assert(equal(car(result) nil) "non-string key rejected")
+\i   )
+\i   when(isFile(GLT_tb_regFile) deleteFile(GLT_tb_regFile))
+\i   TB_report("data registry empty/corrupt")
+\i )
+\t GLT_tb_test_dataRegistryEmptyAndCorrupt
+\p > 
+\i procedure(GLT_tb_test_dataRegistryInvalidAndIsolation()
+\i   when(isFile(GLT_tb_regFile) deleteFile(GLT_tb_regFile))
+\i   let((saveResult configSave configLoad cfg)
+\i     saveResult = GLTi_dataRegistrySave(GLT_tb_regConfig
+\i       list(list("bad" makeTable("tb_bad_table" nil))))
+\i     TB_assert(equal(car(saveResult) nil) "table value save rejected")
+\i     TB_assert(equal(isFile(GLT_tb_regFile) nil) "rejected save does not create file")
+\i     cfg = GLT_tb_build_minimal_config()
+\i     configSave = GLTi_saveConfig(GLT_tb_regConfig cfg)
+\i     saveResult = GLTi_dataRegistrySave(GLT_tb_regConfig
+\i       list(list("cfgShouldNotPollute" "x")))
+\i     configLoad = GLTi_loadConfig(GLT_tb_regConfig)
+\i     TB_assert(equal(car(configSave) t) "main config save success")
+\i     TB_assert(equal(car(saveResult) t) "registry save alongside config success")
+\i     TB_assert(equal(car(configLoad) t) "main config load success")
+\i     TB_assert(equal(assoc("cfgShouldNotPollute" caddr(configLoad)) nil)
+\i       "registry entries are not merged into main config")
+\i   )
+\i   let((p blocker result)
+\i     blocker = strcat(GLT_tb_envRoot "/temp/tb_registry_blocker")
+\i     when(isFile(blocker) deleteFile(blocker))
+\i     p = outfile(blocker "w")
+\i     when(p fprintf(p "not a directory\n") close(p))
+\i     result = GLTi_dataRegistrySave(strcat(blocker "/config.cfg") list(list("k" 1)))
+\i     TB_assert(equal(car(result) nil) "registry save under a file parent fails")
+\i     TB_assert(neq(cadr(result) "") "registry write failure has readable message")
+\i     when(isFile(blocker) deleteFile(blocker))
+\i   )
+\i   TB_report("data registry invalid/isolation")
+\i )
+\t GLT_tb_test_dataRegistryInvalidAndIsolation
+\p > 
 \i procedure(GLT_tb_persistence_cleanup()
 \i   when(isFile(GLT_tb_configFile) deleteFile(GLT_tb_configFile))
+\i   when(isFile(GLT_tb_regFile) deleteFile(GLT_tb_regFile))
+\i   when(isFile(GLT_tb_regConfig) deleteFile(GLT_tb_regConfig))
 \i )
 \t GLT_tb_persistence_cleanup
 \p > 
 \i procedure(GLT_tb_run_persistence()
 \i   GLT_tb_test_save_and_load_config()
+\i   GLT_tb_test_loadConfig_logDefaultsFill()
 \i   GLT_tb_test_save_and_load_minimal_config()
 \i   GLT_tb_test_loadConfig_missing_file()
 \i   GLT_tb_test_loadConfig_syntax_error()
@@ -362,6 +547,11 @@
 \i   GLT_tb_test_saveConfig_unwritable()
 \i   GLT_tb_test_loadConfig_noAccess()
 \i   GLT_tb_test_saveConfig_readOnly()
+\i   GLT_tb_test_dataRegistryPath()
+\i   GLT_tb_test_dataRegistryValueValid()
+\i   GLT_tb_test_dataRegistryRoundtrip()
+\i   GLT_tb_test_dataRegistryEmptyAndCorrupt()
+\i   GLT_tb_test_dataRegistryInvalidAndIsolation()
 \i   GLT_tb_persistence_cleanup()
 \i   TB_report("b_persistence")
 \i )
@@ -371,20 +561,45 @@
 \o === GLTi_saveConfig + GLTi_loadConfig ===
 \o   [PASS] save success
 \o   [PASS] written file not empty
-\o   [PASS] disk strips loaded status
-\o   [PASS] disk strips unloaded status
+\o   [PASS] disk writes named skillSourceDirs
+\o   [PASS] disk writes named skillScripts
+\o   [PASS] disk writes named cmdPresets
+\o   [PASS] disk has no runtime status field
+\o   [PASS] disk has no loaded status
+\o   [PASS] disk has no unloaded status
 \o   [PASS] load success
 \o   [PASS] cacheDir preserved
 \o   [PASS] cmdSavePath preserved
 \o   [PASS] skillSourceDirs count
 \o   [PASS] cmdPresets count
 \o   [PASS] skillScripts count
-\o   [PASS] decoded first status unloaded
-\o   [PASS] decoded second status unloaded
-\o   [PASS] decoded path preserved
+\o   [PASS] script 0 enabled preserved
+\o   [PASS] script 0 name preserved
+\o   [PASS] script 0 path preserved
+\o   [PASS] script 1 enabled preserved
+\o   [PASS] runtime status not stored in config
+\o   [PASS] source 0 path preserved
+\o   [PASS] source 1 enabled preserved
+\o   [PASS] preset name preserved
+\o   [PASS] preset path preserved
+\o   [PASS] preset type preserved
 \o 
 \o ===== GLT_tb_test_save_and_load_config =====
-\o Total: 13  Passed: 13  Failed: 0
+\o Total: 24  Passed: 24  Failed: 0
+\o === GLTi_loadConfig missing logConfig / subkeys fill ===
+\o   [PASS] load config without logConfig succeeds
+\o   [PASS] missing logConfig filled with defaults
+\o   [PASS] default logFilePath filled
+\o   [PASS] default maxLogLines filled
+\o   [PASS] default logToFile filled
+\o   [PASS] default logToCIW filled
+\o   [PASS] partial logConfig keeps logFilePath
+\o   [PASS] partial logConfig keeps maxLogLines
+\o   [PASS] partial logConfig fills logToFile
+\o   [PASS] partial logConfig fills logToCIW
+\o 
+\o ===== GLT_tb_test_loadConfig_logDefaultsFill =====
+\o Total: 34  Passed: 34  Failed: 0
 \o === GLTi_saveConfig + GLTi_loadConfig minimal/empty lists ===
 \o   [PASS] minimal save success
 \o   [PASS] minimal load success
@@ -395,53 +610,109 @@
 \o   [PASS] minimal cmdPresets empty
 \o 
 \o ===== GLT_tb_test_save_and_load_minimal_config =====
-\o Total: 20  Passed: 20  Failed: 0
+\o Total: 41  Passed: 41  Failed: 0
 \o === GLTi_loadConfig missing file ===
 \o   [PASS] missing file success flag
 \o   [PASS] missing file nil config
 \o 
 \o ===== GLT_tb_test_loadConfig_missing_file =====
-\o Total: 22  Passed: 22  Failed: 0
+\o Total: 43  Passed: 43  Failed: 0
 \o === GLTi_loadConfig syntax error ===
 \o   [PASS] syntax error returns failure
 \o   [PASS] syntax error message
 \o 
 \o ===== GLT_tb_test_loadConfig_syntax_error =====
-\o Total: 24  Passed: 24  Failed: 0
+\o Total: 45  Passed: 45  Failed: 0
 \o === GLTi_loadConfig extra close paren ===
 \o   [PASS] extra close paren returns failure
 \o   [PASS] extra close paren error msg
 \o 
 \o ===== GLT_tb_test_loadConfig_extra_close_paren =====
-\o Total: 26  Passed: 26  Failed: 0
+\o Total: 47  Passed: 47  Failed: 0
 \o === GLTi_saveConfig unwritable path ===
 \o   [PASS] unwritable returns failure
 \o   [PASS] unwritable error msg
 \o 
 \o ===== GLT_tb_test_saveConfig_unwritable =====
-\o Total: 28  Passed: 28  Failed: 0
+\o Total: 49  Passed: 49  Failed: 0
 \o === GLTi_loadConfig no-access dir ===
 \o   [PASS] loadConfig no-access success
 \o   [PASS] loadConfig no-access nil config
 \o 
 \o ===== GLT_tb_test_loadConfig_noAccess =====
-\o Total: 30  Passed: 30  Failed: 0
+\o Total: 51  Passed: 51  Failed: 0
 \o === GLTi_saveConfig read-only dir ===
 \o   [PASS] saveConfig read-only ok(WSL2)
 \o   [PASS] saveConfig read-only ok(WSL2)
 \o 
 \o ===== GLT_tb_test_saveConfig_readOnly =====
-\o Total: 32  Passed: 32  Failed: 0
+\o Total: 53  Passed: 53  Failed: 0
+\o   [PASS] registry path is sibling of config
+\o   [PASS] registry .dat is not a scan candidate
+\o   [PASS] registry path at root config directory
+\o 
+\o ===== data registry path =====
+\o Total: 56  Passed: 56  Failed: 0
+\o   [PASS] string allowed
+\o   [PASS] integer allowed
+\o   [PASS] float allowed
+\o   [PASS] t allowed
+\o   [PASS] nil allowed
+\o   [PASS] symbol allowed
+\o   [PASS] nested pure list allowed
+\o   [PASS] table rejected
+\o   [PASS] function object rejected
+\o 
+\o ===== data registry value whitelist =====
+\o Total: 65  Passed: 65  Failed: 0
+\o === data registry roundtrip ===
+\o   [PASS] registry save success
+\o   [PASS] registry file created at sibling path
+\o   [PASS] registry load success
+\o   [PASS] registry entry count
+\o   [PASS] string round-trip
+\o   [PASS] int round-trip
+\o   [PASS] float round-trip
+\o   [PASS] t round-trip
+\o   [PASS] nil value keeps key
+\o   [PASS] symbol round-trip
+\o   [PASS] nested list round-trip
+\o 
+\o ===== data registry roundtrip =====
+\o Total: 76  Passed: 76  Failed: 0
+\o   [PASS] missing registry file success
+\o   [PASS] missing registry file empty entries
+\o   [PASS] empty registry file success
+\o   [PASS] empty registry file empty entries
+\o   [PASS] missing close paren rejected
+\o   [PASS] missing close paren syntax msg
+\o   [PASS] extra close paren rejected
+\o   [PASS] non-pair entry rejected
+\o   [PASS] non-string key rejected
+\o 
+\o ===== data registry empty/corrupt =====
+\o Total: 85  Passed: 85  Failed: 0
+\o   [PASS] table value save rejected
+\o   [PASS] rejected save does not create file
+\o   [PASS] main config save success
+\o   [PASS] registry save alongside config success
+\o   [PASS] main config load success
+\o   [PASS] registry entries are not merged into main config
+\o   [PASS] registry save under a file parent fails
+\o   [PASS] registry write failure has readable message
+\o 
+\o ===== data registry invalid/isolation =====
+\o Total: 93  Passed: 93  Failed: 0
 \o 
 \o ===== b_persistence =====
-\o Total: 32  Passed: 32  Failed: 0
+\o Total: 93  Passed: 93  Failed: 0
 \t t
 \p > 
 \a exit
 \o 
 \# Lic Summary:
-\# [19:40:51.182713] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [19:40:51.182724] Feature usage summary:
-\# [19:40:51.182724] 111
-\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 11:40:51.182
-\# Memory report: peak usage         274 MB, process size 2,011 MB
+\# [20:47:16.248859] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [20:47:16.773159] Feature usage summary:
+\# [20:47:16.773159] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 12:47:16.773
+\# Memory report: peak usage         274 MB, process size 2,012 MB

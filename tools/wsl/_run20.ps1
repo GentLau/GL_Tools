@@ -93,11 +93,11 @@ Write-Host "[deploy] Phase 1 complete." -ForegroundColor Green
 Write-Host ""
 
 # ===================================================================
-# Phase 2: Run 20 test modules
+# Phase 2: Run test modules
 # ===================================================================
 if (-not $SkipRun) {
   Write-Host "==============================================" -ForegroundColor Cyan
-  Write-Host " Phase 2/3: Run Tests (20 modules)" -ForegroundColor Cyan
+  Write-Host " Phase 2/3: Run Tests (main TB modules)" -ForegroundColor Cyan
   Write-Host "=============================================="
 
   $raw = Invoke-WslSh "bash -l /share/jtliu/_run20.sh"

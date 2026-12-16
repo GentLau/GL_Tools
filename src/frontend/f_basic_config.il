@@ -1,10 +1,7 @@
-;; ===================================================================
 ;; f_basic_config.il — Page1 Basic Config 控件回调与校验
 ;;
 ;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il、f_widget_wrappers.il
 ;; 持有数据：GLTv_config.cacheDir、GLTv_config.logConfig
-;; ===================================================================
-
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
   let((path existsResult)
     path = GLTi_assocGet('configFilePath GLTv_bootstrap)
@@ -22,13 +19,11 @@ procedure(GLTf_configFileViewButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
     t_latestTextValue GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
   t
 )
-
 procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
     savedValue = GLTi_assocGet('cacheDir GLTv_config)
@@ -38,7 +33,6 @@ procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
       finalValue savedValue "Invalid path format")
   )
 )
-
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((savedValue)
     savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -47,7 +41,6 @@ procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
     t
   )
 )
-
 procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
     savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -57,7 +50,6 @@ procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
       finalValue savedValue "Invalid path format")
   )
 )
-
 procedure(GLTf_logViewButtonCB(o_field g_scope)
   let((logPath existsResult)
     logPath = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
@@ -75,7 +67,6 @@ procedure(GLTf_logViewButtonCB(o_field g_scope)
     )
   )
 )
-
 procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)
     value = if(stringp(t_latestTextValue) then t_latestTextValue else "")

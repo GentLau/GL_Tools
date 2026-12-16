@@ -1,4 +1,3 @@
-;; ===================================================================
 ;; b_file_io.il — 文件系统基础操作模块
 ;;
 ;; 职责：文件存在检查、读取、写入、删除、修改时间获取
@@ -10,7 +9,6 @@
 ;;   GLTi_writeCmdFile(path, content)        — 写文件（递归创建父目录）
 ;;   GLTi_deleteCmdFile(path)                — 删除文件
 ;;   GLTi_ensureDirectory(dirPath)           — 递归创建目录（全局唯一实现）
-;; ===================================================================
 
 ;; 输入：path — 文件路径
 ;; 输出：(success info exists)
@@ -131,6 +129,9 @@ procedure(GLTi_writeCmdFile(path content)
 ;; 功能：从上到下逐级创建不存在的父目录。已存在视为成功
 procedure(GLTi_ensureDirectory(dirPath)
   prog((parent ok dirResult createResult)
+    when(strlen(dirPath) > 1 && GLTi_strEndsWith(dirPath "/")
+      dirPath = substring(dirPath 1 strlen(dirPath) - 1)
+    )
     dirPath = GLTi_pathToAbsolute(dirPath)
     dirResult = errset(isDir(dirPath) nil)
     if(dirResult then

@@ -1,4 +1,3 @@
-;; ==============================================================================
 ;; GLT_lib_swap.il — GL_Tools 插件：原理图器件库替换 (Lib A -> Lib B)
 ;;
 ;; 菜单路径: Tools > Lib Swap A->B
@@ -6,13 +5,10 @@
 ;;       为库 B 中同名同视图的 cell，并保存。
 ;; 依赖: GL_Tools 已加载 (提供 GLT_litePlugin)
 ;; 用法: load "GLT_lib_swap.il"
-;; ==============================================================================
 
 GLT_libSwap_version = "V1.0"
 
-;; ==============================================================================
 ;; 核心功能：指定 cellView 中 instance 的库引用 A 替换为 B
-;; ==============================================================================
 procedure(GLT_libSwap_run(lib cell view srcLib dstLib)
   let((cv (count 0) targetMaster)
     cv = dbOpenCellViewByType(lib cell view nil "a")
@@ -34,9 +30,7 @@ procedure(GLT_libSwap_run(lib cell view srcLib dstLib)
   )
 )
 
-;; ==============================================================================
 ;; 注册菜单 (Tools > Lib Swap A->B)
-;; ==============================================================================
 let((ret)
   ret = GLT_litePlugin("Lib Swap A->B" 'GLT_libSwap_run list(
     list("Library"    'libName)

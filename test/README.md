@@ -13,8 +13,8 @@
 ## 运行
 
 - 构建 release：`python tools/wsl/build.py`
-- 部署并运行 20 个主测试：`.\tools\wsl\_run20.ps1`
-- SSH 部署并运行 20 个主测试（不依赖 `wsl.exe` / `\\wsl$`）：`.\tools\wsl\_run20_ssh.ps1`
+- 部署并运行主测试（当前 17 个模块，清单见 `tools/wsl/_run20_ssh.sh` 的 `TBS`）：`.\tools\wsl\_run20.ps1`
+- SSH 部署并运行主测试（不依赖 `wsl.exe` / `\\wsl$`）：`.\tools\wsl\_run20_ssh.ps1`
   - 远端使用 `ssh wsl-gent`，环境根目录 `/share/jtliu/GLT_env`，日志 `/share/jtliu/logs_v20`
   - `virtuoso -nographE` 仍需要 X display，`_run20_ssh.sh` 会自动探测 `127.0.0.1:150-159` 上的 Xvfb；默认并发 5，可用 `-Parallel` 调整
   - 注意：`~/.cdsinit` 中若有失效的 `virtuoso-bridge` 加载项，每个日志会多出一条与 GL_Tools 无关的 `*Error* load: can't access file`，统计 `ERR` 时需辨别
