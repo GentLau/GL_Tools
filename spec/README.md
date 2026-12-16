@@ -1,8 +1,24 @@
 # GL_Tools Spec
 
-> 日期：2026-12-16
+- **Release ID**：`SPEC-2026-12-16-r1`
+- **日期**：2026-12-16
+- **Normative 内容哈希**：`7c02ab2bdcb61d3164199e189cdb37fd437929b9db754648d65529dbf4cc3185`
+
 > 状态：Normative 导航索引（已收敛为 4 份轻量基线，不含测试规范）
 > 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
+>
+> 基线变更历史见 `git log -- spec/`；各 Normative 文档自身文件头的 `> 版本 / 日期 / Supersedes` 是唯一版本源（不在本文重复维护 Manifest）。修改 Normative 文档后执行 `python tools/check_spec.py --update`（升基线加 `--bump`）自动同步上方基线哈希并完成全量校验。
+
+## 0. 版本治理（替代“文件修改时间优先”）
+
+本目录不用文件 mtime 判优先级。冲突消解遵循以下确定性规则：
+
+1. **Normative（唯一规范源）**：仅下节表中标为 Normative 的 4 份文件是正式规范，每个主题只有一个 owner；
+2. **Research（仅作背景）**：`research/` 不作现行规范；
+3. 主题冲突时只认其 Normative owner；其余副本若与 owner 不一致，一律以 owner 为准；
+4. 各 Normative 文档变更须在自身文件头递增 `版本` 并记录 `Supersedes`；基线哈希由 `tools/check_spec.py` 按 4 份 Normative 文件（相对 `spec/` 排序、LF 归一化）聚合 SHA-256 校验；
+5. **非 owner 不得复制完整定义**：只有一句摘要 + 链接；完整算法/枚举/状态机/矩阵只允许出现在唯一 owner 中（见下节 owner 表）；
+6. 旧版 11 份草稿已 superseded，待 P-001 评审通过后统一清理，不纳入基线、不作现行规范。
 
 ## 现行规范（`design-concepts/`）
 
