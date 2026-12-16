@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主设计 |
-| 当前责任人 | spec设计 |
-| 状态 | 待规范同步 |
+| 当前责任人 | 主测试 |
+| 状态 | 待复验 |
 | 位置 | src/frontend/f_ext_interface.il（GLTf_registerNode、GLT_addMenuItem、GLT_removeMenuItem） |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -51,16 +51,22 @@
 - 该 TB 整体：422 PASS / 0 FAIL（另有 1 条每模块均出现的环境级 `*Error* load: can't access file`，来自 `~/.cdsinit` 的 `virtuoso-bridge`，与本次无关）。
 - 远程全量 20 个测试模块：**1529 PASS / 0 FAIL**（基线 1522 PASS，+7 为本卡新增断言）；`b_script` 的 4 条 `undefined function - this` 与 `b_cmd` 的 1 条 `tb_syntax_test` 为历史既有预期错误，其余为上述每模块 1 条环境错误。
 
+## 规范同步记录（spec设计 · 2026-12-16 · SPEC-2026-12-16-r2）
+
+- 已将方案 B 定案写入 `spec/design-concepts/4-公开API与插件扩展规范.md` §2.3（明确 `GLT_addMenuItem`、`GLT_litePlugin`、`GLT_removeMenuItem` 仅更新菜单注册表、不自动触发 CIW 菜单重建）。
+- 已核对 `spec/design-concepts/2-前端UI与交互契约.md` §6.2 菜单重建触发点表述一致。
+- 现流转 `主测试` 复验 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）后移交 `销卡侧`。
+
 ## 交接待办
 
-- [ ] `spec设计`：将 `spec/design-concepts/4-公开API与插件扩展规范.md` §2.3 备注从“待核定（见 P-004）”更新为方案 B 定案，并核对 `2-前端UI与交互契约.md` §6.2 重建触发点表述。
+- [x] `spec设计`：将 `spec/design-concepts/4-公开API与插件扩展规范.md` §2.3 备注从“待核定（见 P-004）”更新为方案 B 定案，并核对 `2-前端UI与交互契约.md` §6.2 重建触发点表述。
 - [ ] `主测试`：复跑 `f_ext_interface_tb.il`（含 `TB_test_menuApi_no_auto_rebuild`）及相关回归，记录结论后流转销卡侧。
 
 ## 验收清单
 
 - [x] `主设计` 明确行为定案并完成代码/注释同步
 - [x] 回归用例已补入 `f_ext_interface_tb.il` 并通过（`TB_test_menuApi_no_auto_rebuild`，7/7 PASS）
-- [ ] `spec设计` 同步更新 `4-公开API与插件扩展规范.md` 对应条款
+- [x] `spec设计` 同步更新 `4-公开API与插件扩展规范.md` 对应条款（`SPEC-2026-12-16-r2`）
 - [ ] `主测试` 复验通过对应 `f_ext_interface_tb.il` 用例并给出回归结论
 
 ---
