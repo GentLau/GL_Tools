@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.08.25 11:41:30.971
-\# Local time: CST (UTC+08:00) 2026.08.25 19:41:30.971
+\# Program start time:     UTC 2026.12.16 08:41:35.669
+\# Local time: CST (UTC+08:00) 2026.12.16 16:41:35.669
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
@@ -8,29 +8,29 @@
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:0 (640x480)
-\# Available geometry:			TL(0:0) BR(639:479)
+\# X display name (WxH):	127.0.0.1:150 (1280x1024)
+\# Available geometry:			TL(0:0) BR(1279:1023)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
-\# X version:		11.0 (vendor release 12401006)
-\# X resource pool:	base 0x1e00000, mask 0x1fffff (2097151), shift 0
+\# X version:		11.0 (vendor release 12011000)
+\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        687 MB
-\# Available memory:	     18,728 MB
-\# System memory:	     20,007 MB
-\# Maximum memory size:	     19,440 MB
-\# Max mem available:	     18,848 MB
+\# Initial sbrk value:	        851 MB
+\# Available memory:	     25,826 MB
+\# System memory:	     28,191 MB
+\# Maximum memory size:	     27,460 MB
+\# Max mem available:	     25,946 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
-\# Thread usage limits (effective/default):	maxthreads 63605/63605 maxload 20.00/20.00
+\# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
 \o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		28710
+\# Process Id:		3120325
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -43,9 +43,6 @@
 \o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
 \o Use/reproduction/disclosure is subject to restriction
 \o set forth at FAR 1252.227-19 or its equivalent.
-\# Available memory:         18,277 MB at UTC 2026.08.25 11:41:51.385
-\# Memory report: Maximum memory size now 18,487 MB at UTC 2026.08.25 11:41:51.385
-\# Thread usage report: 25 active threads, active load 1.40 at UTC 2026.08.25 11:41:51.385
 \o Loading geView.cxt 
 \o Loading menuBuilder.cxt 
 \o Loading schView.cxt 
@@ -62,9 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [19:41:30.477074] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.11s.
-\# Memory report: using         269 MB, process size 2,018 MB at UTC 2026.08.25 11:41:52.431
+\# [16:41:35.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -75,22 +71,18 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\o [RAMIC Bridge ipc=ipc:4] launching daemon (bind=0.0.0.0:65081) at (Aug 25 19:41:53 2026)
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 08:41:37.102
+\e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
-\w *WARNING* could not load font "-*-courier-medium-r-*-*-12-*", using font "fixed"
 \i ;; ===================================================================
-\# [19:41:53.003464] periodic Lic check successful
-\# [19:41:53.016568] Feature usage summary:
-\# [19:41:53.369487]   111  
-\o [RAMIC Bridge ipc=ipc:4 pid=nil port=65081] exit at (Aug 25 19:41:53 2026) state=1
-\o [RAMIC Bridge stderr]
-\o ERROR: Port 65081 is already in use. Another daemon may be running.
-\o 
+\# [16:41:37.114761] Periodic Lic check successful
+\# [16:41:37.114773] Feature usage summary:
+\# [16:41:37.114773] 111
 \i ;; u_string_tb.il — u_string.il 模块 testbench
 \i ;;
 \i ;; 用法：
 \i ;;   1. 确保已 loadi("path/to/src/utils/u_string.il")
-\i ;;   2. loadi("path/to/tb/u_string_tb.il")
+\i ;;   2. loadi("test/tb/u_string_tb.il")
 \i ;;   3. 观察 CIW 输出的测试结果
 \i ;;
 \i ;; 测试条件：无需特殊环境
@@ -486,8 +478,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [19:41:54.001424] cdslmd servers: /opt/eda/cadence/Lic/cds_license.dat 27001@tonxiao-home
-\# [19:41:54.016576] Feature usage summary:
-\# [19:41:54.242647]   111  
-\# Memory report: on exit            283 MB, process size 2,032 MB at UTC 2026.08.25 11:41:54.450
-\# Memory report: peak usage         283 MB, process size 2,032 MB
+\# [16:41:38.128411] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [16:41:38.128423] Feature usage summary:
+\# [16:41:38.128423] 111
+\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 08:41:38.128
+\# Memory report: peak usage         274 MB, process size 2,011 MB
