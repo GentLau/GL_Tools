@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P3 |
 | 归属 | 技术支持 |
-| 当前责任人 | 主测试 |
-| 状态 | 待复验 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | src/frontend/f_ext_interface.il；调研报告：report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -36,7 +36,7 @@
 - [x] 在 `report/` 提交调研报告（含实机/手册证据与向后兼容方案建议）
 - [x] 结论反馈给 `spec设计`，并已定案并入 `SPEC-2026-12-16-r3`（`4-公开API与插件扩展规范.md` §3.1）
 - [x] `主设计` 按 `SPEC-2026-12-16-r3` 完成 `f_ext_interface.il` 实现（含表单缓存失效同步）
-- [ ] `主测试` 补齐 `f_ext_interface_tb.il` 用例并回归通过后交 `销卡侧`
+- [x] `主测试` 补齐 `f_ext_interface_tb.il` 用例并回归通过后交 `销卡侧`
 
 ## 调研记录（2026-12-16，技术支持）
 
@@ -77,11 +77,32 @@
 - 表单缓存：reload、`GLT_removeMenuItem`、`GLT_addMenuItem` 覆盖同 label 轻量节点、submenu 级联删除后缓存均失效。
 - 回归：`f_ext_interface_tb.il` **422 PASS / 0 FAIL**（另 1 条环境级 `virtuoso-bridge` 缺失错误）；远程全量 20 模块 **1529 PASS / 0 FAIL**，错误项与改动前一致（`b_script` 4 条、`b_cmd` 1 条历史既有错误，其余为每模块 1 条环境错误）。
 
+## 主测试复验记录（2026-12-16）
+
+1. **复验基线**：用 `git archive HEAD` 取干净快照，仅叠加本次 `test/tb/f_ext_interface_tb.il` 改动；`ssh wsl-gent`、`/share/jtliu/GLT_env`、`virtuoso -nographE` + Xvfb `127.0.0.1:150`。复验时工作区另有并行任务（P-007 数据注册表）的未完成改动，未纳入本次快照，避免污染结论。
+2. **无头 combo 复验（结论：移除门控）**：
+   - 设 `TB_interactive=t` 在 `-nographE` + Xvfb 下运行原 `f_ext_interface_tb.il`：**453 PASS / 0 FAIL**；原先被 `TB_comboTestsEnabled()` 跳过的 `combo_kw_probe` 4/4、`form_all_types` 38/38、`combo_linking` 13/13 全部通过。
+   - 与技术支持调研报告 §3.3 一致，旧“GUI/DD 会话必需”的判断在本环境未复现。已删除 `TB_comboTestsEnabled` 门控及相关 `NOTE` 跳过分支，三个 combo 用例改为无条件执行（失败直接以 Error/FAIL 暴露），避免再次把环境不可用与代码错误混为一谈（V0.9Beta 问题记录 #11）。
+3. **新增用例（5 个测试过程，共 121 断言，全部 PASS）**：
+   - `TB_test_litePlugin_registration_validation`（35）：未知 type、非法 paramSpecs/options/entry、viewTypes 非列表/空表/非字符串项、acceptNil/range 非法、int/float 默认值非法均在注册阶段拒绝并返回可读错误；非法声明不写入注册表；合法扩展声明（`viewTypes 'all` + `acceptNil` + `range`）可注册。
+   - `TB_test_litePlugin_viewTypes`（12）：缺省与旧 3 元声明过滤 `'("schematic")`；`(viewTypes 'all)` 关闭过滤（`filter=nil`）；自定义 `(viewTypes '("maskLayout" "schematicSymbol"))` 正确传入；显式默认值保留；viewName 自动补齐 lib/cell 字段。
+   - `TB_test_litePlugin_numeric_validation`（33）：`GLTf_litePlugin_parseIntValue`/`parseFloatValue` 拒绝 `12abc`、`12.9`、`3.14xyz`、`nan`、`inf`；`acceptNil` 空值→nil；闭区间边界通过/越界拒绝；原始数值类型转换（int→fixnum、float→flonum）。
+   - `TB_test_litePlugin_run_validation`（30）：通过 `hiSetCurrentForm(form t t)` 在无头下模拟 Run；非法整数字符串、越界值、非法浮点串、未定义目标函数均中止 `Run`、不调用目标函数并弹出可读警告框（`Invalid Parameter` / `Function Not Found`）；合法值、区间边界、`acceptNil` 传 nil、数字字符串转 flonum 正常传参。
+   - `TB_test_litePlugin_cache_invalidation`（11）：同 label reload、`GLT_removeMenuItem`、submenu 级联删除、同 label 不同 id 覆盖后 `GLTv_litePluginForms` 缓存均失效，新 paramSpec 立即生效。
+4. **回归结果**：
+   - 定向 `f_ext_interface_tb.il`：**574 PASS / 0 FAIL**（改动前 422：移除门控释放 31 + 新增 121）。
+   - 全量 20 模块：**1681 PASS / 0 FAIL**（前一基线 1529 + 152）；日志已回收至 `report/detail/`。
+   - 错误项与基线一致：每模块 1 条 `~/.cdsinit` 的 `virtuoso-bridge` 环境错误（20 条）；`b_script` 4 条预期 `undefined function - this`；`b_cmd` 1 条预期 `tb_syntax_test`；`f_cmd` 1 条基线已有的 `lineread/read` 语法错误输出。
+5. **规范一致性**：用例逐项对应 `4-公开API与插件扩展规范.md` §3/§3.1（v1.2）：`paramSpecs` 4 元扩展、viewName 默认/自定义/`all` 过滤、int/float 严格校验与 `acceptNil`/`range`、未知 type 注册期拒绝、目标函数不可调用拦截、表单缓存失效。未修改实现代码与规范。
+6. **r5 基线复核（2026-12-16）**：在 `SPEC-2026-12-16-r5` 封板的当前 HEAD 上重新用干净快照装配，并在隔离环境 `/tmp/glt_p005_iso`（HEAD 源码 + P-005-only TB，不含并行 P-007 追加用例；TB 的 envRoot 仅做路径重定位、无逻辑改动）重跑：`f_ext_interface_tb.il` **574 PASS / 0 FAIL**，全量 20 模块 **1681 PASS / 0 FAIL**，错误项与基线一致。共享环境与 `report/detail` 在复验期间曾被并行 P-007 任务覆盖（出现其 623/1 结果），本卡结论以隔离环境复核为准；隔离日志已重新回收至 `report/detail/`。
+
+**复验结论：通过，转销卡侧处理。**
+
 ## 交接待办
 
 - [x] `spec设计`：评审调研报告并定案写入 `SPEC-2026-12-16-r3`。
 - [x] `主设计`：按 `4-公开API与插件扩展规范.md` §3.1 更新表单字段与 Run 回调，并处理节点重载/删除时的表单缓存失效。
-- [ ] `主测试`：补齐 `f_ext_interface_tb.il` 用例、复验无头 combo 可用性并给出回归结论，通过后交 `销卡侧`。
+- [x] `主测试`：补齐 `f_ext_interface_tb.il` 用例、复验无头 combo 可用性并给出回归结论，通过后交 `销卡侧`。
 
 ---
 

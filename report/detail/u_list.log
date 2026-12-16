@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:20.744
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:20.744
+\# Program start time:     UTC 2026.12.16 11:40:44.769
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:44.769
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay u_list_assoc_tb.il -log /share/jtliu/logs_v20/u_list.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay u_list_assoc_tb.il -log /tmp/glt_p005_iso/logs/u_list.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x600000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,048 MB
-\# Available memory:	     25,835 MB
+\# Initial sbrk value:	      1,065 MB
+\# Available memory:	     25,907 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,263 MB
-\# Max mem available:	     25,955 MB
+\# Maximum memory size:	     27,246 MB
+\# Max mem available:	     26,027 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3196960
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4041548
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:20.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:44.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,21 +71,19 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 09:55:22.180
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:46.195
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
+\# [19:40:46.206913] Periodic Lic check successful
+\# [19:40:46.206924] Feature usage summary:
+\# [19:40:46.206924] 111
 \i ;; u_list_assoc_tb.il — u_list_assoc.il 模块 testbench
 \i ;; 用法：loadi("test/tb/u_list_assoc_tb.il")（需先加载 u_list_assoc.il）
-\# [17:55:22.194241] Periodic Lic check successful
-\# [17:55:22.194247] Feature usage summary:
-\# [17:55:22.194252] 111
 \i ;; ===================================================================
-\i 
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
-\i 
 \i TB_total = 0
 \t 0
 \p > 
@@ -95,7 +93,6 @@
 \i TB_failed = 0
 \t 0
 \p > 
-\i 
 \i procedure(TB_assert(condition message)
 \i   TB_total = TB_total + 1
 \i   if(condition then
@@ -108,20 +105,17 @@
 \i )
 \t TB_assert
 \p > 
-\i 
 \i procedure(TB_report(testName)
 \i   printf("\n===== %s =====\n" testName)
 \i   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
 \i )
 \t TB_report
 \p > 
-\i 
 \i unless(boundp('GLTi_listAppend)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
 \i )
 \t t
 \p > 
-\i 
 \i procedure(GLT_tb_test_listAppend()
 \i   printf("=== GLTi_listAppend ===\n")
 \i   ; 基本行为
@@ -134,19 +128,16 @@
 \i )
 \t GLT_tb_test_listAppend
 \p > 
-\i 
 \i procedure(GLT_tb_is_gt_two(x)
 \i   x > 2
 \i )
 \t GLT_tb_is_gt_two
 \p > 
-\i 
 \i procedure(GLT_tb_is_even(x)
 \i   fix(x / 2) * 2 == x
 \i )
 \t GLT_tb_is_even
 \p > 
-\i 
 \i procedure(GLT_tb_test_listFilter()
 \i   printf("=== GLTi_listFilter ===\n")
 \i   ; 基本行为
@@ -161,7 +152,6 @@
 \i )
 \t GLT_tb_test_listFilter
 \p > 
-\i 
 \i procedure(GLT_tb_test_listUniqueBy()
 \i   printf("=== GLTi_listUniqueBy ===\n")
 \i   ; 基本行为
@@ -174,7 +164,6 @@
 \i )
 \t GLT_tb_test_listUniqueBy
 \p > 
-\i 
 \i procedure(GLT_tb_test_assocGet()
 \i   printf("=== GLTi_assocGet ===\n")
 \i   let((al nested)
@@ -194,7 +183,6 @@
 \i )
 \t GLT_tb_test_assocGet
 \p > 
-\i 
 \i procedure(GLT_tb_test_assocSet()
 \i   printf("=== GLTi_assocSet ===\n")
 \i   let((al updated added)
@@ -213,7 +201,6 @@
 \i )
 \t GLT_tb_test_assocSet
 \p > 
-\i 
 \i procedure(GLT_tb_run_list_assoc()
 \i   GLT_tb_test_listAppend()
 \i   GLT_tb_test_listFilter()
@@ -224,7 +211,6 @@
 \i )
 \t GLT_tb_run_list_assoc
 \p > 
-\i 
 \i GLT_tb_run_list_assoc()
 \o === GLTi_listAppend ===
 \o   [PASS] append to empty
@@ -280,8 +266,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:23.207459] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:23.207468] Feature usage summary:
-\# [17:55:23.207468] 111
-\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 09:55:23.207
+\# [19:40:47.221232] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:47.221252] Feature usage summary:
+\# [19:40:47.221253] 111
+\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 11:40:47.221
 \# Memory report: peak usage         274 MB, process size 2,011 MB

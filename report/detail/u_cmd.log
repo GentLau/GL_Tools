@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:20.762
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:20.762
+\# Program start time:     UTC 2026.12.16 11:40:44.762
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:44.762
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay u_cmd_support_tb.il -log /share/jtliu/logs_v20/u_cmd.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay u_cmd_support_tb.il -log /tmp/glt_p005_iso/logs/u_cmd.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -18,19 +18,19 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        843 MB
-\# Available memory:	     25,836 MB
+\# Initial sbrk value:	        750 MB
+\# Available memory:	     25,907 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,468 MB
-\# Max mem available:	     25,956 MB
+\# Maximum memory size:	     27,562 MB
+\# Max mem available:	     26,027 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3196966
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4041553
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:20.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:44.477106] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,21 +71,19 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 09:55:22.256
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:46.157
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:22.266632] Periodic Lic check successful
-\# [17:55:22.266871] Feature usage summary:
-\# [17:55:22.266871] 111
 \i ;; u_cmd_support_tb.il — u_cmd_support.il 模块 testbench
 \i ;; 用法：loadi("test/tb/u_cmd_support_tb.il")（需先加载 u_*.il 和 u_cmd_support.il）
 \i ;; ===================================================================
-\i 
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\# [19:40:46.173977] Periodic Lic check successful
+\# [19:40:46.173980] Feature usage summary:
+\# [19:40:46.173981] 111
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
-\i 
 \i TB_total = 0
 \t 0
 \p > 
@@ -95,7 +93,6 @@
 \i TB_failed = 0
 \t 0
 \p > 
-\i 
 \i procedure(TB_assert(condition message)
 \i   TB_total = TB_total + 1
 \i   if(condition then
@@ -108,14 +105,12 @@
 \i )
 \t TB_assert
 \p > 
-\i 
 \i procedure(TB_report(testName)
 \i   printf("\n===== %s =====\n" testName)
 \i   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
 \i )
 \t TB_report
 \p > 
-\i 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 \i )
@@ -131,7 +126,6 @@
 \i )
 \t t
 \p > 
-\i 
 \i procedure(GLT_tb_test_buildAutoName()
 \i   printf("=== GLTi_buildAutoName ===\n")
 \i   ; 项目场景：单行/多行文件模式从合法 .il/.ils 路径自动提名
@@ -145,7 +139,6 @@
 \i )
 \t GLT_tb_test_buildAutoName
 \p > 
-\i 
 \i procedure(GLT_tb_test_detectCmdConflict()
 \i   printf("=== GLTi_detectCmdConflict ===\n")
 \i   let((presets)
@@ -164,7 +157,6 @@
 \i )
 \t GLT_tb_test_detectCmdConflict
 \p > 
-\i 
 \i procedure(GLT_tb_test_buildCmdPreset()
 \i   printf("=== GLTi_buildCmdPreset ===\n")
 \i   let((filePreset cmdPreset)
@@ -177,7 +169,6 @@
 \i     TB_assert(equal(nth(4 filePreset) t) "file reminderEnabled")
 \i     TB_assert(equal(nth(5 filePreset) 0) "file executionCount")
 \i     TB_assert(equal(GLTi_strEqual(nth(6 filePreset) "2026-01-01") t) "file lastModifiedTime")
-\i 
 \i     cmdPreset = GLTi_buildCmdPreset("testCmd" "/path/testCmd.il" 'cmd nil "")
 \i     TB_assert(equal(GLTi_strEqual(nth(0 cmdPreset) "testCmd") t) "cmd name")
 \i     TB_assert(equal(GLTi_strEqual(nth(1 cmdPreset) "/path/testCmd.il") t) "cmd path")
@@ -191,7 +182,6 @@
 \i )
 \t GLT_tb_test_buildCmdPreset
 \p > 
-\i 
 \i procedure(GLT_tb_run_cmd_support()
 \i   GLT_tb_test_buildAutoName()
 \i   GLT_tb_test_detectCmdConflict()
@@ -200,7 +190,6 @@
 \i )
 \t GLT_tb_run_cmd_support
 \p > 
-\i 
 \i GLT_tb_run_cmd_support()
 \o === GLTi_buildAutoName ===
 \o   [PASS] simple abs path
@@ -247,8 +236,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:23.280825] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:23.280831] Feature usage summary:
-\# [17:55:23.280831] 111
-\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 09:55:23.280
+\# [19:40:47.188761] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:47.188767] Feature usage summary:
+\# [19:40:47.188767] 111
+\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 11:40:47.188
 \# Memory report: peak usage         274 MB, process size 2,011 MB

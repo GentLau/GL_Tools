@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:28.186
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:28.186
+\# Program start time:     UTC 2026.12.16 11:40:51.889
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.889
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_debug_tb.il -log /share/jtliu/logs_v20/f_debug.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_debug_tb.il -log /tmp/glt_p005_iso/logs/f_debug.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,205 MB
-\# Available memory:	     25,833 MB
+\# Initial sbrk value:	      1,522 MB
+\# Available memory:	     25,914 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,106 MB
-\# Max mem available:	     25,953 MB
+\# Maximum memory size:	     26,790 MB
+\# Max mem available:	     26,034 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3201940
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4047053
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:28.477154] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,17 +71,17 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:30.138
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.295
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:30.192986] Periodic Lic check successful
-\# [17:55:30.192998] Feature usage summary:
-\# [17:55:30.192998] 111
+\# [19:40:53.311424] Periodic Lic check successful
+\# [19:40:53.311438] Feature usage summary:
+\# [19:40:53.311439] 111
 \i ;; f_basic_config_debug_tb.il - targeted debug for hint label path
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \o TB_SHELL_BUILD 2026-06-08 14:18:00
@@ -401,8 +401,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:31.206624] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:31.206630] Feature usage summary:
-\# [17:55:31.206630] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 09:55:31.206
+\# [19:40:54.326113] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:54.326119] Feature usage summary:
+\# [19:40:54.326124] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.326
 \# Memory report: peak usage         274 MB, process size 2,012 MB

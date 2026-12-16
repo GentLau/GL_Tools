@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:28.146
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:28.146
+\# Program start time:     UTC 2026.12.16 11:40:51.918
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.918
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_tb.il -log /share/jtliu/logs_v20/f_basic.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_basic_config_tb.il -log /tmp/glt_p005_iso/logs/f_basic.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,389 MB
-\# Available memory:	     25,833 MB
+\# Initial sbrk value:	      1,407 MB
+\# Available memory:	     25,915 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,922 MB
-\# Max mem available:	     25,953 MB
+\# Maximum memory size:	     26,904 MB
+\# Max mem available:	     26,035 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3201906
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4047050
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:28.477154] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.08s.
+\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,25 +71,22 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:30.200
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.327
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:30.258049] Periodic Lic check successful
-\# [17:55:30.258060] Feature usage summary:
-\# [17:55:30.258061] 111
+\# [19:40:53.340099] Periodic Lic check successful
+\# [19:40:53.340111] Feature usage summary:
+\# [19:40:53.340111] 111
 \i ;; f_basic_config_tb.il - Page1 tests (10 good functions)
 \i ;; ===================================================================
-\i 
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
-\i 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \o TB_SHELL_BUILD 2026-06-08 14:18:00
 \t t
 \p > 
-\i 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 \i )
@@ -110,7 +107,6 @@
 \i )
 \t t
 \p > 
-\i 
 \i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
 \o function GLTf_openFileView redefined
 \o function GLTf_showWarningDialog redefined
@@ -220,7 +216,6 @@
 \o function TB_makeFullWindowForm redefined
 \t t
 \p > 
-\i 
 \i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_basic_config.il"))
 \t t
 \p > 
@@ -229,39 +224,30 @@
 \i )
 \t t
 \p > 
-\i 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_basic_log.txt")
-\t "/share/jtliu/GLT_env/temp/tb_basic_log.txt"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_basic_log.txt"
 \p > 
-\i 
 \i procedure(TB_run_basic_config()
 \i   printf("\n########## f_basic_config tests ##########\n")
 \i   printf("TB_BUILD 2026-06-08 13:58:24\n")
-\i 
 \i   printf("\n--- configFileViewButton ---\n")
 \i   TB_test_configFileViewButtonCB_exists()
 \i   TB_test_configFileViewButtonCB_missing()
-\i 
 \i   printf("\n--- cacheDirField ---\n")
 \i   TB_test_cacheDirFieldChangedCB()
 \i   TB_test_cacheDirFieldBlurCB_valid()
 \i   TB_test_cacheDirFieldBlurCB_invalid()
-\i 
 \i   printf("\n--- cacheDirHintLabel ---\n")
 \i   TB_test_cacheDirHintLabelRefresh_all()
-\i 
 \i   printf("\n--- logFileField ---\n")
 \i   TB_test_logFileFieldChangedCB()
 \i   TB_test_logFileFieldBlurCB_valid()
 \i   TB_test_logFileFieldBlurCB_invalid()
-\i 
 \i   printf("\n--- logFileHintLabel ---\n")
 \i   TB_test_logFileHintLabelRefresh_all()
-\i 
 \i   printf("\n--- logViewButton ---\n")
 \i   TB_test_logViewButtonCB_exists()
 \i   TB_test_logViewButtonCB_missing()
-\i 
 \i   printf("\n--- maxLogLinesField ---\n")
 \i   TB_test_maxLogLinesFieldChangedCB_filter()
 \i   TB_test_maxLogLinesFieldChangedCB_valid()
@@ -274,11 +260,9 @@
 \i )
 \t TB_run_basic_config
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; configFileViewButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_configFileViewButtonCB_exists()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -298,7 +282,6 @@
 \i )
 \t TB_test_configFileViewButtonCB_exists
 \p > 
-\i 
 \i procedure(TB_test_configFileViewButtonCB_missing()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -320,11 +303,9 @@
 \i )
 \t TB_test_configFileViewButtonCB_missing
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cacheDirField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cacheDirFieldChangedCB()
 \i   TB_reset()
 \i   TB_cacheDirField_value = "/test/cache"
@@ -335,7 +316,6 @@
 \i )
 \t TB_test_cacheDirFieldChangedCB
 \p > 
-\i 
 \i procedure(TB_test_cacheDirFieldBlurCB_valid()
 \i   TB_reset()
 \i   TB_cacheDirField_value = "/test/cache"
@@ -347,7 +327,6 @@
 \i )
 \t TB_test_cacheDirFieldBlurCB_valid
 \p > 
-\i 
 \i procedure(TB_test_cacheDirFieldBlurCB_invalid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -370,11 +349,9 @@
 \i )
 \t TB_test_cacheDirFieldBlurCB_invalid
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cacheDirHintLabel
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cacheDirHintLabelRefresh_all()
 \i   TB_reset()
 \i   GLTf_cacheDirHintLabelRefresh("" "/saved")
@@ -389,11 +366,9 @@
 \i )
 \t TB_test_cacheDirHintLabelRefresh_all
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; logFileField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_logFileFieldChangedCB()
 \i   TB_reset()
 \i   TB_logFileField_value = "/test/log"
@@ -404,7 +379,6 @@
 \i )
 \t TB_test_logFileFieldChangedCB
 \p > 
-\i 
 \i procedure(TB_test_logFileFieldBlurCB_valid()
 \i   TB_reset()
 \i   TB_logFileField_value = "/test/log"
@@ -416,7 +390,6 @@
 \i )
 \t TB_test_logFileFieldBlurCB_valid
 \p > 
-\i 
 \i procedure(TB_test_logFileFieldBlurCB_invalid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -437,11 +410,9 @@
 \i )
 \t TB_test_logFileFieldBlurCB_invalid
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; logFileHintLabel
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_logFileHintLabelRefresh_all()
 \i   TB_reset()
 \i   GLTf_logFileHintLabelRefresh("" "/saved")
@@ -456,11 +427,9 @@
 \i )
 \t TB_test_logFileHintLabelRefresh_all
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; logViewButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_logViewButtonCB_exists()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -481,7 +450,6 @@
 \i )
 \t TB_test_logViewButtonCB_exists
 \p > 
-\i 
 \i procedure(TB_test_logViewButtonCB_missing()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -501,11 +469,9 @@
 \i )
 \t TB_test_logViewButtonCB_missing
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; maxLogLinesField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_maxLogLinesFieldChangedCB_filter()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -526,7 +492,6 @@
 \i )
 \t TB_test_maxLogLinesFieldChangedCB_filter
 \p > 
-\i 
 \i procedure(TB_test_maxLogLinesFieldChangedCB_valid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -547,7 +512,6 @@
 \i )
 \t TB_test_maxLogLinesFieldChangedCB_valid
 \p > 
-\i 
 \i procedure(TB_test_maxLogLinesFieldChangedCB_empty()
 \i   TB_reset()
 \i   GLTv_bootstrap = list(list('defaults list(list('logConfig list(list('maxLogLines 500))))))
@@ -559,7 +523,6 @@
 \i )
 \t TB_test_maxLogLinesFieldChangedCB_empty
 \p > 
-\i 
 \i ; ;; maxLogLinesFieldBlurCB 已在源码中废弃（规避 modify→blur bug），测试移除
 \i ; procedure(TB_test_maxLogLinesFieldBlurCB_valid()
 \i ;   TB_reset()
@@ -596,7 +559,6 @@
 \i ;   TB_assert(GLTi_strEqual(TB_maxLogLinesField_value "500") "empty -> defaults")
 \i ;   TB_report("GLTf_maxLogLinesFieldBlurCB(empty)")
 \i ; )
-\i 
 \i TB_run_basic_config()
 \o 
 \o ########## f_basic_config tests ##########
@@ -702,8 +664,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:31.279985] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:31.279990] Feature usage summary:
-\# [17:55:31.279991] 111
-\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 09:55:31.280
+\# [19:40:54.366680] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:54.366701] Feature usage summary:
+\# [19:40:54.366701] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.366
 \# Memory report: peak usage         274 MB, process size 2,012 MB

@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:23.978
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:23.978
+\# Program start time:     UTC 2026.12.16 11:40:47.923
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:47.923
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_script_tb.il -log /share/jtliu/logs_v20/b_script.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_script_tb.il -log /tmp/glt_p005_iso/logs/b_script.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0xe00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,563 MB
-\# Available memory:	     25,835 MB
+\# Initial sbrk value:	      1,309 MB
+\# Available memory:	     25,899 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,748 MB
-\# Max mem available:	     25,955 MB
+\# Maximum memory size:	     27,002 MB
+\# Max mem available:	     26,019 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3199527
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4044162
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:23.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.05s.
+\# [19:40:47.477130] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,55 +71,55 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:26.128
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:50.139
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:26.267120] Periodic Lic check successful
-\# [17:55:26.267124] Feature usage summary:
-\# [17:55:26.267124] 111
+\# [19:40:50.169281] Periodic Lic check successful
+\# [19:40:50.169287] Feature usage summary:
+\# [19:40:50.169287] 111
 \i ;; b_script_tb.il — b_script.il 模块 testbench
 \i ;;
 \i ;; 测试条件：
 \i ;; 1. 需先加载 u_string.il、u_path.il、b_script.il
-\i ;; 2. 需要 /share/jtliu/GLT_env/temp 可读写
+\i ;; 2. 需要 /tmp/glt_p005_iso/GLT_env/temp 可读写
 \i ;; 3. 本 tb 覆盖：扫描、去重、disabled 跳过、selfPath 排除、同名不同路径、load 成功、load 失败、forceReload、skip loaded
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
 \i GLT_tb_script_dir = strcat(GLT_tb_envRoot "/temp/tb_script_scan")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan"
 \p > 
 \i GLT_tb_script_a = strcat(GLT_tb_script_dir "/a.il")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan/a.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/a.il"
 \p > 
 \i GLT_tb_script_b = strcat(GLT_tb_script_dir "/b.ils")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan/b.ils"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/b.ils"
 \p > 
 \i GLT_tb_script_self = strcat(GLT_tb_script_dir "/self.il")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan/self.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/self.il"
 \p > 
 \i GLT_tb_script_bad = strcat(GLT_tb_script_dir "/bad.il")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan/bad.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/bad.il"
 \p > 
 \i GLT_tb_script_txt = strcat(GLT_tb_script_dir "/c.txt")
-\t "/share/jtliu/GLT_env/temp/tb_script_scan/c.txt"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/c.txt"
 \p > 
 \i GLT_tb_script_disabled_dir = strcat(GLT_tb_envRoot "/temp/tb_script_disabled")
-\t "/share/jtliu/GLT_env/temp/tb_script_disabled"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_disabled"
 \p > 
 \i GLT_tb_script_disabled = strcat(GLT_tb_script_disabled_dir "/disabled.il")
-\t "/share/jtliu/GLT_env/temp/tb_script_disabled/disabled.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_disabled/disabled.il"
 \p > 
 \i GLT_tb_script_second_dir = strcat(GLT_tb_envRoot "/temp/tb_script_second")
-\t "/share/jtliu/GLT_env/temp/tb_script_second"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_second"
 \p > 
 \i GLT_tb_script_same_name = strcat(GLT_tb_script_second_dir "/a.il")
-\t "/share/jtliu/GLT_env/temp/tb_script_second/a.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_second/a.il"
 \p > 
 \i GLT_tb_script_empty_dir = strcat(GLT_tb_envRoot "/temp/tb_script_empty")
-\t "/share/jtliu/GLT_env/temp/tb_script_empty"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_empty"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -180,7 +180,7 @@
 \p > 
 \i ;; ── 日志测试环境 ──
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_script_log.txt")
-\t "/share/jtliu/GLT_env/temp/tb_script_log.txt"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_script_log.txt"
 \p > 
 \i GLTv_config = list(
 \i   list('logConfig list(
@@ -193,7 +193,7 @@
 \i )
 \t ((logConfig 
 \t 	((GLT_debug t) 
-\t 	    (logFilePath "/share/jtliu/GLT_env/temp/tb_script_log.txt") 
+\t 	    (logFilePath "/tmp/glt_p005_iso/GLT_env/temp/tb_script_log.txt") 
 \t 	    (logToFile t) 
 \t 	    (logToCIW nil) 
 \t 	    (maxLogLines 0)
@@ -623,7 +623,7 @@
 \o Total: 32  Passed: 32  Failed: 0
 \o === GLTi_loadScripts success/failure ===
 \w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
-\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\w                     at line 2 of file /tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/bad.il 
 \e *Error* eval: undefined function - this
 \o   [PASS] mixed load success wrapper
 \o   [PASS] updated count
@@ -646,10 +646,10 @@
 \o Total: 44  Passed: 44  Failed: 0
 \o === GLTi_loadScripts all fail ===
 \w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
-\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\w                     at line 2 of file /tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/bad.il 
 \e *Error* eval: undefined function - this
 \w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
-\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad2.il 
+\w                     at line 2 of file /tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/bad2.il 
 \e *Error* eval: undefined function - this
 \o   [PASS] all fail wrapper success
 \o   [PASS] all fail updated count
@@ -685,7 +685,7 @@
 \o === Log Output Verification ===
 \o   [PASS] log: B4 getDirFiles failed
 \w *WARNING* (reader): a '(' at line 1 was still unclosed on EOF, ')' added
-\w                     at line 2 of file /share/jtliu/GLT_env/temp/tb_script_scan/bad.il 
+\w                     at line 2 of file /tmp/glt_p005_iso/GLT_env/temp/tb_script_scan/bad.il 
 \e *Error* eval: undefined function - this
 \o   [PASS] log: B1 Loaded
 \o   [PASS] log: B2 Load failed
@@ -700,8 +700,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:27.309080] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:27.309093] Feature usage summary:
-\# [17:55:27.309094] 111
-\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 09:55:27.309
-\# Memory report: peak usage         274 MB, process size 2,011 MB
+\# [19:40:51.204163] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:51.204173] Feature usage summary:
+\# [19:40:51.204174] 111
+\# Memory report: on exit            274 MB, process size 2,012 MB at UTC 2026.12.16 11:40:51.204
+\# Memory report: peak usage         274 MB, process size 2,012 MB

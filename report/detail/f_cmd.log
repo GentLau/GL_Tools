@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:28.195
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:28.195
+\# Program start time:     UTC 2026.12.16 11:40:51.925
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.925
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_cmd_management_tb.il -log /share/jtliu/logs_v20/f_cmd.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_cmd_management_tb.il -log /tmp/glt_p005_iso/logs/f_cmd.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x800000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,231 MB
-\# Available memory:	     25,833 MB
+\# Initial sbrk value:	        969 MB
+\# Available memory:	     25,915 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,080 MB
-\# Max mem available:	     25,953 MB
+\# Maximum memory size:	     27,342 MB
+\# Max mem available:	     26,035 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3202031
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4047110
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:28.477154] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,33 +71,31 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:30.176
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.316
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:30.238761] Periodic Lic check successful
-\# [17:55:30.238766] Feature usage summary:
-\# [17:55:30.238767] 111
+\# [19:40:53.332546] Periodic Lic check successful
+\# [19:40:53.332558] Feature usage summary:
+\# [19:40:53.332558] 111
 \i ;; f_cmd_management_tb.il — Page3 全业务场景测试
 \i ;; 覆盖 26 个 active 函数。后端函数不 mock，使用真实文件和磁盘操作。
 \i ;; ===================================================================
-\i 
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
 \i GLT_tb_tempDir = strcat(GLT_tb_envRoot "/temp")
-\t "/share/jtliu/GLT_env/temp"
+\t "/tmp/glt_p005_iso/GLT_env/temp"
 \p > 
 \i GLT_tb_cmdFile1 = strcat(GLT_tb_tempDir "/tb_cmd_1.il")
-\t "/share/jtliu/GLT_env/temp/tb_cmd_1.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il"
 \p > 
 \i GLT_tb_cmdFile2 = strcat(GLT_tb_tempDir "/tb_cmd_2.il")
-\t "/share/jtliu/GLT_env/temp/tb_cmd_2.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_2.il"
 \p > 
 \i GLT_tb_missing = strcat(GLT_tb_tempDir "/tb_missing_XZ3QK.il")
-\t "/share/jtliu/GLT_env/temp/tb_missing_XZ3QK.il"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il"
 \p > 
-\i 
 \i ; 创建测试文件
 \i let((p)
 \i   p = outfile(GLT_tb_cmdFile1 "w")
@@ -108,12 +106,10 @@
 \i )
 \t nil
 \p > 
-\i 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \o TB_SHELL_BUILD 2026-06-08 14:18:00
 \t t
 \p > 
-\i 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 \i )
@@ -149,10 +145,9 @@
 \i )
 \t t
 \p > 
-\i 
 \i ;; 日志环境（b_cmd.il 中 executeFile 新增 writeLog 调用所需）
 \i GLT_tb_cmd_logPath = strcat(GLT_tb_tempDir "/tb_cmd_log.txt")
-\t "/share/jtliu/GLT_env/temp/tb_cmd_log.txt"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_cmd_log.txt"
 \p > 
 \i when(boundp('GLTv_config)
 \i   GLTv_config = GLTi_assocSet('logConfig
@@ -171,7 +166,6 @@
 \i GLTv_logLineCount = nil
 \t nil
 \p > 
-\i 
 \i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_widget_wrappers.il"))
 \o function GLTf_openFileView redefined
 \o function GLTf_showWarningDialog redefined
@@ -284,7 +278,6 @@
 \i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_cmd_management.il"))
 \t t
 \p > 
-\i 
 \i ;; stub: choices 读取 — TB 环境无真实 ReportField widget
 \i procedure(GLTf_cmdPresetsReportFieldGetChoices()
 \i   if(boundp('TB_cmdChoices) && TB_cmdChoices then TB_cmdChoices
@@ -306,7 +299,6 @@
 \o function GLTf_cmdPresetsReportFieldGetChoices redefined
 \t GLTf_cmdPresetsReportFieldGetChoices
 \p > 
-\i 
 \i ;; stub: cmdTransferButton 会调 f_skill_management 的报表刷新，本 TB 不加载完整 skill 模块
 \i unless(boundp('GLTf_skillReportFieldRefresh)
 \i   procedure(GLTf_skillReportFieldRefresh()
@@ -315,41 +307,32 @@
 \i )
 \t GLTf_skillReportFieldRefresh
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; 入口
 \i ;; ===================================================================
-\i 
 \i procedure(TB_run_cmd_management()
 \i   printf("\n########## f_cmd_management tests ##########\n")
 \i   printf("TB_BUILD 2026-06-12 00:00:00\n")
-\i 
 \i   printf("\n--- 优 functions ---\n")
 \i   TB_test_cmdCommandFieldChangedCB()
 \i   TB_test_buildRemainingContent()
 \i   TB_test_cmdAllMenuEnabled()
 \i   TB_test_classifyCmdMode()
 \i   TB_test_buildAddOpts()
-\i 
 \i   printf("\n--- cmdGetSelectedPresets ---\n")
 \i   TB_test_cmdGetSelectedPresets_normal()
 \i   TB_test_cmdGetSelectedPresets_sorted()
-\i 
 \i   printf("\n--- cmdSavePathField ---\n")
 \i   TB_test_cmdSavePathFieldChangedCB()
 \i   TB_test_cmdSavePathFieldBlurCB_valid()
 \i   TB_test_cmdSavePathFieldBlurCB_invalid()
-\i 
 \i   printf("\n--- cmdSavePathHintLabel ---\n")
 \i   TB_test_cmdSavePathHintLabelRefresh_all()
-\i 
 \i   printf("\n--- cmdNameField ---\n")
 \i   TB_test_cmdNameFieldChangedCB_valid()
 \i   TB_test_cmdNameFieldChangedCB_filter()
-\i 
 \i   printf("\n--- cmdHintLabel ---\n")
 \i   TB_test_cmdHintLabelRefresh()
-\i 
 \i   printf("\n--- cmdRunButton ---\n")
 \i   TB_test_cmdRunButtonCB_empty()
 \i   TB_test_cmdRunButtonCB_expr_ok()
@@ -357,54 +340,44 @@
 \i   TB_test_cmdRunButtonCB_file_ok()
 \i   TB_test_cmdRunButtonCB_file_fail()
 \i   TB_test_cmdRunButtonCB_file_mixed()
-\i 
 \i   printf("\n--- cmdAddButton: singleFile ---\n")
 \i   TB_test_singleFile_success()
 \i   TB_test_singleFile_missing_yes()
 \i   TB_test_singleFile_missing_no()
 \i   TB_test_singleFile_nameConflict_overwrite()
 \i   TB_test_singleFile_pathConflict_rename()
-\i 
 \i   printf("\n--- cmdAddButton: multiFile ---\n")
 \i   TB_test_multiFile_allSuccess()
 \i   TB_test_multiFile_partialSuccess()
 \i   TB_test_multiFile_allFail()
-\i 
 \i   printf("\n--- cmdAddButton: command ---\n")
 \i   TB_test_command_noName()
 \i   TB_test_command_success()
 \i   TB_test_command_nameConflict_overwrite()
-\i 
 \i   printf("\n--- cmdRemoveButton ---\n")
 \i   TB_test_cmdRemoveButtonCB_selected()
 \i   TB_test_cmdRemoveButtonCB_none()
 \i   TB_test_cmdRemoveButtonCB_sorted()
-\i 
 \i   printf("\n--- cmdPresetsReportField ---\n")
 \i   TB_test_cmdPresetsReportFieldSelectionCB()
 \i   TB_test_cmdPresetsReportFieldDoubleClickCB()
 \i   TB_test_cmdPresetsReportFieldRefresh()
 \i   TB_test_cmdPresetsReportFieldRefresh_empty()
-\i 
 \i   printf("\n--- cmdRefreshButton ---\n")
 \i   TB_test_cmdRefreshButtonCB()
-\i 
 \i   printf("\n--- menu buttons ---\n")
 \i   TB_test_cmdInsertToMenuButtonCB()
 \i   TB_test_cmdRemoveFromMenuButtonCB()
 \i   TB_test_cmdToggleAllButtonCB()
-\i 
 \i   printf("\n--- cmdTransferButton ---\n")
 \i   TB_test_cmdTransferButtonCB()
 \i   printf("\n")
 \i )
 \t TB_run_cmd_management
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; 优 functions
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdCommandFieldChangedCB()
 \i   TB_reset()
 \i   TB_assert(eq(GLTf_cmdCommandFieldChangedCB() t) "empty callback -> t")
@@ -412,7 +385,6 @@
 \i )
 \t TB_test_cmdCommandFieldChangedCB
 \p > 
-\i 
 \i procedure(TB_test_buildRemainingContent()
 \i   TB_reset()
 \i   let((r)
@@ -426,7 +398,6 @@
 \i )
 \t TB_test_buildRemainingContent
 \p > 
-\i 
 \i procedure(TB_test_cmdAllMenuEnabled()
 \i   TB_reset()
 \i   let((presets)
@@ -439,7 +410,6 @@
 \i )
 \t TB_test_cmdAllMenuEnabled
 \p > 
-\i 
 \i procedure(TB_test_classifyCmdMode()
 \i   TB_reset()
 \i   TB_assert(eq(GLTf_classifyCmdMode("/test/file.il") 'singleFile) "one line .il -> singleFile")
@@ -449,7 +419,6 @@
 \i )
 \t TB_test_classifyCmdMode
 \p > 
-\i 
 \i procedure(TB_test_buildAddOpts()
 \i   TB_reset()
 \i   let((opts)
@@ -464,11 +433,9 @@
 \i )
 \t TB_test_buildAddOpts
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdSavePathField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdSavePathFieldChangedCB()
 \i   TB_reset()
 \i   TB_cmdSavePathField_value = "/test/cmd"
@@ -479,7 +446,6 @@
 \i )
 \t TB_test_cmdSavePathFieldChangedCB
 \p > 
-\i 
 \i procedure(TB_test_cmdSavePathFieldBlurCB_valid()
 \i   TB_reset()
 \i   TB_cmdSavePathField_value = "/test/cmd"
@@ -490,7 +456,6 @@
 \i )
 \t TB_test_cmdSavePathFieldBlurCB_valid
 \p > 
-\i 
 \i procedure(TB_test_cmdSavePathFieldBlurCB_invalid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -512,11 +477,9 @@
 \i )
 \t TB_test_cmdSavePathFieldBlurCB_invalid
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdSavePathHintLabel
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdSavePathHintLabelRefresh_all()
 \i   TB_reset()
 \i   GLTf_cmdSavePathHintLabelRefresh("" "/saved")
@@ -529,11 +492,9 @@
 \i )
 \t TB_test_cmdSavePathHintLabelRefresh_all
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdNameField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdNameFieldChangedCB_valid()
 \i   TB_reset()
 \i   TB_cmdNameField_value = "validName"
@@ -542,7 +503,6 @@
 \i )
 \t TB_test_cmdNameFieldChangedCB_valid
 \p > 
-\i 
 \i procedure(TB_test_cmdNameFieldChangedCB_filter()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -560,11 +520,9 @@
 \i )
 \t TB_test_cmdNameFieldChangedCB_filter
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdHintLabel
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdHintLabelRefresh()
 \i   TB_reset()
 \i   GLTf_cmdHintLabelRefresh("test hint")
@@ -573,11 +531,9 @@
 \i )
 \t TB_test_cmdHintLabelRefresh
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdRunButton: 真实 executeExpr / executeFile
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdRunButtonCB_empty()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = ""
@@ -587,7 +543,6 @@
 \i )
 \t TB_test_cmdRunButtonCB_empty
 \p > 
-\i 
 \i procedure(TB_test_cmdRunButtonCB_expr_ok()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -607,7 +562,6 @@
 \i )
 \t TB_test_cmdRunButtonCB_expr_ok
 \p > 
-\i 
 \i procedure(TB_test_cmdRunButtonCB_expr_fail()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -627,7 +581,6 @@
 \i )
 \t TB_test_cmdRunButtonCB_expr_fail
 \p > 
-\i 
 \i procedure(TB_test_cmdRunButtonCB_file_ok()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -647,7 +600,6 @@
 \i )
 \t TB_test_cmdRunButtonCB_file_ok
 \p > 
-\i 
 \i procedure(TB_test_cmdRunButtonCB_file_fail()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -667,7 +619,6 @@
 \i )
 \t TB_test_cmdRunButtonCB_file_fail
 \p > 
-\i 
 \i procedure(TB_test_cmdRunButtonCB_file_mixed()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -687,11 +638,9 @@
 \i )
 \t TB_test_cmdRunButtonCB_file_mixed
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdAddButton: 单行文件 — 走真实 GLTi_addSingleFileCmd
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_singleFile_success()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -717,7 +666,6 @@
 \i )
 \t TB_test_singleFile_success
 \p > 
-\i 
 \i procedure(TB_test_singleFile_missing_yes()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = GLT_tb_missing
@@ -732,7 +680,6 @@
 \i )
 \t TB_test_singleFile_missing_yes
 \p > 
-\i 
 \i procedure(TB_test_singleFile_missing_no()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -757,7 +704,6 @@
 \i )
 \t TB_test_singleFile_missing_no
 \p > 
-\i 
 \i procedure(TB_test_singleFile_nameConflict_overwrite()
 \i   TB_reset()
 \i   ; 先加一个，再同 name 加另一个 → 名称冲突
@@ -775,7 +721,6 @@
 \i )
 \t TB_test_singleFile_nameConflict_overwrite
 \p > 
-\i 
 \i procedure(TB_test_singleFile_pathConflict_rename()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = GLT_tb_cmdFile1
@@ -792,11 +737,9 @@
 \i )
 \t TB_test_singleFile_pathConflict_rename
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdAddButton: 多行文件
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_multiFile_allSuccess()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -820,7 +763,6 @@
 \i )
 \t TB_test_multiFile_allSuccess
 \p > 
-\i 
 \i procedure(TB_test_multiFile_partialSuccess()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = strcat(GLT_tb_cmdFile1 "\n" GLT_tb_missing)
@@ -831,7 +773,6 @@
 \i )
 \t TB_test_multiFile_partialSuccess
 \p > 
-\i 
 \i procedure(TB_test_multiFile_allFail()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = strcat(GLT_tb_missing "\n" strcat(GLT_tb_tempDir "/also_missing.il"))
@@ -842,11 +783,9 @@
 \i )
 \t TB_test_multiFile_allFail
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdAddButton: 命令模式
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_command_noName()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -869,7 +808,6 @@
 \i )
 \t TB_test_command_noName
 \p > 
-\i 
 \i procedure(TB_test_command_success()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -894,7 +832,6 @@
 \i )
 \t TB_test_command_success
 \p > 
-\i 
 \i procedure(TB_test_command_nameConflict_overwrite()
 \i   TB_reset()
 \i   TB_cmdCommandField_value = "println(1)"
@@ -912,11 +849,9 @@
 \i )
 \t TB_test_command_nameConflict_overwrite
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; removeButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdRemoveButtonCB_selected()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -938,7 +873,6 @@
 \i )
 \t TB_test_cmdRemoveButtonCB_selected
 \p > 
-\i 
 \i procedure(TB_test_cmdRemoveButtonCB_none()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -960,11 +894,9 @@
 \i )
 \t TB_test_cmdRemoveButtonCB_none
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdPresetsReportField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdPresetsReportFieldSelectionCB()
 \i   TB_reset()
 \i   TB_selected_cmdPresets = list(0)
@@ -983,7 +915,6 @@
 \i )
 \t TB_test_cmdPresetsReportFieldSelectionCB
 \p > 
-\i 
 \i procedure(TB_test_cmdPresetsReportFieldDoubleClickCB()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -1007,7 +938,6 @@
 \i )
 \t TB_test_cmdPresetsReportFieldDoubleClickCB
 \p > 
-\i 
 \i procedure(TB_test_cmdPresetsReportFieldRefresh()
 \i   TB_reset()
 \i   GLTv_config = list(list('cmdPresets list(list("A" "/a.il" 'file t nil 0 "") list("B" "/b.il" 'cmd t nil 0 ""))))
@@ -1023,7 +953,6 @@
 \i )
 \t TB_test_cmdPresetsReportFieldRefresh
 \p > 
-\i 
 \i procedure(TB_test_cmdPresetsReportFieldRefresh_empty()
 \i   TB_reset()
 \i   GLTv_config = list(list('cmdPresets list()))
@@ -1034,11 +963,9 @@
 \i )
 \t TB_test_cmdPresetsReportFieldRefresh_empty
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdRefreshButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdRefreshButtonCB()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -1062,11 +989,9 @@
 \i )
 \t TB_test_cmdRefreshButtonCB
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; menu buttons
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdInsertToMenuButtonCB()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -1088,7 +1013,6 @@
 \i )
 \t TB_test_cmdInsertToMenuButtonCB
 \p > 
-\i 
 \i procedure(TB_test_cmdRemoveFromMenuButtonCB()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -1110,7 +1034,6 @@
 \i )
 \t TB_test_cmdRemoveFromMenuButtonCB
 \p > 
-\i 
 \i procedure(TB_test_cmdToggleAllButtonCB()
 \i   TB_reset()
 \i   GLTv_config = list(list('cmdPresets list(list("A" "/a" 'file t nil 0 "") list("B" "/b" 'file t nil 0 ""))))
@@ -1121,11 +1044,9 @@
 \i )
 \t TB_test_cmdToggleAllButtonCB
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; cmdTransferButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdTransferButtonCB()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_cmd_logPath) deleteFile(GLT_tb_cmd_logPath))
@@ -1150,11 +1071,9 @@
 \i )
 \t TB_test_cmdTransferButtonCB
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; GLTf_cmdGetSelectedPresets — 排序安全索引映射（优函数,纯数据）
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_cmdGetSelectedPresets_normal()
 \i   TB_reset()
 \i   let((presets choices result)
@@ -1175,7 +1094,6 @@
 \i )
 \t TB_test_cmdGetSelectedPresets_normal
 \p > 
-\i 
 \i procedure(TB_test_cmdGetSelectedPresets_sorted()
 \i   TB_reset()
 \i   let((presets choices result)
@@ -1198,7 +1116,6 @@
 \i )
 \t TB_test_cmdGetSelectedPresets_sorted
 \p > 
-\i 
 \i procedure(TB_test_cmdRemoveButtonCB_sorted()
 \i   TB_reset()
 \i   ; presets=[A,B,C], choices=[C,B,A] (sorted), select idx 2 (A)
@@ -1224,7 +1141,6 @@
 \i )
 \t TB_test_cmdRemoveButtonCB_sorted
 \p > 
-\i 
 \i TB_run_cmd_management()
 \o 
 \o ########## f_cmd_management tests ##########
@@ -1335,13 +1251,13 @@
 \o ===== GLTf_cmdRunButtonCB(expr_fail) =====
 \o Total: 2  Passed: 2  Failed: 0
 \o "cmd1"
-\o Load file success: /share/jtliu/GLT_env/temp/tb_cmd_1.il
+\o Load file success: /tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il
 \o   [PASS] file ok -> hint
 \o   [PASS] log: CMD Run (file)
 \o 
 \o ===== GLTf_cmdRunButtonCB(file_ok) =====
 \o Total: 2  Passed: 2  Failed: 0
-\o Load file error: /share/jtliu/GLT_env/temp/tb_missing_XZ3QK.il
+\o Load file error: /tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il
 \o   *Error* load: can't access file
 \o   [PASS] file fail -> hint
 \o   [PASS] log: CMD Run (file)
@@ -1349,8 +1265,8 @@
 \o ===== GLTf_cmdRunButtonCB(file_fail) =====
 \o Total: 2  Passed: 2  Failed: 0
 \o "cmd1"
-\o Load file success: /share/jtliu/GLT_env/temp/tb_cmd_1.il
-\o Load file error: /share/jtliu/GLT_env/temp/tb_missing_XZ3QK.il
+\o Load file success: /tmp/glt_p005_iso/GLT_env/temp/tb_cmd_1.il
+\o Load file error: /tmp/glt_p005_iso/GLT_env/temp/tb_missing_XZ3QK.il
 \o   *Error* load: can't access file
 \o   [PASS] mixed -> hint
 \o   [PASS] log: CMD Run (file)
@@ -1518,8 +1434,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:31.301491] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:31.301501] Feature usage summary:
-\# [17:55:31.301501] 111
-\# Memory report: on exit            275 MB, process size 2,013 MB at UTC 2026.12.16 09:55:31.301
+\# [19:40:54.367776] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:54.367791] Feature usage summary:
+\# [19:40:54.367796] 111
+\# Memory report: on exit            275 MB, process size 2,013 MB at UTC 2026.12.16 11:40:54.367
 \# Memory report: peak usage         275 MB, process size 2,013 MB

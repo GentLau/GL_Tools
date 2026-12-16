@@ -1,70 +1,120 @@
 ;; ===================================================================
-;; b_cmd.il — CMD 业务规则与执行模块
+;; b_cmd.il — CMD 规则与执行
 ;;
-;; 职责：三种 Add 规则处理、CMD 文件生成、冲突判定、remaining 分类、执行
-;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathToAbsolute）
-;;       u_path.il（GLTi_pathBasename）
-;;       u_list_assoc.il（GLTi_assocGet）
-;;       u_cmd_support.il（GLTi_buildAutoName, GLTi_detectCmdConflict, GLTi_buildCmdPreset）
-;;       b_file_io.il（GLTi_fileExists, GLTi_getFileModifiedTime, GLTi_writeCmdFile）
-;; 对外函数：
-;;   GLTi_addSingleFileCmd(existingPresets, cmdInput, opts)  — 单行文件 Add
-;;   GLTi_addMultiFileCmd(existingPresets, cmdInput, opts)   — 多行文件 Add
-;;   GLTi_addCommandCmd(cmdSavePath, existingPresets, cmdInput, opts) — 命令 Add
-;;   GLTi_executeFile(content)                               — 逐文件执行
-;;   GLTi_executeExpr(content)                               — 表达式执行
+;; 职责：三模式 Add 规则、冲突判定、preset 构造、文件/表达式执行
+;; 依赖：u_string.il、u_path.il、u_list_assoc.il、b_file_io.il、b_log.il
+;; preset 记录：((name s) (path s) (type file|cmd) (menuEnabled bool)
+;;               (reminderEnabled bool) (executionCount int) (lastModifiedTime s|nil))
 ;; ===================================================================
 
-;; 输入：existingPresets — 现有 preset 列表，cmdInput — (name content reminderEnabled)，
-;;       opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：单行文件模式 Add — 文件存在校验、自动命名、冲突检测、构造 preset、合并返回
+;; ---------- CMD 支撑 ----------
+
+procedure(GLTi_buildAutoName(path)
+  let((basename stem result ch i len hasValidChar)
+    basename = GLTi_pathBasename(path)
+    stem = GLTi_pathStripExt(basename)
+    len = strlen(stem)
+    result = ""
+    hasValidChar = nil
+    for(i 1 len
+      ch = substring(stem i 1)
+      if(GLTi_strIsValidName(ch) then
+        result = strcat(result ch)
+        hasValidChar = t
+      else
+        result = strcat(result "_")
+      )
+    )
+    if(GLTi_strEqual(result "") || !hasValidChar then "untitled" else result)
+  )
+)
+
+procedure(GLTi_buildCmdPreset(name path type reminderEnabled lastModifiedTime)
+  list(
+    list('name name)
+    list('path path)
+    list('type type)
+    list('menuEnabled t)
+    list('reminderEnabled reminderEnabled)
+    list('executionCount 0)
+    list('lastModifiedTime lastModifiedTime)
+  )
+)
+
+procedure(GLTi_detectCmdConflict(existingPresets name path)
+  let((nameHit pathHit)
+    nameHit = nil
+    pathHit = nil
+    foreach(preset existingPresets
+      when(GLTi_strEqual(name GLTi_assocGet('name preset)) nameHit = t)
+      when(GLTi_strEqual(path GLTi_assocGet('path preset)) pathHit = t)
+    )
+    cond(
+      (nameHit && pathHit 'bothConflict)
+      (nameHit 'nameConflict)
+      (pathHit 'pathConflict)
+      (t nil)
+    )
+  )
+)
+
+procedure(GLTi_presetReplace(presets field value newEntry)
+  let((result)
+    foreach(p presets
+      result = cons(if(GLTi_strEqual(GLTi_assocGet(field p) value) then newEntry else p) result)
+    )
+    reverse(result)
+  )
+)
+
+;; 冲突命中时沿用旧 preset 的 menuEnabled；无冲突默认 t
+procedure(GLTi_presetMenuEnabled(presets name path)
+  let((found menu)
+    found = nil
+    menu = t
+    foreach(p presets
+      when(!found && (GLTi_strEqual(GLTi_assocGet('name p) name) ||
+                      GLTi_strEqual(GLTi_assocGet('path p) path))
+        found = t
+        menu = GLTi_assocGet('menuEnabled p)
+      )
+    )
+    menu
+  )
+)
+
+procedure(GLTi_cmdInfo(opts hint popupMessage popupType)
+  list(list('opts opts) list('hint hint) list('popupMessage popupMessage) list('popupType popupType))
+)
+
+;; ---------- 三模式 Add ----------
+
 procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
-  prog((name content reminderEnabled validateFileExistence action
-        filePath autoName conflictKind mtime preset
-        existsResult popupType msg hint menuEnabled mtimeResult newLine)
+  prog((name content reminderEnabled validateFileExistence action filePath autoName
+        conflictKind mtime preset existsResult popupType msg hint mtimeResult menu)
     name = GLTi_assocGet('name cmdInput)
     content = GLTi_assocGet('content cmdInput)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     validateFileExistence = GLTi_assocGet('validateFileExistence opts)
     action = GLTi_assocGet('action opts)
-
     filePath = GLTi_strTrim(content)
-
-    ; 1. 文件存在校验
     when(validateFileExistence
       existsResult = GLTi_fileExists(filePath)
       unless(car(existsResult) && caddr(existsResult)
         return(list(nil
-          GLTi_addSingleFileCmd_buildInfo(opts
-            "File does not exist" "File does not exist. Continue adding?" 'yes)
+          GLTi_cmdInfo(opts "File does not exist" "File does not exist. Continue adding?" 'yes)
           nil))
       )
     )
-
-    ; 2. 名称处理
-    if(GLTi_strEqual(name "") then
-      autoName = GLTi_buildAutoName(filePath)
-    else
-      autoName = name
-    )
-
-    ; 3. 冲突检测与分流
+    autoName = if(GLTi_strEqual(name "") then GLTi_buildAutoName(filePath) else name)
     conflictKind = GLTi_detectCmdConflict(existingPresets autoName filePath)
-
-    ; bothConflict 不论 action 如何直接拒绝
-    if(conflictKind == 'bothConflict then
-      return(list(nil GLTi_addSingleFileCmd_buildInfo(opts
-        sprintf(nil "CMD %s already exists" autoName) "" nil) nil))
-    else nil)
-
-    ; rename 前置：算新名
-    if(conflictKind == 'pathConflict && action == 'rename then
+    when(conflictKind == 'bothConflict
+      return(list(nil GLTi_cmdInfo(opts sprintf(nil "CMD %s already exists" autoName) "" nil) nil))
+    )
+    when(conflictKind == 'pathConflict && action == 'rename
       autoName = GLTi_addSingleFileCmd_generateUniqueName(existingPresets autoName filePath)
-    else nil)
-
-    ; 冲突无 action → 弹窗
-    if(conflictKind && !action then
+    )
+    when(conflictKind && !action
       cond(
         ((conflictKind == 'nameConflict)
           popupType = 'overwrite
@@ -82,89 +132,43 @@ procedure(GLTi_addSingleFileCmd(existingPresets cmdInput opts)
           hint = sprintf(nil "CMD %s already exists" autoName)
         )
       )
-      return(list(nil GLTi_addSingleFileCmd_buildInfo(opts hint msg popupType) nil))
-    else nil)
-
-    ; 4. 公共: 取 menuEnabled + 获取 mtime + 构造 newLine
-    menuEnabled = t
-      when(conflictKind
-        foreach(p existingPresets
-          when(
-            (conflictKind == 'nameConflict && GLTi_strEqual(nth(0 p) autoName)) ||
-            (conflictKind == 'pathConflict && GLTi_strEqual(nth(1 p) filePath))
-            menuEnabled = nth(3 p)
-          )
-        )
+      return(list(nil GLTi_cmdInfo(opts hint msg popupType) nil))
+    )
+    menu = GLTi_presetMenuEnabled(existingPresets autoName filePath)
+    mtimeResult = GLTi_getFileModifiedTime(filePath)
+    mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
+    preset = GLTi_buildCmdPreset(autoName filePath 'file reminderEnabled mtime)
+    preset = GLTi_assocSet('menuEnabled menu preset)
+    cond(
+      ((!conflictKind)
+        return(list(t
+          GLTi_cmdInfo(opts
+            if(GLTi_strEqual(name "") then
+              sprintf(nil "CMD added successfully, auto-named as %s" autoName)
+            else
+              sprintf(nil "CMD %s added successfully" autoName)
+            ) "" nil)
+          append1(existingPresets preset)))
       )
-      mtimeResult = GLTi_getFileModifiedTime(filePath)
-      mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
-      newLine = list(autoName filePath 'file menuEnabled reminderEnabled 0 mtime)
-
-      ; 5. 出口
-      cond(
-        ((!conflictKind)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              if(GLTi_strEqual(name "") then
-                sprintf(nil "CMD added successfully, auto-named as %s" autoName)
-              else
-                sprintf(nil "CMD %s added successfully" autoName)
-              ) "" nil)
-            append1(existingPresets newLine)))
-        )
-        ((conflictKind == 'nameConflict && action == 'overwrite)
-          existingPresets = GLTi_presetReplace(existingPresets 0 autoName newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s updated successfully" autoName) "" nil)
-            existingPresets))
-        )
-        ((conflictKind == 'pathConflict && action == 'rename)
-          existingPresets = GLTi_presetReplace(existingPresets 1 filePath newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD renamed to %s successfully" autoName) "" nil)
-            existingPresets))
-        )
+      ((conflictKind == 'nameConflict && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" autoName) "" nil)
+          GLTi_presetReplace(existingPresets 'name autoName preset)))
       )
-  )
-)
-
-;; 内部：构造 info 结构
-;; 返回：(mode (opts ...) hint popupMessage popupType)
-procedure(GLTi_addSingleFileCmd_buildInfo(opts hint popupMessage popupType)
-  list(list('mode list('opts opts))
-       list('hint hint)
-       list('popupMessage popupMessage)
-       list('popupType popupType))
-)
-
-;; 内部：按名称移除 preset
-procedure(GLTi_addSingleFileCmd_removeByName(presets name)
-  let((result)
-    result = nil
-    foreach(p presets
-      unless(GLTi_strEqual(nth(0 p) name)
-        result = cons(p result)
+      ((conflictKind == 'pathConflict && action == 'rename)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD renamed to %s successfully" autoName) "" nil)
+          GLTi_presetReplace(existingPresets 'path filePath preset)))
+      )
+      (t
+        return(list(nil
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s conflict unresolved" autoName) "" nil)
+          nil))
       )
     )
-    reverse(result)
   )
 )
 
-;; 内部：按字段匹配替换 preset 条目，保持列表顺序
-;; matchIdx: 0=name, 1=path
-procedure(GLTi_presetReplace(presets matchIdx matchVal newEntry)
-  let((result)
-    result = nil
-    foreach(p presets
-      result = cons(if(GLTi_strEqual(nth(matchIdx p) matchVal) then newEntry else p) result)
-    )
-    reverse(result)
-  )
-)
-
-;; 内部：生成不重复的名称（末尾追加 _N）
 procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
   let((candidate counter hasNameConflict)
     candidate = baseName
@@ -173,7 +177,7 @@ procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
     while(hasNameConflict
       hasNameConflict = nil
       foreach(p presets
-        when(GLTi_strEqual(nth(0 p) candidate)
+        when(GLTi_strEqual(GLTi_assocGet('name p) candidate)
           hasNameConflict = t
         )
       )
@@ -186,22 +190,10 @@ procedure(GLTi_addSingleFileCmd_generateUniqueName(presets baseName path)
   )
 )
 
-;; 输入：existingPresets — 现有 preset 列表，cmdInput — (name content reminderEnabled)，
-;;       opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：多行文件模式 Add — 逐行处理、remaining 分类、部分成功落定。
-;;       至少一条成功即 success=t，全部失败 success=nil
-;; 内部处理流程（逐条）：
-;;   1. 文件存在校验 → 不存在则记入 remaining.fileNotFound
-;;   2. 名称处理 → 从路径自动提取
-;;   3. 冲突检测 → 名称冲突记入 nameConflict，路径冲突记入 pathConflict
-;;   4. 获取修改时间 → 失败使用 ""
-;;   5. 构造 preset → 合并到 working presets
 procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
-  prog((reminderEnabled validateFileExistence action
-        lines workingPresets fileNotFound nameConflict pathConflict
-        succeededCount i len filePath existsResult
-        autoName conflictKind mtime preset)
+  prog((reminderEnabled validateFileExistence action lines workingPresets
+        fileNotFound nameConflict pathConflict succeededCount i len filePath
+        existsResult autoName conflictKind mtime preset)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     validateFileExistence = GLTi_assocGet('validateFileExistence opts)
     action = GLTi_assocGet('action opts)
@@ -214,25 +206,19 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
     len = length(lines)
     for(i 0 len - 1
       filePath = nth(i lines)
-      ; 确定本条是否可以处理
-      let((canProcess fileMissing)
+      let((canProcess)
         canProcess = t
-        fileMissing = nil
-        ; 1. 文件存在校验
-        if(validateFileExistence then
+        when(validateFileExistence
           existsResult = GLTi_fileExists(filePath)
           unless(car(existsResult) && caddr(existsResult)
             canProcess = nil
-            fileMissing = t
+            fileNotFound = cons(filePath fileNotFound)
           )
-        else nil)
-        if(canProcess then
-          ; 2. 名称处理：从文件路径自动提取
+        )
+        when(canProcess
           autoName = GLTi_buildAutoName(filePath)
-          ; 3. 冲突检测
           conflictKind = GLTi_detectCmdConflict(workingPresets autoName filePath)
           if(conflictKind then
-            ; 冲突 → 分类记录
             cond(
               ((conflictKind == 'nameConflict)
                 nameConflict = cons(filePath nameConflict))
@@ -240,32 +226,21 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
                 pathConflict = cons(filePath pathConflict))
             )
           else
-            ; 4. 获取修改时间
             mtime = ""
             let((mtimeResult)
               mtimeResult = GLTi_getFileModifiedTime(filePath)
-              when(car(mtimeResult)
-                mtime = caddr(mtimeResult)
-              )
+              when(car(mtimeResult) mtime = caddr(mtimeResult))
             )
-            ; 5. 构造 preset 并合并
             preset = GLTi_buildCmdPreset(autoName filePath 'file reminderEnabled mtime)
             workingPresets = append1(workingPresets preset)
             succeededCount = succeededCount + 1
           )
-        else
-          ; 文件缺失
-          if(fileMissing then
-            fileNotFound = cons(filePath fileNotFound)
-          else nil)
         )
       )
     )
-    ; 翻转列表
     fileNotFound = reverse(fileNotFound)
     nameConflict = reverse(nameConflict)
     pathConflict = reverse(pathConflict)
-    ; 构造返回值
     if(succeededCount > 0 then
       return(list(t
         GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflict pathConflict)
@@ -278,75 +253,60 @@ procedure(GLTi_addMultiFileCmd(existingPresets cmdInput opts)
   )
 )
 
-;; 输入：cmdSavePath — 保存目录，existingPresets — 现有 preset 列表，
-;;       cmdInput — (name content reminderEnabled)，opts — (validateFileExistence action)
-;; 输出：(success info presets)
-;; 功能：命令模式 Add — 名称冲突检测、写物理文件、获取修改时间、构造 preset、合并返回
 procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
-  prog((name content reminderEnabled action conflictKind
-        filePath writeResult mtime preset
-        menuEnabled mtimeResult newLine)
+  prog((name content reminderEnabled action conflictKind filePath writeResult
+        mtime preset mtimeResult menu)
     name = GLTi_assocGet('name cmdInput)
     content = GLTi_assocGet('content cmdInput)
     reminderEnabled = GLTi_assocGet('reminderEnabled cmdInput)
     action = GLTi_assocGet('action opts)
-    ; 1. 冲突检测（仅名称）
     cmdSavePath = GLTi_pathToAbsolute(cmdSavePath)
-    filePath = sprintf(nil "%s%s.il" cmdSavePath name)
+    filePath = GLTi_pathJoin(cmdSavePath strcat(name ".il"))
     conflictKind = GLTi_detectCmdConflict(existingPresets name filePath)
-    if(conflictKind && !action then
+    when(conflictKind && !action
       return(list(nil
-        GLTi_addSingleFileCmd_buildInfo(opts
-          "Name already exists" "Name already exists. Overwrite existing CMD?" 'overwrite)
+        GLTi_cmdInfo(opts "Name already exists" "Name already exists. Overwrite existing CMD?" 'overwrite)
         nil))
-    else nil)
-
-    ; 2. 写物理文件（新增和覆盖都执行）
+    )
     writeResult = GLTi_writeCmdFile(filePath content)
     unless(car(writeResult)
       return(list(nil
-        GLTi_addSingleFileCmd_buildInfo(opts
-          cadr(writeResult) sprintf(nil "Write failed: %s. Retry?" cadr(writeResult)) 'yes)
+        GLTi_cmdInfo(opts cadr(writeResult)
+          sprintf(nil "Write failed: %s. Retry?" cadr(writeResult)) 'yes)
         nil))
     )
-
-    ; 3. 公共: 取 menuEnabled + 获取 mtime + 构造 newLine
-    menuEnabled = t
-      when(conflictKind
-        foreach(p existingPresets
-          when(GLTi_strEqual(nth(0 p) name) menuEnabled = nth(3 p))
-        )
+    menu = GLTi_presetMenuEnabled(existingPresets name filePath)
+    mtimeResult = GLTi_getFileModifiedTime(filePath)
+    mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
+    preset = GLTi_buildCmdPreset(name filePath 'cmd reminderEnabled mtime)
+    preset = GLTi_assocSet('menuEnabled menu preset)
+    cond(
+      ((!conflictKind)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s added successfully" name) "" nil)
+          append1(existingPresets preset)))
       )
-      mtimeResult = GLTi_getFileModifiedTime(filePath)
-      mtime = if(car(mtimeResult) then caddr(mtimeResult) else "")
-      newLine = list(name filePath 'cmd menuEnabled reminderEnabled 0 mtime)
-
-      ; 4. 出口
-      cond(
-        ((!conflictKind)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s added successfully" name) "" nil)
-            append1(existingPresets newLine)))
-        )
-        (((conflictKind == 'nameConflict || conflictKind == 'bothConflict) && action == 'overwrite)
-          existingPresets = GLTi_presetReplace(existingPresets 0 name newLine)
-          return(list(t
-            GLTi_addSingleFileCmd_buildInfo(opts
-              sprintf(nil "CMD %s updated successfully" name) "" nil)
-            existingPresets))
-        )
+      (((conflictKind == 'nameConflict || conflictKind == 'bothConflict) && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" name) "" nil)
+          GLTi_presetReplace(existingPresets 'name name preset)))
       )
+      ((conflictKind == 'pathConflict && action == 'overwrite)
+        return(list(t
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s updated successfully" name) "" nil)
+          GLTi_presetReplace(existingPresets 'path filePath preset)))
+      )
+      (t
+        return(list(nil
+          GLTi_cmdInfo(opts sprintf(nil "CMD %s conflict unresolved" name) "" nil)
+          nil))
+      )
+    )
   )
 )
 
-;; 输入：content — 文件路径列表文本（每行一个路径）
-;; 输出：(success info result)
-;;       success = t（至少一条成功） / nil（全部失败）
-;;       info = hint 字符串供前端展示
-;;       result = ((path t/nil reason) ...) — t 时 reason=t, nil 时 reason=errset 错误详情
-;; 功能：逐行 load 文件路径，每行结果记入 result 并继续后续行
-;; 注意：使用 load + errset 检测失败
+;; ---------- 执行 ----------
+
 procedure(GLTi_executeFile(content)
   let((lines i len filePath loadResult errInfo successCount failCount results)
     lines = GLTi_strSplitLines(content)
@@ -355,10 +315,9 @@ procedure(GLTi_executeFile(content)
     results = nil
     len = length(lines)
     for(i 0 len - 1
-      filePath = nth(i lines)
-      filePath = GLTi_pathToAbsolute(filePath)
+      filePath = GLTi_pathToAbsolute(nth(i lines))
       loadResult = errset(load(filePath) nil)
-      errInfo = errset.errset  ; 紧挨 errset 立即捕获，防止后续操作污染
+      errInfo = errset.errset
       if(loadResult then
         GLTi_writeLog('DEBUG sprintf(nil "Executed: %s" filePath))
         successCount = successCount + 1
@@ -378,37 +337,27 @@ procedure(GLTi_executeFile(content)
   )
 )
 
-;; 输入：content — SKILL 表达式文本
-;; 输出：(success info result) — 成功 (t "<hint>" <result>)，失败 (nil "<hint>" <error>)
-;; 功能：整体 evalstring 执行
 procedure(GLTi_executeExpr(content)
   let((result)
     result = errset(evalstring(content) nil)
     if(result then
-      result = car(result)
-      list(t "Execution completed, check CIW for result" result)
+      list(t "Execution completed, check CIW for result" car(result))
     else
       list(nil "Execution failed, check CIW for details" car(nth(4 errset.errset)))
     )
   )
 )
 
-;; 内部：构造多行模式的 info 结构
-;; 四段式 hint：<m> succeeded[, <k1> file not found][, <k2> name occupied][, <k3> already exist]
+;; 多行模式 info：四段式 hint + 剩余分类
 procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflict pathConflict)
   let((hint popupMessage popupType k1 k2 k3)
     k1 = length(fileNotFound)
     k2 = length(nameConflict)
     k3 = length(pathConflict)
-    ; 四段式 hint，零值段省略
     hint = sprintf(nil "%d succeeded" succeededCount)
-    when(k1 > 0
-      hint = strcat(hint sprintf(nil ", %d file not found" k1)))
-    when(k2 > 0
-      hint = strcat(hint sprintf(nil ", %d name occupied" k2)))
-    when(k3 > 0
-      hint = strcat(hint sprintf(nil ", %d already exist" k3)))
-    ; popupType 判定
+    when(k1 > 0 hint = strcat(hint sprintf(nil ", %d file not found" k1)))
+    when(k2 > 0 hint = strcat(hint sprintf(nil ", %d name occupied" k2)))
+    when(k3 > 0 hint = strcat(hint sprintf(nil ", %d already exist" k3)))
     if(k1 > 0 then
       popupType = 'yes
       popupMessage = sprintf(nil "%d succeeded, but some files do not exist. Continue adding?" succeededCount)
@@ -421,8 +370,7 @@ procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflic
         popupMessage = ""
       )
     )
-    ; 构造 remaining 子列表
-    list(list('mode list('opts list(list('validateFileExistence t) list('action nil))))
+    list(list('opts list(list('validateFileExistence t) list('action nil)))
          list('hint hint)
          list('popupMessage popupMessage)
          list('popupType popupType)
@@ -432,4 +380,3 @@ procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflic
                 list('pathConflict pathConflict))))
   )
 )
-

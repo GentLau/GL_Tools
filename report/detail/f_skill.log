@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:28.190
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:28.190
+\# Program start time:     UTC 2026.12.16 11:40:51.951
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:51.951
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_skill_management_tb.il -log /share/jtliu/logs_v20/f_skill.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay f_skill_management_tb.il -log /tmp/glt_p005_iso/logs/f_skill.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x1000000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x600000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,534 MB
-\# Available memory:	     25,833 MB
+\# Initial sbrk value:	      1,618 MB
+\# Available memory:	     25,916 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     26,777 MB
-\# Max mem available:	     25,953 MB
+\# Maximum memory size:	     26,693 MB
+\# Max mem available:	     26,036 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3201963
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4047105
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,8 +59,8 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:28.477154] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+\# [19:40:51.477090] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
 \o //
@@ -71,26 +71,23 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:30.182
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:53.354
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:30.246120] Periodic Lic check successful
-\# [17:55:30.246133] Feature usage summary:
-\# [17:55:30.246133] 111
+\# [19:40:53.368145] Periodic Lic check successful
+\# [19:40:53.368150] Feature usage summary:
+\# [19:40:53.368150] 111
 \i ;; f_skill_management_tb.il — Page2 全业务场景测试
 \i ;; 覆盖 21 个 active 函数
 \i ;; ===================================================================
-\i 
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
-\i 
 \i load(strcat(GLT_tb_envRoot "/tb/tb_util.il"))
 \o TB_SHELL_BUILD 2026-06-08 14:18:00
 \t t
 \p > 
-\i 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 \i )
@@ -106,7 +103,6 @@
 \i )
 \t t
 \p > 
-\i 
 \i loadi(strcat(GLT_tb_envRoot "/src/frontend/f_globals.il"))
 \t t
 \p > 
@@ -232,15 +228,12 @@
 \i )
 \t t
 \p > 
-\i 
 \i GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_skill_log.txt")
-\t "/share/jtliu/GLT_env/temp/tb_skill_log.txt"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_skill_log.txt"
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; Backend mock — 匹配真实函数签n名和返回格式
 \i ;; ===================================================================
-\i 
 \i procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
 \i   if(boundp('TB_scanResult) && TB_scanResult then
 \i     TB_scanResult
@@ -250,7 +243,6 @@
 \i )
 \t GLTi_scanSkillScripts
 \p > 
-\i 
 \i ; info 格式与真实 GLTi_loadScripts 一致: list("" failures)
 \i procedure(GLTi_loadScripts(scripts forceReload)
 \i   if(boundp('TB_loadResult) && TB_loadResult then
@@ -261,15 +253,12 @@
 \i )
 \t GLTi_loadScripts
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; 入口
 \i ;; ===================================================================
-\i 
 \i procedure(TB_run_skill_management()
 \i   printf("\n########## f_skill_management tests ##########\n")
 \i   printf("TB_BUILD 2026-06-12 00:00:00\n")
-\i 
 \i   printf("\n--- 优 functions ---\n")
 \i   TB_test_skillSourceDirExists()
 \i   TB_test_skillScriptPathExists()
@@ -278,19 +267,16 @@
 \i   TB_test_registerLoadedPaths()
 \i   TB_test_registerLoadedPaths_duplicateGuard()
 \i   TB_test_rebuildSkillScriptStatusFromLoadedPaths()
-\i 
 \i   printf("\n--- addSourceButton ---\n")
 \i   TB_test_addSourceButtonCB_valid()
 \i   TB_test_addSourceButtonCB_empty()
 \i   TB_test_addSourceButtonCB_duplicate()
 \i   TB_test_addSourceButtonCB_invalid()
-\i 
 \i   printf("\n--- removeSourceButton ---\n")
 \i   TB_test_removeSourceButtonCB_selected()
 \i   TB_test_removeSourceButtonCB_multiSelected()
 \i   TB_test_removeSourceButtonCB_none()
 \i   TB_test_removeSourceButtonCB_sorted()
-\i 
 \i   printf("\n--- sourceDirsReportField ---\n")
 \i   TB_test_sourceDirsReportFieldSelectionCB_selected()
 \i   TB_test_sourceDirsReportFieldSelectionCB_none()
@@ -300,29 +286,24 @@
 \i   TB_test_sourceDirsReportFieldDoubleClickCB_sorted()
 \i   TB_test_sourceDirsReportFieldRefresh()
 \i   TB_test_sourceDirsReportFieldRefresh_empty()
-\i 
 \i   printf("\n--- scanButton ---\n")
 \i   TB_test_scanButtonCB_new()
 \i   TB_test_scanButtonCB_noNew()
 \i   TB_test_scanButtonCB_noSkip()
 \i   TB_test_scanButtonCB_fail()
-\i 
 \i   printf("\n--- skillStatusLabel ---\n")
 \i   TB_test_skillStatusLabelRefresh()
 \i   TB_test_skillStatusLabelRefresh_nil()
-\i 
 \i   printf("\n--- addScriptButton ---\n")
 \i   TB_test_addScriptButtonCB_valid()
 \i   TB_test_addScriptButtonCB_empty()
 \i   TB_test_addScriptButtonCB_duplicate()
 \i   TB_test_addScriptButtonCB_invalid()
-\i 
 \i   printf("\n--- removeScriptButton ---\n")
 \i   TB_test_removeScriptButtonCB_selected()
 \i   TB_test_removeScriptButtonCB_multiSelected()
 \i   TB_test_removeScriptButtonCB_none()
 \i   TB_test_removeScriptButtonCB_sorted()
-\i 
 \i   printf("\n--- skillApplyButton / reloadAllButton ---\n")
 \i   TB_test_skillApplyButtonCB_allSuccess()
 \i   TB_test_skillApplyButtonCB_withFailures()
@@ -332,10 +313,8 @@
 \i   TB_test_reloadAllButtonCB_withFailures()
 \i   TB_test_reloadAllButtonCB_emptyScripts()
 \i   TB_test_reloadAllButtonCB_loadFail()
-\i 
 \i   printf("\n--- skillShowLoadResult ---\n")
 \i   TB_test_skillShowLoadResult()
-\i 
 \i   printf("\n--- skillReportField ---\n")
 \i   TB_test_skillReportFieldSelectionCB_selected()
 \i   TB_test_skillReportFieldSelectionCB_none()
@@ -349,11 +328,9 @@
 \i )
 \t TB_run_skill_management
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; 优 functions
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_skillSourceDirExists()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" nil))))
@@ -365,7 +342,6 @@
 \i )
 \t TB_test_skillSourceDirExists
 \p > 
-\i 
 \i procedure(TB_test_skillScriptPathExists()
 \i   TB_reset()
 \i   let((scripts)
@@ -378,7 +354,6 @@
 \i )
 \t TB_test_skillScriptPathExists
 \p > 
-\i 
 \i procedure(TB_test_skillGetStatus()
 \i   TB_reset()
 \i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il" "/b.il") GLTv_registry)
@@ -388,7 +363,6 @@
 \i )
 \t TB_test_skillGetStatus
 \p > 
-\i 
 \i procedure(TB_test_skillUpdateListItem()
 \i   TB_reset()
 \i   let((r)
@@ -404,7 +378,6 @@
 \i )
 \t TB_test_skillUpdateListItem
 \p > 
-\i 
 \i procedure(TB_test_registerLoadedPaths()
 \i   TB_reset()
 \i   GLTv_registry = GLTi_assocSet('loadedPaths list("/old.il") GLTv_registry)
@@ -421,7 +394,6 @@
 \i )
 \t TB_test_registerLoadedPaths
 \p > 
-\i 
 \i procedure(TB_test_registerLoadedPaths_duplicateGuard()
 \i   TB_reset()
 \i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
@@ -432,7 +404,6 @@
 \i )
 \t TB_test_registerLoadedPaths_duplicateGuard
 \p > 
-\i 
 \i procedure(TB_test_rebuildSkillScriptStatusFromLoadedPaths()
 \i   TB_reset()
 \i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il" "/c.il") GLTv_registry)
@@ -451,11 +422,9 @@
 \i )
 \t TB_test_rebuildSkillScriptStatusFromLoadedPaths
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; addSourceButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_addSourceButtonCB_valid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -482,7 +451,6 @@
 \i )
 \t TB_test_addSourceButtonCB_valid
 \p > 
-\i 
 \i procedure(TB_test_addSourceButtonCB_empty()
 \i   TB_reset()
 \i   TB_sourceDirInputField_value = ""
@@ -497,7 +465,6 @@
 \i )
 \t TB_test_addSourceButtonCB_empty
 \p > 
-\i 
 \i procedure(TB_test_addSourceButtonCB_duplicate()
 \i   TB_reset()
 \i   TB_sourceDirInputField_value = "/test/dir"
@@ -512,7 +479,6 @@
 \i )
 \t TB_test_addSourceButtonCB_duplicate
 \p > 
-\i 
 \i procedure(TB_test_addSourceButtonCB_invalid()
 \i   TB_reset()
 \i   TB_sourceDirInputField_value = "../bad"
@@ -527,11 +493,9 @@
 \i )
 \t TB_test_addSourceButtonCB_invalid
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; removeSourceButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_removeSourceButtonCB_selected()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -555,7 +519,6 @@
 \i )
 \t TB_test_removeSourceButtonCB_selected
 \p > 
-\i 
 \i procedure(TB_test_removeSourceButtonCB_multiSelected()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = list(0 1)
@@ -567,7 +530,6 @@
 \i )
 \t TB_test_removeSourceButtonCB_multiSelected
 \p > 
-\i 
 \i procedure(TB_test_removeSourceButtonCB_none()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = nil
@@ -578,11 +540,9 @@
 \i )
 \t TB_test_removeSourceButtonCB_none
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; sourceDirsReportField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_sourceDirsReportFieldSelectionCB_selected()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = list(0)
@@ -592,7 +552,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldSelectionCB_selected
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldSelectionCB_none()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = nil
@@ -602,7 +561,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldSelectionCB_none
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_toggle()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = list(0)
@@ -613,7 +571,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldDoubleClickCB_toggle
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_none()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = nil
@@ -625,7 +582,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldDoubleClickCB_none
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_outOfRange()
 \i   TB_reset()
 \i   TB_selected_sourceDirs = list(99)
@@ -636,7 +592,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldDoubleClickCB_outOfRange
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldRefresh()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" nil))))
@@ -647,7 +602,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldRefresh
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldRefresh_empty()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list()))
@@ -657,11 +611,9 @@
 \i )
 \t TB_test_sourceDirsReportFieldRefresh_empty
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; scanButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_scanButtonCB_new()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -690,7 +642,6 @@
 \i )
 \t TB_test_scanButtonCB_new
 \p > 
-\i 
 \i procedure(TB_test_scanButtonCB_noNew()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/test" t))) list('skillScripts list(list(t "old.il" "unloaded" "/test/old.il"))))
@@ -708,7 +659,6 @@
 \i )
 \t TB_test_scanButtonCB_noNew
 \p > 
-\i 
 \i procedure(TB_test_scanButtonCB_noSkip()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/test" t))) list('skillScripts list()))
@@ -726,7 +676,6 @@
 \i )
 \t TB_test_scanButtonCB_noSkip
 \p > 
-\i 
 \i procedure(TB_test_scanButtonCB_fail()
 \i   TB_reset()
 \i   GLTv_config = list(
@@ -748,11 +697,9 @@
 \i )
 \t TB_test_scanButtonCB_fail
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; skillStatusLabel
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_skillStatusLabelRefresh()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.il" "loaded" "/b.il"))))
@@ -764,7 +711,6 @@
 \i )
 \t TB_test_skillStatusLabelRefresh
 \p > 
-\i 
 \i procedure(TB_test_skillStatusLabelRefresh_nil()
 \i   TB_reset()
 \i   GLTf_skillStatusLabelRefresh(nil)
@@ -773,12 +719,9 @@
 \i )
 \t TB_test_skillStatusLabelRefresh_nil
 \p > 
-\i 
-\i 
 \i ;; ===================================================================
 \i ;; addScriptButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_addScriptButtonCB_valid()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -806,7 +749,6 @@
 \i )
 \t TB_test_addScriptButtonCB_valid
 \p > 
-\i 
 \i procedure(TB_test_addScriptButtonCB_empty()
 \i   TB_reset()
 \i   TB_scriptPathField_value = ""
@@ -821,7 +763,6 @@
 \i )
 \t TB_test_addScriptButtonCB_empty
 \p > 
-\i 
 \i procedure(TB_test_addScriptButtonCB_duplicate()
 \i   TB_reset()
 \i   TB_scriptPathField_value = "/test/script.il"
@@ -836,7 +777,6 @@
 \i )
 \t TB_test_addScriptButtonCB_duplicate
 \p > 
-\i 
 \i procedure(TB_test_addScriptButtonCB_invalid()
 \i   TB_reset()
 \i   TB_scriptPathField_value = "../bad"
@@ -851,11 +791,9 @@
 \i )
 \t TB_test_addScriptButtonCB_invalid
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; removeScriptButton
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_removeScriptButtonCB_selected()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -876,7 +814,6 @@
 \i )
 \t TB_test_removeScriptButtonCB_selected
 \p > 
-\i 
 \i procedure(TB_test_removeScriptButtonCB_none()
 \i   TB_reset()
 \i   TB_selected_skills = nil
@@ -887,7 +824,6 @@
 \i )
 \t TB_test_removeScriptButtonCB_none
 \p > 
-\i 
 \i procedure(TB_test_removeScriptButtonCB_multiSelected()
 \i   TB_reset()
 \i   TB_selected_skills = list(0 1)
@@ -899,14 +835,12 @@
 \i )
 \t TB_test_removeScriptButtonCB_multiSelected
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; skillApplyButton / reloadAllButton
 \i ;; GLTi_loadScripts mock 返回格式与真实函数一致:
 \i ;;   list(t list("" failures) updatedList)
 \i ;; 无失败时 info=("" nil), 有失败时 info=("" ((path reason) ...))
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_skillApplyButtonCB_allSuccess()
 \i   TB_reset()
 \i   when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
@@ -937,7 +871,6 @@
 \i )
 \t TB_test_skillApplyButtonCB_allSuccess
 \p > 
-\i 
 \i procedure(TB_test_skillApplyButtonCB_withFailures()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(
@@ -956,7 +889,6 @@
 \i )
 \t TB_test_skillApplyButtonCB_withFailures
 \p > 
-\i 
 \i procedure(TB_test_skillApplyButtonCB_emptyScripts()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list()))
@@ -968,7 +900,6 @@
 \i )
 \t TB_test_skillApplyButtonCB_emptyScripts
 \p > 
-\i 
 \i procedure(TB_test_skillApplyButtonCB_loadFail()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
@@ -980,7 +911,6 @@
 \i )
 \t TB_test_skillApplyButtonCB_loadFail
 \p > 
-\i 
 \i procedure(TB_test_reloadAllButtonCB_allSuccess()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il") list(t "b.ils" "unloaded" "/b.ils"))))
@@ -999,7 +929,6 @@
 \i )
 \t TB_test_reloadAllButtonCB_allSuccess
 \p > 
-\i 
 \i procedure(TB_test_reloadAllButtonCB_withFailures()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(
@@ -1018,7 +947,6 @@
 \i )
 \t TB_test_reloadAllButtonCB_withFailures
 \p > 
-\i 
 \i procedure(TB_test_reloadAllButtonCB_emptyScripts()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list()))
@@ -1030,7 +958,6 @@
 \i )
 \t TB_test_reloadAllButtonCB_emptyScripts
 \p > 
-\i 
 \i procedure(TB_test_reloadAllButtonCB_loadFail()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(list(t "a.il" "unloaded" "/a.il"))))
@@ -1042,11 +969,9 @@
 \i )
 \t TB_test_reloadAllButtonCB_loadFail
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; skillShowLoadResult
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_skillShowLoadResult()
 \i   TB_reset()
 \i   GLTf_skillShowLoadResult("Apply" list(list("a.il" "syntax error")))
@@ -1055,11 +980,9 @@
 \i )
 \t TB_test_skillShowLoadResult
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; skillReportField
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_skillReportFieldSelectionCB_selected()
 \i   TB_reset()
 \i   TB_selected_skills = list(0)
@@ -1069,7 +992,6 @@
 \i )
 \t TB_test_skillReportFieldSelectionCB_selected
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldSelectionCB_none()
 \i   TB_reset()
 \i   TB_selected_skills = nil
@@ -1079,7 +1001,6 @@
 \i )
 \t TB_test_skillReportFieldSelectionCB_none
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldDoubleClickCB_toggle()
 \i   TB_reset()
 \i   TB_selected_skills = list(0)
@@ -1090,7 +1011,6 @@
 \i )
 \t TB_test_skillReportFieldDoubleClickCB_toggle
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldDoubleClickCB_none()
 \i   TB_reset()
 \i   TB_selected_skills = nil
@@ -1102,7 +1022,6 @@
 \i )
 \t TB_test_skillReportFieldDoubleClickCB_none
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldDoubleClickCB_outOfRange()
 \i   TB_reset()
 \i   TB_selected_skills = list(99)
@@ -1113,7 +1032,6 @@
 \i )
 \t TB_test_skillReportFieldDoubleClickCB_outOfRange
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldRefresh()
 \i   TB_reset()
 \i   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
@@ -1125,7 +1043,6 @@
 \i )
 \t TB_test_skillReportFieldRefresh
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldRefresh_empty()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list()))
@@ -1135,11 +1052,9 @@
 \i )
 \t TB_test_skillReportFieldRefresh_empty
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; Stubs for choices reading
 \i ;; ===================================================================
-\i 
 \i procedure(GLTf_sourceDirsReportFieldGetChoices()
 \i   if(boundp('TB_srcChoices) && TB_srcChoices then TB_srcChoices
 \i   else
@@ -1155,7 +1070,6 @@
 \o function GLTf_sourceDirsReportFieldGetChoices redefined
 \t GLTf_sourceDirsReportFieldGetChoices
 \p > 
-\i 
 \i procedure(GLTf_skillReportFieldGetChoices()
 \i   if(boundp('TB_skChoices) && TB_skChoices then TB_skChoices
 \i   else
@@ -1171,11 +1085,9 @@
 \o function GLTf_skillReportFieldGetChoices redefined
 \t GLTf_skillReportFieldGetChoices
 \p > 
-\i 
 \i ;; ===================================================================
 \i ;; 排序安全测试
 \i ;; ===================================================================
-\i 
 \i procedure(TB_test_removeSourceButtonCB_sorted()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t) list("/c" t))))
@@ -1193,7 +1105,6 @@
 \i )
 \t TB_test_removeSourceButtonCB_sorted
 \p > 
-\i 
 \i procedure(TB_test_sourceDirsReportFieldDoubleClickCB_sorted()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillSourceDirs list(list("/a" t) list("/b" t) list("/c" t))))
@@ -1211,7 +1122,6 @@
 \i )
 \t TB_test_sourceDirsReportFieldDoubleClickCB_sorted
 \p > 
-\i 
 \i procedure(TB_test_removeScriptButtonCB_sorted()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(
@@ -1231,7 +1141,6 @@
 \i )
 \t TB_test_removeScriptButtonCB_sorted
 \p > 
-\i 
 \i procedure(TB_test_skillReportFieldDoubleClickCB_sorted()
 \i   TB_reset()
 \i   GLTv_config = list(list('skillScripts list(
@@ -1251,7 +1160,6 @@
 \i )
 \t TB_test_skillReportFieldDoubleClickCB_sorted
 \p > 
-\i 
 \i TB_run_skill_management()
 \o 
 \o ########## f_skill_management tests ##########
@@ -1592,8 +1500,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:31.311922] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:31.311934] Feature usage summary:
-\# [17:55:31.311935] 111
-\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 09:55:31.311
+\# [19:40:54.391177] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:54.391222] Feature usage summary:
+\# [19:40:54.391222] 111
+\# Memory report: on exit            275 MB, process size 2,012 MB at UTC 2026.12.16 11:40:54.391
 \# Memory report: peak usage         275 MB, process size 2,012 MB

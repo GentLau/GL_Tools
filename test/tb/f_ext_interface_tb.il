@@ -26,11 +26,20 @@ unless(boundp('GLTi_writeLog)
 unless(boundp('GLTi_readFileContent)
   loadi(strcat(GLT_tb_envRoot "/src/backend/b_file_io.il"))
 )
+unless(boundp('GLTi_decodeSkillScriptDiskEntry)
+  loadi(strcat(GLT_tb_envRoot "/src/utils/u_persistence_codec.il"))
+)
+unless(boundp('GLTi_loadConfig)
+  loadi(strcat(GLT_tb_envRoot "/src/backend/b_persistence.il"))
+)
 unless(boundp('GLTf_menuBuildNode)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_menu.il"))
 )
 
 GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_ext_log.txt")
+GLT_tb_p007Dir = strcat(GLT_tb_envRoot "/temp/tb_p007_registry")
+GLT_tb_p007Config = strcat(GLT_tb_p007Dir "/config.cfg")
+GLT_tb_p007Registry = strcat(GLT_tb_p007Dir "/GLT_registry.dat")
 
 ;; P-004 回归：菜单注册/注销只更新注册表，不应自动调用 GLTf_rebuildMenu
 TB_ext_rebuildMenu_called = nil
@@ -1623,13 +1632,11 @@ procedure(TB_test_litePlugin_callback_click()
   TB_report("GLT_litePlugin(callback_click)")
 )
 
-;; 内部：combo 相关测试的门控——ddHi*ComboField 需要 GUI/DD 会话（-nographE 下不可用）。
-;; tb 禁止用 errset 探测/保护（CHANGELOG V0.8Beta），因此改用显式开关（同 nanotest 的
-;; NT_interactive 先例）：默认跳过（NOTE，headless 自动化安全）；运行者在 GUI 会话中设
-;; TB_interactive=t 后重新 load 本 tb 即裸调执行——任何失败都报 Error 信号直接暴露。
-procedure(TB_comboTestsEnabled()
-  boundp('TB_interactive) && TB_interactive
-)
+;; P-005 复验（2026-12-16）：在 wsl-gent 的 `virtuoso -nographE` + Xvfb 下，
+;; ddHi*ComboField 创建、表单实例化、ddHiLinkFields、hiDisplayForm 与 items/filter 读取均正常；
+;; 原 TB_interactive 门控会把"环境不可用"与"代码错误"混为一谈（见问题记录 #11），现改为无条件执行，
+;; 任何失败直接以 Error/FAIL 暴露。调研证据见
+;; report/P-005_调研报告_GLT_litePlugin视图类型与数值校验.md §3.3。
 
 ;; 关键字回归测试：?libName/?cellName 不存在于官方 API（HI 实测拒绝，见问题记录 #11）。
 ;; 基线裸调（失败即报 Error 信号暴露）；非法关键字属"专门注入的错误"，
@@ -1638,29 +1645,24 @@ procedure(TB_comboTestsEnabled()
 procedure(TB_test_litePlugin_combo_kw_probe()
   printf("--- TB_test_litePlugin_combo_kw_probe ---\n")
   TB_reset()
-  if(TB_comboTestsEnabled() then
-    let((baseCell kwCell baseView kwView)
-      baseCell = ddHiCreateCellComboField(?name 'TB_kw_cellBase ?prompt "Cell" ?value "" ?defValue "")
-      kwCell   = errset(ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
-                    ?libName 'TB_kw_libRef) nil)
-      baseView = ddHiCreateViewComboField(?name 'TB_kw_viewBase ?prompt "View" ?value "" ?defValue "")
-      kwView   = errset(ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
-                    ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef) nil)
-      TB_assert(neq(baseCell nil) "cell combo baseline created")
-      TB_assert(eq(kwCell nil) "?libName rejected — keyword not in official API")
-      TB_assert(neq(baseView nil) "view combo baseline created")
-      TB_assert(eq(kwView nil) "?libName/?cellName rejected — keywords not in official API")
-    )
-  else
-    printf("NOTE: combo kw probe requires GUI session — set TB_interactive=t to run\n")
+  let((baseCell kwCell baseView kwView)
+    baseCell = ddHiCreateCellComboField(?name 'TB_kw_cellBase ?prompt "Cell" ?value "" ?defValue "")
+    kwCell   = errset(ddHiCreateCellComboField(?name 'TB_kw_cellKw ?prompt "Cell" ?value "" ?defValue ""
+                  ?libName 'TB_kw_libRef) nil)
+    baseView = ddHiCreateViewComboField(?name 'TB_kw_viewBase ?prompt "View" ?value "" ?defValue "")
+    kwView   = errset(ddHiCreateViewComboField(?name 'TB_kw_viewKw ?prompt "View" ?value "" ?defValue ""
+                  ?libName 'TB_kw_libRef ?cellName 'TB_kw_cellRef) nil)
+    TB_assert(neq(baseCell nil) "cell combo baseline created")
+    TB_assert(eq(kwCell nil) "?libName rejected — keyword not in official API")
+    TB_assert(neq(baseView nil) "view combo baseline created")
+    TB_assert(eq(kwView nil) "?libName/?cellName rejected — keywords not in official API")
   )
   TB_report("GLT_litePlugin(combo_kw_probe)")
 )
 
 ;; createForm 全类型遍历：逐一走 GLTf_litePlugin_createForm 的每个参数分支。
 ;; 裸调、无 errset——失败即报 Error 信号暴露。
-;; string/int/float/boolean/file/dir 在 -nographE 下已可建表单（callback_click 实证），无条件断言；
-;; libName/cellName/viewName 依赖 GUI/DD 会话，由 TB_comboTestsEnabled 门控。
+;; 全部类型（含 libName/cellName/viewName）在 -nographE + Xvfb 下已复验可建表单（P-005），无条件断言。
 procedure(TB_test_litePlugin_form_all_types()
   printf("--- TB_test_litePlugin_form_all_types ---\n")
   TB_reset()
@@ -1691,40 +1693,36 @@ procedure(TB_test_litePlugin_form_all_types()
     )
   )
 
-  ;; 2. combo 类型 — GUI 会话下裸调断言；否则 NOTE 跳过
-  if(TB_comboTestsEnabled() then
-    let((comboSpecs ret id spec form fieldSyms idx)
-      comboSpecs = list(
-        list("FT_CellOnly"    list(list("Cell" 'cellName)))
-        list("FT_ViewOnly"    list(list("View" 'viewName)))
-        list("FT_LibCell"     list(list("Lib" 'libName) list("Cell" 'cellName)))
-        list("FT_LibCellView" list(list("Lib" 'libName) list("Cell" 'cellName) list("View" 'viewName)))
-        list("FT_RevOrder"    list(list("Cell" 'cellName) list("Lib" 'libName)))  ; 声明顺序颠倒
-      )
-      foreach(cs comboSpecs
-        ret = GLT_litePlugin(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
-        id = caddr(ret)
-        spec = list(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
-        form = GLTf_litePlugin_createForm(id spec)
-        fieldSyms = form->GLT_liteFieldSyms
-        TB_assert(eq(length(fieldSyms) length(nth(1 cs)))
-          sprintf(nil "%s: fieldSym count matches declared params" nth(0 cs)))
-        idx = 0
-        foreach(ps nth(1 cs)
-          TB_assert(neq(get(form nth(idx fieldSyms)) nil)
-            sprintf(nil "%s: param field %d exists" nth(0 cs) idx))
-          idx = idx + 1
-        )
+  ;; 2. combo 类型 — 无条件裸调断言
+  let((comboSpecs ret id spec form fieldSyms idx)
+    comboSpecs = list(
+      list("FT_CellOnly"    list(list("Cell" 'cellName)))
+      list("FT_ViewOnly"    list(list("View" 'viewName)))
+      list("FT_LibCell"     list(list("Lib" 'libName) list("Cell" 'cellName)))
+      list("FT_LibCellView" list(list("Lib" 'libName) list("Cell" 'cellName) list("View" 'viewName)))
+      list("FT_RevOrder"    list(list("Cell" 'cellName) list("Lib" 'libName)))  ; 声明顺序颠倒
+    )
+    foreach(cs comboSpecs
+      ret = GLT_litePlugin(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
+      id = caddr(ret)
+      spec = list(nth(0 cs) 'TB_lp_dummyCb nth(1 cs))
+      form = GLTf_litePlugin_createForm(id spec)
+      fieldSyms = form->GLT_liteFieldSyms
+      TB_assert(eq(length(fieldSyms) length(nth(1 cs)))
+        sprintf(nil "%s: fieldSym count matches declared params" nth(0 cs)))
+      idx = 0
+      foreach(ps nth(1 cs)
+        TB_assert(neq(get(form nth(idx fieldSyms)) nil)
+          sprintf(nil "%s: param field %d exists" nth(0 cs) idx))
+        idx = idx + 1
       )
     )
-  else
-    printf("NOTE: combo form traversal requires GUI session — set TB_interactive=t to run\n")
   )
   TB_report("GLT_litePlugin(form_all_types)")
 )
 
 ;; 验证 combo 联动：自动插入筛选项 + fieldSyms 不含 auto 字段。
-;; 裸调、无 errset；GUI 会话门控（TB_comboTestsEnabled）。
+;; 裸调、无 errset，无条件执行（P-005 复验无头可用）。
 ;; 旧版用 errset+NOTE 跳过把"环境不可用"与"代码错误"混为一谈，
 ;; 掩盖了 ?libName/?cellName 不存在于官方 API 的 bug（V0.9Beta问题记录 #11）。
 procedure(TB_test_litePlugin_combo_linking()
@@ -1733,48 +1731,44 @@ procedure(TB_test_litePlugin_combo_linking()
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
 
-  if(TB_comboTestsEnabled() then
-    ;; 1. 只有 cellName → 自动插入 libName
-    let((ret id spec form fieldSyms)
-      ret = GLT_litePlugin("CellOnly" 'myFunc list(list("Cell" 'cellName)))
-      id = caddr(ret)
-      spec = list("CellOnly" 'myFunc list(list("Cell" 'cellName)))
-      form = GLTf_litePlugin_createForm(id spec)
-      fieldSyms = form->GLT_liteFieldSyms
-      TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
-      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
-      TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
-    )
+  ;; 1. 只有 cellName → 自动插入 libName
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+    id = caddr(ret)
+    spec = list("CellOnly" 'myFunc list(list("Cell" 'cellName)))
+    form = GLTf_litePlugin_createForm(id spec)
+    fieldSyms = form->GLT_liteFieldSyms
+    TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
+    TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
+    TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
+  )
 
-    ;; 2. 只有 viewName → 自动插入 libName + cellName
-    let((ret id spec form fieldSyms)
-      ret = GLT_litePlugin("ViewOnly" 'myFunc list(list("View" 'viewName)))
-      id = caddr(ret)
-      spec = list("ViewOnly" 'myFunc list(list("View" 'viewName)))
-      form = GLTf_litePlugin_createForm(id spec)
-      fieldSyms = form->GLT_liteFieldSyms
-      TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
-      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
-      TB_assert(!member('GLT_lp_cell_auto fieldSyms) "auto-cell NOT in fieldSyms")
-      TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
-      TB_assert(neq(get(form 'GLT_lp_cell_auto) nil) "auto-cell field exists on form")
-    )
+  ;; 2. 只有 viewName → 自动插入 libName + cellName
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("ViewOnly" 'myFunc list(list("View" 'viewName)))
+    id = caddr(ret)
+    spec = list("ViewOnly" 'myFunc list(list("View" 'viewName)))
+    form = GLTf_litePlugin_createForm(id spec)
+    fieldSyms = form->GLT_liteFieldSyms
+    TB_assert(eq(length(fieldSyms) 1) "1 param → 1 fieldSym")
+    TB_assert(!member('GLT_lp_lib_auto fieldSyms) "auto-lib NOT in fieldSyms")
+    TB_assert(!member('GLT_lp_cell_auto fieldSyms) "auto-cell NOT in fieldSyms")
+    TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "auto-lib field exists on form")
+    TB_assert(neq(get(form 'GLT_lp_cell_auto) nil) "auto-cell field exists on form")
+  )
 
-    ;; 3. libName + cellName → 不插入 auto 字段
-    let((ret id spec form fieldSyms)
-      ret = GLT_litePlugin("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
-      id = caddr(ret)
-      spec = list("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
-      form = GLTf_litePlugin_createForm(id spec)
-      fieldSyms = form->GLT_liteFieldSyms
-      TB_assert(eq(length(fieldSyms) 2) "2 params → 2 fieldSyms")
-      TB_assert(!member('GLT_lp_lib_auto fieldSyms) "no auto-lib when user provides libName")
-      TB_assert(!member('GLT_lp_cell_auto fieldSyms) "no auto-cell when user provides cellName")
-      TB_assert(member(car(fieldSyms) fieldSyms) "user lib fieldSym present")
-      TB_assert(member(cadr(fieldSyms) fieldSyms) "user cell fieldSym present")
-    )
-  else
-    printf("NOTE: combo linking requires GUI session — set TB_interactive=t to run\n")
+  ;; 3. libName + cellName → 不插入 auto 字段
+  let((ret id spec form fieldSyms)
+    ret = GLT_litePlugin("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+    id = caddr(ret)
+    spec = list("LibAndCell" 'myFunc list(list("Lib" 'libName) list("Cell" 'cellName)))
+    form = GLTf_litePlugin_createForm(id spec)
+    fieldSyms = form->GLT_liteFieldSyms
+    TB_assert(eq(length(fieldSyms) 2) "2 params → 2 fieldSyms")
+    TB_assert(!member('GLT_lp_lib_auto fieldSyms) "no auto-lib when user provides libName")
+    TB_assert(!member('GLT_lp_cell_auto fieldSyms) "no auto-cell when user provides cellName")
+    TB_assert(member(car(fieldSyms) fieldSyms) "user lib fieldSym present")
+    TB_assert(member(cadr(fieldSyms) fieldSyms) "user cell fieldSym present")
   )
 
   TB_report("GLT_litePlugin(combo_linking)")
@@ -1818,6 +1812,513 @@ procedure(TB_test_litePlugin_reload_id_stable()
   )
 
   TB_report("GLT_litePlugin(reload_id_stable)")
+)
+
+;; ===================================================================
+;; P-005 回归：参数声明校验 / viewTypes / 数值严格校验 / 表单缓存失效
+;; ===================================================================
+
+;; Run 校验目标函数：记录调用次数与实参
+TB_lpTarget_callCount = 0
+TB_lpTarget_lastArgs = nil
+procedure(TB_lpTarget(@optional a b)
+  TB_lpTarget_callCount = TB_lpTarget_callCount + 1
+  TB_lpTarget_lastArgs = list(a b)
+  t
+)
+
+;; 断言非法 paramSpecs 被注册阶段拒绝，且错误信息包含指定片段
+procedure(TB_litePlugin_assertSpecRejected(desc label funcName paramSpecs errSubstr)
+  let((ret)
+    ret = GLT_litePlugin(label funcName paramSpecs)
+    TB_assert(eq(car(ret) nil) sprintf(nil "%s: rejected" desc))
+    TB_assert(index(cadr(ret) errSubstr) sprintf(nil "%s: error contains '%s'" desc errSubstr))
+  )
+)
+
+procedure(TB_test_litePlugin_registration_validation()
+  printf("--- TB_test_litePlugin_registration_validation ---\n")
+  TB_reset()
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 非法 paramSpecs / options / 默认值 → 注册阶段拒绝
+  TB_litePlugin_assertSpecRejected("paramSpecs not list" "BadPS" 'TB_lp_dummyCb 123
+    "paramSpecs must be a list")
+  TB_litePlugin_assertSpecRejected("spec entry not list" "BadEntryPS" 'TB_lp_dummyCb list("notalist")
+    "must be a list")
+  TB_litePlugin_assertSpecRejected("prompt label not string" "BadLabelPS" 'TB_lp_dummyCb
+    list(list(123 'string)) "prompt label must be a string")
+  TB_litePlugin_assertSpecRejected("unknown type" "BadTypePS" 'TB_lp_dummyCb
+    list(list("P" 'badType)) "Unknown litePlugin param type")
+  TB_litePlugin_assertSpecRejected("options not list" "BadOptsPS" 'TB_lp_dummyCb
+    list(list("V" 'viewName "schematic" "notAList")) "options must be an assoc list")
+  TB_litePlugin_assertSpecRejected("option entry malformed" "BadOptEntryPS" 'TB_lp_dummyCb
+    list(list("V" 'viewName "schematic" list(list('viewTypes)))) "option entry must be (key value)")
+  TB_litePlugin_assertSpecRejected("viewTypes not list" "BadVT1" 'TB_lp_dummyCb
+    list(list("V" 'viewName "schematic" list(list('viewTypes "maskLayout")))) "Invalid viewTypes option")
+  TB_litePlugin_assertSpecRejected("viewTypes empty list" "BadVT2" 'TB_lp_dummyCb
+    list(list("V" 'viewName "schematic" list(list('viewTypes nil)))) "empty list")
+  TB_litePlugin_assertSpecRejected("viewTypes non-string entry" "BadVT3" 'TB_lp_dummyCb
+    list(list("V" 'viewName "schematic" list(list('viewTypes list("maskLayout" 123)))))
+    "Invalid viewTypes entry")
+  TB_litePlugin_assertSpecRejected("acceptNil invalid" "BadAN" 'TB_lp_dummyCb
+    list(list("I" 'int nil list(list('acceptNil "yes")))) "acceptNil must be t or nil")
+  TB_litePlugin_assertSpecRejected("range malformed" "BadRange1" 'TB_lp_dummyCb
+    list(list("I" 'int nil list(list('range list(0))))) "Invalid range option")
+  TB_litePlugin_assertSpecRejected("range min>max" "BadRange2" 'TB_lp_dummyCb
+    list(list("I" 'int nil list(list('range list(5 1))))) "is greater than max")
+  TB_litePlugin_assertSpecRejected("range non-numeric" "BadRange3" 'TB_lp_dummyCb
+    list(list("I" 'float nil list(list('range list("a" 5))))) "Invalid range bounds")
+  TB_litePlugin_assertSpecRejected("int range non-integer" "BadRange4" 'TB_lp_dummyCb
+    list(list("I" 'int nil list(list('range list(0 2.5))))) "int range bounds must be integers")
+  TB_litePlugin_assertSpecRejected("int default invalid" "BadIntDef" 'TB_lp_dummyCb
+    list(list("I" 'int "42")) "int default must be an integer")
+  TB_litePlugin_assertSpecRejected("float default invalid" "BadFloatDef" 'TB_lp_dummyCb
+    list(list("F" 'float "x")) "float default must be a number")
+
+  ;; 2. 非法声明不写入注册表
+  TB_assert(eq(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) nil)
+    "no invalid declaration registered")
+
+  ;; 3. 合法扩展声明（viewTypes 'all + acceptNil + range）可注册
+  let((ret id plugins)
+    ret = GLT_litePlugin("ValidExt" 'TB_lp_dummyCb list(
+      list("V" 'viewName "schematic" list(list('viewTypes 'all)))
+      list("I" 'int 3 list(list('acceptNil t) list('range list(0 10))))
+    ))
+    TB_assert(eq(car(ret) t) "valid extended declaration accepted")
+    id = caddr(ret)
+    plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+    TB_assert(neq(GLTf_findNodeById(plugins id) nil) "valid extended declaration stored")
+  )
+  TB_report("GLT_litePlugin(registration_validation)")
+)
+
+procedure(TB_test_litePlugin_viewTypes()
+  printf("--- TB_test_litePlugin_viewTypes ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 缺省（2 元声明）→ 仅过滤 schematic
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form field)
+    ret = GLT_litePlugin("VTDefault" 'TB_lp_dummyCb list(list("View" 'viewName)))
+    id = caddr(ret)
+    spec = list("VTDefault" 'TB_lp_dummyCb list(list("View" 'viewName)))
+    form = GLTf_litePlugin_createForm(id spec)
+    field = form->GLT_lp_0
+    TB_assert(eq(car(ret) t) "viewTypes default: registered")
+    TB_assert(equal(field->filter list('viewType "schematic")) "viewTypes default: filter=schematic")
+    TB_assert(GLTi_strEqual(field->value "schematic") "viewTypes default: value=schematic")
+    TB_assert(neq(get(form 'GLT_lp_lib_auto) nil) "viewTypes default: auto-lib exists")
+    TB_assert(neq(get(form 'GLT_lp_cell_auto) nil) "viewTypes default: auto-cell exists")
+  )
+
+  ;; 2. 旧 3 元声明（显式默认值、无 options）→ 仍过滤 schematic
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form field)
+    ret = GLT_litePlugin("VTLegacy" 'TB_lp_dummyCb list(list("View" 'viewName "schematicSymbol")))
+    id = caddr(ret)
+    spec = list("VTLegacy" 'TB_lp_dummyCb list(list("View" 'viewName "schematicSymbol")))
+    form = GLTf_litePlugin_createForm(id spec)
+    field = form->GLT_lp_0
+    TB_assert(equal(field->filter list('viewType "schematic")) "viewTypes legacy: filter=schematic")
+    TB_assert(GLTi_strEqual(field->value "schematicSymbol") "viewTypes legacy: value preserved")
+  )
+
+  ;; 3. viewTypes 'all → 关闭过滤
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form field)
+    ret = GLT_litePlugin("VTAll" 'TB_lp_dummyCb list(
+      list("View" 'viewName "layout" list(list('viewTypes 'all)))))
+    id = caddr(ret)
+    spec = list("VTAll" 'TB_lp_dummyCb list(
+      list("View" 'viewName "layout" list(list('viewTypes 'all)))))
+    form = GLTf_litePlugin_createForm(id spec)
+    field = form->GLT_lp_0
+    TB_assert(eq(car(ret) t) "viewTypes all: registered")
+    TB_assert(eq(field->filter nil) "viewTypes all: filter nil")
+    TB_assert(GLTi_strEqual(field->value "layout") "viewTypes all: explicit value preserved")
+  )
+
+  ;; 4. 自定义 viewTypes 列表 → 传入多视图类型
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form field)
+    ret = GLT_litePlugin("VTCustom" 'TB_lp_dummyCb list(
+      list("View" 'viewName "schematic" list(list('viewTypes list("maskLayout" "schematicSymbol"))))))
+    id = caddr(ret)
+    spec = list("VTCustom" 'TB_lp_dummyCb list(
+      list("View" 'viewName "schematic" list(list('viewTypes list("maskLayout" "schematicSymbol"))))))
+    form = GLTf_litePlugin_createForm(id spec)
+    field = form->GLT_lp_0
+    TB_assert(eq(car(ret) t) "viewTypes custom: registered")
+    TB_assert(equal(field->filter list('viewType "maskLayout" "schematicSymbol"))
+      "viewTypes custom: filter keeps both view types")
+  )
+  TB_report("GLT_litePlugin(viewTypes)")
+)
+
+procedure(TB_test_litePlugin_numeric_validation()
+  printf("--- TB_test_litePlugin_numeric_validation ---\n")
+  TB_reset()
+  let((ps r)
+    ;; --- int 严格解析 ---
+    ps = list("I" 'int)
+    r = GLTf_litePlugin_parseIntValue(ps "42")
+    TB_assert(eq(car(r) t) "int 42 accepted")
+    TB_assert(eq(cadr(r) 42) "int 42 parsed to 42")
+    r = GLTf_litePlugin_parseIntValue(ps "12abc")
+    TB_assert(eq(car(r) nil) "int 12abc rejected")
+    TB_assert(index(caddr(r) "must be an integer") "int 12abc error message")
+    r = GLTf_litePlugin_parseIntValue(ps "12.9")
+    TB_assert(eq(car(r) nil) "int 12.9 rejected")
+    r = GLTf_litePlugin_parseIntValue(ps "")
+    TB_assert(eq(car(r) nil) "int empty rejected without acceptNil")
+    TB_assert(index(caddr(r) "requires an integer value") "int empty error message")
+    r = GLTf_litePlugin_parseIntValue(ps nil)
+    TB_assert(eq(car(r) nil) "int nil rejected without acceptNil")
+    r = GLTf_litePlugin_parseIntValue(ps 7)
+    TB_assert(eq(car(r) t) "int raw fixnum accepted")
+    TB_assert(eq(cadr(r) 7) "int raw fixnum value kept")
+
+    ps = list("I" 'int nil list(list('acceptNil t)))
+    r = GLTf_litePlugin_parseIntValue(ps "")
+    TB_assert(eq(car(r) t) "int empty accepted with acceptNil")
+    TB_assert(eq(cadr(r) nil) "int empty → nil with acceptNil")
+    r = GLTf_litePlugin_parseIntValue(ps nil)
+    TB_assert(eq(car(r) t) "int nil accepted with acceptNil")
+
+    ps = list("I" 'int nil list(list('range list(0 5))))
+    r = GLTf_litePlugin_parseIntValue(ps "5")
+    TB_assert(eq(car(r) t) "int 5 at upper range accepted")
+    TB_assert(eq(cadr(r) 5) "int 5 parsed")
+    r = GLTf_litePlugin_parseIntValue(ps "0")
+    TB_assert(eq(car(r) t) "int 0 at lower range accepted")
+    r = GLTf_litePlugin_parseIntValue(ps "6")
+    TB_assert(eq(car(r) nil) "int 6 outside range rejected")
+    TB_assert(index(caddr(r) "outside range") "int range error message")
+    r = GLTf_litePlugin_parseIntValue(ps "-1")
+    TB_assert(eq(car(r) nil) "int -1 outside range rejected")
+
+    ;; --- float 严格解析 ---
+    ps = list("F" 'float)
+    r = GLTf_litePlugin_parseFloatValue(ps "3.14")
+    TB_assert(eq(car(r) t) "float 3.14 accepted")
+    TB_assert(floatp(cadr(r)) "float 3.14 parsed as flonum")
+    TB_assert(equal(cadr(r) 3.14) "float 3.14 value")
+    r = GLTf_litePlugin_parseFloatValue(ps "3.14xyz")
+    TB_assert(eq(car(r) nil) "float 3.14xyz rejected")
+    TB_assert(index(caddr(r) "must be a number") "float parse error message")
+    r = GLTf_litePlugin_parseFloatValue(ps "nan")
+    TB_assert(eq(car(r) nil) "float nan rejected")
+    r = GLTf_litePlugin_parseFloatValue(ps "inf")
+    TB_assert(eq(car(r) nil) "float inf rejected")
+    r = GLTf_litePlugin_parseFloatValue(ps 2)
+    TB_assert(eq(car(r) t) "float raw integer accepted")
+    TB_assert(floatp(cadr(r)) "float raw integer converted to flonum")
+
+    ps = list("F" 'float nil list(list('acceptNil t)))
+    r = GLTf_litePlugin_parseFloatValue(ps "")
+    TB_assert(eq(car(r) t) "float empty accepted with acceptNil")
+    TB_assert(eq(cadr(r) nil) "float empty → nil with acceptNil")
+
+    ps = list("F" 'float nil list(list('range list(0.0 1.0))))
+    r = GLTf_litePlugin_parseFloatValue(ps "1.5")
+    TB_assert(eq(car(r) nil) "float 1.5 outside range rejected")
+    TB_assert(index(caddr(r) "outside range") "float range error message")
+    r = GLTf_litePlugin_parseFloatValue(ps "1.0")
+    TB_assert(eq(car(r) t) "float 1.0 at range boundary accepted")
+  )
+  TB_report("GLT_litePlugin(numeric_validation)")
+)
+
+procedure(TB_test_litePlugin_run_validation()
+  printf("--- TB_test_litePlugin_run_validation ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. int 非法串 → 中止 Run、不调用目标、弹 Invalid Parameter
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form r)
+    ret = GLT_litePlugin("RunVal" 'TB_lpTarget list(list("I" 'int 1) list("F" 'float 2.0)))
+    id = caddr(ret)
+    spec = list("RunVal" 'TB_lpTarget list(list("I" 'int 1) list("F" 'float 2.0)))
+    form = GLTf_litePlugin_createForm(id spec)
+    TB_assert(hiSetCurrentForm(form t t) "runVal: set current form")
+    TB_assert(eq(hiGetCurrentForm() form) "runVal: current form matches")
+    form->GLT_lp_0->value = "12abc"
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r nil) "runVal: 12abc aborts Run")
+    TB_assert(eq(TB_lpTarget_callCount 0) "runVal: target not called on invalid int")
+    TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Parameter")
+      "runVal: Invalid Parameter dialog title")
+    TB_assert(index(caddr(TB_lastDialog('warning)) "must be an integer; got '12abc'")
+      "runVal: invalid int dialog message")
+
+    ;; 2. 合法 int/float → 目标收到 7 / 2.5
+    form->GLT_lp_0->value = 7
+    form->GLT_lp_1->value = 2.5
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r t) "runVal: valid values succeed")
+    TB_assert(eq(TB_lpTarget_callCount 1) "runVal: target called once")
+    TB_assert(equal(car(TB_lpTarget_lastArgs) 7) "runVal: int arg passed")
+    TB_assert(floatp(cadr(TB_lpTarget_lastArgs)) "runVal: float arg is flonum")
+    TB_assert(equal(cadr(TB_lpTarget_lastArgs) 2.5) "runVal: float arg value")
+  )
+
+  ;; 3. range 越界 → 中止；边界值通过
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form r)
+    ret = GLT_litePlugin("RunRange" 'TB_lpTarget list(list("I" 'int 2 list(list('range list(0 5))))))
+    id = caddr(ret)
+    spec = list("RunRange" 'TB_lpTarget list(list("I" 'int 2 list(list('range list(0 5))))))
+    form = GLTf_litePlugin_createForm(id spec)
+    hiSetCurrentForm(form t t)
+    form->GLT_lp_0->value = 9
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r nil) "runRange: 9 aborts Run")
+    TB_assert(eq(TB_lpTarget_callCount 0) "runRange: target not called when out of range")
+    TB_assert(index(caddr(TB_lastDialog('warning)) "outside range [0, 5]")
+      "runRange: out-of-range dialog message")
+    form->GLT_lp_0->value = 5
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r t) "runRange: upper boundary accepted")
+    TB_assert(eq(TB_lpTarget_callCount 1) "runRange: target called at boundary")
+    TB_assert(equal(car(TB_lpTarget_lastArgs) 5) "runRange: boundary value passed")
+  )
+
+  ;; 4. acceptNil：空值传 nil
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form r)
+    ret = GLT_litePlugin("RunNil" 'TB_lpTarget list(list("I" 'int nil list(list('acceptNil t)))))
+    id = caddr(ret)
+    spec = list("RunNil" 'TB_lpTarget list(list("I" 'int nil list(list('acceptNil t)))))
+    form = GLTf_litePlugin_createForm(id spec)
+    hiSetCurrentForm(form t t)
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r t) "runNil: empty acceptNil succeeds")
+    TB_assert(eq(TB_lpTarget_callCount 1) "runNil: target called with nil")
+    TB_assert(eq(car(TB_lpTarget_lastArgs) nil) "runNil: nil passed through")
+  )
+
+  ;; 5. float 非法串 → 中止；数字字符串 → 转 flonum 传参
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form r)
+    ret = GLT_litePlugin("RunFloat" 'TB_lpTarget list(list("F" 'float 1.0)))
+    id = caddr(ret)
+    spec = list("RunFloat" 'TB_lpTarget list(list("F" 'float 1.0)))
+    form = GLTf_litePlugin_createForm(id spec)
+    hiSetCurrentForm(form t t)
+    form->GLT_lp_0->value = "3.14xyz"
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r nil) "runFloat: 3.14xyz aborts Run")
+    TB_assert(eq(TB_lpTarget_callCount 0) "runFloat: target not called on invalid float")
+    TB_assert(index(caddr(TB_lastDialog('warning)) "must be a number") "runFloat: dialog message")
+    form->GLT_lp_0->value = "1.5"
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r t) "runFloat: numeric string 1.5 accepted")
+    TB_assert(floatp(car(TB_lpTarget_lastArgs)) "runFloat: string float converted to flonum")
+    TB_assert(equal(car(TB_lpTarget_lastArgs) 1.5) "runFloat: value 1.5 passed")
+  )
+
+  ;; 6. 目标函数未定义 → Function Not Found，不裸抛异常
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((ret id spec form r)
+    ret = GLT_litePlugin("RunMissing" 'TB_lp_notDefined list(list("I" 'int 2)))
+    id = caddr(ret)
+    spec = list("RunMissing" 'TB_lp_notDefined list(list("I" 'int 2)))
+    form = GLTf_litePlugin_createForm(id spec)
+    hiSetCurrentForm(form t t)
+    TB_lpTarget_callCount = 0
+    r = GLTf_litePluginRunCB(nil nil)
+    TB_assert(eq(r nil) "runMissing: undefined target aborts")
+    TB_assert(eq(TB_lpTarget_callCount 0) "runMissing: unrelated target not called")
+    TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Function Not Found")
+      "runMissing: Function Not Found dialog")
+    TB_assert(index(caddr(TB_lastDialog('warning)) "Target function 'TB_lp_notDefined'")
+      "runMissing: dialog names target function")
+  )
+  TB_report("GLT_litePlugin(run_validation)")
+)
+
+procedure(TB_test_litePlugin_cache_invalidation()
+  printf("--- TB_test_litePlugin_cache_invalidation ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+
+  ;; 1. 同 label reload → 缓存失效，新 paramSpec 生效
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((r1 id r2 form)
+    r1 = GLT_litePlugin("CacheLP" 'TB_lp_dummyCb list(list("X" 'string "a")))
+    id = caddr(r1)
+    form = GLTf_litePlugin_createForm(id list("CacheLP" 'TB_lp_dummyCb list(list("X" 'string "a"))))
+    TB_assert(eq(GLTv_litePluginForms[id] form) "cache: form cached before reload")
+    r2 = GLT_litePlugin("CacheLP" 'TB_lp_dummyCb list(list("Y" 'string "b")))
+    TB_assert(GLTi_strEqual(caddr(r2) id) "cache: reload keeps id")
+    TB_assert(eq(GLTv_litePluginForms[id] nil) "cache: reload invalidates cached form")
+    form = GLTf_litePlugin_createForm(id list("CacheLP" 'TB_lp_dummyCb list(list("Y" 'string "b"))))
+    TB_assert(GLTi_strEqual(form->GLT_lp_0->prompt "Y") "cache: new form uses new paramSpec")
+  )
+
+  ;; 2. removeMenuItem → 缓存失效
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((r id form)
+    r = GLT_litePlugin("CacheRemove" 'TB_lp_dummyCb list(list("X" 'string "a")))
+    id = caddr(r)
+    form = GLTf_litePlugin_createForm(id list("CacheRemove" 'TB_lp_dummyCb list(list("X" 'string "a"))))
+    TB_assert(eq(GLTv_litePluginForms[id] form) "cache: form cached before remove")
+    GLT_removeMenuItem(id)
+    TB_assert(eq(GLTv_litePluginForms[id] nil) "cache: removeMenuItem invalidates cached form")
+  )
+
+  ;; 3. submenu 级联删除 → 子节点缓存失效
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((r id plugins group groupId form)
+    r = GLT_litePlugin("SubLP" 'TB_lp_dummyCb list(list("X" 'string "a")) "/CacheGroup/")
+    id = caddr(r)
+    plugins = GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry))
+    group = GLTf_findNodeByPath(plugins list("CacheGroup"))
+    groupId = GLTi_assocGet('id group)
+    form = GLTf_litePlugin_createForm(id list("SubLP" 'TB_lp_dummyCb list(list("X" 'string "a"))))
+    TB_assert(eq(GLTv_litePluginForms[id] form) "cache: child form cached before cascade")
+    GLT_removeMenuItem(groupId)
+    TB_assert(eq(GLTv_litePluginForms[id] nil) "cache: cascade delete invalidates child form")
+  )
+
+  ;; 4. 同 label 不同 id 覆盖 → 旧节点缓存失效
+  GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+  let((r id form addRet)
+    r = GLT_litePlugin("OverwriteLP" 'TB_lp_dummyCb list(list("X" 'string "a")))
+    id = caddr(r)
+    form = GLTf_litePlugin_createForm(id list("OverwriteLP" 'TB_lp_dummyCb list(list("X" 'string "a"))))
+    TB_assert(eq(GLTv_litePluginForms[id] form) "cache: form cached before overwrite")
+    addRet = GLT_addMenuItem("OverwriteLP" ?id "GLT_Menu_ext_Custom_OverwriteLP")
+    TB_assert(eq(car(addRet) t) "cache: label overwrite succeeded")
+    TB_assert(eq(GLTv_litePluginForms[id] nil) "cache: label overwrite invalidates old-id form")
+  )
+  TB_report("GLT_litePlugin(cache_invalidation)")
+)
+
+;; ===================================================================
+;; 轻量化数据注册表（GLT_reg*）
+;; ===================================================================
+
+procedure(TB_test_dataRegistry_uninitializedAndValidation()
+  printf("--- TB_test_dataRegistry_uninitializedAndValidation ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+  GLTv_bootstrap = nil
+  when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+  TB_assert(GLTi_strEqual(GLT_regGet("k" "DEF") "DEF") "uninitialized regGet returns default")
+  TB_assert(eq(car(GLT_regSet("k" 1)) nil) "uninitialized regSet rejected")
+  TB_assert(eq(car(GLT_regRemove("k")) nil) "uninitialized regRemove rejected")
+  TB_assert(eq(GLT_regKeys() nil) "uninitialized regKeys nil")
+
+  GLTv_bootstrap = list(
+    list('configFilePath GLT_tb_p007Config)
+    list('loaderFilePath "/tmp/tb_p007_loader.il")
+    list('defaults nil)
+  )
+  TB_assert(eq(car(GLT_regSet(nil 1)) nil) "nil key rejected")
+  TB_assert(eq(car(GLT_regSet("" 1)) nil) "empty key rejected")
+  TB_assert(eq(car(GLT_regSet("   " 1)) nil) "blank key rejected")
+  TB_assert(eq(car(GLT_regSet(42 1)) nil) "non-string key rejected")
+  TB_assert(eq(car(GLT_regSet("GLT/internal" 1)) nil) "reserved prefix write rejected")
+  TB_assert(eq(car(GLT_regRemove("GLT/internal")) nil) "reserved prefix remove rejected")
+  TB_assert(GLTi_strEqual(GLT_regGet(nil "DEF") "DEF") "invalid key regGet returns default")
+  TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "DEF") "missing reserved key returns default")
+  TB_assert(eq(car(GLT_regSet("bad/value" makeTable("tb_p007_table" nil))) nil)
+    "table value rejected")
+  TB_assert(eq(car(GLT_regSet("bad/value" lambda((x) x))) nil)
+    "function value rejected")
+  TB_assert(eq(isFile(GLT_tb_p007Registry) nil) "rejected writes do not create registry file")
+  GLTv_bootstrap = nil
+  TB_report("GLT_reg*(uninitialized/validation)")
+)
+
+procedure(TB_test_dataRegistry_roundtrip()
+  printf("--- TB_test_dataRegistry_roundtrip ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+  GLTv_bootstrap = list(
+    list('configFilePath GLT_tb_p007Config)
+    list('loaderFilePath "/tmp/tb_p007_loader.il")
+    list('defaults nil)
+  )
+  when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+  let((ret keys)
+    ret = GLT_regSet("p007/str" "hello")
+    TB_assert(eq(car(ret) t) "set string OK")
+    TB_assert(GLTi_strEqual(cadr(ret) "") "set returns empty info")
+    TB_assert(eq(car(GLT_regSet("p007/int" 7)) t) "set int OK")
+    TB_assert(eq(car(GLT_regSet("p007/float" 3.25)) t) "set float OK")
+    TB_assert(eq(car(GLT_regSet("p007/nil" nil)) t) "set nil OK")
+    TB_assert(eq(car(GLT_regSet("other/x" t)) t) "set t OK")
+    TB_assert(GLTi_strEqual(GLT_regGet("p007/str") "hello") "get string")
+    TB_assert(eq(GLT_regGet("p007/int") 7) "get int")
+    TB_assert(equal(GLT_regGet("p007/float") 3.25) "get float")
+    TB_assert(eq(GLT_regGet("p007/nil" "D") nil) "nil value wins over default")
+    TB_assert(eq(GLT_regGet("other/x") t) "get t")
+    TB_assert(GLTi_strEqual(GLT_regGet("missing" "DEF") "DEF") "missing key returns default")
+    keys = GLT_regKeys()
+    TB_assert(eq(length(keys) 5) "all keys count")
+    TB_assert(neq(member("p007/str" keys) nil) "all keys contains p007/str")
+    TB_assert(neq(member("other/x" keys) nil) "all keys contains other/x")
+    keys = GLT_regKeys("p007/")
+    TB_assert(eq(length(keys) 4) "prefix keys count")
+    TB_assert(eq(member("other/x" keys) nil) "prefix filters other key")
+    TB_assert(eq(GLT_regKeys("nomatch/") nil) "no prefix match returns nil")
+    TB_assert(isFile(GLT_tb_p007Registry) "registry file created")
+    TB_assert(equal(GLTi_dataRegistryPath(GLT_tb_p007Config) GLT_tb_p007Registry)
+      "registry file is sibling of config")
+    TB_assert(eq(GLTi_pathIsFileLine(GLT_tb_p007Registry) nil)
+      "registry .dat not a scan candidate")
+    TB_assert(eq(car(GLT_regSet("p007/int" 8)) t) "overwrite OK")
+    TB_assert(eq(GLT_regGet("p007/int") 8) "overwrite persists")
+    TB_assert(eq(car(GLT_regRemove("p007/int")) t) "remove OK")
+    TB_assert(eq(car(GLT_regRemove("p007/int")) t) "remove missing idempotent")
+    TB_assert(GLTi_strEqual(GLT_regGet("p007/int" "DEF") "DEF") "removed key returns default")
+  )
+  let((saveRet)
+    saveRet = GLTi_dataRegistrySave(GLT_tb_p007Config list(list("GLT/internal" "fw")))
+    TB_assert(eq(car(saveRet) t) "framework reserved key saved internally")
+    TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "fw") "reserved key readable")
+    TB_assert(eq(car(GLT_regSet("GLT/internal" "user")) nil) "reserved key external write blocked")
+    TB_assert(eq(car(GLT_regRemove("GLT/internal")) nil) "reserved key external remove blocked")
+    TB_assert(GLTi_strEqual(GLT_regGet("GLT/internal" "DEF") "fw") "reserved key preserved")
+  )
+  when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+  GLTv_bootstrap = nil
+  TB_report("GLT_reg*(roundtrip/prefix)")
+)
+
+procedure(TB_test_dataRegistry_corruptFile()
+  printf("--- TB_test_dataRegistry_corruptFile ---\n")
+  TB_reset()
+  GLTv_config = list(list('logConfig list(list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
+  GLTv_bootstrap = list(
+    list('configFilePath GLT_tb_p007Config)
+    list('loaderFilePath "/tmp/tb_p007_loader.il")
+    list('defaults nil)
+  )
+  when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+  TB_assert(eq(car(GLT_regSet("p007/seed" 1)) t) "seed set OK")
+  let((p)
+    p = outfile(GLT_tb_p007Registry "w")
+    when(p fprintf(p "(\"broken\" 1\n") close(p))
+  )
+  TB_assert(GLTi_strEqual(GLT_regGet("p007/seed" "DEF") "DEF") "corrupt file regGet returns default")
+  TB_assert(eq(car(GLT_regSet("p007/new" 1)) nil) "corrupt file regSet rejected")
+  TB_assert(eq(GLT_regKeys() nil) "corrupt file regKeys nil")
+  when(isFile(GLT_tb_p007Registry) deleteFile(GLT_tb_p007Registry))
+  GLTv_bootstrap = nil
+  TB_report("GLT_reg*(corrupt file)")
 )
 
 ;; ===================================================================
@@ -1895,6 +2396,11 @@ procedure(TB_run_ext_interface()
   TB_test_litePlugin_form_all_types()
   TB_test_litePlugin_combo_linking()
   TB_test_litePlugin_reload_id_stable()
+  TB_test_litePlugin_registration_validation()
+  TB_test_litePlugin_viewTypes()
+  TB_test_litePlugin_numeric_validation()
+  TB_test_litePlugin_run_validation()
+  TB_test_litePlugin_cache_invalidation()
   ;; 公共 API — GLT_removeMenuItem
   TB_test_removeMenuItem_bad_prefix()
   TB_test_removeMenuItem_root_item()
@@ -1909,6 +2415,10 @@ procedure(TB_run_ext_interface()
   TB_test_cascade_rebuild()
   TB_test_stress()
   TB_test_menuApi_no_auto_rebuild()
+  ;; 轻量化数据注册表
+  TB_test_dataRegistry_uninitializedAndValidation()
+  TB_test_dataRegistry_roundtrip()
+  TB_test_dataRegistry_corruptFile()
   ;; 调试
   TB_test_debugOn_debugOff()
   printf("\n")

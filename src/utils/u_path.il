@@ -9,6 +9,7 @@
 ;;   GLTi_pathToAbsolute(path)             — 相对路径→绝对路径
 ;;   GLTi_pathIsFileLine(line)            — 判定单行是否为 .il/.ils 文件路径
 ;;   GLTi_pathJoin(dir, name)             — 路径拼接
+;;   GLTi_pathParent(path)                — 提取父目录
 ;;   GLTi_pathBasename(path)              — 提取文件名
 ;;   GLTi_pathStripExt(path)              — 去 .il/.ils 后缀
 ;; ===================================================================
@@ -69,6 +70,20 @@ procedure(GLTi_pathJoin(dir name)
   )
 )
 
+;; 输入：path — 文件路径字符串
+;; 输出：去掉最后一段文件名后的父目录（无尾随 / 时返回原父路径形式）
+;; 功能：统一替换各模块手写的正则父路径提取
+procedure(GLTi_pathParent(path)
+  let((p)
+    p = if(stringp(path) then path else "")
+    if(GLTi_strEndsWith(p "/") then
+      pcreReplace(pcreCompile("/+$") p "" 0)
+    else
+      pcreReplace(pcreCompile("/[^/]+$") p "" 0)
+    )
+  )
+)
+
 ;; 输入：path — 完整文件路径
 ;; 输出：文件名（不含目录部分）
 ;; 功能：从完整路径中提取最后一个 / 之后的部分作为文件名。
@@ -99,11 +114,16 @@ procedure(GLTi_pathStripExt(path)
 ;; 输出：若以 ./ 开头则拼入 config 文件目录返回绝对路径，否则原样返回
 ;; 特许读取：GLTv_bootstrap.configFilePath
 procedure(GLTi_pathToAbsolute(path)
-  if(GLTi_strStartsWith(path "./") then
-    GLTi_pathJoin(
-      pcreReplace(pcreCompile("[^/]+$") GLTi_assocGet('configFilePath GLTv_bootstrap) "" 0)
-      substring(path 3))
-  else
-    path
+  let((configPath dir)
+    if(GLTi_strStartsWith(path "./") then
+      configPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+      dir = GLTi_pathParent(configPath)
+      when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
+        dir = "/"
+      )
+      GLTi_pathJoin(dir substring(path 3))
+    else
+      path
+    )
   )
 )

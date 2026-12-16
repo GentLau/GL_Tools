@@ -3632,7 +3632,7 @@ procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
 ;; f_ext_interface.il — GLT_* 第三方扩展接口 + 轻量插件
 ;;
 ;; 职责：菜单注册/注销 + 轻量化插件构建（自动生成 HI 表单）
-;; 依赖：u_string.il、u_list_assoc.il、f_menu.il
+;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il
 ;; 持有变量：GLTv_registry、GLTv_litePluginForms
 ;;
 ;; 公共 API：
@@ -3959,13 +3959,35 @@ procedure(GLTf_removeFromTree(nodes id)
   )
 )
 
+;; 输入：nodes — 注册表节点列表（可包含子树）
+;; 输出：t
+;; 功能：清理 nodes 及其所有后代节点的轻量插件表单缓存。
+;;       节点覆盖（reload）或删除时必须调用，确保新的 spec/funcName 立即生效。
+procedure(GLTf_invalidateLitePluginFormsInTree(nodes)
+  foreach(node nodes
+    let((nodeId children)
+      nodeId = GLTi_assocGet('id node)
+      when(nodeId && GLTv_litePluginForms[nodeId]
+        GLTv_litePluginForms[nodeId] = nil
+      )
+      when(GLTi_assocGet('type node) == 'submenu
+        children = GLTi_assocGet('children node)
+        when(children
+          GLTf_invalidateLitePluginFormsInTree(children)
+        )
+      )
+    )
+  )
+  t
+)
+
 ;; ===== 内部：统一注册节点 =====
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
 ;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
 
 procedure(GLTf_registerNode(label type callback enabled parent id children)
-  prog((segments menuItems newNode ensureResult errorSeg)
+  prog((segments menuItems newNode ensureResult errorSeg oldNode)
     ; --- 归一化 parent ---
     parent = if(parent then parent else "/")
     ; --- 检查 GL_Tools 是否已初始化 ---
@@ -3988,6 +4010,19 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
     ; --- 读取 plugins 栏 ---
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       menuItems = GLTi_assocGet('plugins reg))
+    ; --- 记录目标位置同 label 的旧节点：覆盖后需失效其表单缓存 ---
+    if(segments then
+      let((parentNode)
+        parentNode = GLTf_findNodeByPath(menuItems segments)
+        oldNode = if(parentNode then
+          GLTf_findNodeAtLevel(GLTi_assocGet('children parentNode) label)
+        else
+          nil
+        )
+      )
+    else
+      oldNode = GLTf_findNodeAtLevel(menuItems label)
+    )
     ; --- id：外部传入则直接使用，否则自动生成 ---
     if(id then
       when(GLTf_findNodeById(menuItems id)
@@ -4020,6 +4055,10 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
         nil))
     )
     menuItems = car(ensureResult)
+    ; --- 覆盖旧节点时同步失效其（及子树）轻量插件表单缓存 ---
+    when(oldNode
+      GLTf_invalidateLitePluginFormsInTree(list(oldNode))
+    )
     ; --- 写回 plugins 栏 ---
     let((reg) reg = GLTi_assocGet('menuItems GLTv_registry)
       reg = GLTi_assocSet('plugins menuItems reg)
@@ -4040,22 +4079,251 @@ procedure(GLTf_registerNode(label type callback enabled parent id children)
 ;; litePlugin 内部函数
 ;; ===================================================================
 
+;; 运行时错误报告：写日志、打印 CIW，并在可用时弹警告框。
+;; 用于 Run 阶段的参数/目标函数校验失败，避免向宿主裸抛异常。
+procedure(GLTf_litePlugin_reportError(title message)
+  let((msg)
+    msg = sprintf(nil "%s: %s" title message)
+    GLTi_writeLog('WARN msg)
+    printf("GLT_litePlugin: %s\n" msg)
+    when(isCallable('GLTf_showWarningDialog)
+      GLTf_showWarningDialog(title message)
+    )
+    nil
+  )
+)
+
+;; 校验 viewTypes 选项：允许 'all 或非空字符串列表
+;; 返回 nil 表示合法，否则返回可读错误字符串
+procedure(GLTf_litePlugin_validateViewTypes(viewTypesVal)
+  prog((item)
+    if(viewTypesVal == 'all then
+      return(nil)
+    )
+    unless(listp(viewTypesVal)
+      return(sprintf(nil "Invalid viewTypes option: %L (expected 'all or a list of DFII view type strings)" viewTypesVal))
+    )
+    if(null(viewTypesVal) then
+      return("Invalid viewTypes option: empty list (use 'all to disable filtering)")
+    )
+    foreach(item viewTypesVal
+      unless(stringp(item)
+        return(sprintf(nil "Invalid viewTypes entry: %L (expected a DFII view type string)" item))
+      )
+    )
+    return(nil)
+  )
+)
+
+;; 校验 range 选项：允许 (min max) 数值二元组且 min <= max
+;; 返回 nil 表示合法，否则返回可读错误字符串
+procedure(GLTf_litePlugin_validateRange(rangeVal)
+  prog((minVal maxVal)
+    unless(listp(rangeVal) && length(rangeVal) == 2
+      return(sprintf(nil "Invalid range option: %L (expected (min max))" rangeVal))
+    )
+    minVal = car(rangeVal)
+    maxVal = cadr(rangeVal)
+    unless(numberp(minVal) && numberp(maxVal)
+      return(sprintf(nil "Invalid range bounds: %L (expected numeric min/max)" rangeVal))
+    )
+    if(minVal > maxVal then
+      return(sprintf(nil "Invalid range: min %L is greater than max %L" minVal maxVal))
+    )
+    return(nil)
+  )
+)
+
+;; 校验 paramSpecs：(promptLabel type [defaultValue [optionsAlist]]) 结构
+;; 返回 nil 表示合法，否则返回可读错误字符串。
+;; 注册阶段调用，避免未知 type / 非法 options 到创建表单时才暴露。
+procedure(GLTf_litePlugin_validateParamSpecs(paramSpecs)
+  prog((idx ps psLabel psType psDefault options optionEntry optEntry err)
+    unless(listp(paramSpecs)
+      return("paramSpecs must be a list")
+    )
+    idx = 0
+    foreach(ps paramSpecs
+      unless(listp(ps)
+        return(sprintf(nil "paramSpecs[%d] must be a list" idx))
+      )
+      psLabel   = nth(0 ps)
+      psType    = nth(1 ps)
+      psDefault = nth(2 ps)
+      options   = nth(3 ps)
+      unless(stringp(psLabel)
+        return(sprintf(nil "paramSpecs[%d] prompt label must be a string" idx))
+      )
+      unless(member(psType list('string 'int 'float 'boolean 'file 'dir
+                                'libName 'cellName 'viewName))
+        return(sprintf(nil "Unknown litePlugin param type '%L' at index %d" psType idx))
+      )
+      when(options
+        unless(listp(options)
+          return(sprintf(nil "paramSpecs[%d] options must be an assoc list" idx))
+        )
+        foreach(optEntry options
+          unless(listp(optEntry) && length(optEntry) >= 2
+            return(sprintf(nil "paramSpecs[%d] option entry must be (key value), got %L" idx optEntry))
+          )
+        )
+      )
+      case(psType
+        ('int
+          when(psDefault && !integerp(psDefault)
+            return(sprintf(nil "paramSpecs[%d] int default must be an integer or nil, got %L" idx psDefault))
+          )
+        )
+        ('float
+          when(psDefault && !numberp(psDefault)
+            return(sprintf(nil "paramSpecs[%d] float default must be a number or nil, got %L" idx psDefault))
+          )
+        )
+        ('viewName
+          optionEntry = assoc('viewTypes options)
+          when(optionEntry
+            err = GLTf_litePlugin_validateViewTypes(cadr(optionEntry))
+            when(err return(err))
+          )
+        )
+      )
+      when(psType == 'int || psType == 'float
+        optionEntry = assoc('acceptNil options)
+        when(optionEntry
+          unless(cadr(optionEntry) == t || cadr(optionEntry) == nil
+            return(sprintf(nil "paramSpecs[%d] acceptNil must be t or nil" idx))
+          )
+        )
+        optionEntry = assoc('range options)
+        when(optionEntry
+          err = GLTf_litePlugin_validateRange(cadr(optionEntry))
+          when(err return(err))
+          when(psType == 'int
+            unless(integerp(car(cadr(optionEntry))) && integerp(cadr(cadr(optionEntry)))
+              return(sprintf(nil "paramSpecs[%d] int range bounds must be integers" idx))
+            )
+          )
+        )
+      )
+      idx = idx + 1
+    )
+    return(nil)
+  )
+)
+
+;; 解析并严格校验 int 参数值；返回 (ok value errorMsg)
+procedure(GLTf_litePlugin_parseIntValue(ps raw)
+  prog((label options acceptNil rangeVal minVal maxVal numVal rawEmpty)
+    label     = nth(0 ps)
+    options   = nth(3 ps)
+    acceptNil = GLTi_assocGet('acceptNil options)
+    rangeVal  = GLTi_assocGet('range options)
+    rawEmpty  = null(raw) || (stringp(raw) && strlen(raw) == 0)
+    if(rawEmpty then
+      if(acceptNil then
+        return(list(t nil ""))
+      )
+      return(list(nil nil sprintf(nil "Parameter '%s' requires an integer value" label)))
+    )
+    cond(
+      (integerp(raw)
+        numVal = raw
+      )
+      (stringp(raw)
+        numVal = atoi(raw t)
+        unless(numVal
+          return(list(nil nil sprintf(nil "Parameter '%s' must be an integer; got '%s'" label raw)))
+        )
+      )
+      (t
+        return(list(nil nil sprintf(nil "Parameter '%s' must be an integer; got %L" label raw)))
+      )
+    )
+    when(rangeVal
+      minVal = car(rangeVal)
+      maxVal = cadr(rangeVal)
+      unless(numVal >= minVal && numVal <= maxVal
+        return(list(nil nil sprintf(nil "Parameter '%s' value %L is outside range [%L, %L]" label numVal minVal maxVal)))
+      )
+    )
+    return(list(t numVal ""))
+  )
+)
+
+;; 解析并严格校验 float 参数值；返回 (ok value errorMsg)
+procedure(GLTf_litePlugin_parseFloatValue(ps raw)
+  prog((label options acceptNil rangeVal minVal maxVal numVal rawEmpty)
+    label     = nth(0 ps)
+    options   = nth(3 ps)
+    acceptNil = GLTi_assocGet('acceptNil options)
+    rangeVal  = GLTi_assocGet('range options)
+    rawEmpty  = null(raw) || (stringp(raw) && strlen(raw) == 0)
+    if(rawEmpty then
+      if(acceptNil then
+        return(list(t nil ""))
+      )
+      return(list(nil nil sprintf(nil "Parameter '%s' requires a numeric value" label)))
+    )
+    cond(
+      (numberp(raw)
+        numVal = float(raw)
+      )
+      (stringp(raw)
+        numVal = atof(raw t)
+        if(numVal == nil then
+          return(list(nil nil sprintf(nil "Parameter '%s' must be a number; got '%s'" label raw)))
+        )
+        numVal = float(numVal)
+      )
+      (t
+        return(list(nil nil sprintf(nil "Parameter '%s' must be a number; got %L" label raw)))
+      )
+    )
+    when(isNaN(numVal) || isInfinity(numVal)
+      return(list(nil nil sprintf(nil "Parameter '%s' must be a finite number; got %L" label raw)))
+    )
+    when(rangeVal
+      minVal = car(rangeVal)
+      maxVal = cadr(rangeVal)
+      unless(numVal >= minVal && numVal <= maxVal
+        return(list(nil nil sprintf(nil "Parameter '%s' value %L is outside range [%L, %L]" label numVal minVal maxVal)))
+      )
+    )
+    return(list(t numVal ""))
+  )
+)
+
 ;; 字段类型 → HI 控件
 
-procedure(GLTf_litePlugin_buildField(label type default fieldSym)
+procedure(GLTf_litePlugin_buildField(label type default fieldSym @optional options)
   case(type
     ('string
       hiCreateStringField(?name fieldSym ?prompt label ?value default ?editable t ?enabled t)
     )
     ('int
-      hiCreateStringField(?name fieldSym ?prompt label
-        ?value if(default then sprintf(nil "%d" default) else "")
-        ?editable t ?enabled t)
+      let((rangeEntry)
+        rangeEntry = if(options then assoc('range options) else nil)
+        if(rangeEntry then
+          hiCreateIntField(?name fieldSym ?prompt label ?value default
+            ?acceptNil t ?range cadr(rangeEntry) ?editable t ?enabled t)
+        else
+          hiCreateIntField(?name fieldSym ?prompt label ?value default
+            ?acceptNil t ?editable t ?enabled t)
+        )
+      )
     )
     ('float
-      hiCreateStringField(?name fieldSym ?prompt label
-        ?value if(default then sprintf(nil "%f" default) else "")
-        ?editable t ?enabled t)
+      let((rangeEntry floatVal)
+        rangeEntry = if(options then assoc('range options) else nil)
+        floatVal = if(default then float(default) else nil)
+        if(rangeEntry then
+          hiCreateFloatField(?name fieldSym ?prompt label ?value floatVal
+            ?acceptNil t ?range cadr(rangeEntry) ?editable t ?enabled t)
+        else
+          hiCreateFloatField(?name fieldSym ?prompt label ?value floatVal
+            ?acceptNil t ?editable t ?enabled t)
+        )
+      )
     )
     ('libName
       ddHiCreateLibraryComboField(?name fieldSym ?prompt label
@@ -4066,8 +4334,21 @@ procedure(GLTf_litePlugin_buildField(label type default fieldSym)
         ?value default ?defValue default)
     )
     ('viewName
-      ddHiCreateViewComboField(?name fieldSym ?prompt label
-        ?value default ?defValue default ?viewTypes '("schematic"))
+      let((vtEntry viewTypesVal)
+        vtEntry = if(options then assoc('viewTypes options) else nil)
+        viewTypesVal = if(vtEntry then cadr(vtEntry) else nil)
+        cond(
+          ((vtEntry && viewTypesVal == 'all)
+            ddHiCreateViewComboField(?name fieldSym ?prompt label
+              ?value default ?defValue default))
+          ((vtEntry && listp(viewTypesVal) && viewTypesVal)
+            ddHiCreateViewComboField(?name fieldSym ?prompt label
+              ?value default ?defValue default ?viewTypes viewTypesVal))
+          (t
+            ddHiCreateViewComboField(?name fieldSym ?prompt label
+              ?value default ?defValue default ?viewTypes '("schematic")))
+        )
+      )
     )
     ('file
       hiCreateFileSelectorField(?name fieldSym ?mode 'anyFile ?prompt label
@@ -4155,11 +4436,14 @@ procedure(GLTf_litePlugin_createForm(id spec)
     fieldSyms = nil
     prev = nil  ; 上一个声明的 combo 类型，用于邻接联动判定
     foreach(ps paramSpecs
-      let((psLabel psType psDefault fieldSym promptWidth field)
+      let((psLabel psType psDefault psOptions fieldSym promptWidth field)
         psLabel  = nth(0 ps)
         psType   = nth(1 ps)
+        psOptions = nth(3 ps)
         psDefault = if(nth(2 ps) then nth(2 ps)
                      else case(psType
+                       ('int       nil)
+                       ('float     nil)
                        ('libName   if(cv then cv~>libName else ""))
                        ('cellName  if(cv then cv~>cellName else ""))
                        ('viewName  "schematic")
@@ -4188,10 +4472,9 @@ procedure(GLTf_litePlugin_createForm(id spec)
             ;; 否则若有自动插入的 cell（cellFieldSym 已指向 auto sym）→ 链到 auto cell
             when(prev == 'cellName || needsAutoCell
               cellToViewSym = cellFieldSym)
-            ddHiCreateViewComboField(?name fieldSym ?prompt psLabel
-              ?value psDefault ?defValue psDefault ?viewTypes '("schematic")))
+            GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym psOptions))
           (t
-            GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym))
+            GLTf_litePlugin_buildField(psLabel psType psDefault fieldSym psOptions))
         )
         fields = append1(fields list(field 20:y 700:30 promptWidth))
         fieldSyms = append1(fieldSyms fieldSym)
@@ -4279,25 +4562,48 @@ procedure(GLTf_litePluginCB(id)
 ;; Run 按钮回调：收集参数 → 类型转换 → apply(funcName args)
 
 procedure(GLTf_litePluginRunCB(o_field g_scope)
-  let((form spec funcName paramSpecs args idx fieldSym raw)
+  prog((form spec funcName paramSpecs args idx)
     form = hiGetCurrentForm()
     spec = form->GLT_liteSpec
     funcName   = nth(1 spec)
     paramSpecs = nth(2 spec)
 
+    ;; 目标函数必须已定义且可调用，否则报告可读错误并中止
+    unless(symbolp(funcName) && isCallable(funcName)
+      GLTf_litePlugin_reportError("Function Not Found"
+        sprintf(nil "Target function '%L' is not defined or not callable." funcName))
+      return(nil)
+    )
+
     args = nil
     idx = 0
     foreach(ps paramSpecs
-      let((psType)
+      let((psType fieldSym raw parsed)
         psType   = nth(1 ps)
         fieldSym = nth(idx form->GLT_liteFieldSyms)
         raw = get(form fieldSym)->value
-        args = append1(args
-          case(psType
-            ('int     if(stringp(raw) then atoi(raw) else raw))
-            ('float   if(stringp(raw) then atof(raw) else raw))
-            ('boolean if(raw then t else nil))
-            (t        raw)  ;; string / libName / cellName / viewName / file / dir
+        case(psType
+          ('int
+            parsed = GLTf_litePlugin_parseIntValue(ps raw)
+            unless(car(parsed)
+              GLTf_litePlugin_reportError("Invalid Parameter" caddr(parsed))
+              return(nil)
+            )
+            args = append1(args cadr(parsed))
+          )
+          ('float
+            parsed = GLTf_litePlugin_parseFloatValue(ps raw)
+            unless(car(parsed)
+              GLTf_litePlugin_reportError("Invalid Parameter" caddr(parsed))
+              return(nil)
+            )
+            args = append1(args cadr(parsed))
+          )
+          ('boolean
+            args = append1(args if(raw then t else nil))
+          )
+          (t
+            args = append1(args raw)  ;; string / libName / cellName / viewName / file / dir
           )
         )
         idx = idx + 1
@@ -4309,13 +4615,19 @@ procedure(GLTf_litePluginRunCB(o_field g_scope)
     printf(" )\n")
     apply(funcName args)
     printf("DONE: %s executed.\n" funcName)
+    return(t)
   )
 )
 
 ;; 主函数：GLT_litePlugin — 委托 GLTf_registerNode 注册，仅做 id 预生成
 
 procedure(GLT_litePlugin(label funcName paramSpecs @optional parent)
-  prog((segments id)
+  prog((segments id psErr)
+    ;; 注册阶段校验 paramSpecs / options，非法声明直接拒绝
+    psErr = GLTf_litePlugin_validateParamSpecs(paramSpecs)
+    when(psErr
+      return(list(nil psErr nil))
+    )
     ;; 预生成 id（回调 list('GLTf_litePluginCB id) 需要）
     parent = if(parent then parent else "/")
     segments = GLTf_parseParentPath(parent)
@@ -4360,6 +4672,13 @@ procedure(GLT_removeMenuItem(id)
     )
     reg = GLTi_assocGet('menuItems GLTv_registry)
     plugins = GLTi_assocGet('plugins reg)
+    ; --- 删除前同步失效被删节点（含级联子树）的轻量插件表单缓存 ---
+    let((node)
+      node = GLTf_findNodeById(plugins id)
+      when(node
+        GLTf_invalidateLitePluginFormsInTree(list(node))
+      )
+    )
     newPlugins = GLTf_removeFromTree(plugins id)
     reg = GLTi_assocSet('plugins newPlugins reg)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)

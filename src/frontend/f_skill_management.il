@@ -1,47 +1,57 @@
 ;; ===================================================================
-;; f_skill_management.il — Page2 Skill Management 控件模块
+;; f_skill_management.il — Page2 Skill Management
 ;;
-;; 职责：源目录管理、脚本扫描、脚本增删、Apply/Reload All、loadedPaths 维护、status 派生
-;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathIsValid, GLTi_pathEnsureTrailingSlash）
-;;       b_script.il（GLTi_scanSkillScripts, GLTi_loadScripts）
-;; 持有数据：GLTv_config.skillSourceDirs、GLTv_config.skillScripts、GLTv_registry.loadedPaths
-;; 读取变量：GLTv_config、GLTv_registry
+;; 记录结构：
+;;   skillSourceDirs: ((path string) (enabled bool))
+;;   skillScripts:    ((enabled bool) (name string) (path string))
+;; 运行期 status 由 GLTv_registry.loadedPaths（已成功加载绝对路径集合）派生
+;; 依赖：u_string.il、u_path.il、b_script.il、b_log.il、f_widget_wrappers.il
 ;; ===================================================================
 
-;; ===== sourceDirInputField =====
+procedure(GLTf_skillSourceDirExists(path)
+  let((found)
+    foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
+      when(GLTi_strEqual(GLTi_assocGet('path d) path) found = t)
+    )
+    found
+  )
+)
 
-; 已废弃——填写类字段无需实时拦截，Add 按钮点击时校验
-;procedure(GLTf_sourceDirInputFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-;  t
-;)
+procedure(GLTf_skillScriptPathExists(path scripts)
+  let((found)
+    foreach(s scripts
+      when(GLTi_strEqual(GLTi_assocGet('path s) path) found = t)
+    )
+    found
+  )
+)
 
-; 已废弃——Add 按钮内部已处理补尾斜杠和校验，Blur 无必要
-;procedure(GLTf_sourceDirInputFieldBlurCB(o_field g_scope)
-;  let((value)
-;    value = GLTf_sourceDirInputFieldRead()
-;    if(GLTi_pathIsValid(value) then
-;      GLTf_sourceDirInputFieldFill(GLTi_pathEnsureTrailingSlash(value))
-;    )
-;  )
-;)
+;; 通用：替换列表指定下标元素
+procedure(GLTf_skillUpdateListItem(lst idx newItem)
+  let((result i)
+    for(i 0 length(lst) - 1
+      result = cons(if(i == idx then newItem else nth(i lst)) result)
+    )
+    reverse(result)
+  )
+)
 
-;; ===== addSourceButton =====
+;; ---------- 源目录 ----------
 
 procedure(GLTf_addSourceButtonCB(o_field g_scope)
   let((value normalized)
-    value = GLTf_sourceDirInputFieldRead()
+    value = GLTf_fieldRead('tabPage_Skill_Management 'sourceDirInputField)
     if(GLTi_pathIsValid(value) then
       normalized = GLTi_pathEnsureTrailingSlash(value)
-      ; 查重
       if(GLTf_skillSourceDirExists(normalized) then
         GLTf_showWarningDialog("Duplicate" "Source directory already exists.")
         GLTi_writeLog('WARN sprintf(nil "Source dir already exists: %s" normalized))
       else
         GLTv_config = GLTi_assocSet('skillSourceDirs
-          append1(GLTi_assocGet('skillSourceDirs GLTv_config) list(normalized t))
-          GLTv_config)
+          append1(GLTi_assocGet('skillSourceDirs GLTv_config)
+            list(list('path normalized) list('enabled t))) GLTv_config)
         GLTf_sourceDirsReportFieldRefresh()
-        GLTf_sourceDirInputFieldFill("")
+        GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
         GLTi_writeLog('INFO sprintf(nil "Source dir added: %s" normalized))
       )
     else
@@ -56,67 +66,22 @@ procedure(GLTf_addSourceButtonCB(o_field g_scope)
   )
 )
 
-;; 内部：将 choices 索引转为 sourceDirs 条目（排序安全）
-procedure(GLTf_getSelectedSourceDirs(selected sourceDirs choices)
-  let((result row path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      path = cadr(row)
-      foreach(d sourceDirs
-        when(GLTi_strEqual(car(d) path)
-          result = append1(result d)))
-    )
-    result
-  )
-)
-
-;; 内部：将 choices 索引转为 skillScripts 条目（排序安全）
-procedure(GLTf_getSelectedScripts(selected scripts choices)
-  let((result row path)
-    result = nil
-    foreach(idx selected
-      row = nth(idx choices)
-      path = nth(3 row)
-      foreach(s scripts
-        when(GLTi_strEqual(nth(3 s) path)
-          result = append1(result s)))
-    )
-    result
-  )
-)
-
-;; 内部：检查源目录是否已存在
-procedure(GLTf_skillSourceDirExists(path)
-  let((dirs found)
-    dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-    found = nil
-    foreach(d dirs
-      when(GLTi_strEqual(car(d) path)
-        found = t)
-    )
-    found
-  )
-)
-
-;; ===== removeSourceButton =====
-
 procedure(GLTf_removeSourceButtonCB(o_field g_scope)
   let((selected dirs choices selDirs newDirs)
-    selected = GLTf_sourceDirsReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
     if(selected && length(selected) > 0 then
       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-      choices = GLTf_sourceDirsReportFieldGetChoices()
-      selDirs = GLTf_getSelectedSourceDirs(selected dirs choices)
-      newDirs = nil
-      foreach(d dirs
+      choices = GLTf_reportChoices('tabPage_Skill_Management 'sourceDirsReportField)
+      selDirs = GLTf_selectedRecords(selected choices dirs '(path) '(1))
+      newDirs = setof(d dirs
         let((found)
           found = nil
-          foreach(sd selDirs when(GLTi_strEqual(car(d) car(sd)) found = t))
-          unless(found newDirs = cons(d newDirs))
+          foreach(sd selDirs
+            when(GLTi_strEqual(GLTi_assocGet('path d) GLTi_assocGet('path sd)) found = t))
+          !found
         )
       )
-      GLTv_config = GLTi_assocSet('skillSourceDirs reverse(newDirs) GLTv_config)
+      GLTv_config = GLTi_assocSet('skillSourceDirs newDirs GLTv_config)
       GLTf_sourceDirsReportFieldRefresh()
       GLTi_writeLog('INFO sprintf(nil "Source dirs removed: %d" length(dirs) - length(newDirs)))
     else
@@ -125,55 +90,48 @@ procedure(GLTf_removeSourceButtonCB(o_field g_scope)
   )
 )
 
-;; ===== sourceDirsReportField =====
-
 procedure(GLTf_sourceDirsReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
-    selected = GLTf_sourceDirsReportFieldReadSelectedItems()
-    GLTf_removeSourceButtonSetEnabled(selected && length(selected) > 0)
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'sourceDirsReportField)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton (selected && length(selected) > 0))
   )
 )
 
 procedure(GLTf_sourceDirsReportFieldDoubleClickCB(fieldName itemIndex)
-  let((choices dirs row path entry idx)
-    choices = GLTf_sourceDirsReportFieldGetChoices()
-    row = nth(itemIndex choices)
-    unless(row
+  let((choices dirs rowItems path entry dirsNew)
+    choices = GLTf_reportChoices('tabPage_Skill_Management 'sourceDirsReportField)
+    rowItems = GLTf_selectedRecords(list(itemIndex) choices
+      GLTi_assocGet('skillSourceDirs GLTv_config) '(path) '(1))
+    entry = car(rowItems)
+    unless(entry
       GLTi_writeLog('DEBUG "Source dir double-click: row not found"))
-    when(row
-      path = cadr(row)
+    when(entry
+      path = GLTi_assocGet('path entry)
       dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-      entry = nil
-      idx = 0
-      foreach(d dirs
-        if(GLTi_strEqual(car(d) path) then entry = d else idx = idx + 1))
-      unless(entry
-        GLTi_writeLog('WARN sprintf(nil "Source dir entry not found on double-click: %s" path)))
-      when(entry
-        GLTv_config = GLTi_assocSet('skillSourceDirs
-          GLTf_skillUpdateListItem(dirs idx list(car(entry) if(cadr(entry) then nil else t)))
-          GLTv_config)
-        GLTf_sourceDirsReportFieldRefresh()
-        GLTi_writeLog('INFO sprintf(nil "Source dir toggled: %s — %s"
-          car(entry) if(cadr(entry) then "disabled" else "enabled")))
-      )
+      dirsNew = mapcar(lambda((d)
+        if(GLTi_strEqual(GLTi_assocGet('path d) path) then
+          GLTi_assocSet('enabled (if(GLTi_assocGet('enabled d) then nil else t) d)
+        else d)) dirs)
+      GLTv_config = GLTi_assocSet('skillSourceDirs dirsNew GLTv_config)
+      GLTf_sourceDirsReportFieldRefresh()
+      GLTi_writeLog('INFO sprintf(nil "Source dir toggled: %s" path))
     )
   )
 )
 
 procedure(GLTf_sourceDirsReportFieldRefresh()
-  let((dirs data)
-    dirs = GLTi_assocGet('skillSourceDirs GLTv_config)
-    data = nil
-    foreach(d dirs
-      data = append1(data list(if(cadr(d) then "v" else "x") car(d)))
+  let((data)
+    foreach(d GLTi_assocGet('skillSourceDirs GLTv_config)
+      data = append1(data list(
+        if(GLTi_assocGet('enabled d) then "v" else "x")
+        GLTi_assocGet('path d)))
     )
-    GLTf_sourceDirsReportFieldFill(data)
-    GLTf_removeSourceButtonSetEnabled(nil)  ; 刷新后无选中
+    GLTf_reportFill('tabPage_Skill_Management 'sourceDirsReportField data)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton nil)
   )
 )
 
-;; ===== scanButton =====
+;; ---------- 扫描与脚本列表 ----------
 
 procedure(GLTf_scanButtonCB(o_field g_scope)
   let((sourceDirs existingScripts selfPath result newScripts info sk msg names)
@@ -185,21 +143,19 @@ procedure(GLTf_scanButtonCB(o_field g_scope)
       info = cadr(result)
       newScripts = caddr(result)
       when(newScripts
-        GLTv_config = GLTi_assocSet('skillScripts
-          append(existingScripts newScripts) GLTv_config)
+        GLTv_config = GLTi_assocSet('skillScripts append(existingScripts newScripts) GLTv_config)
       )
       GLTf_skillReportFieldRefresh()
       GLTf_skillStatusLabelRefresh(info)
+      sk = GLTi_assocGet('skippedCount info)
       GLTi_writeLog('INFO sprintf(nil "Scan: scanned %d, added %d, skipped %d"
         GLTi_assocGet('scannedCount info)
         GLTi_assocGet('addedCount info)
-        GLTi_assocGet('skippedCount info)))
-      ; 有跳过时弹窗列出详情
-      sk = GLTi_assocGet('skippedCount info)
-      when(sk > 0
+        sk))
+      when(sk && sk > 0
         msg = sprintf(nil "Scanned: %d\nAdded: %d\nSkipped: %d"
-                      GLTi_assocGet('scannedCount info)
-                      GLTi_assocGet('addedCount info) sk)
+          GLTi_assocGet('scannedCount info)
+          GLTi_assocGet('addedCount info) sk)
         names = GLTi_assocGet('skippedInfo info)
         msg = strcat(msg "\n\nSkipped scripts:")
         foreach(n names msg = strcat(msg sprintf(nil "\n  %s — %s" car(n) cadr(n))))
@@ -211,46 +167,26 @@ procedure(GLTf_scanButtonCB(o_field g_scope)
   )
 )
 
-;; ===== skillStatusLabel =====
-
 procedure(GLTf_skillStatusLabelRefresh(info)
-  GLTf_skillStatusLabelFill(GLTi_assocGet('hint info))
+  GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel GLTi_assocGet('hint info))
 )
-
-;; ===== scriptPathField =====
-
-; 已废弃——填写类字段无需实时拦截，Add 按钮点击时校验
-;procedure(GLTf_scriptPathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-;  t
-;)
-
-; 已废弃——填写类字段无需失焦校验，按钮点击时验证
-;procedure(GLTf_scriptPathFieldBlurCB(o_field g_scope)
-;  let((value)
-;    value = GLTf_scriptPathFieldRead()
-;    unless(GLTi_pathIsValid(value)
-;      nil
-;    )
-;  )
-;)
-
-;; ===== addScriptButton =====
 
 procedure(GLTf_addScriptButtonCB(o_field g_scope)
   let((value scripts)
-    value = GLTf_scriptPathFieldRead()
+    value = GLTf_fieldRead('tabPage_Skill_Management 'scriptPathField)
     if(GLTi_pathIsValid(value) then
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      ; 查重
       if(GLTf_skillScriptPathExists(value scripts) then
         GLTf_showWarningDialog("Duplicate" "Script path already exists.")
         GLTi_writeLog('WARN sprintf(nil "Script already exists: %s" value))
       else
         GLTv_config = GLTi_assocSet('skillScripts
-          append1(scripts list(t GLTi_pathBasename(value) "unloaded" value))
-          GLTv_config)
+          append1(scripts list(
+            list('enabled t)
+            list('name GLTi_pathBasename(value))
+            list('path value))) GLTv_config)
         GLTf_skillReportFieldRefresh()
-        GLTf_scriptPathFieldFill("")
+        GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
         GLTi_writeLog('INFO sprintf(nil "Script added: %s" value))
       )
     else
@@ -260,36 +196,22 @@ procedure(GLTf_addScriptButtonCB(o_field g_scope)
   )
 )
 
-;; 内部：检查脚本路径是否已存在
-procedure(GLTf_skillScriptPathExists(path scripts)
-  let((found)
-    found = nil
-    foreach(s scripts
-      when(GLTi_strEqual(nth(3 s) path)
-        found = t)
-    )
-    found
-  )
-)
-
-;; ===== removeScriptButton =====
-
 procedure(GLTf_removeScriptButtonCB(o_field g_scope)
   let((selected scripts choices selScripts newScripts)
-    selected = GLTf_skillReportFieldReadSelectedItems()
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
     if(selected && length(selected) > 0 then
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      choices = GLTf_skillReportFieldGetChoices()
-      selScripts = GLTf_getSelectedScripts(selected scripts choices)
-      newScripts = nil
-      foreach(s scripts
+      choices = GLTf_reportChoices('tabPage_Skill_Management 'skillReportField)
+      selScripts = GLTf_selectedRecords(selected choices scripts '(path) '(3))
+      newScripts = setof(s scripts
         let((found)
           found = nil
-          foreach(ss selScripts when(GLTi_strEqual(nth(3 s) nth(3 ss)) found = t))
-          unless(found newScripts = cons(s newScripts))
+          foreach(ss selScripts
+            when(GLTi_strEqual(GLTi_assocGet('path s) GLTi_assocGet('path ss)) found = t))
+          !found
         )
       )
-      GLTv_config = GLTi_assocSet('skillScripts reverse(newScripts) GLTv_config)
+      GLTv_config = GLTi_assocSet('skillScripts newScripts GLTv_config)
       GLTf_skillReportFieldRefresh()
       GLTi_writeLog('INFO sprintf(nil "Scripts removed: %d" length(scripts) - length(newScripts)))
     else
@@ -298,57 +220,37 @@ procedure(GLTf_removeScriptButtonCB(o_field g_scope)
   )
 )
 
-;; ===== skillApplyButton =====
+;; ---------- 加载 ----------
+
+procedure(GLTf_skillLoadScripts(force action)
+  let((scripts result info failures loaded)
+    scripts = GLTi_assocGet('skillScripts GLTv_config)
+    result = GLTi_loadScripts(scripts force GLTi_assocGet('loadedPaths GLTv_registry))
+    if(car(result) then
+      info = cadr(result)
+      loaded = caddr(result)
+      GLTv_registry = GLTi_assocSet('loadedPaths loaded GLTv_registry)
+      failures = GLTi_assocGet('failures info)
+      GLTf_skillReportFieldRefresh()
+      when(failures && length(failures) > 0
+        GLTf_skillShowLoadResult(action failures)
+      )
+      GLTi_writeLog('INFO sprintf(nil "%s: %d scripts, %d failed"
+        action length(scripts) length(failures)))
+    else
+      GLTi_writeLog('WARN sprintf(nil "%s failed: %s" action cadr(result)))
+    )
+  )
+)
 
 procedure(GLTf_skillApplyButtonCB(o_field g_scope)
-  let((scripts result updatedScripts info failures)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    result = GLTi_loadScripts(scripts nil)
-    if(car(result) then
-      info = cadr(result)
-      updatedScripts = caddr(result)
-      GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-      GLTf_registerLoadedPaths()
-      GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-      GLTf_skillReportFieldRefresh()
-      failures = cadr(info)
-      when(failures && length(failures) > 0
-        GLTf_skillShowLoadResult("Apply" failures)
-      )
-      GLTi_writeLog('INFO sprintf(nil "Apply: %d scripts, %d failed"
-        length(scripts) length(failures)))
-    else
-      GLTi_writeLog('WARN sprintf(nil "Apply failed: %s" cadr(result)))
-    )
-  )
+  GLTf_skillLoadScripts(nil "Apply")
 )
-
-;; ===== reloadAllButton =====
 
 procedure(GLTf_reloadAllButtonCB(o_field g_scope)
-  let((scripts result updatedScripts info failures)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    result = GLTi_loadScripts(scripts t)  ; forceReload=t
-    if(car(result) then
-      info = cadr(result)
-      updatedScripts = caddr(result)
-      GLTv_config = GLTi_assocSet('skillScripts updatedScripts GLTv_config)
-      GLTf_registerLoadedPaths()
-      GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-      GLTf_skillReportFieldRefresh()
-      failures = cadr(info)
-      when(failures && length(failures) > 0
-        GLTf_skillShowLoadResult("Reload All" failures)
-      )
-      GLTi_writeLog('INFO sprintf(nil "Reload All: %d scripts, %d failed"
-        length(scripts) length(failures)))
-    else
-      GLTi_writeLog('WARN sprintf(nil "Reload All failed: %s" cadr(result)))
-    )
-  )
+  GLTf_skillLoadScripts(t "Reload All")
 )
 
-;; 内部：显示加载结果弹窗
 procedure(GLTf_skillShowLoadResult(action failures)
   let((msg)
     msg = sprintf(nil "%s completed with %d failure(s):\n" action length(failures))
@@ -359,106 +261,54 @@ procedure(GLTf_skillShowLoadResult(action failures)
   )
 )
 
-;; ===== skillReportField =====
+;; ---------- 脚本报表 ----------
 
 procedure(GLTf_skillReportFieldSelectionCB(fieldName selectedItems)
   let((selected)
-    selected = GLTf_skillReportFieldReadSelectedItems()
-    GLTf_removeScriptButtonSetEnabled(selected && length(selected) > 0)
+    selected = GLTf_reportSelected('tabPage_Skill_Management 'skillReportField)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton (selected && length(selected) > 0))
   )
 )
 
 procedure(GLTf_skillReportFieldDoubleClickCB(fieldName itemIndex)
-  let((choices scripts row path entry idx)
-    choices = GLTf_skillReportFieldGetChoices()
-    row = nth(itemIndex choices)
-    unless(row
+  let((choices entry scripts scriptsNew path)
+    choices = GLTf_reportChoices('tabPage_Skill_Management 'skillReportField)
+    entry = car(GLTf_selectedRecords(list(itemIndex) choices
+      GLTi_assocGet('skillScripts GLTv_config) '(path) '(3)))
+    unless(entry
       GLTi_writeLog('DEBUG "Script double-click: row not found"))
-    when(row
-      path = nth(3 row)
+    when(entry
+      path = GLTi_assocGet('path entry)
       scripts = GLTi_assocGet('skillScripts GLTv_config)
-      entry = nil
-      idx = 0
-      foreach(s scripts
-        if(GLTi_strEqual(nth(3 s) path) then entry = s else idx = idx + 1))
-      unless(entry
-        GLTi_writeLog('WARN sprintf(nil "Script entry not found on double-click: %s" path)))
-      when(entry
-        GLTv_config = GLTi_assocSet('skillScripts
-          GLTf_skillUpdateListItem(scripts idx
-            list(if(car(entry) then nil else t) nth(1 entry) nth(2 entry) nth(3 entry)))
-          GLTv_config)
-        GLTf_skillReportFieldRefresh()
-        GLTi_writeLog('INFO sprintf(nil "Script toggled: %s — %s"
-          nth(1 entry) if(car(entry) then "disabled" else "enabled")))
-      )
+      scriptsNew = mapcar(lambda((s)
+        if(GLTi_strEqual(GLTi_assocGet('path s) path) then
+          GLTi_assocSet('enabled (if(GLTi_assocGet('enabled s) then nil else t) s)
+        else s)) scripts)
+      GLTv_config = GLTi_assocSet('skillScripts scriptsNew GLTv_config)
+      GLTf_skillReportFieldRefresh()
+      GLTi_writeLog('INFO sprintf(nil "Script toggled: %s" path))
     )
   )
 )
 
 procedure(GLTf_skillReportFieldRefresh()
-  let((scripts data)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    data = nil
-    foreach(s scripts
+  let((data)
+    foreach(s GLTi_assocGet('skillScripts GLTv_config)
       data = append1(data list(
-        if(car(s) then "v" else "x")
-        nth(1 s)
+        if(GLTi_assocGet('enabled s) then "v" else "x")
+        GLTi_assocGet('name s)
         GLTf_skillGetStatus(s)
-        nth(3 s)))
+        GLTi_assocGet('path s)))
     )
-    GLTf_skillReportFieldFill(data)
-    GLTf_removeScriptButtonSetEnabled(nil)
+    GLTf_reportFill('tabPage_Skill_Management 'skillReportField data)
+    GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton nil)
   )
 )
 
-;; 内部：获取脚本 loaded 状态
 procedure(GLTf_skillGetStatus(script)
-  let((path)
-    path = nth(3 script)
-    if(member(path GLTi_assocGet('loadedPaths GLTv_registry)) then "loaded" else "unloaded")
-  )
-)
-
-;; 内部：更新列表中指定位置的元素
-procedure(GLTf_skillUpdateListItem(lst idx newItem)
-  let((result i)
-    result = nil
-    for(i 0 length(lst) - 1
-      result = cons(if(i == idx then newItem else nth(i lst)) result)
-    )
-    reverse(result)
-  )
-)
-
-;; ===== loadedPaths 维护 =====
-
-procedure(GLTf_registerLoadedPaths()
-  let((scripts)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    foreach(s scripts
-      when(GLTi_strEqual(nth(2 s) "loaded")
-        let((paths)
-          paths = GLTi_assocGet('loadedPaths GLTv_registry)
-          unless(member(nth(3 s) paths)
-            GLTv_registry = GLTi_assocSet('loadedPaths cons(nth(3 s) paths) GLTv_registry)
-            GLTi_writeLog('DEBUG sprintf(nil "Registering path: %s" nth(3 s)))
-          )
-        )
-      )
-    )
-  )
-)
-
-procedure(GLTf_rebuildSkillScriptStatusFromLoadedPaths()
-  let((scripts newScripts)
-    scripts = GLTi_assocGet('skillScripts GLTv_config)
-    newScripts = nil
-    foreach(s scripts
-      newScripts = cons(list(car(s) nth(1 s)
-        if(member(nth(3 s) GLTi_assocGet('loadedPaths GLTv_registry)) then "loaded" else "unloaded")
-        nth(3 s)) newScripts)
-    )
-    GLTv_config = GLTi_assocSet('skillScripts reverse(newScripts) GLTv_config)
+  if(member(GLTi_pathToAbsolute(GLTi_assocGet('path script))
+           GLTi_assocGet('loadedPaths GLTv_registry))
+    "loaded"
+    "unloaded"
   )
 )

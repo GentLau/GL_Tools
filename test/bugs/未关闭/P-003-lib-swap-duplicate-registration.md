@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 主设计 |
-| 当前责任人 | 主测试 |
-| 状态 | 待复验 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 待销卡 |
 | 位置 | src/plugins/GLT_lib_swap.il（第 37–53 行） |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -36,12 +36,27 @@ commit `ac75e170` 中 `src/plugins/GLT_lib_swap.il` 第 39–71 行包含两个�
   - 菜单树中存在 `Tools` submenu → `Lib Swap A->B`（`type=litePlugin`），回调为 `GLTf_litePluginCB("GLT_Menu_ext_Tools_Lib_Swap_A__B")`。
 - 影响范围：仅修改 `src/plugins/GLT_lib_swap.il`；不涉及规范变更。`release/GL_Tools.il` 装配体不含 `src/plugins/`，未改动发布产物。
 
+## 主测试复验记录（2026-12-16）
+
+1. **复验环境**：`ssh wsl-gent`，Virtuoso IC6.1.8-64b `-nographE` + Xvfb `127.0.0.1:150`。为避开共享 `/share/jtliu/GLT_env` 在复验期间被并行任务覆盖，使用私有干净环境 `/tmp/glt_p003/env`（HEAD 装配体 `GL_Tools.il` 副本 + HEAD 的 `src/plugins/GLT_lib_swap.il`）。
+2. **静态核对**：`src/plugins/GLT_lib_swap.il`（53 行）仅剩 1 处 `GLT_litePlugin("Lib Swap A->B" ...)` 注册调用；commit `aa87b98` 已删除原重复注册块（-18 行）。
+3. **单次加载实测**（探针 A：`GLT_init` 后仅 `loadi` 一次插件）：
+   - CIW 中 `Loaded: GLT_lib_swap.il (V1.0)  id: GLT_Menu_ext_Tools_Lib_Swap_A__B` **出现 1 次**；
+   - `GLTv_registry.menuItems.plugins` 长度 **0 → 1**；
+   - 菜单树只有 1 个 `Tools` submenu，其下唯一子节点为 `Lib Swap A->B`（`type=litePlugin`），回调 `GLTf_litePluginCB("GLT_Menu_ext_Tools_Lib_Swap_A__B")`，`funcName=GLT_libSwap_run`，5 个 `paramSpecs` 完整；
+   - `GLTf_rebuildMenu()` 返回 `t`，`GLTv_menu` 非 nil，菜单重建/挂载正常。
+4. **重复加载实测**（探针 B：连续 `loadi` 两次）：每次加载各输出 1 次 `Loaded`（共 2 次，属预期）；`plugins` 长度保持 1，节点 id 保持 `GLT_Menu_ext_Tools_Lib_Swap_A__B`，`Tools` 子节点数保持 1，无重复累加或重复节点。
+5. **其他**：仅 1 条每模块必现的 `~/.cdsinit` 环境级 `virtuoso-bridge` 缺失错误，无解析警告、无新增错误。本修复仅涉及 `src/plugins/GLT_lib_swap.il`，不在 20 个主测试模块加载范围内，本次以实机加载探针作为验收证据。
+6. **r5 基线复核（2026-12-16）**：在 `SPEC-2026-12-16-r5` 封板的当前 HEAD 上，用干净快照重新装配 `release/GL_Tools.il`（20 文件、5325 行）并重跑探针 A/B，结果与上述一致；修复不涉及兼容分支或旧测试桩依赖。
+
+**复验结论：通过，修复有效，转销卡侧处理。**
+
 ## 验收清单
 
 - [x] 删除 `GLT_lib_swap.il` 重复注册代码块
 - [x] 实测单次 `loadi` 仅注册一次，`Tools > Lib Swap A->B` 菜单节点及回调挂载正常
 - [x] 不涉及规范变更（已确认）
-- [ ] 主测试复验并给出测试结论（交接）
+- [x] 主测试复验并给出测试结论（交接）
 
 ---
 

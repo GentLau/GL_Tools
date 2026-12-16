@@ -2,7 +2,7 @@
 ;; f_ext_interface.il — GLT_* 第三方扩展接口 + 轻量插件
 ;;
 ;; 职责：菜单注册/注销 + 轻量化插件构建（自动生成 HI 表单）
-;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il
+;; 依赖：u_string.il、u_list_assoc.il、f_menu.il、f_widget_wrappers.il、b_persistence.il
 ;; 持有变量：GLTv_registry、GLTv_litePluginForms
 ;;
 ;; 公共 API：
@@ -12,6 +12,10 @@
 ;;     => list(t/nil, info, result)
 ;;   GLT_litePlugin(label funcName paramSpecs [parent])
 ;;     => list(t/nil, info, result)
+;;   GLT_regGet(key [default])
+;;   GLT_regSet(key value)
+;;   GLT_regRemove(key)
+;;   GLT_regKeys([prefix])
 ;; ===================================================================
 
 ;; ===== 内部原子函数 =====
@@ -1054,6 +1058,146 @@ procedure(GLT_removeMenuItem(id)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
     return(list(t "" ""))
+  )
+)
+
+;; ===== 轻量化数据注册表（GLT_reg*） =====
+
+;; 内部：返回当前已初始化会话的主配置文件路径；未初始化返回 nil
+procedure(GLTf_dataRegistryConfigPath()
+  let((configPath)
+    configPath = nil
+    when(boundp('GLTv_bootstrap) && GLTv_bootstrap
+      configPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+    )
+    if(stringp(configPath) && strlen(configPath) > 0 then configPath else nil)
+  )
+)
+
+;; 内部：key 必须为非空字符串且不能是纯空白
+procedure(GLTf_dataRegistryKeyValid(key)
+  if(stringp(key) then
+    strlen(GLTi_strTrim(key)) > 0
+  else
+    nil
+  )
+)
+
+;; 输入：key — 键名；default — 键不存在/非法/未初始化时的返回值
+;; 输出：已存值或 default
+;; 功能：读取轻量化数据注册表；任何读取或文件错误均按 default 返回，不抛异常。
+procedure(GLT_regGet(key @optional default)
+  prog((configPath loadResult entry)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(default)
+    )
+    configPath = GLTf_dataRegistryConfigPath()
+    unless(configPath
+      return(default)
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      GLTi_writeLog('WARN sprintf(nil "GLT_regGet failed: %s" cadr(loadResult)))
+      return(default)
+    )
+    entry = assoc(key caddr(loadResult))
+    return(if(entry then cadr(entry) else default))
+  )
+)
+
+;; 输入：key — 键名；value — 可序列化纯值
+;; 输出：(ok info)
+;; 功能：校验 key/value 与保留前缀后更新内存条目并即时落盘。
+procedure(GLT_regSet(key value)
+  prog((configPath loadResult entries saveResult)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(list(nil "key must be a non-empty string"))
+    )
+    when(GLTi_strStartsWith(key "GLT/")
+      return(list(nil "key prefix 'GLT/' is reserved for framework internals"))
+    )
+    unless(GLTi_dataRegistryValueValid(value)
+      return(list(nil "value is not serializable (unsupported type)"))
+    )
+    configPath = GLTf_dataRegistryConfigPath()
+    unless(configPath
+      return(list(nil "GL_Tools not initialized"))
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      return(list(nil cadr(loadResult)))
+    )
+    entries = GLTi_assocSet(key value caddr(loadResult))
+    saveResult = GLTi_dataRegistrySave(configPath entries)
+    if(car(saveResult) then
+      return(list(t ""))
+    else
+      return(list(nil cadr(saveResult)))
+    )
+  )
+)
+
+;; 输入：key — 键名
+;; 输出：(ok info)
+;; 功能：校验 key 与保留前缀后删除指定键并即时落盘；不存在时幂等成功。
+procedure(GLT_regRemove(key)
+  prog((configPath loadResult entries found newEntries saveResult)
+    unless(GLTf_dataRegistryKeyValid(key)
+      return(list(nil "key must be a non-empty string"))
+    )
+    when(GLTi_strStartsWith(key "GLT/")
+      return(list(nil "key prefix 'GLT/' is reserved for framework internals"))
+    )
+    configPath = GLTf_dataRegistryConfigPath()
+    unless(configPath
+      return(list(nil "GL_Tools not initialized"))
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      return(list(nil cadr(loadResult)))
+    )
+    entries = caddr(loadResult)
+    found = assoc(key entries)
+    if(found then
+      newEntries = nil
+      foreach(entry entries
+        unless(GLTi_strEqual(car(entry) key)
+          newEntries = append1(newEntries entry)
+        )
+      )
+      saveResult = GLTi_dataRegistrySave(configPath newEntries)
+      if(car(saveResult) then
+        return(list(t ""))
+      else
+        return(list(nil cadr(saveResult)))
+      )
+    else
+      return(list(t ""))
+    )
+  )
+)
+
+;; 输入：prefix — 可选前缀；非空字符串时仅返回以此开头的键
+;; 输出：键名列表（无条目返回 nil）
+procedure(GLT_regKeys(@optional prefix)
+  prog((configPath loadResult keys key)
+    configPath = GLTf_dataRegistryConfigPath()
+    unless(configPath
+      return(nil)
+    )
+    loadResult = GLTi_dataRegistryLoad(configPath)
+    unless(car(loadResult)
+      GLTi_writeLog('WARN sprintf(nil "GLT_regKeys failed: %s" cadr(loadResult)))
+      return(nil)
+    )
+    keys = nil
+    foreach(entry caddr(loadResult)
+      key = car(entry)
+      when(!stringp(prefix) || strlen(prefix) == 0 || GLTi_strStartsWith(key prefix)
+        keys = append1(keys key)
+      )
+    )
+    return(keys)
   )
 )
 

@@ -1,9 +1,9 @@
-\# Program start time:     UTC 2026.12.16 09:55:23.990
-\# Local time: CST (UTC+08:00) 2026.12.16 17:55:23.990
+\# Program start time:     UTC 2026.12.16 11:40:47.944
+\# Local time: CST (UTC+08:00) 2026.12.16 19:40:47.944
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/11/2023 09:56 (cpgbld01) $
 \o Hierarchy:		/opt/eda/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.500.34  (64-bit addresses)
-\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_persistence_tb.il -log /share/jtliu/logs_v20/b_persist.log
+\# Command line:	/opt/eda/cadence/IC618/tools/dfII/bin/64bit/virtuoso -nographE -replay b_persistence_tb.il -log /tmp/glt_p005_iso/logs/b_persist.log
 \# Host name (type):	GLIS-DESKTOP (x86_64)
 \# Operating system:	Linux 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025
 \# Linux /etc/issue:	\S
@@ -14,23 +14,23 @@
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 12011000)
-\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x800000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	      1,264 MB
-\# Available memory:	     25,835 MB
+\# Initial sbrk value:	        976 MB
+\# Available memory:	     25,898 MB
 \# System memory:	     28,191 MB
-\# Maximum memory size:	     27,047 MB
-\# Max mem available:	     25,955 MB
+\# Maximum memory size:	     27,335 MB
+\# Max mem available:	     26,018 MB
 \# Initial memory used:	        120 MB
 \#        process size:	      1,715 MB
 \# Thread usage limits (effective/default):	maxthreads 79957/79957 maxload 20.00/20.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		Gent
-\o Working Directory:	GLIS-DESKTOP:/share/jtliu/GLT_env/tb
-\# Process Id:		3199548
+\o Working Directory:	GLIS-DESKTOP:/tmp/glt_p005_iso/GLT_env/tb
+\# Process Id:		4044229
 \o 
 \o COPYRIGHT (C) 1992-2023  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2023  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cpf.cxt 
 \o Loading cli.cxt 
 \o Loading lp.cxt 
-\# [17:55:23.477114] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:47.477130] Configured Lic search path (22.01-s002): /opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
 \o //
 \o //  Calibre Skill Interface * (v2025.1_16.10) *
@@ -71,37 +71,37 @@
 \o //              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
 \o //
 \o //
-\# Memory report: using         254 MB, process size 1,992 MB at UTC 2026.12.16 09:55:26.201
+\# Memory report: using         257 MB, process size 1,995 MB at UTC 2026.12.16 11:40:50.122
 \e *Error* load: can't access file - "/home/Gent/.virtuoso-bridge/smoketok001/setup/virtuoso_setup.il"
 \p > 
 \i ;; ===================================================================
-\# [17:55:26.352306] Periodic Lic check successful
-\# [17:55:26.352317] Feature usage summary:
-\# [17:55:26.352317] 111
+\# [19:40:50.143488] Periodic Lic check successful
+\# [19:40:50.143502] Feature usage summary:
+\# [19:40:50.143503] 111
 \i ;; b_persistence_tb.il — b_persistence.il 模块 testbench
 \i ;;
 \i ;; 测试条件：
 \i ;; 1. 需先加载 u_string.il、u_list_assoc.il、u_persistence_codec.il、b_persistence.il
-\i ;; 2. 使用 /share/jtliu/GLT_env/temp/tb_config.cfg 作为临时配置文件
+\i ;; 2. 使用 /tmp/glt_p005_iso/GLT_env/temp/tb_config.cfg 作为临时配置文件
 \i ;; 3. 覆盖：round-trip、status 剥离/恢复、空列表、缺失文件、错误文件
 \i ;; ===================================================================
-\i GLT_tb_envRoot = "/share/jtliu/GLT_env"
-\t "/share/jtliu/GLT_env"
+\i GLT_tb_envRoot = "/tmp/glt_p005_iso/GLT_env"
+\t "/tmp/glt_p005_iso/GLT_env"
 \p > 
 \i GLT_tb_configFile = strcat(GLT_tb_envRoot "/temp/tb_config.cfg")
-\t "/share/jtliu/GLT_env/temp/tb_config.cfg"
+\t "/tmp/glt_p005_iso/GLT_env/temp/tb_config.cfg"
 \p > 
 \i GLT_tb_roDir = strcat(GLT_tb_envRoot "/tb_ro")
-\t "/share/jtliu/GLT_env/tb_ro"
+\t "/tmp/glt_p005_iso/GLT_env/tb_ro"
 \p > 
 \i GLT_tb_roConfig = strcat(GLT_tb_roDir "/tb_save_test.cfg")
-\t "/share/jtliu/GLT_env/tb_ro/tb_save_test.cfg"
+\t "/tmp/glt_p005_iso/GLT_env/tb_ro/tb_save_test.cfg"
 \p > 
 \i GLT_tb_naDir = strcat(GLT_tb_envRoot "/tb_na")
-\t "/share/jtliu/GLT_env/tb_na"
+\t "/tmp/glt_p005_iso/GLT_env/tb_na"
 \p > 
 \i GLT_tb_naConfig = strcat(GLT_tb_naDir "/test_config.cfg")
-\t "/share/jtliu/GLT_env/tb_na/test_config.cfg"
+\t "/tmp/glt_p005_iso/GLT_env/tb_na/test_config.cfg"
 \p > 
 \i unless(boundp('GLTi_strEqual)
 \i   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -440,8 +440,8 @@
 \a exit
 \o 
 \# Lic Summary:
-\# [17:55:27.372880] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
-\# [17:55:27.372886] Feature usage summary:
-\# [17:55:27.372886] 111
-\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 09:55:27.372
+\# [19:40:51.182713] Cdslmd servers:/opt/eda/cadence/Lic/cds_license.dat:27001@tonxiao-home
+\# [19:40:51.182724] Feature usage summary:
+\# [19:40:51.182724] 111
+\# Memory report: on exit            274 MB, process size 2,011 MB at UTC 2026.12.16 11:40:51.182
 \# Memory report: peak usage         274 MB, process size 2,011 MB
