@@ -1,8 +1,8 @@
 # GL_Tools Spec
 
-- **Release ID**：`SPEC-2026-12-16-r3`
+- **Release ID**：`SPEC-2026-12-16-r4`
 - **日期**：2026-12-16
-- **Normative 内容哈希**：`72b3c2a4cd1d5146c16d45863a57b80591af3a4c87464a1754072f7de82b95ae`
+- **Normative 内容哈希**：`46be455cea7efdd35ebde1bbd97179693c4a54e5ccc89e4dbd83b0533331f4a8`
 
 > 状态：Normative 导航索引（已收敛为 4 份纯设计概念基线，不含测试规范）
 > 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
@@ -25,10 +25,10 @@
 
 | 文件 | 唯一口径（Owner） |
 | --- | --- |
-| [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | GUI 工具定位、三层架构与单向依赖、四类概念状态域、SKILL 命名空间隔离与分发/错误隔离边界 |
+| [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | GUI 工具定位、三层架构与单向依赖、五类概念状态域、SKILL 命名空间隔离与分发/错误隔离边界 |
 | [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页功能与实机视觉基线、路径文法与校验合同、CMD 三模式真值表、窗口生命周期（含合并键与 Cancel 三层边界）与 CIW 菜单契约 |
-| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端 6 组能力职责边界、相对路径基准、向后兼容的磁盘 S-expression 配置格式与日志轮转合同 |
-| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单模型（`P-004` 方案 B）、冲突裁决与 `GLT_litePlugin` 契约（含 `P-005` 多视图与严格数值校验） |
+| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端能力职责边界、相对路径基准、主配置文件与轻量化数据注册表（`GLT_registry.dat`）磁盘 S-expression 格式、日志轮转合同 |
+| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单模型（`P-004` 方案 B）、`GLT_litePlugin` 契约（`P-005`）与轻量化数据注册表接口（`GLT_reg*`） |
 
 ## 调研文档（`research/`）
 
