@@ -4,8 +4,8 @@
 |---|---|
 | 级别 | P1 |
 | 归属 | spec设计 |
-| 当前责任人 | 运维 |
-| 状态 | 待清旧稿 |
+| 当前责任人 | 销卡侧 |
+| 状态 | 已关闭 |
 | 位置 | spec/design-concepts/、spec/README.md、report/第三方插件开发指南_V1.0Alpha.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
@@ -34,8 +34,8 @@
 - [x] 4 份新版 Spec 完成概念收敛并通过 `tools/check_spec.py` 全量校验（`SPEC-2026-12-16-r5`）
 - [x] `report/第三方插件开发指南_V1.0Alpha.md` 与 `report/轻量化插件开发指南_V1.0Alpha.md` 已同步更新且无失效链接
 - [x] `总指挥 / spec设计` 裁决驳回过度细化评审项，正式放行 `SPEC-2026-12-16-r5` 封板
-- [ ] `运维` 删除 `spec/design-concepts/` 下 11 份已 superseded 的旧稿，运行 `python tools/check_spec.py` 通过并推送
-- [ ] `销卡侧` 复核关闭
+- [x] `运维` 删除 `spec/design-concepts/` 下 11 份已 superseded 的旧稿，运行 `python tools/check_spec.py` 通过并推送（`6b72285`）
+- [x] `销卡侧` 复核关闭（2026-12-16，见下方销卡记录）
 
 ## 评审历史摘要（r1 ~ r3）
 
@@ -51,6 +51,15 @@
 3. **现流转 `运维` 执行退场清理**：
    - 删除 `spec/design-concepts/` 下 11 份旧稿：`h_01_UI_design.md`、`h_02_backend_design.md`、`h_补充_add_button_execution_paths.md`、`l_03_module_matrix.md`、`l_06_workflows.md`、`m_04_function_spec.md`、`m_05_function_spec.md`、`m_06_interface_spec.md`、`插件接口开发.md`、`统一注册节点函数设计方案.md`、`轻量化注册方式设计方案.md`；
    - 运行 `python tools/check_spec.py` 验证全绿后推送，并将本卡转交 `销卡侧` 正式关闭。
+
+## 销卡记录（销卡侧 · 2026-12-16）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范与裁决**：`SPEC-2026-12-16-r5` 已按卡内《总指挥 / spec设计 正式裁决》封板放行；按全局开发铁律，spec评审仅作查漏补缺参考，裁决权在 spec设计/总指挥，r3 评审“不通过”不作为阻断项。
+2. **旧稿清理**：提交 `6b72285` 已删除 `spec/design-concepts/` 下 11 份旧稿（4,442 行）；目录现仅含 4 份 Normative 与 P-002 的 4 张视觉基线截图；`spec/README.md` §0 已同步为清理后表述。复核 `python tools/check_spec.py` 全项通过（4 份 Normative 文件头有效、51 条相对链接、27 处跨文档章节引用）。
+3. **文档与链接**：`report/第三方插件开发指南_V1.0Alpha.md`、`report/轻量化插件开发指南_V1.0Alpha.md` 已指向现行 `design-concepts/` 规范，`report/` 下无指向旧稿的 Markdown 引用；历史评审报告中的旧稿名仅为历史文本。本卡不涉及 `src/` 与测试实现变更。
+4. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引与下一卡号已同步。
 
 ---
 
