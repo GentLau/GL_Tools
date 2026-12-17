@@ -2270,6 +2270,38 @@ procedure(GLTf_cmdPresets()
     result
   )
 )
+
+;; 当前生效配置中是否存在引用该绝对路径的 CMD 预设
+procedure(GLTf_cmdPresetPathReferenced(path)
+  let((absPath found)
+    absPath = GLTi_pathToAbsolute(path)
+    found = nil
+    when(stringp(path) && strlen(GLTi_strTrim(path)) > 0
+      foreach(p GLTf_cmdPresets()
+        when(listp(p) && stringp(GLTi_assocGet('path p)) &&
+             GLTi_strEqual(GLTi_pathToAbsolute(GLTi_assocGet('path p)) absPath)
+          found = t
+        )
+      )
+    )
+    found
+  )
+)
+
+;; 从待删队列移除仍被当前预设引用的路径（新增/重新引用后不再删除）
+procedure(GLTf_cmdPrunePendingDeleteFiles()
+  let((remaining)
+    when(listp(GLTv_pendingDeleteFiles)
+      foreach(path GLTv_pendingDeleteFiles
+        unless(GLTf_cmdPresetPathReferenced(path)
+          remaining = append1(remaining path)
+        )
+      )
+    )
+    GLTv_pendingDeleteFiles = remaining
+    remaining
+  )
+)
 procedure(GLTf_cmdSavePathDefault()
   GLTi_cmdSavePathDefault()
 )
@@ -2437,6 +2469,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
     popupType = GLTi_assocGet('popupType info)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
+      GLTf_cmdPrunePendingDeleteFiles()
       GLTf_cmdPresetsReportFieldRefresh()
       GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "CMD added: %s" GLTi_assocGet('hint info)))
@@ -2572,6 +2605,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
     popupType = GLTi_assocGet('popupType info)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
+      GLTf_cmdPrunePendingDeleteFiles()
       GLTf_cmdPresetsReportFieldRefresh()
       GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "Command CMD added: %s" GLTi_assocGet('hint info)))
@@ -3633,6 +3667,10 @@ procedure(GLTf_registerNode(label type callback parent id children)
       unless(stringp(id)
         return(list(nil "id must be a string" nil))
       )
+      id = GLTi_strTrim(id)
+      when(GLTi_strEqual(id "")
+        return(list(nil "id must be a non-empty string" nil))
+      )
       unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
         id = strcat("GLT_Menu_ext_" id)
       )
@@ -4584,7 +4622,11 @@ procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
 
 ;; 打开配置窗口：首次创建或复用已有窗口；加载成功且非空时以磁盘配置为准并按 (name,path) 保留运行期字段
 procedure(GLTf_openConfigForm()
-  let((loadResult oldDebug)
+  prog((loadResult oldDebug)
+    when(GLTv_windowForm && hiIsFormDisplayed(GLTv_windowForm)
+      hiDisplayForm(GLTv_windowForm)
+      return(t)
+    )
     oldDebug = if(listp(GLTv_config) &&
                    listp(GLTi_assocGet('logConfig GLTv_config)) then
       GLTi_assocGet('GLT_debug
@@ -4622,7 +4664,7 @@ procedure(GLTf_openConfigForm()
     GLTv_pendingDeleteFiles = nil
     GLTf_fillConfigForm()
     hiDisplayForm(GLTv_windowForm)
-    t
+    return(t)
   )
 )
 
@@ -4967,10 +5009,12 @@ procedure(GLTf_submitCB(form)
         )
 
         foreach(path GLTv_pendingDeleteFiles
-          deleteResult = GLTi_deleteCmdFile(path)
-          unless(car(deleteResult)
-            GLTi_writeLog('WARN sprintf(nil "Delete pending CMD file failed: %s (%s)"
-              path cadr(deleteResult)))
+          unless(GLTf_cmdPresetPathReferenced(path)
+            deleteResult = GLTi_deleteCmdFile(path)
+            unless(car(deleteResult)
+              GLTi_writeLog('WARN sprintf(nil "Delete pending CMD file failed: %s (%s)"
+                path cadr(deleteResult)))
+            )
           )
         )
         GLTv_pendingDeleteFiles = nil
@@ -5002,7 +5046,7 @@ procedure(GLTf_submitCB(form)
 procedure(GLTf_cancelCB(form)
   GLTi_writeLog('DEBUG "Config form cancelled")
   when(boundp('GLTv_configSnapshot)
-    GLTv_config = GLTi_deepCopy(GLTv_configSnapshot)
+    GLTv_config = GLTf_mergeDiskConfig(GLTi_deepCopy(GLTv_configSnapshot) GLTv_config)
     GLTv_configSnapshot = nil
   )
   GLTv_pendingDeleteFiles = nil

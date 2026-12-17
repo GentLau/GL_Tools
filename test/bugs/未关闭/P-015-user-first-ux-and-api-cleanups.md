@@ -62,3 +62,9 @@
   - `f_ext_interface.il`：`parent` 支持 `""`/nil/`/`/无斜杠/缺尾斜杠自动归一化，仅拒绝空段与纯空白段；显式 `id` 自动补 `GLT_Menu_ext_` 前缀并返回最终 id。
   - 同步更新 README、用户手册、第三方插件开发指南、轻量化插件开发指南至 r8；同步更新 u_path/f_basic/f_skill/f_cmd/f_window/f_ext/litePlugin 相关 TB 旧断言并补 r8 用例。
   - 验证：20 个 TB 模块 **1711 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` 与 `test/tb` 0 issues；`tools/check_spec.py` 通过。最终 `release/GL_Tools.il` 已与 P-013/P-014 修复合并重编，待主测试在 r8 release 上一次性完成 P-013/P-014/P-015 复验。
+- **2026-12-17（C005 主设计审查修复，并入 P-015）**：
+  - `GLTf_submitCB` 删除 `GLTv_pendingDeleteFiles` 前按 `GLTv_config.cmdPresets` 比对 `GLTi_pathToAbsolute(path)`，仍被任一预设引用则跳过删除；`f_cmd_management.il` 新增 `GLTf_cmdPresetPathReferenced` / `GLTf_cmdPrunePendingDeleteFiles`，命令模式 Add 成功后同步移除已重新引用的待删路径。
+  - `GLTf_registerNode` 对显式 `id` 先 trim 再校验非空；`""` / 纯空白返回 `(nil "id must be a non-empty string" nil)` 且不写注册表。
+  - `GLTf_cancelCB` 恢复快照时改为 `GLTf_mergeDiskConfig(GLTi_deepCopy(GLTv_configSnapshot) GLTv_config)`，保留开窗期间外部 `GLT_debugOn/Off` 与 CMD `executionCount`，同时回滚窗口草稿；`GLTf_openConfigForm` 在窗口已显示时仅 `hiDisplayForm` 返回，不重载清空未提交编辑。
+  - 新增 3 组单测：Remove→命令模式 Add 同名→Submit 保留新文件与内容；空/纯空白显式 id 拒绝且不入注册表；开窗期间 `GLT_debugOn()` + 草稿预设后 Cancel，debug 与外部计数保留、草稿回滚。另补 Submit 无效路径拦截与待删队列执行覆盖。
+  - 验证：20 个 TB 模块 **1728 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` / `test/tb` 0 issues；`tools/check_spec.py` 通过；最终 r8 `release/GL_Tools.il` 已重编并同步测试环境。
