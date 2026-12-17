@@ -76,8 +76,8 @@ procedure(TB_test_cacheDirBlurCB()
   TB_basiccfgEnv()
   TB_cacheDirField_value = "bad"
   GLTf_cacheDirFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_cacheDirField_value "/saved/cache") "invalid -> fallback to saved")
-  TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "fallback same as saved -> empty")
+  TB_assert(GLTi_strEqual(TB_cacheDirField_value "bad") "invalid input preserved")
+  TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Invalid path format") "invalid hint")
   TB_report("GLTf_cacheDirFieldBlurCB")
 )
 
@@ -103,8 +103,8 @@ procedure(TB_test_logFileBlurCB()
   TB_basiccfgEnv()
   TB_logFileField_value = "bad"
   GLTf_logFileFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_logFileField_value "/saved/log") "invalid log path -> fallback")
-  TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "fallback same as saved -> empty")
+  TB_assert(GLTi_strEqual(TB_logFileField_value "bad") "invalid input preserved")
+  TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Invalid path format") "invalid hint")
   TB_report("GLTf_logFileFieldBlurCB")
 )
 
