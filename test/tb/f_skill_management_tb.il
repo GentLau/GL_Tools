@@ -409,6 +409,7 @@ procedure(TB_test_skillReportRefresh()
     TB_script(t "a.il" "/a.il")
     TB_script(nil "b.il" "/b.il"))))
   GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
+  GLTv_registry = GLTi_assocSet('failedPaths nil GLTv_registry)
   GLTf_skillReportFieldRefresh()
   TB_assert(equal(TB_skillReportField_choices list(
     list("v" "a.il" "loaded" "/a.il")
