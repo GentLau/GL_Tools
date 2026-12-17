@@ -4,9 +4,9 @@
 |---|---|
 | 级别 | P2 |
 | 归属 | 技术支持 |
-| 当前责任人 | 技术支持 |
-| 状态 | 待调研 |
-| 位置 | spec/research/Virtuoso_HI_GUI行为与回调指南.md（新建） |
+| 当前责任人 | spec设计 |
+| 状态 | 待规范复核 |
+| 位置 | spec/research/Virtuoso_HI_GUI行为与回调指南.md |
 | 首报 | 2026-12-16 |
 | 最近更新 | 2026-12-16 |
 
@@ -45,9 +45,19 @@
 
 ## 验收清单
 
-- [ ] 提交 `spec/research/Virtuoso_HI_GUI行为与回调指南.md`，覆盖上述 5 大模块且均有手册或 IC618/IC231 实机探针依据
-- [ ] 在 `spec/README.md` 的“调研文档（`research/`）”表中补充该文档索引（不影响 Normative 哈希，`python tools/check_spec.py` 需保持全绿）
+- [x] 提交 `spec/research/Virtuoso_HI_GUI行为与回调指南.md`，覆盖上述 5 大模块且均有手册或 IC618/IC231 实机探针依据
+- [x] 在 `spec/README.md` 的“调研文档（`research/`）”表中补充该文档索引（不影响 Normative 哈希，`python tools/check_spec.py` 需保持全绿）
 - [ ] 结论可直接指导 `主设计` 实施 `P-008` 与后续 GUI 开发，完成后流转 `spec设计` 复核并交 `销卡侧` 关闭
+
+## 交付记录（2026-12-16，技术支持）
+
+- 已交付：[Virtuoso_HI_GUI行为与回调指南.md](../../../spec/research/Virtuoso_HI_GUI行为与回调指南.md)（401 行，Research 性质，非 Normative）。
+- 已更新：[spec/README.md](../../../spec/README.md) 的“调研文档（`research/`）”索引表；`python tools/check_spec.py` 全绿（Normative 哈希仍为 `31605a6e5958e538af604a54bd114910cdd4a0526c1a2ab3621a116d4ebd4007`）。
+- 证据范围：`ref/skuiref/` 手册 + IC618（`IC6.1.8-64b.500.34`）与 IC231（`IC23.1-64b.ISR13.25`）实机探针（`-nographE` 与 Xvfb + openbox + xdotool）；临时探针位于 `/tmp/p009_probe/`，未修改仓库源码/测试；IC617 未安装、未验证。
+- 指南覆盖：控件回调格式与触发时机矩阵、AppForm 按钮/生命周期、ReportField/TabField/通用路径 helper、hiDisplayAppDBox 返回与回调内弹窗、IC618/IC231 对照；未在 IC231 复测项及手册/实现差异已在指南 §6.2/§6.3 明列。
+- 关键实测提醒：type-in 的 `?modifyCallback` 与 `?callback` 混用会在键入时提前触发 callback（P-006 实测写回字段可形成级联）；程序化 `form->field->value` 赋值也会触发回调，必须用实例化 form 句柄并考虑重入；表单 `hiDeleteForm`/`hiFormCancel`/`hiFormDone` 的调用时序需按指南 §3 处理。
+- 权限口径：本卡由总指挥调研指令明确要求技术支持产出 `spec/research/` 文档并补 `spec/README.md` 索引；本次按本卡专项指令执行，不改变 `report/GL_Tools开发团队Agent人员名单.md` 中技术支持对 `spec/` 的常态只读边界。
+- 交接：移交 `spec设计` 做规范边界复核；复核通过后由 `主设计` 按指南实施/验收，并由 `销卡侧` 关闭本卡。技术支持继续可对指南中未复测项做补充探针。
 
 ---
 

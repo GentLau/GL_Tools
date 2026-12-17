@@ -1,8 +1,8 @@
 # 公开 API 与插件扩展规范
 
-> 版本：v1.4
+> 版本：v1.5
 > 日期：2026-12-16
-> Supersedes：`v1.3`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
+> Supersedes：`v1.4`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
 > 状态：Normative（全部核心公开 `GLT_*` API、层次化菜单模型、冲突裁决、`GLT_litePlugin`、轻量化数据注册表与插件缓存目录接口唯一口径）
 > 范围：定义 GL_Tools 面向用户脚本与第三方插件的全部对外稳定契约，不锁死内部辅助函数与缓存变量名；整体架构与诊断例外见[整体架构 §2](1-整体架构与分层契约.md)，CIW 菜单拼装与重建触发点见[前端 §6](2-前端UI与交互契约.md)，持久化格式见[后端 §3](3-后端接口与持久化格式.md)。
 
@@ -12,7 +12,7 @@
 
 | 符号与签名 | 返回值 | 契约说明 |
 | --- | --- | --- |
-| `GLT_init(configFilePath @optional loaderFilePath)` | 恒返回 `t` | 系统唯一初始化入口。`configFilePath` 必须为绝对路径（见[前端 §3](2-前端UI与交互契约.md)）；`loaderFilePath` 可选，缺省由装配体预埋的自身路径提供，用于脚本扫描排除工具自身。已初始化后重复调用仅刷新菜单（幂等，忽略新传入参数） |
+| `GLT_init(@optional configFilePath loaderFilePath)` | 恒返回 `t` | 系统唯一初始化入口，支持零参开箱即用：`configFilePath` 省略、为 `nil` 或空串时，默认按 CIW 当前工作目录解析为 `<getWorkingDir()>/GLT_config.dat`；传入相对路径时基于首次启动时的 `getWorkingDir()` 拼为绝对路径并固化（见[前端 §3](2-前端UI与交互契约.md)）；`loaderFilePath` 可选，缺省由装配体预埋的自身路径提供，用于脚本扫描排除工具自身。已初始化后重复调用仅刷新菜单（幂等，忽略新传入参数） |
 | `GLT_addMenuItem(label @key (callback ...) (type 'item) (parent "/") (id nil))` | `(ok info id)` | 向 `plugins` 栏注册菜单项（`'item`）或分隔线（`'separator`），返回最终节点 `id` |
 | `GLT_removeMenuItem(id)` | `(ok info payload)` | 按 `id` 精确删除扩展节点（删除 `submenu` 时级联清理子树，并失效关联轻量插件表单缓存）；成功返回 `(t "" "")`，拒绝返回 `(nil "<reason>" nil)` |
 | `GLT_litePlugin(label funcName paramSpecs @optional parent)` | `(ok info id)` | 轻量化插件注册：按参数声明自动生成交互表单并在点击 `Run` 时调用 `funcName` |

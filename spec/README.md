@@ -1,8 +1,8 @@
 # GL_Tools Spec
 
-- **Release ID**：`SPEC-2026-12-16-r5`
+- **Release ID**：`SPEC-2026-12-16-r6`
 - **日期**：2026-12-16
-- **Normative 内容哈希**：`31605a6e5958e538af604a54bd114910cdd4a0526c1a2ab3621a116d4ebd4007`
+- **Normative 内容哈希**：`ce04f4296e5845852c24b99f553213d9a5e10a081d1d915b4eaa84a3c0f5d04a`
 
 > 状态：Normative 导航索引（已收敛为 4 份纯设计概念基线，不含测试规范）
 > 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
@@ -19,21 +19,22 @@
 4. 各 Normative 文档变更须在自身文件头递增 `版本` 并记录 `Supersedes`；基线哈希由 `tools/check_spec.py` 按 4 份 Normative 文件（相对 `spec/` 排序、LF 归一化）聚合 SHA-256 校验；
 5. **非 owner 不得复制完整定义**：只有一句摘要 + 链接；完整算法/枚举/状态机/矩阵只允许出现在唯一 owner 中（见下节 owner 表）；
 6. **行为契约与实现边界**：本目录 4 份 Normative 文档定义系统对外与跨层行为契约；未在规范中锁定的内部实现细节（如内部函数名、具体变量名、后端内部返回载荷、控件像素坐标）以 `src/` 现行代码为准；若 `src/` 与 Normative 行为契约冲突，通过问题卡交由 `spec设计` 与 `主设计` 裁决收口；
-7. **演进红线**：减法优先、第一天干净设计，不留历史兼容包袱与补丁式实现；旧版 11 份草稿已 superseded，由运维/本地指挥统一清理，不纳入基线、不作现行规范。
+7. **演进红线**：减法优先、第一天干净设计，不留历史兼容包袱与补丁式实现。
 
 ## 现行规范（`design-concepts/`）
 
 | 文件 | 唯一口径（Owner） |
 | --- | --- |
 | [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | GUI 工具定位与减法原则、三层架构与单向依赖、五类概念状态域、SKILL 命名空间隔离与分发/错误隔离边界 |
-| [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页功能（含 `Cache Dir` 插件缓存目录）与实机视觉基线、路径文法与校验合同、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
-| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端能力职责边界、相对路径基准、主配置具名 S-expression 格式与轻量化数据注册表（`GLT_registry.dat`）、日志轮转合同 |
-| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API、层次化菜单模型（`P-004` 方案 B）、`GLT_litePlugin` 契约（`P-005`）、插件临时缓存（`GLT_getCacheDir`）与轻量化数据注册表（`GLT_reg*`） |
+| [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页功能（含 `Cache Dir` 插件缓存目录）与实机视觉基线、路径文法与消费端自持校验、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
+| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端能力职责边界、相对路径基准、通用 S-expression KV 持久化格式（主配置与 `GLT_registry.dat` 共享引擎、未知键保留）与日志轮转合同 |
+| [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API（含 `GLT_init` 零参默认工作目录）、层次化菜单模型、`GLT_litePlugin` 契约、插件临时缓存（`GLT_getCacheDir`）与轻量化数据注册表（`GLT_reg*`） |
 
 ## 调研文档（`research/`）
 
 | 文件 | 内容 |
 | --- | --- |
+| [Virtuoso_HI_GUI行为与回调指南.md](research/Virtuoso_HI_GUI行为与回调指南.md) | Virtuoso HI 控件回调矩阵、表单生命周期、通用属性访问与 IC618/IC231 实机差异指南（`P-009`） |
 | [互动输入方式调研报告.md](research/互动输入方式调研报告.md) | HI 交互输入方式调研 |
 | [GLT_buildPlugin_调研报告.md](research/GLT_buildPlugin_调研报告.md) | 轻量插件构建函数调研 |
 | [GLT_挂载LayoutXL_SchematicXL_调研报告.md](research/GLT_挂载LayoutXL_SchematicXL_调研报告.md) | LayoutXL/SchematicXL 菜单挂载调研 |
