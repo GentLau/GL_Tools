@@ -1,8 +1,8 @@
 # P-015：用户视角体验彻底收口（`SPEC-2026-12-17-r8`）
 
 - **编号**：P-015
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-17-r8`（`2-前端UI与交互契约.md` v1.6、`3-后端接口与持久化格式.md` v1.6、`4-公开API与插件扩展规范.md` v1.7）
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先——直接替换旧的反直觉逻辑与旧测试断言，不保留兼容分支。
@@ -54,3 +54,11 @@
 ## 4. 流转记录
 
 - **2026-12-17（总指挥 / Spec 设计）**：随 `C004`（`SPEC-2026-12-17-r8`）建卡指派 `主设计`；完成后交 `主测试` 回归与 `P-013` 实机验收，再由 `销卡侧` 归档。
+- **2026-12-17（主设计）**：六项改动实现完成，与 P-014 合并交付：
+  - `f_window_lifecycle.il` / `f_globals.il`：打开窗口记录 `GLTv_configSnapshot` 深拷贝并清空 `GLTv_pendingDeleteFiles`；Cancel/X 恢复快照且不删文件；Submit 成功后才批量删除 `'cmd` 待删队列并刷新快照；窗口启用 `?unmapAfterCB t`，校验失败用 `hiSetCallbackStatus(form nil)` 留在窗口、成功才允许关闭；`GLT_debug` 通过 `GLTf_mergeDiskConfig` 保留会话态，空磁盘配置也保留 debug 状态。
+  - `u_path.il`：路径文法支持 `./` 与普通相对路径（自动补 `./`），新增 `GLTi_pathNormalize*`；`GLTi_pathToAbsolute` 支持普通相对路径。Submit 对 Cache Dir / Log File / IL Save Path 逐项校验，空/非法弹窗指明字段与原因并中止；字段 blur 不再静默回退。
+  - `f_cmd_management.il` / `b_cmd.il`：命令模式 Add 直接读取当前 `IL Save Path` 框并规范化，非法拦截；Remove 的 `'cmd` 文件进入待删队列而非立即删除。
+  - `f_skill_management.il` / `f_globals.il`：`failedPaths` 运行期索引与 `unloaded/loaded/failed` 三态；Apply / Reload All / Submit 加载后更新，Reload All 失败立即标 `failed`。
+  - `f_ext_interface.il`：`parent` 支持 `""`/nil/`/`/无斜杠/缺尾斜杠自动归一化，仅拒绝空段与纯空白段；显式 `id` 自动补 `GLT_Menu_ext_` 前缀并返回最终 id。
+  - 同步更新 README、用户手册、第三方插件开发指南、轻量化插件开发指南至 r8；同步更新 u_path/f_basic/f_skill/f_cmd/f_window/f_ext/litePlugin 相关 TB 旧断言并补 r8 用例。
+  - 验证：20 个 TB 模块 **1704 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` 与 `test/tb` 0 issues；`tools/check_spec.py` 通过。最终 `release/GL_Tools.il` 已与 P-013/P-014 修复合并重编，待主测试在 r8 release 上一次性完成 P-013/P-014/P-015 复验。

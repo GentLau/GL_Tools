@@ -1,8 +1,8 @@
 # P-019：Extract Connectivity 遇到未绑定实例 pin 时 `upperCase` 收到 nil 报错
 
 - **编号**：P-019
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-17-r7`
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先。
@@ -45,3 +45,4 @@ pinName = it~>term~>name
 ## 5. 流转记录
 
 - **2026-12-17（主测试 / P-013 验收）**：S8 实机提取发现；现场为 instTerm 增加 nil 防护并使大小写过滤 helper nil-safe，待主设计复核。
+- **2026-12-17（主设计复核）**：确认 `GLT_extConn_runCB` 对无 `term` 的 instTerm 跳过（不写 nil pin），`GLT_extConn_strInListNoCase` 对 nil/非 string/symbol 返回 nil；`plugins_tb` 已补 helper 负向断言，全量 TB 通过。修复符合 P-019 要求，待最终 r8 release 上完成 S8 实机复验后归档。

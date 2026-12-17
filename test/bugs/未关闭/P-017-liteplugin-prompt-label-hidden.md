@@ -1,8 +1,8 @@
 # P-017：`GLT_litePlugin` 非 boolean 参数 prompt 标签不显示/被截断
 
 - **编号**：P-017
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P2
 - **关联 Spec**：`SPEC-2026-12-17-r7`（`4-公开API与插件扩展规范.md` §3.1 `promptLabel`）
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先。
@@ -45,3 +45,4 @@ promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 
 ## 5. 流转记录
 
 - **2026-12-17（主测试 / P-013 验收）**：S5/S7 实机点击中发现并记录；现场将非 boolean 参数的 promptWidth 统一调整为可用宽度，回归测试及实机复验后待主设计复核。
+- **2026-12-17（主设计复核）**：确认 `GLTf_litePlugin_createForm` 对全部非 boolean 类型统一使用 `promptWidth=110`，boolean 仍用 buttonText 且宽度 0，覆盖 string/int/float/file/dir/LCV 及自动插入字段；不改变表单宽度与控件位置。待最终 r8 release 上完成 P-013 S5/S7 标签可读性复验后归档。
