@@ -339,6 +339,15 @@ procedure(GLTf_registerNode(label type callback parent id children)
     unless(type == 'item || type == 'separator || type == 'litePlugin
       return(list(nil sprintf(nil "Invalid type '%L': must be 'item or 'separator" type) nil))
     )
+    ; --- explicit id 自动补全公开前缀，保证注册成功后一定可被 removeMenuItem 注销 ---
+    when(id
+      unless(stringp(id)
+        return(list(nil "id must be a string" nil))
+      )
+      unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
+        id = strcat("GLT_Menu_ext_" id)
+      )
+    )
     ; --- 解析 parent 路径 ---
     segments = GLTf_parseParentPath(parent)
     if(segments == 'error then

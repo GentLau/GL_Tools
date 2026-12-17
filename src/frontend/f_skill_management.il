@@ -55,8 +55,8 @@ procedure(GLTf_skillUpdateListItem(lst idx newItem)
 procedure(GLTf_addSourceButtonCB(o_field g_scope)
   let((value normalized)
     value = GLTf_fieldRead('tabPage_Skill_Management 'sourceDirInputField)
-    if(GLTi_pathIsValid(value) then
-      normalized = GLTi_pathEnsureTrailingSlash(value)
+    if(GLTi_pathNormalizeDir(value)) then
+      normalized = GLTi_pathNormalizeDir(value)
       if(GLTf_skillSourceDirExists(normalized) then
         GLTf_showWarningDialog("Duplicate" "Source directory already exists.")
         GLTi_writeLog('WARN sprintf(nil "Source dir already exists: %s" normalized))
@@ -181,7 +181,8 @@ procedure(GLTf_skillStatusLabelRefresh(info)
 procedure(GLTf_addScriptButtonCB(o_field g_scope)
   let((value scripts)
     value = GLTf_fieldRead('tabPage_Skill_Management 'scriptPathField)
-    if(GLTi_pathIsValid(value) then
+    if(GLTi_pathNormalizeFile(value)) then
+      value = GLTi_pathNormalizeFile(value)
       scripts = GLTf_skillScriptList()
       if(GLTf_skillScriptPathExists(value scripts) then
         GLTf_showWarningDialog("Duplicate" "Script path already exists.")

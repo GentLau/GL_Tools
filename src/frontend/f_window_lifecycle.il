@@ -1,8 +1,8 @@
 ;; f_window_lifecycle.il — 配置窗口生命周期与整窗流程模块
 ;;
 ;; 职责：窗口创建、复用、关闭、整窗回填、整窗采集、整窗校验、OK/Apply/Cancel/Defaults、防重入
-;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（GLTi_pathIsValid）
-;;       b_persistence.il（GLTi_loadConfig, GLTi_saveConfig）
+;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（路径规范化）, u_list_assoc.il（深拷贝）
+;;       b_persistence.il（GLTi_loadConfig, GLTi_saveConfig）, b_file_io.il（GLTi_deleteCmdFile）
 ;;       b_script.il（GLTi_loadScripts）
 ;;       f_basic_config.il, f_skill_management.il, f_cmd_management.il, f_menu.il
 ;; 持有变量：GLTv_windowForm, GLTv_doneInProgress
@@ -322,6 +322,7 @@ procedure(GLTf_pathFieldError(label value isDir)
   let((str)
     str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
+      ((!stringp(value)) sprintf(nil "%s: must be a string" label))
       (GLTi_strEqual(str "") sprintf(nil "%s: value is empty" label))
       (isDir
         if(GLTi_pathNormalizeDir(str) then nil
