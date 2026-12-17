@@ -22,6 +22,38 @@ procedure(GLTf_cmdPresets()
     result
   )
 )
+
+;; 当前生效配置中是否存在引用该绝对路径的 CMD 预设
+procedure(GLTf_cmdPresetPathReferenced(path)
+  let((absPath found)
+    absPath = GLTi_pathToAbsolute(path)
+    found = nil
+    when(stringp(path) && strlen(GLTi_strTrim(path)) > 0
+      foreach(p GLTf_cmdPresets()
+        when(listp(p) && stringp(GLTi_assocGet('path p)) &&
+             GLTi_strEqual(GLTi_pathToAbsolute(GLTi_assocGet('path p)) absPath)
+          found = t
+        )
+      )
+    )
+    found
+  )
+)
+
+;; 从待删队列移除仍被当前预设引用的路径（新增/重新引用后不再删除）
+procedure(GLTf_cmdPrunePendingDeleteFiles()
+  let((remaining)
+    when(listp(GLTv_pendingDeleteFiles)
+      foreach(path GLTv_pendingDeleteFiles
+        unless(GLTf_cmdPresetPathReferenced(path)
+          remaining = append1(remaining path)
+        )
+      )
+    )
+    GLTv_pendingDeleteFiles = remaining
+    remaining
+  )
+)
 procedure(GLTf_cmdSavePathDefault()
   GLTi_cmdSavePathDefault()
 )
@@ -189,6 +221,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
     popupType = GLTi_assocGet('popupType info)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
+      GLTf_cmdPrunePendingDeleteFiles()
       GLTf_cmdPresetsReportFieldRefresh()
       GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "CMD added: %s" GLTi_assocGet('hint info)))
@@ -324,6 +357,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
     popupType = GLTi_assocGet('popupType info)
     if(success then
       GLTv_config = GLTi_assocSet('cmdPresets presets GLTv_config)
+      GLTf_cmdPrunePendingDeleteFiles()
       GLTf_cmdPresetsReportFieldRefresh()
       GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
       GLTi_writeLog('INFO sprintf(nil "Command CMD added: %s" GLTi_assocGet('hint info)))
