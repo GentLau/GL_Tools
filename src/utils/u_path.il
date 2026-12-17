@@ -21,18 +21,19 @@
 ;;       合法：/ 开头绝对路径；./ 开头或普通相对路径（如 cache/、GLT.log）
 ;;       非法：空串、裸 .、./、..、../、任意位置含 .. 上溯段
 procedure(GLTi_pathIsValid(path)
-  if(!stringp(path) then nil
-    let((str)
-      str = GLTi_strTrim(path)
-      cond(
-        (GLTi_strEqual(str "") nil)
-        (GLTi_strEqual(str ".") nil)
-        (GLTi_strEqual(str "./") nil)
-        (GLTi_strEqual(str "..") nil)
-        (GLTi_strStartsWith(str "../") nil)
-        (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
-        (t t)
-      )
+  prog((str)
+    unless(stringp(path)
+      return(nil)
+    )
+    str = GLTi_strTrim(path)
+    cond(
+      (GLTi_strEqual(str "") nil)
+      (GLTi_strEqual(str ".") nil)
+      (GLTi_strEqual(str "./") nil)
+      (GLTi_strEqual(str "..") nil)
+      (GLTi_strStartsWith(str "../") nil)
+      (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
+      (t t)
     )
   )
 )
