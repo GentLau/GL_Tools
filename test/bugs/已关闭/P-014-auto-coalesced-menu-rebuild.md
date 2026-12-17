@@ -1,7 +1,7 @@
 # P-014：运行期菜单注册表自动合并刷新（`SPEC-2026-12-17-r7`）
 
 - **编号**：P-014
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-17-r7`（`2-前端UI与交互契约.md` v1.5、`4-公开API与插件扩展规范.md` v1.6）
@@ -67,3 +67,13 @@
   - 回归：20 个 TB 模块 **1683 PASS / 0 FAIL**（25 个预期 CIW 错误：20 环境 + `b_script` 4 故意坏脚本 + `b_cmd` 1 故意语法错误）；`tools/ftp/lint.py src` / `test/tb` 均 0 issues；`tools/check_spec.py` 通过。已替换旧 `TB_test_menuApi_no_auto_rebuild` 为 `auto_coalesced` 用例；初始化前跳过、批量合并、（手动）冲刷清脏与幂等、拒绝/未命中不调度均已覆盖。
   - Release 冒烟：零参 `GLT_init()` 后 `GLTv_initDone=t`、菜单调度自动将 `GLTv_menuDirty` 复位；运行期 `GLT_addMenuItem` / `GLT_removeMenuItem` 自动合并刷新无报错。
 - **2026-12-17（主测试最终复验，最终 r8 release `a5dc4aaa56b165e47498f0d5fcb9eff0cfcd103f86ef8536b4310a23d3df3efb`）**：按 P-014 验收标准实机复验通过：CIW 手工 `load` 插件后新菜单项立刻出现（`P014 Manual Probe`）；Skill Management 页添加插件脚本仅点页内 `Apply`、不点底部 `OK`，CIW 菜单立刻出现 `P014 Skill Probe`。全量 20 TB **1728 PASS / 0 FAIL**，`lint.py src`/`test/tb` 0 告警，`check_spec.py` PASS。转 `销卡侧`。
+
+## 5. 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：`SPEC-2026-12-17-r7` 已定案运行期自动延迟合并刷新，且现行 r8 基线继续保留该契约；旧 P-004 方案 B 的“不自动重建”不再作为现行行为。
+2. **实现**：`f_menu.il` 的 `GLTf_scheduleMenuRebuild` / `GLTf_flushMenuRebuild`、`f_globals.il` 的 `GLTv_initDone` / `GLTv_menuDirty`、`f_bootstrap.il` 首次初始化调度与 `f_ext_interface.il` 成功修改注册表后的调度接入均已落地；初始化前静默、同批单次入队、直接 rebuild 清脏、失败/未命中不调度均已实现。
+3. **测试**：`test/tb/f_ext_interface_tb.il` 的 `TB_test_menuApi_auto_coalesced` 组 22 PASS；复核当前 20 模块日志 **1728 PASS / 0 FAIL**；`lint.py` 0 告警；`check_spec.py` PASS。
+4. **实机与文档**：P-013 最终 r8 release 复验中，CIW 手工 `load` 插件与 Skill 页仅点页内 `Apply` 两种场景均在无需手动 `GLT_init()` 的情况下立即出现新菜单项；用户手册与两份插件指南已同步延迟合并刷新，旧现役文档中的“不自动重建”表述已清除。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。

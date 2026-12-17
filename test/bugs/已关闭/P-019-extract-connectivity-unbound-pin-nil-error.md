@@ -1,7 +1,7 @@
 # P-019：Extract Connectivity 遇到未绑定实例 pin 时 `upperCase` 收到 nil 报错
 
 - **编号**：P-019
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-17-r7`
@@ -47,3 +47,13 @@ pinName = it~>term~>name
 - **2026-12-17（主测试 / P-013 验收）**：S8 实机提取发现；现场为 instTerm 增加 nil 防护并使大小写过滤 helper nil-safe，待主设计复核。
 - **2026-12-17（主设计复核）**：确认 `GLT_extConn_runCB` 对无 `term` 的 instTerm 跳过（不写 nil pin），`GLT_extConn_strInListNoCase` 对 nil/非 string/symbol 返回 nil；`plugins_tb` 已补 helper 负向断言，全量 TB 通过。修复符合 P-019 要求，待最终 r8 release 上完成 S8 实机复验后归档。
 - **2026-12-17（主测试最终复验，最终 r8 release `a5dc4aaa56b165e47498f0d5fcb9eff0cfcd103f86ef8536b4310a23d3df3efb`）**：S8 对缺 master 的 `example_lib_ref/inv/schematic` 实机提取完成，无 `upperCase(nil)` 错误；有效 `TEST_LIB/div_pins/schematic` 提取仍为 `Instances: 2 / Connections: 4`。20 TB **1728 PASS / 0 FAIL**，lint 0，check_spec PASS。转 `销卡侧`。
+
+## 6. 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：插件健壮性缺陷修复，不涉及规范变更；`check_spec.py` PASS。
+2. **实现**：`src/plugins/GLT_extract_connectivity.il` 的 `GLT_extConn_runCB` 对无 `term` 的 instTerm 取 nil 后跳过写入；`GLT_extConn_strInListNoCase` 对 nil/非 string/symbol 返回 nil，不抛异常。
+3. **测试与实机**：`plugins_tb.il` 已含 helper 的 nil/非字符串负向断言；当前 20 模块日志 **1728 PASS / 0 FAIL**，lint 0；P-013 S8 实机确认缺 master 的 `example_lib_ref/inv/schematic` 提取完成且无 `upperCase(nil)`，有效 `TEST_LIB/div_pins/schematic` 仍输出 `Instances: 2 / Connections: 4`。
+4. **文档**：不涉及 `report/` 用户手册、指南或 CHANGELOG 同步。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
