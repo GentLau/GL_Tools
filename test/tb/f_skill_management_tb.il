@@ -154,7 +154,7 @@ procedure(TB_test_addSourceButtonCB()
   ; invalid
   TB_reset()
   GLTv_config = list(list('skillSourceDirs list()))
-  TB_sourceDirInputField_value = "bad"
+  TB_sourceDirInputField_value = "../bad"
   GLTf_addSourceButtonCB(nil nil)
   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "invalid path warning")
   TB_assert(eq(GLTi_assocGet('skillSourceDirs GLTv_config) nil) "invalid not added")
@@ -322,7 +322,7 @@ procedure(TB_test_addScriptButtonCB()
   ; invalid path
   TB_reset()
   GLTv_config = TB_skillConfig()
-  TB_scriptPathField_value = "bad"
+  TB_scriptPathField_value = "../bad"
   GLTf_addScriptButtonCB(nil nil)
   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "invalid script warning")
   TB_assert(eq(GLTi_assocGet('skillScripts GLTv_config) nil) "invalid not added")

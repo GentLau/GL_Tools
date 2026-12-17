@@ -94,7 +94,7 @@ procedure(TB_test_cmdSavePathCallbacks()
   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "same valid -> blank")
   GLTf_cmdSavePathFieldChangedCB(nil nil "/test/cmd" nil)
   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "diff valid -> Save required")
-  GLTf_cmdSavePathFieldChangedCB(nil nil "bad" nil)
+  GLTf_cmdSavePathFieldChangedCB(nil nil "../bad" nil)
   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Invalid dir path format") "bad -> invalid")
   ; blur normalize / fallback
   TB_reset()
@@ -105,10 +105,10 @@ procedure(TB_test_cmdSavePathCallbacks()
   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Save required") "blur updates hint")
   TB_reset()
   GLTv_config = list(list('cmdSavePath "/saved/cmd/"))
-  TB_cmdSavePathField_value = "bad"
+  TB_cmdSavePathField_value = "../bad"
   GLTf_cmdSavePathFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "/saved/cmd/") "invalid path falls back")
-  TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "fallback same -> blank")
+  TB_assert(GLTi_strEqual(TB_cmdSavePathField_value "../bad") "invalid input preserved")
+  TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "Invalid dir path format") "invalid hint")
   TB_report("GLTf_cmdSavePathFieldCallbacks")
 )
 
@@ -312,7 +312,8 @@ procedure(TB_test_removePreset()
       presets = GLTi_assocGet('cmdPresets GLTv_config)
       TB_assert(equal(length(presets) 1) "selected preset removed")
       TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "Keep") "other preset kept")
-      TB_assert(not(isFile(cmdPath)) "cmd-type preset file deleted")
+      TB_assert(isFile(cmdPath) "cmd-type preset file retained until Submit")
+      TB_assert(member(cmdPath GLTv_pendingDeleteFiles) "removed cmd path queued for Submit")
     )
   )
   TB_report("GLTf_cmdRemoveButtonCB")
@@ -412,6 +413,7 @@ procedure(TB_test_addButtonModes()
   ; command mode
   TB_reset()
   GLTv_config = TB_fcmdConfig()
+  TB_cmdSavePathField_value = GLT_tb_tempDir
   TB_cmdCommandField_value = "println(1)"
   TB_cmdNameField_value = "TBFCmdA"
   GLTf_cmdAddButtonCB(nil nil)
@@ -447,6 +449,7 @@ procedure(TB_test_addButtonModes()
   ; command mode with empty name
   TB_reset()
   GLTv_config = TB_fcmdConfig()
+  TB_cmdSavePathField_value = GLT_tb_tempDir
   TB_cmdCommandField_value = "println(2)"
   TB_cmdNameField_value = ""
   GLTf_cmdAddButtonCB(nil nil)
