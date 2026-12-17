@@ -28,7 +28,7 @@ procedure(GLTf_cmdSavePathDefault()
 procedure(GLTf_cmdSavePathEffective()
   let((value)
     value = GLTi_assocGet('cmdSavePath GLTv_config)
-    if(GLTi_pathNormalizeDir(value)) then
+    if(GLTi_pathNormalizeDir(value) then
       GLTi_pathNormalizeDir(value)
     else
       GLTf_cmdSavePathDefault()

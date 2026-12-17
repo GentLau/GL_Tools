@@ -9,7 +9,7 @@ procedure(GLTf_cacheDirDefault()
 procedure(GLTf_cacheDirEffective()
   let((value)
     value = GLTi_assocGet('cacheDir GLTv_config)
-    if(GLTi_pathNormalizeDir(value)) then
+    if(GLTi_pathNormalizeDir(value) then
       GLTi_pathNormalizeDir(value)
     else
       GLTf_cacheDirDefault()
@@ -20,7 +20,7 @@ procedure(GLTf_logFilePathEffective()
   let((value)
     value = GLTi_assocGet('logFilePath
       GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
-    if(GLTi_pathNormalizeFile(value)) then
+    if(GLTi_pathNormalizeFile(value) then
       GLTi_pathNormalizeFile(value)
     else
       "./GLT.log"

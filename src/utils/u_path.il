@@ -36,6 +36,7 @@ procedure(GLTi_pathIsValid(path)
     )
   )
 )
+)
 
 ;; 输入：path — 待规范化路径字符串
 ;; 输出：合法路径的规范化字符串（普通相对路径自动补 ./ 前缀并去首尾空白）；否则 nil
