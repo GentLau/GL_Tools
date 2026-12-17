@@ -1,0 +1,59 @@
+# P-016：`GLT_litePlugin` boolean 缺省值 nil 导致表单无法打开
+
+- **编号**：P-016
+- **状态**：待处理
+- **当前责任人**：主设计
+- **优先级**：P1
+- **关联 Spec**：`SPEC-2026-12-17-r7`（`4-公开API与插件扩展规范.md` §3.1）
+- **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先。
+
+---
+
+## 1. 背景与现象
+
+`P-013` 实机人类点击验收的 S5 插件表单覆盖 string/int/float/boolean/LCV 多种参数。测试插件中 `Enabled` 参数按规范声明为：
+
+```skill
+list("Enabled" 'boolean nil)
+```
+
+真实鼠标点击 `GL_Tools → P013 Lite Probe` 时，表单没有打开，CIW 报错：
+
+```text
+*Error* hiCreateBooleanButton: value must be t or nil. If ?partialSelect is t, value could be set to 'partial.
+* Field is "GLT_lp_3" *
+```
+
+规范 §3.1 明确规定 boolean 的缺省默认值为 `nil`（未勾选），因此合法的 `paramSpecs` 却无法创建表单，属于业务代码缺陷。
+
+## 2. 根因
+
+`src/frontend/f_lite_plugin.il :: GLTf_litePlugin_createForm` 计算缺省值时：
+
+```skill
+psDefault = if(nth(2 ps) then nth(2 ps)
+             else case(psType
+               ('int nil)
+               ('float nil)
+               ...
+               (t "")))
+```
+
+boolean 的缺省值 `nil` 与“未声明默认值”在 `nth(2 ps)` 上无法区分，落入最后一个分支变为空字符串 `""`，随后传给 `hiCreateBooleanButton(?value "")` 直接报错。注册阶段也没有校验 boolean 默认值必须为 `t` 或 `nil`。
+
+## 3. 修复要求
+
+1. `createForm` 的缺省回退分支必须为 `'boolean` 返回 `nil`，不能落入空字符串分支；
+2. `GLTf_litePlugin_validateParamSpecs` 增加 boolean 默认值校验：缺省或 `t`/`nil` 合法，其他值在注册阶段拒绝并给出可读错误；
+3. 补充回归测试：boolean 缺省 `nil` 时表单字段可创建且 value 为 `nil`；非法 boolean 默认值被拒绝；
+4. 重新生成 `release/GL_Tools.il`，并在 IC618/IC231 实机确认该表单可打开、Run 能传递 `nil`/`t`。
+
+## 4. 验收标准
+
+1. S5 测试插件表单在 boolean 缺省 `nil` 时正常显示，`Enabled` 未勾选，鼠标点击 Run 传给回调的 boolean 为 `nil`；
+2. 全量 TB 0 FAIL、`tools/ftp/lint.py src` 与 `test/tb` 0 告警、`python tools/check_spec.py` PASS；
+3. 实机 S5 日志无应用层 `*Error*`。
+
+## 5. 流转记录
+
+- **2026-12-17（主测试 / P-013 验收）**：在 S5 实机人类点击验收中复现并定位根因；按 P-013 C002 要求现场提交修复与回归测试，待主设计复核并流转销卡。

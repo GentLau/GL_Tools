@@ -1,0 +1,47 @@
+# P-018：Debug Panel 初始窗高不足，底部只读区被裁切
+
+- **编号**：P-018
+- **状态**：待处理
+- **当前责任人**：主设计
+- **优先级**：P2
+- **关联 Spec**：`SPEC-2026-12-17-r7`（`2-前端UI与交互契约.md`）
+- **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先。
+
+---
+
+## 1. 背景与现象
+
+`P-013` S6 实机点击 `GL_Tools → debug panel` 后，窗口初始高度为 425，四个只读区：
+
+- `GLTv_bootstrap`
+- `GLTv_config`
+- `GLTv_registry`
+- `Plugin Globals`
+
+排成 2×2 布局，其中底部 `GLTv_registry` / `Plugin Globals` 两个区域只显示了上半部分，需要拖动右侧滚动条才能完整查看，属于初始窗高不足造成的只读内容遮挡。
+
+## 2. 根因
+
+`src/plugins/GLT_debug_tools.il :: GLT_debugTools_createForm` 在构建完底部第三行后使用：
+
+```skill
+?initialSize list(760 y + 110)
+```
+
+此时 `y` 已是第三行的起始纵坐标，字段实际延伸 `boxH`（180）到 `y + boxH`，而 `y + 110` 少于所需高度，导致底部区域被窗口初始高度裁切。
+
+## 3. 修复要求
+
+1. `initialSize` 高度必须覆盖第三行完整高度并保留底部边距；
+2. 不改变字段位置、只读内容、Refresh / Debug Logging 回调与面板交互；
+3. 重新生成 `release/GL_Tools.il`，实机确认四个只读区均无需滚动即可完整显示。
+
+## 4. 验收标准
+
+1. 打开 Debug Panel 后初始视图完整显示 `GLTv_bootstrap`、`GLTv_config`、`GLTv_registry`、`Plugin Globals`；
+2. Debug Logging 开/关、Refresh、关闭重开均正常，无应用层 `*Error*`；
+3. 全量 TB 0 FAIL、lint 0 告警、check_spec PASS。
+
+## 5. 流转记录
+
+- **2026-12-17（主测试 / P-013 验收）**：S6 实机点击中发现并现场修正初始高度，待主设计复核。

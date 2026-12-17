@@ -1,8 +1,8 @@
 # P-014：运行期菜单注册表自动合并刷新（`SPEC-2026-12-17-r7`）
 
 - **编号**：P-014
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-17-r7`（`2-前端UI与交互契约.md` v1.5、`4-公开API与插件扩展规范.md` v1.6）
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先——废止旧 `P-004` 方案 B 的“不自动重建”注释与旧测试断言，不保留兼容开关。
@@ -60,3 +60,9 @@
 ## 4. 流转记录
 
 - **2026-12-16（总指挥 / Spec 设计）**：随 `C003`（`SPEC-2026-12-17-r7`）建卡指派 `主设计`；实现并重编 `release/GL_Tools.il` 后交 `主测试` 回归（与 `P-013` 人类点击验收协同完成），最后交 `销卡侧` 归档。
+- **2026-12-17（主设计）**：实现完成并交 `主测试`：
+  - `f_globals.il` 增加 `GLTv_initDone`、`GLTv_menuDirty` 运行态；`f_menu.il` 新增 `GLTf_scheduleMenuRebuild()` / `GLTf_flushMenuRebuild()`，初始化前不入队，初始化后仅在首次脏标记时 `hiEnqueueCmd("GLTf_flushMenuRebuild()")`；`GLTf_rebuildMenu()` 同步清理脏标记，直接调用后残留队列项自动 no-op。
+  - `f_bootstrap.il` 首次 `GLT_init` 末尾统一走调度（加载脚本期间不触发排队/同步重建），重复 `GLT_init` 保持同步刷新并清理脏标记；`f_ext_interface.il` 的 `GLTf_registerNode` 成功写入后与 `GLT_removeMenuItem` 成功命中时调用调度，拒绝/失败/未命中不触发；相关旧 `P-004` 注释已清理。CMD 页草稿态未接入调度，仍仅 Submit 生效。
+  - 同步更新用户手册、第三方插件开发指南、轻量化插件开发指南中的自动合并刷新说明，并更新 `release/GL_Tools.il`（19 文件装配）；重编时完整保留工作区中主测试的 P-013 修复（`f_lite_plugin.il` 等）。
+  - 回归：20 个 TB 模块 **1683 PASS / 0 FAIL**（25 个预期 CIW 错误：20 环境 + `b_script` 4 故意坏脚本 + `b_cmd` 1 故意语法错误）；`tools/ftp/lint.py src` / `test/tb` 均 0 issues；`tools/check_spec.py` 通过。已替换旧 `TB_test_menuApi_no_auto_rebuild` 为 `auto_coalesced` 用例；初始化前跳过、批量合并、（手动）冲刷清脏与幂等、拒绝/未命中不调度均已覆盖。
+  - Release 冒烟：零参 `GLT_init()` 后 `GLTv_initDone=t`、菜单调度自动将 `GLTv_menuDirty` 复位；运行期 `GLT_addMenuItem` / `GLT_removeMenuItem` 自动合并刷新无报错。

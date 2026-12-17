@@ -1,7 +1,7 @@
 ;; ========== frontend/f_globals.il ==========
 ;; f_globals.il — 前端全局变量声明
 ;;
-;; 职责：声明并初始化全部 GLTv_* 全局变量（8 个）
+;; 职责：声明并初始化全部 GLTv_* 全局变量（10 个）
 ;; 依赖：无
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
 
@@ -10,6 +10,7 @@ GLTv_version = "V0.94Beta"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
+GLTv_initDone = nil
 
 ;; 8.2 Config — 当前配置（所有持久化信息的内存载体）
 GLTv_config = nil
@@ -33,6 +34,7 @@ GLTv_logLineCount = nil
 
 ;; 8.6 Menu — 菜单控件
 GLTv_menu = nil
+GLTv_menuDirty = nil
 
 ;; 8.7 LitePlugin — 轻量插件
 GLT_litePlugin_version = "V1.0Alpha"
@@ -2836,7 +2838,8 @@ procedure(GLTf_menuCmdPresets()
     result
   )
 )
-;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
+;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode,
+;;           GLTf_scheduleMenuRebuild, GLTf_flushMenuRebuild
 
 ;; 内部：构造菜单节点
 procedure(GLTf_menuBuildNode(id label type callback children)
@@ -2918,12 +2921,34 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
   )
 )
 
+;; 运行期注册表变更后的延迟合并刷新：初始化完成后只在首次脏标记时入队一次
+procedure(GLTf_scheduleMenuRebuild()
+  when(boundp('GLTv_initDone) && GLTv_initDone
+    unless(boundp('GLTv_menuDirty) && GLTv_menuDirty
+      GLTv_menuDirty = t
+      hiEnqueueCmd("GLTf_flushMenuRebuild()")
+      GLTi_writeLog('DEBUG "Menu rebuild enqueued")
+    )
+  )
+  t
+)
+
+;; 冲刷延迟队列：menuDirty 为真时重建一次，已清理的冗余队列项自动 no-op
+procedure(GLTf_flushMenuRebuild()
+  when(boundp('GLTv_menuDirty) && GLTv_menuDirty
+    GLTv_menuDirty = nil
+    GLTf_rebuildMenu()
+  )
+  t
+)
+
 ;; 输入：无（隐式读取 GLTv_registry.menuItems 三栏）
 ;; 输出：t / nil
 ;; 功能：拼接 system → plugins → [动态分隔线] → cmd 三栏，传入渲染器构建 SKILL menu 对象，
 ;;       销毁旧 GLTv_menu 后写入新对象并插入 CIW banner 末尾
 procedure(GLTf_rebuildMenu()
   prog((reg allItems menuItems ciwWindow bannerPos)
+    when(boundp('GLTv_menuDirty) GLTv_menuDirty = nil)
     ; 拼接三栏：system ++ plugins ++ [plugins 非空时插入分隔线] ++ cmd
     reg = GLTi_assocGet('menuItems GLTv_registry)
     allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))
@@ -3432,7 +3457,7 @@ procedure(GLTf_invalidateLitePluginFormsInTree(nodes)
 
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
-;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
+;; 成功写入注册表后按运行期合并刷新机制延迟重建菜单（初始化前仅登记，首次 GLT_init 统一建菜单）。
 procedure(GLTf_registerNode(label type callback parent id children)
   prog((segments menuItems newNode ensureResult errorSeg oldNode)
     ; --- 归一化 parent ---
@@ -3511,6 +3536,7 @@ procedure(GLTf_registerNode(label type callback parent id children)
       reg = GLTi_assocSet('plugins menuItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id parent))
+    GLTf_scheduleMenuRebuild()
     return(list(t "" id))
   )
 )
@@ -3531,10 +3557,9 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
 ;;       status=t → 成功（即使 id 不存在也静默成功），info=""，result=""
 ;;       status=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
-;;       其整个 children 子树自动级联清理。仅更新注册表，不重建菜单；
-;;       菜单刷新由 GLTf_rebuildMenu() 等系统重建时机统一完成。
+;;       其整个 children 子树自动级联清理。成功删除后触发运行期合并刷新。
 procedure(GLT_removeMenuItem(id)
-  prog((reg plugins newPlugins)
+  prog((reg plugins newPlugins node)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
       return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
@@ -3542,15 +3567,14 @@ procedure(GLT_removeMenuItem(id)
     reg = GLTi_assocGet('menuItems GLTv_registry)
     plugins = GLTi_assocGet('plugins reg)
     ; --- 删除前同步失效被删节点（含级联子树）的轻量插件表单缓存 ---
-    let((node)
-      node = GLTf_findNodeById(plugins id)
-      when(node
-        GLTf_invalidateLitePluginFormsInTree(list(node))
-      )
+    node = GLTf_findNodeById(plugins id)
+    when(node
+      GLTf_invalidateLitePluginFormsInTree(list(node))
     )
     newPlugins = GLTf_removeFromTree(plugins id)
     reg = GLTi_assocSet('plugins newPlugins reg)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
+    when(node GLTf_scheduleMenuRebuild())
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
     return(list(t "" ""))
   )
@@ -4820,6 +4844,7 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
   prog((loadResult configPath loaderPath cwd)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
+      GLTv_initDone = t
       GLTf_initSystemItems()
       GLTf_refreshCmdItems()
       GLTf_rebuildMenu()
@@ -4829,6 +4854,8 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
     when(!boundp('GLTv_bootstrap)
       GLTv_bootstrap = nil
     )
+    GLTv_initDone = nil
+    GLTv_menuDirty = nil
     loaderPath = loaderFilePath
     unless(stringp(loaderPath) && strlen(loaderPath) > 0
       loaderPath = if(GLTv_bootstrap then
@@ -4872,8 +4899,8 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
           if(listp(scripts) then length(scripts) else 0)))
       )
     )
-    hiEnqueueCmd("GLTf_rebuildMenu()")
-    GLTi_writeLog('DEBUG "Menu rebuild enqueued")
+    GLTv_initDone = t
+    GLTf_scheduleMenuRebuild()
     GLTi_writeLog('INFO "GL_Tools initialized")
     return(t)
   )

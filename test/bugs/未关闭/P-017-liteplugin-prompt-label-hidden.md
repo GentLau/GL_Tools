@@ -1,0 +1,47 @@
+# P-017：`GLT_litePlugin` 非 boolean 参数 prompt 标签不显示/被截断
+
+- **编号**：P-017
+- **状态**：待处理
+- **当前责任人**：主设计
+- **优先级**：P2
+- **关联 Spec**：`SPEC-2026-12-17-r7`（`4-公开API与插件扩展规范.md` §3.1 `promptLabel`）
+- **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先。
+
+---
+
+## 1. 背景与现象
+
+`P-013` S5/S7 实机检查发现 litePlugin 自动生成的表单存在参数标签不可见问题：
+
+1. S5 测试插件的 `Name`（string）、`Count`（int）、`Ratio`（float）三行左侧均没有任何 `promptLabel`，用户只能看到值 `alpha`、`3`、`0.5`，无法辨认字段含义；
+2. 内置插件 `Lib Swap A->B` 的 LCV 字段 `Source Lib (A)`、`Target Lib (B)` 标签被截断为 `Source Lib (A`、`Target Lib (B`；
+3. `file` / `dir` 参数同样使用 `promptWidth=0`，标签不可见。
+
+`promptLabel` 是公开 `GLT_litePlugin` 参数声明的必填字段（paramSpecs 第 1 项），表单应可读地展示该标签。
+
+## 2. 根因
+
+`src/frontend/f_lite_plugin.il :: GLTf_litePlugin_createForm` 固定使用：
+
+```skill
+promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
+```
+
+非 LCV 类型（string/int/float/file/dir）的 prompt 宽度为 0，HI 不绘制标签；LCV 类型固定 60，无法容纳较长标签。
+
+## 3. 修复要求
+
+1. boolean 仍使用 `buttonText` 展示标签，promptWidth 可为 0；
+2. 其余所有参数类型必须预留可见的 prompt 宽度（至少能容纳普通长度标签，且 `Source Lib (A)` / `Target Lib (B)` 不被截断）；
+3. 表单宽度需保持可用，不能因加宽 prompt 造成控件遮挡；
+4. 重新生成 `release/GL_Tools.il`，并在实机确认 S5 与 S7 表单标签可读。
+
+## 4. 验收标准
+
+1. S5 表单可见 `Name`、`Count`、`Ratio`、`Enabled`、`Library`、`Cell`、`View` 标签且值正常；
+2. S7 表单的 `Source Lib (A)`、`Target Lib (B)` 标签完整显示；
+3. 全量 TB 0 FAIL、lint 0 告警、check_spec PASS。
+
+## 5. 流转记录
+
+- **2026-12-17（主测试 / P-013 验收）**：S5/S7 实机点击中发现并记录；现场将非 boolean 参数的 promptWidth 统一调整为可用宽度，回归测试及实机复验后待主设计复核。
