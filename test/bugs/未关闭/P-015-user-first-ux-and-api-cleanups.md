@@ -1,8 +1,8 @@
 # P-015：用户视角体验彻底收口（`SPEC-2026-12-17-r8`）
 
 - **编号**：P-015
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-17-r8`（`2-前端UI与交互契约.md` v1.6、`3-后端接口与持久化格式.md` v1.6、`4-公开API与插件扩展规范.md` v1.7）
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先——直接替换旧的反直觉逻辑与旧测试断言，不保留兼容分支。
@@ -68,3 +68,4 @@
   - `GLTf_cancelCB` 恢复快照时改为 `GLTf_mergeDiskConfig(GLTi_deepCopy(GLTv_configSnapshot) GLTv_config)`，保留开窗期间外部 `GLT_debugOn/Off` 与 CMD `executionCount`，同时回滚窗口草稿；`GLTf_openConfigForm` 在窗口已显示时仅 `hiDisplayForm` 返回，不重载清空未提交编辑。
   - 新增 3 组单测：Remove→命令模式 Add 同名→Submit 保留新文件与内容；空/纯空白显式 id 拒绝且不入注册表；开窗期间 `GLT_debugOn()` + 草稿预设后 Cancel，debug 与外部计数保留、草稿回滚。另补 Submit 无效路径拦截与待删队列执行覆盖。
   - 验证：20 个 TB 模块 **1728 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` / `test/tb` 0 issues；`tools/check_spec.py` 通过；最终 r8 `release/GL_Tools.il` 已重编并同步测试环境。
+- **2026-12-17（主测试最终复验，最终 r8 release `a5dc4aaa56b165e47498f0d5fcb9eff0cfcd103f86ef8536b4310a23d3df3efb`）**：在 P-013 IC618 S1～S8 中实机确认 r8 六项改动及 C005 边界修复：真 Cancel（草稿回滚且保留外部 `GLT_debugOn()`）、重复开窗不重载未提交编辑、非法路径弹窗拦截、普通相对路径自动补全、`Reload All` 失败标 `failed`、`IL Save Path` 所见即所得、Remove→同名 Add→Submit 保留新文件、Remove→Cancel 不删 pending cmd 文件；空/纯空白 id 拒绝与外部 executionCount 保留由全量 TB 覆盖。全量 20 TB **1728 PASS / 0 FAIL**，lint 0，check_spec PASS。转 `销卡侧`。

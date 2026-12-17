@@ -1,8 +1,8 @@
 # P-014：运行期菜单注册表自动合并刷新（`SPEC-2026-12-17-r7`）
 
 - **编号**：P-014
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-17-r7`（`2-前端UI与交互契约.md` v1.5、`4-公开API与插件扩展规范.md` v1.6）
 - **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先——废止旧 `P-004` 方案 B 的“不自动重建”注释与旧测试断言，不保留兼容开关。
@@ -66,3 +66,4 @@
   - 同步更新用户手册、第三方插件开发指南、轻量化插件开发指南中的自动合并刷新说明，并更新 `release/GL_Tools.il`（19 文件装配）；重编时完整保留工作区中主测试的 P-013 修复（`f_lite_plugin.il` 等）。
   - 回归：20 个 TB 模块 **1683 PASS / 0 FAIL**（25 个预期 CIW 错误：20 环境 + `b_script` 4 故意坏脚本 + `b_cmd` 1 故意语法错误）；`tools/ftp/lint.py src` / `test/tb` 均 0 issues；`tools/check_spec.py` 通过。已替换旧 `TB_test_menuApi_no_auto_rebuild` 为 `auto_coalesced` 用例；初始化前跳过、批量合并、（手动）冲刷清脏与幂等、拒绝/未命中不调度均已覆盖。
   - Release 冒烟：零参 `GLT_init()` 后 `GLTv_initDone=t`、菜单调度自动将 `GLTv_menuDirty` 复位；运行期 `GLT_addMenuItem` / `GLT_removeMenuItem` 自动合并刷新无报错。
+- **2026-12-17（主测试最终复验，最终 r8 release `a5dc4aaa56b165e47498f0d5fcb9eff0cfcd103f86ef8536b4310a23d3df3efb`）**：按 P-014 验收标准实机复验通过：CIW 手工 `load` 插件后新菜单项立刻出现（`P014 Manual Probe`）；Skill Management 页添加插件脚本仅点页内 `Apply`、不点底部 `OK`，CIW 菜单立刻出现 `P014 Skill Probe`。全量 20 TB **1728 PASS / 0 FAIL**，`lint.py src`/`test/tb` 0 告警，`check_spec.py` PASS。转 `销卡侧`。
