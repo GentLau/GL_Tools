@@ -180,29 +180,29 @@ procedure(GLTi_pathResolveFrom(path baseDir)
 procedure(GLTi_pathToAbsolute(path)
   let((configPath dir p rel)
     p = if(stringp(path) then GLTi_strTrim(path) else "")
-    if(GLTi_strStartsWith(p "/") then
-      p
-    else if(GLTi_strEqual(p "") then
-      ""
-    else
-      configPath = if(boundp('GLTv_bootstrap) then
-        GLTi_assocGet('configFilePath GLTv_bootstrap)
-      else
-        nil)
-      dir = GLTi_pathParent(configPath)
-      when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
-        dir = "/"
-      )
-      rel = p
-      while(GLTi_strStartsWith(rel "./")
-        rel = substring(rel 3)
-      )
-      if(GLTi_strEqual(rel "") then
-        GLTi_pathEnsureTrailingSlash(dir)
-      else
-        GLTi_pathJoin(dir rel)
+    cond(
+      (GLTi_strStartsWith(p "/") p)
+      (GLTi_strEqual(p "") "")
+      ((!GLTi_pathIsValid(p) && !GLTi_strEqual(p "./")) p)
+      (t
+        configPath = if(boundp('GLTv_bootstrap) then
+          GLTi_assocGet('configFilePath GLTv_bootstrap)
+        else
+          nil)
+        dir = GLTi_pathParent(configPath)
+        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
+          dir = "/"
+        )
+        rel = p
+        when(GLTi_strStartsWith(rel "./")
+          rel = substring(rel 3)
+        )
+        if(GLTi_strEqual(rel "") then
+          GLTi_pathEnsureTrailingSlash(dir)
+        else
+          GLTi_pathJoin(dir rel)
+        )
       )
     )
   )
-)
 )
