@@ -55,7 +55,11 @@ procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
 
 ;; 打开配置窗口：首次创建或复用已有窗口；加载成功且非空时以磁盘配置为准并按 (name,path) 保留运行期字段
 procedure(GLTf_openConfigForm()
-  let((loadResult oldDebug)
+  prog((loadResult oldDebug)
+    when(GLTv_windowForm && hiIsFormDisplayed(GLTv_windowForm)
+      hiDisplayForm(GLTv_windowForm)
+      return(t)
+    )
     oldDebug = if(listp(GLTv_config) &&
                    listp(GLTi_assocGet('logConfig GLTv_config)) then
       GLTi_assocGet('GLT_debug
@@ -93,7 +97,7 @@ procedure(GLTf_openConfigForm()
     GLTv_pendingDeleteFiles = nil
     GLTf_fillConfigForm()
     hiDisplayForm(GLTv_windowForm)
-    t
+    return(t)
   )
 )
 
@@ -438,10 +442,12 @@ procedure(GLTf_submitCB(form)
         )
 
         foreach(path GLTv_pendingDeleteFiles
-          deleteResult = GLTi_deleteCmdFile(path)
-          unless(car(deleteResult)
-            GLTi_writeLog('WARN sprintf(nil "Delete pending CMD file failed: %s (%s)"
-              path cadr(deleteResult)))
+          unless(GLTf_cmdPresetPathReferenced(path)
+            deleteResult = GLTi_deleteCmdFile(path)
+            unless(car(deleteResult)
+              GLTi_writeLog('WARN sprintf(nil "Delete pending CMD file failed: %s (%s)"
+                path cadr(deleteResult)))
+            )
           )
         )
         GLTv_pendingDeleteFiles = nil
@@ -473,7 +479,7 @@ procedure(GLTf_submitCB(form)
 procedure(GLTf_cancelCB(form)
   GLTi_writeLog('DEBUG "Config form cancelled")
   when(boundp('GLTv_configSnapshot)
-    GLTv_config = GLTi_deepCopy(GLTv_configSnapshot)
+    GLTv_config = GLTf_mergeDiskConfig(GLTi_deepCopy(GLTv_configSnapshot) GLTv_config)
     GLTv_configSnapshot = nil
   )
   GLTv_pendingDeleteFiles = nil
