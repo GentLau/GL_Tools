@@ -193,11 +193,7 @@ procedure(GLT_debugTools_listPlugins()
 ;; Debug 状态
 procedure(GLT_debugTools_readDebugState()
   let((logSub)
-    logSub = if(boundp('GLTi_logConfigEffective) then
-      GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
-    else
-      nil
-    )
+    logSub = GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
     if(logSub then GLTi_assocGet('GLT_debug logSub) else nil)
   )
 )

@@ -1,8 +1,8 @@
 # P-010：通用 KV 配置引擎、零参 GLT_init 与 f_ext_interface 拆分
 
 - **编号**：P-010
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-16-r6`（`1-整体架构与分层契约.md` v1.5、`2-前端UI与交互契约.md` v1.4、`3-后端接口与持久化格式.md` v1.5、`4-公开API与插件扩展规范.md` v1.5）
 - **开发铁律**：所有改动必须按 Day-1 全新干净设计落盘——**不做任何历史兼容、不做补丁式修补、减法优先**（旧刚性配置校验、旧强制传参断言、重复编解码代码直接删除，不保留兼容分支）。
@@ -72,6 +72,7 @@
 - **2026-12-16（总指挥 / Spec 设计）**：配合 `SPEC-2026-12-16-r6` 建卡并指派给 `主设计` 执行；完成后流转 `主测试` 回归，再交 `销卡侧` 复核归档。
 - **2026-12-17（主设计）**：P-010 实现完成，自测通过，流转 `主测试` 复验。
 - **2026-12-17（C001 主设计）**：按 C001 修复 `f_plugin_storage.il::GLTf_registryLoad` 的 `let` 内非法 `return()`（改为 `prog` 并在末尾 `return(loadResult)`）；已重新装配并同步 `release/GL_Tools.il`。自测：注册表文件混入非字符串 key 时 `GLT_regGet` 返回默认值、`GLT_regSet` 返回可读错误且无运行时异常。请 `主测试` 补“注册表非字符串 key”负向用例复验后交 `销卡侧` 归档。
+- **2026-12-17（主测试）**：完成 r6 回归与发布态冒烟（IC618/IC231），补注册表非字符串 key 负向用例；20 模块 1662 PASS / 0 FAIL，流转 `销卡侧`。
 
 ## 5. 实现与自测记录（主设计，2026-12-17）
 
@@ -84,3 +85,23 @@
   - Virtuoso 全量 17 模块回归：**1589 PASS / 0 FAIL**；22 个预期 CIW 错误（17 环境 + `b_script` 4 个故意坏脚本 + `b_cmd` 1 个故意语法错误）。
   - 新增/更新用例覆盖零参/相对路径启用与路径冻结、未知顶层键与日志子键保留、错误类型消费端回退、注册表经通用引擎读写及 `GLT_getCacheDir` 默认/递归/绝对路径。
   - `release/GL_Tools.il` 单文件加载 + 零参 `GLT_init()` 冒烟通过：配置路径为启动工作目录下 `GLT_config.dat`，切换工作目录后路径冻结，未知键保存后仍保留，`GLT_getCacheDir()` 返回启动配置目录下缓存路径。
+
+## 6. 主测试复验记录（2026-12-17）
+
+1. **静态与回归**：
+   - `python tools/check_spec.py` 全部通过。
+   - `python tools/ftp/lint.py src`：23 文件 0 告警；`python tools/ftp/lint.py test/tb`：24 文件 0 告警。
+   - 20 个主测试模块全量回归：**1662 PASS / 0 FAIL**。预期错误仅为每模块 1 条环境级 `virtuoso-bridge/setup/virtuoso_setup.il` 缺失（20 条）、`b_script` 故意坏脚本 4 条与 `b_cmd` 语法错误用例 1 条。
+2. **零参初始化与路径冻结**：
+   - `f_bootstrap_tb` 60 PASS：新增覆盖 `GLT_init(nil)` / `GLT_init("")` 均落到 `<cwd>/GLT_config.dat`；相对路径初始化后切换 cwd，仍用冻结绝对路径完成 `GLTi_saveConfig`、`GLTi_loadConfig` 与 `GLT_getCacheDir()`，缓存目录仍位于启动配置目录下。
+   - `release/GL_Tools.il` 发布态冒烟在 IC618 与 IC231 均通过：零参 `GLT_init()` 返回 `t`，配置路径为启动 cwd 下 `GLT_config.dat`；切换 cwd 后保存、重载、cache 路径均未漂移。
+3. **通用 KV 引擎与未知键**：
+   - `b_persistence_tb` 94 PASS：具名配置往返、未知顶层键与未知 `logConfig` 子键原样保留、缺失子键按消费端默认补齐、文件/注册表类型错误隔离。
+   - `f_window_lifecycle_tb` 108 PASS：错误类型消费端回退（`cacheDir`/`cmdSavePath`/`logConfig`/`skillSourceDirs`/`skillScripts`/`cmdPresets`）无未捕获异常；未知顶层键与未知日志子键在采集/保存后保留。
+   - 发布态冒烟在 IC618/IC231 均验证：磁盘预置 `customWidgetState` / `futureFlag` / `customLogSubkey`，切换 cwd 并保存后三者完整保留；`GLT_registry.dat` 独立落盘、未污染主配置。
+4. **模块拆分与产物**：
+   - `f_ext_interface.il`（473 行）、`f_lite_plugin.il`（566 行）、`f_plugin_storage.il`（179 行）职责分离；构建清单 19 文件，最终 `release/GL_Tools.il` 4882 行，IC618/IC231 加载同一哈希产物通过冒烟与 GUI 验收。
+5. **C001 追加负向用例**：
+   - 在拆分后的 `test/tb/f_plugin_storage_tb.il` 新增 `GLT_reg*(non-string key)`：注册表预置符号 key 后，`GLT_regGet` 返回默认值、`GLT_regKeys` 返回 nil、`GLT_regSet`/`GLT_regRemove` 返回可读错误且不覆盖损坏文件，全程无运行时异常。
+
+**复验结论：通过，转销卡侧处理。**

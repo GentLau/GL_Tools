@@ -23,7 +23,7 @@ LOG_DIR="${GLT_LOG_DIR:-/share/jtliu/logs_v20}"
 PAR="${GLT_PARALLEL:-5}"
 
 # 主测试模块  tb文件名:日志短名
-TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_menu_tb:f_menu f_special_promoted_tb:f_special"
+TBS="u_string_tb:u_str u_path_tb:u_path u_list_assoc_tb:u_list b_file_io_tb:b_file_io b_log_tb:b_log b_script_tb:b_script b_persistence_tb:b_persist b_cmd_tb:b_cmd f_basic_config_tb:f_basic f_basic_config_debug_tb:f_debug f_skill_management_tb:f_skill f_cmd_management_tb:f_cmd f_window_lifecycle_tb:f_win f_bootstrap_tb:f_boot f_ext_interface_tb:f_ext f_lite_plugin_tb:f_lite f_plugin_storage_tb:f_storage plugins_tb:plugins f_menu_tb:f_menu f_special_promoted_tb:f_special"
 
 # ── X display：-nographE 仍需要 X，优先已有的 DISPLAY ─────────
 if [ -z "${DISPLAY:-}" ] || ! xset -display "${DISPLAY}" q >/dev/null 2>&1; then

@@ -1,8 +1,8 @@
 # P-011：测试体系收口、SKILL 静态护栏与 IC618/IC231 实机 GUI 端到端验收
 
 - **编号**：P-011
-- **状态**：待复验
-- **当前责任人**：主测试（§2.1 静态缺陷修复与护栏已完成；待完成 §2.2 TB 拆分补测与 §2.3 双版本实机验收）
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-16-r6`、`spec/research/Virtuoso_HI_GUI行为与回调指南.md`
 - **开发铁律**：Day-1 干净实现、零历史兼容、减法优先。
@@ -63,3 +63,29 @@
   - 清理 `f_cmd_management.il::GLTf_cmdAddMultiFileRound` 中旧 `let→prog` 残留注释块。
   - `tools/ftp/lint.py` 新增 `Return without prog` 静态规则（跳过注释与字符串字面量，跟踪 `procedure`/`prog` 作用域）；同步修复 `test/tb/nanotest/nanotest_build_plugin.il` 的同类违规（`nanotest_config_merge.il` 已由运维清理）。
   - 自测：`python tools/ftp/lint.py src` = 23 clean / 0 issues；`python tools/ftp/lint.py test/tb` = 21 clean / 0 issues；负向样例确认 `let` 内 `return()` 会被规则检出；P-010 的 `f_plugin_storage` 修复已同步重编 `release/GL_Tools.il`（19 文件装配）。
+- **2026-12-17（主测试）**：完成 §2.2 TB 拆分补测与 §2.3 IC618/IC231 实机 GUI 端到端验收；修复补测发现的 3 类 GUI 运行时缺陷；20 模块 1662 PASS / 0 FAIL、lint/spec 通过，流转 `销卡侧`。
+
+## 5. 主测试复验记录（2026-12-17）
+
+1. **静态护栏复验**：
+   - `python tools/ftp/lint.py src`：23 文件 0 告警；`python tools/ftp/lint.py test/tb`：24 文件 0 告警；`python tools/check_spec.py` 通过。
+   - 负向样例确认 `let` 内 `return()` 仍会被 `Return without prog` 规则拒绝（退出码 1）。
+2. **§2.2 TB 拆分与补测**：
+   - `f_ext_interface_tb.il`（菜单扩展与调试 API，含 `GLT_debugOn`/`GLT_debugOff`/`GLT_debug_state`）**325 PASS**。
+   - `f_lite_plugin_tb.il`（声明式框架、viewTypes、参数与数值校验、表单缓存）**246 PASS**。
+   - `f_plugin_storage_tb.il`（`GLT_getCacheDir`、`GLT_reg*`、注册表非字符串 key 负向）**67 PASS**。
+   - `plugins_tb.il`（3 个内置插件加载无报错、菜单注册幂等、`GLT_extConn_parseFilterList` 空/非字符串/多空格边界、`GLT_debugTools_*` 状态读取与 toggle、`GLT_libSwap_run` 参数守卫）**51 PASS**。
+   - 20 个主测试模块全量回归 **1662 PASS / 0 FAIL**；运行器 `TBS`、依赖矩阵与 README 已同步为 20 模块。公开 `GLT_*` API 均有 TB 引用覆盖。
+3. **§2.3 双版本实机 GUI 端到端验收**：
+   - 环境：`ssh wsl-gent`，Xvfb（1400×1000）+ openbox + xdotool；IC618 `IC6.1.8-64b.500.34` 与 IC231 `IC23.1-64b` 各用独立 display；直接加载单文件 `release/GL_Tools.il`（19 文件 / 4882 行，两版本同哈希）。
+   - 启动与菜单：两版本零参 `GLT_init()` 均返回 `t`，配置路径落在启动 cwd 的 `GLT_config.dat`；CIW `GL_Tools` 菜单正确挂载并显示 `config` 与测试 litePlugin 项。
+   - 配置窗口：从菜单打开；Basic/Skill/CMD 三页签切换正常；编辑 Page1 `Max Log Lines` 由 500 改 600 并点击 OK 保存；取消流程把输入改为 700 后点击 Cancel，磁盘仍保持 600；通过窗口管理器关闭再经菜单重建成功；全流程无应用层 `*Error*`、无 `Submit blocked` 回调重入。
+   - 未知键：GUI 保存后磁盘仍保留 `customWidgetState`、`futureFlag` 与 `logConfig` 的未知子键 `customLogSubkey`。
+   - litePlugin 与注册表：从菜单打开测试 litePlugin 表单并点击 Run，回调执行 `GLT_regSet`/`GLT_regGet` 成功；`GLT_registry.dat` 独立生成且包含 `("p011/gui" "menu-ok")`，主配置未被污染；两版本应用层错误计数均为 0。
+4. **补测中发现并修复的 GUI 运行时缺陷**（已纳入最终回归与最终 release）：
+   - `f_window_lifecycle.il`：`GLTf_fillConfigForm` 与 `GLTf_defaultsCB` 将整数 `maxLogLines` 直接写入字符串字段，触发 `ilGetString` 错误；改为 `sprintf("%d")` 写入，并收紧 `tb_util` 字符串字段 mock，避免无头测试掩盖类型错误。
+   - `f_widget_wrappers.il`：`GLTf_reportSelected` / `GLTf_reportChoices` 的 `if` 缺少 `then`，会在真实窗口刷新报表时报错；已修正。
+   - `src/plugins/GLT_debug_tools.il`：`GLT_debugTools_readDebugState` 用 `boundp` 检查函数（对函数恒为 nil）导致状态恒返回 nil；改为直接调用 `GLTi_logConfigEffective`，由 `plugins_tb` 覆盖 true/false/toggle。
+5. **证据清理**：临时 GUI 截图、驱动脚本与探针位于 `/tmp/glt_p011`、`/tmp/glt_p010_smoke` 等临时目录，验收完成后已删除，未写入仓库。
+
+**复验结论：通过，转销卡侧处理。**

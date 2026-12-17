@@ -219,16 +219,6 @@ procedure(GLTf_askOkCancelDialog(title message okText)
 ;; 表单字段 mock（新通用 helper 接口）
 ;; ===================================================================
 
-procedure(TB_textValue(value)
-  cond(
-    (stringp(value) value)
-    (integerp(value) sprintf(nil "%d" value))
-    (numberp(value) sprintf(nil "%L" value))
-    (value sprintf(nil "%L" value))
-    (t "")
-  )
-)
-
 procedure(GLTf_fieldRead(page field)
   cond(
     ((eq page 'tabPage_Basic_Config)
@@ -278,7 +268,7 @@ procedure(GLTf_fieldSet(page field value)
         ((eq field 'logFileHintLabel) TB_logFileHintLabel_value = value)
         ((eq field 'logToFileCheck) TB_logToFileCheck_value = value)
         ((eq field 'logToCIWCheck) TB_logToCIWCheck_value = value)
-        ((eq field 'maxLogLinesField) TB_maxLogLinesField_value = TB_textValue(value))
+        ((eq field 'maxLogLinesField) TB_maxLogLinesField_value = value)
         (t nil)
       )
     )
