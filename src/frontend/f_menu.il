@@ -5,6 +5,20 @@
 ;;       b_file_io.il（GLTi_getFileModifiedTime）, b_cmd.il（GLTi_executeFile）
 ;; 持有变量：GLTv_registry、GLTv_menu
 ;; 读取变量：GLTv_config.cmdPresets
+
+procedure(GLTf_menuCmdPresets()
+  let((raw result)
+    raw = GLTi_assocGet('cmdPresets GLTv_config)
+    when(listp(raw)
+      foreach(r raw
+        when(listp(r)
+          result = append1(result r)
+        )
+      )
+    )
+    result
+  )
+)
 ;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
 
 ;; 内部：构造菜单节点
@@ -158,7 +172,7 @@ procedure(GLTf_initSystemItems()
 procedure(GLTf_refreshCmdItems()
   let((reg presets cmdItems)
     reg = GLTi_assocGet('menuItems GLTv_registry)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_menuCmdPresets()
     cmdItems = nil
     when(presets
       foreach(p presets
@@ -186,7 +200,7 @@ procedure(GLTf_refreshCmdItems()
 ;;       3) 执行文件 → 成功计数+1
 procedure(GLTf_menuCmdCallback(cmdPath)
   prog((presets entry found answer)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_menuCmdPresets()
     ; 查找对应 preset
     found = nil
     foreach(p presets
@@ -244,7 +258,7 @@ procedure(GLTf_menuCmdCallback(cmdPath)
 ;; 内部：查找 cmd preset 条目
 procedure(GLTf_menuFindCmdEntry(cmdPath)
   let((presets found)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_menuCmdPresets()
     found = nil
     foreach(p presets
       when(GLTi_strEqual(GLTi_assocGet('path p) cmdPath)
@@ -260,7 +274,7 @@ procedure(GLTf_menuFindCmdEntry(cmdPath)
 ;; 内部：更新 cmd preset 条目（计数变化或时间变化）
 procedure(GLTf_menuUpdateCmdEntry(cmdPath incrementCount newMtime)
   let((presets newPresets)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_menuCmdPresets()
     newPresets = nil
     foreach(p presets
       if(GLTi_strEqual(GLTi_assocGet('path p) cmdPath) then

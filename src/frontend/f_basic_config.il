@@ -2,6 +2,25 @@
 ;;
 ;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il、f_widget_wrappers.il
 ;; 持有数据：GLTv_config.cacheDir、GLTv_config.logConfig
+
+procedure(GLTf_cacheDirDefault()
+  "./cache/"
+)
+procedure(GLTf_cacheDirEffective()
+  let((value)
+    value = GLTi_assocGet('cacheDir GLTv_config)
+    if(GLTi_pathIsValid(value) then
+      value
+    else
+      GLTf_cacheDirDefault()
+    )
+  )
+)
+procedure(GLTf_logFilePathEffective()
+  GLTi_assocGet('logFilePath
+    GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
+)
+
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
   let((path existsResult)
     path = GLTi_assocGet('configFilePath GLTv_bootstrap)
@@ -21,12 +40,12 @@ procedure(GLTf_configFileViewButtonCB(o_field g_scope)
 )
 procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
-    t_latestTextValue GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
+    t_latestTextValue GLTf_cacheDirEffective() "Invalid path format")
   t
 )
 procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
-    savedValue = GLTi_assocGet('cacheDir GLTv_config)
+    savedValue = GLTf_cacheDirEffective()
     finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t savedValue
       "Cache dir invalid, reverted to saved")
     GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
@@ -35,7 +54,7 @@ procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
 )
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((savedValue)
-    savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
+    savedValue = GLTf_logFilePathEffective()
     GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
       t_latestTextValue savedValue "Invalid path format")
     t
@@ -43,7 +62,7 @@ procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
 )
 procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
-    savedValue = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
+    savedValue = GLTf_logFilePathEffective()
     finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil savedValue
       "Log file path invalid, reverted to saved")
     GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
@@ -52,7 +71,7 @@ procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
 )
 procedure(GLTf_logViewButtonCB(o_field g_scope)
   let((logPath existsResult)
-    logPath = GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
+    logPath = GLTf_logFilePathEffective()
     existsResult = GLTi_fileExists(logPath)
     if(car(existsResult) && caddr(existsResult) then
       GLTi_writeLog('DEBUG sprintf(nil "Log file viewed: %s" logPath))
@@ -74,7 +93,7 @@ procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sou
       t
     else
       if(GLTi_strEqual(GLTi_strTrim(value) "") then
-        GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig GLTi_assocGet('defaults GLTv_bootstrap)))
+        GLTi_assocGet('maxLogLines GLTi_logConfigEffective(nil))
       else
         GLTi_writeLog('WARN sprintf(nil "Invalid maxLogLines input rejected: %s" value))
         nil

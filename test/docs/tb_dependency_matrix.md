@@ -31,7 +31,7 @@
 | `f_cmd_management_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`b_cmd`、`f_globals`、`f_widget_wrappers`、`f_cmd_management` | ● |
 | `f_window_lifecycle_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`b_script`、`b_persistence`、`b_cmd`、`f_globals`、`f_widget_wrappers`、`f_basic_config`、`f_cmd_management`、`f_window_lifecycle` | ● |
 | `f_bootstrap_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`b_persistence`、`b_script`、`f_globals`、`f_bootstrap`、`f_menu` | ● |
-| `f_ext_interface_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`b_persistence`、`f_globals`、`f_ext_interface`、`f_menu` | ● |
+| `f_ext_interface_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`b_persistence`、`f_globals`、`f_ext_interface`、`f_lite_plugin`、`f_plugin_storage`、`f_menu` | ● |
 | `f_menu_tb` | `u_string`、`u_path`、`u_list_assoc`、`b_file_io`、`b_log`、`f_globals`、`f_widget_wrappers`、`f_menu` | ● |
 | `f_special_promoted_tb` | 前端全链路 + `special_mock`（见文件头 load 区） | ● |
 

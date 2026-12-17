@@ -1,11 +1,71 @@
 ;; b_log.il — 日志输出模块
 ;;
-;; 职责：日志格式化、CIW/文件双通道输出、append 写入 + rename 轮转
-;; 依赖：u_string.il（GLTi_strEqual）, u_list_assoc.il（GLTi_assocGet）, u_path.il（GLTi_pathToAbsolute）
-;; 特许访问：GLTv_config.logConfig（直接读取全局日志配置）
-;; 读写全局：GLTv_logLineCount（当前日志文件行数计数器）
-;; 对外函数：
-;;   GLTi_writeLog(level, msg) — 写日志
+;; 职责：日志默认值归并、格式化、CIW/文件双通道输出、append 写入 + rename 轮转
+;; 依赖：u_string.il、u_list_assoc.il、u_path.il
+;; 特许访问：GLTv_config.logConfig；读写全局：GLTv_logLineCount
+;; 对外函数：GLTi_logConfigEffective(raw) — 合并默认值并校验日志子键
+;;           GLTi_writeLog(level, msg) — 写日志
+
+procedure(GLTi_logDefaultConfig()
+  list(
+    list('GLT_debug nil)
+    list('logFilePath "./GLT.log")
+    list('logToFile t)
+    list('logToCIW t)
+    list('maxLogLines 500)
+  )
+)
+
+;; 消费端归并：缺键/类型不匹配回退默认值，未知子键保留
+procedure(GLTi_logConfigEffective(raw)
+  let((merged entry key val)
+    merged = GLTi_logDefaultConfig()
+    when(listp(raw)
+      foreach(entry raw
+        when(listp(entry) && length(entry) >= 2
+          key = car(entry)
+          val = cadr(entry)
+          cond(
+            ((key == 'GLT_debug)
+              when(eq(val t) || eq(val nil)
+                merged = GLTi_assocSet('GLT_debug val merged)
+              )
+            )
+            ((key == 'logFilePath)
+              when(stringp(val)
+                merged = GLTi_assocSet('logFilePath val merged)
+              )
+            )
+            ((key == 'logToFile)
+              when(eq(val t) || eq(val nil)
+                merged = GLTi_assocSet('logToFile val merged)
+              )
+            )
+            ((key == 'logToCIW)
+              when(eq(val t) || eq(val nil)
+                merged = GLTi_assocSet('logToCIW val merged)
+              )
+            )
+            ((key == 'maxLogLines)
+              cond(
+                (fixp(val) && val >= 0
+                  merged = GLTi_assocSet('maxLogLines val merged)
+                )
+                (stringp(val) && pcreMatchp("^(0|[1-9][0-9]*)$" val)
+                  merged = GLTi_assocSet('maxLogLines atoi(val) merged)
+                )
+              )
+            )
+            (t
+              merged = GLTi_assocSet(key val merged)
+            )
+          )
+        )
+      )
+    )
+    merged
+  )
+)
 
 ;; 输入：level — 'ERROR / 'WARN / 'INFO / 'DEBUG，msg — 日志内容字符串
 ;; 输出：(success info) — 成功 (t "")，失败 (nil "<reason>")
@@ -19,21 +79,12 @@ procedure(GLTi_writeLog(level msg)
   prog((logSub logToFile logToCIW logFilePath maxLines debug
        timestamp formatted)
     ; ── 1. 读配置 ──
-    logSub = GLTi_assocGet('logConfig GLTv_config)
-    unless(logSub
-      return(list(nil "logConfig not found"))
-    )
+    logSub = GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
     logToFile   = GLTi_assocGet('logToFile logSub)
     logToCIW    = GLTi_assocGet('logToCIW logSub)
     logFilePath = GLTi_assocGet('logFilePath logSub)
     logFilePath = GLTi_pathToAbsolute(logFilePath)
     maxLines    = GLTi_assocGet('maxLogLines logSub)
-    unless(maxLines
-      maxLines = 0
-    )
-    when(stringp(maxLines)
-      maxLines = atoi(maxLines)
-    )
     debug       = GLTi_assocGet('GLT_debug logSub)
 
     ; ── 2. DEBUG 快速路径 ──

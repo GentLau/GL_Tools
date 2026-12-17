@@ -8,15 +8,42 @@
 ;;                GLTi_executeFile, GLTi_executeExpr）
 ;;       u_list_assoc.il（GLTi_assocGet, GLTi_assocSet）
 ;; 持有数据：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
+
+procedure(GLTf_cmdPresets()
+  let((raw result)
+    raw = GLTi_assocGet('cmdPresets GLTv_config)
+    when(listp(raw)
+      foreach(r raw
+        when(listp(r)
+          result = append1(result r)
+        )
+      )
+    )
+    result
+  )
+)
+procedure(GLTf_cmdSavePathDefault()
+  GLTi_cmdSavePathDefault()
+)
+procedure(GLTf_cmdSavePathEffective()
+  let((value)
+    value = GLTi_assocGet('cmdSavePath GLTv_config)
+    if(GLTi_pathIsValid(value) then
+      value
+    else
+      GLTf_cmdSavePathDefault()
+    )
+  )
+)
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
-    t_latestTextValue GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
+    t_latestTextValue GLTf_cmdSavePathEffective() "Invalid dir path format")
   t
 )
 procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
   let((savedValue finalValue)
-    savedValue = GLTi_assocGet('cmdSavePath GLTv_config)
+    savedValue = GLTf_cmdSavePathEffective()
     finalValue = GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField
       t savedValue "CMD save path invalid, reverted to saved")
     GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
@@ -92,7 +119,7 @@ procedure(GLTf_cmdAddButtonCB(o_field g_scope)
         GLTi_writeLog('DEBUG sprintf(nil "CMD add (singleFile): %s" GLTi_strTrim(content)))
         cmdInput = GLTf_buildCmdInput()
         opts = GLTf_buildAddOpts(t nil)
-        result = GLTi_addSingleFileCmd(GLTi_assocGet('cmdPresets GLTv_config) cmdInput opts)
+        result = GLTi_addSingleFileCmd(GLTf_cmdPresets() cmdInput opts)
         if(car(result) then
           GLTi_writeLog('INFO "CMD add (singleFile) ok")
         else
@@ -114,7 +141,7 @@ procedure(GLTf_cmdAddButtonCB(o_field g_scope)
         )
         GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField "")
         cmdInput = GLTf_buildCmdInput()
-        GLTf_cmdAddMultiFileRound(GLTi_assocGet('cmdPresets GLTv_config) cmdInput)
+        GLTf_cmdAddMultiFileRound(GLTf_cmdPresets() cmdInput)
       )
       ((mode == 'command)
         if(GLTi_strEqual(name "") then
@@ -126,8 +153,8 @@ procedure(GLTf_cmdAddButtonCB(o_field g_scope)
         cmdInput = GLTf_buildCmdInput()
         opts = GLTf_buildAddOpts(nil nil)
         result = GLTi_addCommandCmd(
-          GLTi_assocGet('cmdSavePath GLTv_config)
-          GLTi_assocGet('cmdPresets GLTv_config)
+          GLTf_cmdSavePathEffective()
+          GLTf_cmdPresets()
           cmdInput opts)
         if(car(result) then
           GLTi_writeLog('INFO "CMD add (command) ok")
@@ -162,7 +189,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil nil)
               result2 = GLTi_addSingleFileCmd(
-                GLTi_assocGet('cmdPresets GLTv_config) cmdInput opts)
+                GLTf_cmdPresets() cmdInput opts)
               GLTf_cmdAddHandleSingleResult(result2 mode)
             )
           )
@@ -177,7 +204,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil 'overwrite)
               result2 = GLTi_addSingleFileCmd(
-                GLTi_assocGet('cmdPresets GLTv_config) cmdInput opts)
+                GLTf_cmdPresets() cmdInput opts)
               GLTf_cmdAddHandleSingleResult(result2 mode)
             )
           )
@@ -192,7 +219,7 @@ procedure(GLTf_cmdAddHandleSingleResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil 'rename)
               result2 = GLTi_addSingleFileCmd(
-                GLTi_assocGet('cmdPresets GLTv_config) cmdInput opts)
+                GLTf_cmdPresets() cmdInput opts)
               GLTf_cmdAddHandleSingleResult(result2 mode)
             )
           )
@@ -303,8 +330,8 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil 'overwrite)
               result2 = GLTi_addCommandCmd(
-                GLTi_assocGet('cmdSavePath GLTv_config)
-                GLTi_assocGet('cmdPresets GLTv_config)
+                GLTf_cmdSavePathEffective()
+                GLTf_cmdPresets()
                 cmdInput opts)
               GLTf_cmdAddHandleCommandResult(result2 mode)
             )
@@ -321,8 +348,8 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil nil)
               result2 = GLTi_addCommandCmd(
-                GLTi_assocGet('cmdSavePath GLTv_config)
-                GLTi_assocGet('cmdPresets GLTv_config)
+                GLTf_cmdSavePathEffective()
+                GLTf_cmdPresets()
                 cmdInput opts)
               GLTf_cmdAddHandleCommandResult(result2 mode)
             )
@@ -384,7 +411,7 @@ procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
-      presets = GLTi_assocGet('cmdPresets GLTv_config)
+      presets = GLTf_cmdPresets()
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
       selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
@@ -430,7 +457,7 @@ procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
     when(row
       name = nth(2 row)
       path = nth(3 row)
-      presets = GLTi_assocGet('cmdPresets GLTv_config)
+      presets = GLTf_cmdPresets()
       entry = nil
       foreach(p presets
         when(GLTi_strEqual(GLTi_assocGet('name p) name) && GLTi_strEqual(GLTi_assocGet('path p) path)
@@ -460,7 +487,7 @@ procedure(GLTf_cmdPresetsReportFieldDoubleClickCB(fieldName itemIndex)
 )
 procedure(GLTf_cmdPresetsReportFieldRefresh()
   let((presets data)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_cmdPresets()
     data = nil
     foreach(p presets
       data = append1(data list(
@@ -496,7 +523,7 @@ procedure(GLTf_cmdAllMenuEnabled(presets)
 
 procedure(GLTf_cmdRefreshButtonCB(o_field g_scope)
   let((presets newPresets)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_cmdPresets()
     newPresets = nil
     foreach(p presets
       let((mtimeResult newMtime)
@@ -522,7 +549,7 @@ procedure(GLTf_cmdInsertToMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
-      presets = GLTi_assocGet('cmdPresets GLTv_config)
+      presets = GLTf_cmdPresets()
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
       selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
@@ -551,7 +578,7 @@ procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
   let((selected presets choices selPresets newPresets)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
-      presets = GLTi_assocGet('cmdPresets GLTv_config)
+      presets = GLTf_cmdPresets()
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
       selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       newPresets = nil
@@ -578,7 +605,7 @@ procedure(GLTf_cmdRemoveFromMenuButtonCB(o_field g_scope)
 
 procedure(GLTf_cmdToggleAllButtonCB(o_field g_scope)
   let((presets allEnabled newPresets)
-    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    presets = GLTf_cmdPresets()
     allEnabled = GLTf_cmdAllMenuEnabled(presets)
     newPresets = nil
     foreach(p presets
@@ -596,10 +623,13 @@ procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
   let((selected presets choices selPresets scripts dups path)
     selected = GLTf_reportSelected('tabPage_CMD_Management 'cmdPresetsReportField)
     if(selected && length(selected) > 0 then
-      presets = GLTi_assocGet('cmdPresets GLTv_config)
+      presets = GLTf_cmdPresets()
       choices = GLTf_reportChoices('tabPage_CMD_Management 'cmdPresetsReportField)
       selPresets = GLTf_selectedRecords(selected choices presets '(name path) '(2 3))
       scripts = GLTi_assocGet('skillScripts GLTv_config)
+      unless(listp(scripts)
+        scripts = nil
+      )
       dups = nil
       foreach(p presets
         let((found)

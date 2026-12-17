@@ -4,7 +4,7 @@ build.py — GL_Tools 唯一装配源（一键构建 + 部署到 WSL）
 
 功能：
   1. 按 ORDER 装配核心源文件 → release/GL_Tools.il
-  2. 末尾追加自动初始化块（load 后自动找同目录 config.cfg 启动）
+  2. 末尾追加自动初始化块（预埋 loaderFilePath；GLT_init 零参按工作目录定位 GLT_config.dat）
   3. 复制到指定位置（可多个目标）
 
 用法：
@@ -48,6 +48,8 @@ ORDER = [
     ("frontend/f_cmd_management.il", None),
     ("frontend/f_menu.il", None),
     ("frontend/f_ext_interface.il", None),
+    ("frontend/f_lite_plugin.il", None),
+    ("frontend/f_plugin_storage.il", None),
     ("frontend/f_window_lifecycle.il", None),
     ("frontend/f_bootstrap.il", None),
 ]

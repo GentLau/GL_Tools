@@ -10,19 +10,24 @@
 ;; 按 (name, path) 键用旧 cmdPresets 的运行期字段覆盖新列表
 procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
   let((result old)
+    when(!listp(newPresets) newPresets = nil)
+    when(!listp(oldPresets) oldPresets = nil)
     foreach(p newPresets
-      old = nil
-      foreach(o oldPresets
-        when(GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
-             GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
-          old = o
+      when(listp(p)
+        old = nil
+        foreach(o oldPresets
+          when(listp(o) &&
+               GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
+               GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
+            old = o
+          )
         )
+        result = append1(result
+          if(old then
+            GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
+              GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
+          else p))
       )
-      result = append1(result
-        if(old then
-          GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
-            GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
-        else p))
     )
     result
   )
@@ -57,8 +62,8 @@ procedure(GLTf_openConfigForm()
           GLTv_config = GLTf_mergeDiskConfig(caddr(loadResult) GLTv_config)
           GLTi_writeLog('DEBUG "Config form created, config loaded fresh")
         else
-          GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
-          GLTi_writeLog('INFO "Config form created, using defaults")
+          GLTv_config = nil
+          GLTi_writeLog('INFO "Config form created, using consumer defaults")
         )
       else
         GLTi_writeLog('WARN "Config form created, load failed")
@@ -71,9 +76,8 @@ procedure(GLTf_openConfigForm()
 )
 
 procedure(GLTf_createConfigForm()
-  let((defaults logDefaults tabFields page1Fields page2Fields page3Fields)
-    defaults = GLTi_assocGet('defaults GLTv_bootstrap)
-    logDefaults = GLTi_assocGet('logConfig defaults)
+  let((logDefaults tabFields page1Fields page2Fields page3Fields)
+    logDefaults = GLTi_logConfigEffective(nil)
 
     ; === Page1: Basic Config ===
     page1Fields = list(
@@ -237,30 +241,26 @@ procedure(GLTf_createConfigForm()
   )
 )
 
-;; 将 GLTv_config 中的数据回填到三页全部控件
+;; 将 GLTv_config 中消费方关心的值回填到三页控件（缺键/类型错误由消费端回退默认）
 procedure(GLTf_fillConfigForm()
-  ; Page1
   GLTf_fieldSet('tabPage_Basic_Config 'configFileField GLTi_assocGet('configFilePath GLTv_bootstrap))
-  GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTi_assocGet('cacheDir GLTv_config))
-  let((logSub)
-    logSub = GLTi_assocGet('logConfig GLTv_config)
-    unless(logSub
-      GLTi_writeLog('WARN "logConfig key missing during form fill"))
-    when(logSub
-      GLTf_fieldSet('tabPage_Basic_Config 'logFileField GLTi_assocGet('logFilePath logSub))
-      GLTf_fieldSet('tabPage_Basic_Config 'logToFileCheck GLTi_assocGet('logToFile logSub))
-      GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logSub))
-      GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField GLTi_assocGet('maxLogLines logSub))
+  GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTf_cacheDirEffective())
+  let((rawLog logSub)
+    rawLog = GLTi_assocGet('logConfig GLTv_config)
+    unless(listp(rawLog)
+      GLTi_writeLog('WARN "logConfig missing or invalid during form fill, using defaults")
     )
+    logSub = GLTi_logConfigEffective(rawLog)
+    GLTf_fieldSet('tabPage_Basic_Config 'logFileField GLTi_assocGet('logFilePath logSub))
+    GLTf_fieldSet('tabPage_Basic_Config 'logToFileCheck GLTi_assocGet('logToFile logSub))
+    GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logSub))
+    GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField GLTi_assocGet('maxLogLines logSub))
   )
-  ; Page2
   GLTf_sourceDirsReportFieldRefresh()
   GLTf_skillReportFieldRefresh()
   GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel "")
-  ; Page3
-  GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_assocGet('cmdSavePath GLTv_config))
+  GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTf_cmdSavePathEffective())
   GLTf_cmdPresetsReportFieldRefresh()
-  ; 初始禁用按钮
   GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeSourceButton nil)
   GLTf_fieldSetEnabled('tabPage_Skill_Management 'removeScriptButton nil)
   GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveButton nil)
@@ -269,24 +269,28 @@ procedure(GLTf_fillConfigForm()
   GLTf_fieldSetEnabled('tabPage_CMD_Management 'cmdRemoveFromMenuButton nil)
 )
 
-;; 从三页控件采集当前值，组装为 config 对象
+;; 从三页控件采集当前值；以内存配置为底，保留未知顶层键与 logConfig 未知子键
 procedure(GLTf_collectConfigData()
-  let((logSub)
-    logSub = GLTi_assocGet('logConfig GLTv_config)
-    list(
-      list('cacheDir GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField))
-      list('cmdSavePath GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField))
-      list('logConfig list(
-        list('GLT_debug GLTi_assocGet('GLT_debug logSub))
-        list('logFilePath GLTf_fieldRead('tabPage_Basic_Config 'logFileField))
-        list('logToFile GLTf_fieldRead('tabPage_Basic_Config 'logToFileCheck))
-        list('logToCIW GLTf_fieldRead('tabPage_Basic_Config 'logToCIWCheck))
-        list('maxLogLines atoi(GLTf_fieldRead('tabPage_Basic_Config 'maxLogLinesField)))
-      ))
-      list('skillSourceDirs GLTi_assocGet('skillSourceDirs GLTv_config))
-      list('skillScripts GLTi_assocGet('skillScripts GLTv_config))
-      list('cmdPresets GLTi_assocGet('cmdPresets GLTv_config))
-    )
+  let((config logNew maxRaw sources scripts presets)
+    config = if(listp(GLTv_config) then GLTv_config else nil)
+    logNew = GLTi_logConfigEffective(GLTi_assocGet('logConfig config))
+    logNew = GLTi_assocSet('logFilePath GLTf_fieldRead('tabPage_Basic_Config 'logFileField) logNew)
+    logNew = GLTi_assocSet('logToFile GLTf_fieldRead('tabPage_Basic_Config 'logToFileCheck) logNew)
+    logNew = GLTi_assocSet('logToCIW GLTf_fieldRead('tabPage_Basic_Config 'logToCIWCheck) logNew)
+    maxRaw = GLTf_fieldRead('tabPage_Basic_Config 'maxLogLinesField)
+    logNew = GLTi_assocSet('maxLogLines
+      if(stringp(maxRaw) && !GLTi_strEqual(GLTi_strTrim(maxRaw) "") then atoi(maxRaw) else maxRaw)
+      logNew)
+    sources = GLTi_assocGet('skillSourceDirs config)
+    scripts = GLTi_assocGet('skillScripts config)
+    presets = GLTi_assocGet('cmdPresets config)
+    config = GLTi_assocSet('cacheDir GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField) config)
+    config = GLTi_assocSet('cmdSavePath GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField) config)
+    config = GLTi_assocSet('logConfig logNew config)
+    config = GLTi_assocSet('skillSourceDirs if(listp(sources) then sources else nil) config)
+    config = GLTi_assocSet('skillScripts if(listp(scripts) then scripts else nil) config)
+    config = GLTi_assocSet('cmdPresets if(listp(presets) then presets else nil) config)
+    config
   )
 )
 
@@ -297,7 +301,7 @@ procedure(GLTf_valConfigField(fieldName value savedValue)
       let((str)
         str = if(stringp(value) then GLTi_strTrim(value) else "")
         if(GLTi_strEqual(str "") then savedValue
-          else if(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./") then str else savedValue)
+          else if(GLTi_pathIsValid(str) then str else savedValue)
         )
       )
     )
@@ -313,45 +317,36 @@ procedure(GLTf_valConfigField(fieldName value savedValue)
   )
 )
 
-;; 校验 config 对象各字段
+;; 校验 config 对象各消费字段，其余键原样保留
 procedure(GLTf_validateConfigData(config)
-  let((validatedConfig key val savedVal logSub)
+  let((validatedConfig key val savedVal savedLog logNew)
     validatedConfig = nil
+    savedLog = GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
     foreach(entry config
       key = car(entry)
       val = cadr(entry)
       cond(
-        ((key == 'cacheDir || key == 'cmdSavePath)
-          savedVal = GLTi_assocGet(key GLTv_config)
-          validatedConfig = cons(list(key GLTf_valConfigField(key val savedVal)) validatedConfig)
+        ((key == 'cacheDir)
+          validatedConfig = cons(list(key
+            GLTf_valConfigField(key val GLTf_cacheDirEffective())) validatedConfig)
+        )
+        ((key == 'cmdSavePath)
+          validatedConfig = cons(list(key
+            GLTf_valConfigField(key val GLTf_cmdSavePathEffective())) validatedConfig)
         )
         ((key == 'logConfig)
-          logSub = val
-          validatedConfig = cons(
-            list(
-              key
-              list(
-                list('GLT_debug GLTi_assocGet('GLT_debug logSub))
-                list('logFilePath
-                  GLTf_valConfigField(
-                    'logFilePath
-                    GLTi_assocGet('logFilePath logSub)
-                    GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config))
-                  )
-                )
-                list('logToFile GLTi_assocGet('logToFile logSub))
-                list('logToCIW GLTi_assocGet('logToCIW logSub))
-                list('maxLogLines
-                  GLTf_valConfigField(
-                    'maxLogLines
-                    GLTi_assocGet('maxLogLines logSub)
-                    GLTi_assocGet('maxLogLines GLTi_assocGet('logConfig GLTv_config))
-                  )
-                )
-              )
-            )
-            validatedConfig
-          )
+          logNew = GLTi_logConfigEffective(val)
+          logNew = GLTi_assocSet('logFilePath
+            GLTf_valConfigField('logFilePath
+              GLTi_assocGet('logFilePath logNew)
+              GLTi_assocGet('logFilePath savedLog))
+            logNew)
+          logNew = GLTi_assocSet('maxLogLines
+            GLTf_valConfigField('maxLogLines
+              GLTi_assocGet('maxLogLines logNew)
+              GLTi_assocGet('maxLogLines savedLog))
+            logNew)
+          validatedConfig = cons(list(key logNew) validatedConfig)
         )
         (t
           validatedConfig = cons(entry validatedConfig)
@@ -406,13 +401,13 @@ procedure(GLTf_submitCB(form)
 
         GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
-          GLTi_assocGet('cacheDir config) "Invalid path format")
+          GLTf_cacheDirEffective() "Invalid path format")
         GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
-          GLTi_assocGet('logFilePath GLTi_assocGet('logConfig config)) "Invalid path format")
+          GLTf_logFilePathEffective() "Invalid path format")
         GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
           GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
-          GLTi_assocGet('cmdSavePath config) "Invalid dir path format")
+          GLTf_cmdSavePathEffective() "Invalid dir path format")
 
         GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
@@ -434,17 +429,16 @@ procedure(GLTf_cancelCB(form)
 
 ;; Defaults 按钮回调
 procedure(GLTf_defaultsCB(form)
-  let((defaults logDefaults)
+  let((logDefaults)
     GLTi_writeLog('DEBUG "Defaults reset")
-    defaults = GLTi_assocGet('defaults GLTv_bootstrap)
-    logDefaults = GLTi_assocGet('logConfig defaults)
+    logDefaults = GLTi_logConfigEffective(nil)
 
-    GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTi_assocGet('cacheDir defaults))
+    GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTf_cacheDirDefault())
     GLTf_fieldSet('tabPage_Basic_Config 'logFileField GLTi_assocGet('logFilePath logDefaults))
     GLTf_fieldSet('tabPage_Basic_Config 'logToFileCheck GLTi_assocGet('logToFile logDefaults))
     GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logDefaults))
     GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField GLTi_assocGet('maxLogLines logDefaults))
-    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_assocGet('cmdSavePath defaults))
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTf_cmdSavePathDefault())
 
     GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
     GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
@@ -454,13 +448,13 @@ procedure(GLTf_defaultsCB(form)
 
     GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
-      GLTi_assocGet('cacheDir GLTv_config) "Invalid path format")
+      GLTf_cacheDirEffective() "Invalid path format")
     GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
-      GLTi_assocGet('logFilePath GLTi_assocGet('logConfig GLTv_config)) "Invalid path format")
+      GLTf_logFilePathEffective() "Invalid path format")
     GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
       GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
-      GLTi_assocGet('cmdSavePath GLTv_config) "Invalid dir path format")
+      GLTf_cmdSavePathEffective() "Invalid dir path format")
     t
   )
 )

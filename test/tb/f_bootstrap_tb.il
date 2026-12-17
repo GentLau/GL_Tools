@@ -1,6 +1,6 @@
 ;; ===================================================================
 ;; f_bootstrap_tb.il — Bootstrap 测试
-;; 覆盖：GLTi_defaultConfig / GLT_init(正常/空配/坏配) + 日志验证
+;; 覆盖：消费端日志默认值 / GLT_init(正常/空配/坏配/零参/相对路径) + 路径冻结 + 日志验证
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -70,7 +70,6 @@ procedure(TB_boot_setup_bootstrap()
   GLTv_bootstrap = list(
     list('configFilePath GLT_tb_cfgPath)
     list('loaderFilePath strcat(GLT_tb_envRoot "/src/loader.il"))
-    list('defaults GLTi_defaultConfig())
   )
 )
 procedure(TB_boot_verify_log(expectLoaded expectWarn expectEmpty)
@@ -79,7 +78,7 @@ procedure(TB_boot_verify_log(expectLoaded expectWarn expectEmpty)
     logContent = caddr(logResult)
     hasLoaded = index(logContent "Config loaded:")
     hasWarn   = index(logContent "Config load failed:")
-    hasEmpty  = index(logContent "Config empty, using defaults")
+    hasEmpty  = index(logContent "Config empty, using consumer defaults")
     hasMenu   = index(logContent "Menu rebuild enqueued")
     hasInit   = index(logContent "GL_Tools initialized")
     if(expectLoaded then TB_assert(hasLoaded "log: Config loaded")
@@ -138,6 +137,7 @@ procedure(TB_run_bootstrap()
   TB_test_GLT_init_normal()
   TB_test_GLT_init_empty()
   TB_test_GLT_init_bad()
+  TB_test_GLT_init_zeroArg()
   TB_test_piport_self_path()
   TB_boot_cleanup()
   printf("\n")
@@ -147,23 +147,16 @@ procedure(TB_run_bootstrap()
 
 procedure(TB_test_defaultConfig()
   TB_reset()
-  let((r ls)
-    r = GLTi_defaultConfig()
-    TB_assert(neq(r nil) "返回非nil")
+  let((ls)
+    ls = GLTi_logConfigEffective(nil)
     TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "GLTv_version正确")
-    TB_assert(GLTi_strEqual(cadr(assoc('cacheDir r)) "./cache/") "cacheDir")
-    TB_assert(GLTi_strEqual(cadr(assoc('cmdSavePath r)) "./cmd/") "cmdSavePath")
-    TB_assert(neq(assoc('logConfig r) nil) "has logConfig")
-    ls = cadr(assoc('logConfig r))
     TB_assert(GLTi_strEqual(cadr(assoc('logFilePath ls)) "./GLT.log") "logFilePath")
     TB_assert(cadr(assoc('logToFile ls)) "logToFile=t")
     TB_assert(cadr(assoc('logToCIW ls)) "logToCIW=t")
     TB_assert(eq(cadr(assoc('maxLogLines ls)) 500) "maxLogLines=500")
     TB_assert(eq(cadr(assoc('GLT_debug ls)) nil) "debug=nil")
-    TB_assert(eq(length(GLTi_assocGet('skillSourceDirs r)) 0) "sourceDirs初始空")
-    TB_assert(eq(length(GLTi_assocGet('skillScripts r)) 0) "scripts初始空")
-    TB_assert(eq(length(GLTi_assocGet('cmdPresets r)) 0) "cmdPresets初始空"))
-  TB_report("GLTi_defaultConfig")
+  )
+  TB_report("consumer log defaults")
 )
 
 ;; ── 正常配置：配置文件内含 logConfig debug=t ──
@@ -254,11 +247,11 @@ procedure(TB_test_GLT_init_empty()
   TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
   TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "fallback to default version")
 
-  ;; 默认值 logFilePath=./GLT.log，debug=t（DEBUG 不写），验证 INFO/WARN
+  ;; 消费端默认 logFilePath=./GLT.log 解析到配置目录
   let((logResult logContent)
-    logResult = GLTi_readFileContent("./GLT.log")
+    logResult = GLTi_readFileContent(strcat(GLT_tb_envRoot "/temp/GLT.log"))
     logContent = caddr(logResult)
-    TB_assert(index(logContent "Config empty, using defaults") "log: Config empty")
+    TB_assert(index(logContent "Config empty, using consumer defaults") "log: Config empty")
     TB_assert(index(logContent "GL_Tools initialized") "log: GL_Tools initialized")
     ;; 补3: 负向日志检查
     TB_assert(not(index(logContent "Config loaded:")) "log: no Config loaded")
@@ -287,15 +280,15 @@ procedure(TB_test_GLT_init_bad()
   TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "返回t")
   TB_assert(GLTi_strEqual(GLTv_version GLT_tb_version) "bad cfg -> default version")
 
-  ;; 默认值 logFilePath=./GLT.log，验证 WARN + INFO
+  ;; 消费端默认 logFilePath=./GLT.log 解析到配置目录
   let((logResult logContent)
-    logResult = GLTi_readFileContent("./GLT.log")
+    logResult = GLTi_readFileContent(strcat(GLT_tb_envRoot "/temp/GLT.log"))
     logContent = caddr(logResult)
     TB_assert(index(logContent "Config load failed:") "log: Config load failed")
     TB_assert(index(logContent "GL_Tools initialized") "log: GL_Tools initialized")
     ;; 补3: 负向日志检查
     TB_assert(not(index(logContent "Config loaded:")) "log: no Config loaded")
-    TB_assert(not(index(logContent "Config empty, using defaults")) "log: no Config empty")
+    TB_assert(not(index(logContent "Config empty, using consumer defaults")) "log: no Config empty")
   )
   ;; 补1: GLTv_bootstrap 检查
   TB_assert(neq(GLTi_assocGet('configFilePath GLTv_bootstrap) nil) "bootstrap: configFilePath")
@@ -303,6 +296,41 @@ procedure(TB_test_GLT_init_bad()
   ;; 补4: registry 检查
   TB_assert(neq(GLTi_assocGet('system GLTi_assocGet('menuItems GLTv_registry)) nil) "registry: system非空")
   TB_report("GLT_init(bad)")
+)
+
+procedure(TB_test_GLT_init_zeroArg()
+  printf("--- GLT_init 零参与相对路径 ---\n")
+  TB_reset()
+  TB_boot_setup_log_env()
+  let((oldCwd cwd subDir cfgPath)
+    oldCwd = getWorkingDir()
+    cwd = strcat(GLT_tb_envRoot "/temp/tb_boot_cwd")
+    subDir = strcat(cwd "/sub")
+    unless(isDir(cwd) createDir(cwd))
+    unless(isDir(subDir) createDir(subDir))
+    when(isFile(strcat(cwd "/GLT.log")) deleteFile(strcat(cwd "/GLT.log")))
+    changeWorkingDir(cwd)
+    GLTv_bootstrap = nil
+    GLTv_config = nil
+    TB_assert(eq(GLT_init() t) "zero-arg init returns t")
+    cfgPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+    TB_assert(GLTi_strEqual(cfgPath strcat(cwd "/GLT_config.dat"))
+      "zero-arg uses cwd/GLT_config.dat")
+    TB_assert(equal(GLTv_config nil) "missing default config leaves empty table")
+    changeWorkingDir("/tmp")
+    TB_assert(GLTi_strEqual(GLTi_pathToAbsolute("./x.il") strcat(cwd "/x.il"))
+      "relative resolution frozen to startup config dir")
+    changeWorkingDir(subDir)
+    GLTv_bootstrap = nil
+    GLTv_config = nil
+    TB_assert(eq(GLT_init("sub2/GLT_config.dat") t) "relative path init returns t")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap)
+      strcat(subDir "/sub2/GLT_config.dat"))
+      "relative init path anchored to startup cwd")
+    changeWorkingDir(oldCwd)
+    when(isFile(strcat(cwd "/GLT.log")) deleteFile(strcat(cwd "/GLT.log")))
+  )
+  TB_report("GLT_init(zeroArg/relative)")
 )
 
 TB_run_bootstrap()

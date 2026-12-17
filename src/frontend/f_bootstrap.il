@@ -1,72 +1,71 @@
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
-;; 职责：接收启动参数、准备默认值、启动时加载配置、启动时加载脚本、初始化菜单
-;; 依赖：b_persistence.il（GLTi_loadConfig）
-;;       b_script.il（GLTi_loadScripts）
+;; 职责：零参/可选路径初始化、固化配置绝对路径、加载通用配置、启动脚本与菜单
+;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
-;; 输入：configFilePath — 配置文件绝对路径，loaderFilePath — 可选，不传则取 GLTv_bootstrap 预埋值
-;; 输出：t / nil
-;; 功能：系统初始化主流程：
-;;   0. reload 检测（bootstrap 已有 configFilePath → 仅刷新菜单）
-;;   1. 补齐 bootstrap 结构
-;;   2. 加载配置（失败用默认值）
-;;   3. 初始化菜单注册表（先于脚本加载，保证内置项就位）
-;;   4. 加载已启用脚本（插件追加到已有注册表）
-;;   5. 重建菜单对象并插入 CIW（异步，等 CIW 就绪）
-;; 此为外部调用的唯一初始化入口
-procedure(GLT_init(configFilePath @optional loaderFilePath)
-  prog((loadResult)
-    ; 0. 检查是否已初始化——bootstrap 中已有 configFilePath 则仅刷新菜单
-    when(GLTv_bootstrap && GLTi_assocGet('configFilePath GLTv_bootstrap)
+;; 输入：configFilePath — 可选配置文件路径；loaderFilePath — 可选工具自身路径
+;; 输出：恒返回 t
+;; 功能：首次调用时按启动工作目录固化配置绝对路径；重复调用仅刷新菜单（幂等）
+procedure(GLT_init(@optional configFilePath loaderFilePath)
+  prog((loadResult configPath loaderPath cwd)
+    when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
+         GLTi_assocGet('configFilePath GLTv_bootstrap)
       GLTf_initSystemItems()
       GLTf_refreshCmdItems()
       GLTf_rebuildMenu()
       GLTi_writeLog('INFO "GL_Tools re-initialized (menu refreshed)")
       return(t)
     )
-    ; loaderFilePath 默认取预埋值
-    unless(loaderFilePath
-      loaderFilePath = GLTi_assocGet('loaderFilePath GLTv_bootstrap)
-      GLTi_writeLog('DEBUG sprintf(nil "loaderFilePath defaulted from bootstrap: %L" loaderFilePath))
+    when(!boundp('GLTv_bootstrap)
+      GLTv_bootstrap = nil
     )
-    ; 1. 构建 bootstrap 结构
+    loaderPath = loaderFilePath
+    unless(stringp(loaderPath) && strlen(loaderPath) > 0
+      loaderPath = if(GLTv_bootstrap then
+        GLTi_assocGet('loaderFilePath GLTv_bootstrap)
+      else
+        nil)
+    )
+    cwd = getWorkingDir()
+    if(stringp(configFilePath) && !GLTi_strEqual(configFilePath "") then
+      configPath = GLTi_pathResolveFrom(configFilePath cwd)
+    else
+      configPath = GLTi_pathJoin(cwd "GLT_config.dat")
+    )
     GLTv_bootstrap = list(
-      list('configFilePath configFilePath)
-      list('loaderFilePath loaderFilePath)
-      list('defaults GLTi_defaultConfig())
+      list('configFilePath configPath)
+      list('loaderFilePath loaderPath)
     )
-    ; 2. 从磁盘加载配置（失败用默认值）
-    loadResult = GLTi_loadConfig(configFilePath)
+    loadResult = GLTi_loadConfig(configPath)
     if(car(loadResult) then
       if(caddr(loadResult) then
         GLTv_config = caddr(loadResult)
-        GLTi_writeLog('DEBUG sprintf(nil "Config loaded: %s" configFilePath))
+        GLTi_writeLog('DEBUG sprintf(nil "Config loaded: %s" configPath))
       else
-        GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
-        GLTi_writeLog('INFO "Config empty, using defaults")
+        GLTv_config = nil
+        GLTi_writeLog('INFO "Config empty, using consumer defaults")
       )
     else
-      GLTv_config = GLTi_assocGet('defaults GLTv_bootstrap)
-      GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using defaults" cadr(loadResult)))
+      GLTv_config = nil
+      GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using consumer defaults"
+        cadr(loadResult)))
     )
-    ; 3. 初始化 system + cmd 栏（先于脚本加载，保证内置项就位后插件再追加）
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()
-    ; 4. 加载所有已启用脚本（插件 GLT_addMenuItem 追加到已有注册表）
-    let((loadResult2)
+    let((loadResult2 scripts)
       loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil
         GLTi_assocGet('loadedPaths GLTv_registry))
       when(car(loadResult2)
         GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult2) GLTv_registry)
-        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d" length(GLTi_assocGet('skillScripts GLTv_config))))
+        scripts = GLTi_assocGet('skillScripts GLTv_config)
+        GLTi_writeLog('INFO sprintf(nil "Scripts loaded: %d"
+          if(listp(scripts) then length(scripts) else 0)))
       )
     )
-    ; 5. 重建菜单对象并插入 CIW
     hiEnqueueCmd("GLTf_rebuildMenu()")
     GLTi_writeLog('DEBUG "Menu rebuild enqueued")
-    ; 6. 初始化完成
     GLTi_writeLog('INFO "GL_Tools initialized")
     return(t)
   )

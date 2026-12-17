@@ -12,13 +12,17 @@ procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
   let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount)
     allFiles = nil
     existingPaths = nil
+    when(!listp(sourceDirs) sourceDirs = nil)
+    when(!listp(existingScripts) existingScripts = nil)
     scannedCount = 0
     skippedCount = 0
     foreach(script existingScripts
-      existingPaths = cons(GLTi_assocGet('path script) existingPaths)
+      when(listp(script)
+        existingPaths = cons(GLTi_assocGet('path script) existingPaths)
+      )
     )
     foreach(dir sourceDirs
-      when(GLTi_assocGet('enabled dir)
+      when(listp(dir) && GLTi_assocGet('enabled dir)
         let((dirPath dirFiles)
           dirPath = GLTi_pathToAbsolute(GLTi_assocGet('path dir))
           dirFiles = errset(getDirFiles(dirPath) nil)
@@ -84,10 +88,11 @@ procedure(GLTi_loadScripts(scriptList forceReload loadedPaths)
   let((failures newLoadedPaths path absPath enabled loadResult errInfo reason)
     failures = nil
     newLoadedPaths = loadedPaths
+    when(!listp(scriptList) scriptList = nil)
     foreach(script scriptList
-      enabled = GLTi_assocGet('enabled script)
-      path = GLTi_assocGet('path script)
-      when(enabled
+      enabled = if(listp(script) then GLTi_assocGet('enabled script) else nil)
+      path = if(listp(script) then GLTi_assocGet('path script) else nil)
+      when(enabled && stringp(path) && strlen(path) > 0
         absPath = GLTi_pathToAbsolute(path)
         if(forceReload || !member(absPath newLoadedPaths) then
           loadResult = errset(load(absPath) nil)

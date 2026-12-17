@@ -322,17 +322,22 @@ procedure(GLT_tb_test_writeLog_dual_channel()
 )
 
 ;; ===================================================================
-;; 11. logConfig 缺失 — 返回错误
+;; 11. logConfig 缺失 — 使用消费端默认值
 ;; ===================================================================
 
 procedure(GLT_tb_test_writeLog_no_logConfig()
   printf("=== GLTi_writeLog no logConfig ===\n")
-  let((result)
+  let((result defaultLog)
+    defaultLog = strcat(GLT_tb_envRoot "/temp/GLT.log")
+    when(isFile(defaultLog) deleteFile(defaultLog))
+    GLTv_bootstrap = list(list('configFilePath strcat(GLT_tb_envRoot "/temp/tb_log_default.cfg")))
     GLTv_config = nil
     GLTv_logLineCount = nil
     result = GLTi_writeLog('INFO "no config")
-    TB_assert(equal(car(result) nil) "no config: returns nil")
-    TB_assert(equal(GLTi_strEqual(cadr(result) "logConfig not found") t) "no config: error msg")
+    TB_assert(equal(car(result) t) "no config: defaults allow logging")
+    TB_assert(equal(GLTi_strEqual(cadr(result) "") t) "no config: empty info")
+    TB_assert(isFile(defaultLog) "no config: default relative log path written under config dir")
+    when(isFile(defaultLog) deleteFile(defaultLog))
   )
   TB_report("GLT_tb_test_writeLog_no_logConfig")
 )

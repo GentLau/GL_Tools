@@ -70,12 +70,28 @@ unless(boundp('GLT_init)
 unless(boundp('GLT_addMenuItem)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_ext_interface.il"))
 )
+unless(boundp('GLTf_invalidateLitePluginFormsInTree)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_lite_plugin.il"))
+)
 
 TB_promoted_configPath = "/tmp/glt_promoted_tb_config.il"
 TB_promoted_loaderPath = "/tmp/glt_promoted_loader.il"
 
 procedure(TB_promotedBuildDefaults()
-  GLTi_defaultConfig()
+  list(
+    list('cacheDir "./cache/")
+    list('cmdSavePath "./cmd/")
+    list('logConfig list(
+      list('GLT_debug nil)
+      list('logFilePath "./GLT.log")
+      list('logToFile t)
+      list('logToCIW t)
+      list('maxLogLines 500)
+    ))
+    list('skillSourceDirs nil)
+    list('skillScripts nil)
+    list('cmdPresets nil)
+  )
 )
 
 procedure(TB_promotedBuildConfig(cacheDir cmdSavePath)
@@ -100,7 +116,6 @@ procedure(TB_resetPromotedState()
   GLTv_bootstrap = list(
     list('configFilePath TB_promoted_configPath)
     list('loaderFilePath TB_promoted_loaderPath)
-    list('defaults TB_promotedBuildDefaults())
   )
   GLTv_config = TB_promotedBuildDefaults()
   GLTv_windowForm = 'TB_fakeForm

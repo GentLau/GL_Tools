@@ -109,12 +109,36 @@ procedure(GLTi_pathStripExt(path)
 )
 
 ;; 输入：path — 路径字符串
+;; 输出：基于 baseDir 解析非绝对路径后的绝对路径字符串
+;; 功能：剥离前导 ./ 后与 baseDir 拼接；绝对路径原样返回
+procedure(GLTi_pathResolveFrom(path baseDir)
+  let((p base rel)
+    p = if(stringp(path) then path else "")
+    cond(
+      (GLTi_strEqual(p "") "")
+      (GLTi_strStartsWith(p "/") p)
+      (t
+        base = if(stringp(baseDir) then baseDir else "")
+        rel = p
+        while(GLTi_strStartsWith(rel "./")
+          rel = substring(rel 3)
+        )
+        GLTi_pathJoin(base rel)
+      )
+    )
+  )
+)
+
+;; 输入：path — 路径字符串
 ;; 输出：若以 ./ 开头则拼入 config 文件目录返回绝对路径，否则原样返回
 ;; 特许读取：GLTv_bootstrap.configFilePath
 procedure(GLTi_pathToAbsolute(path)
   let((configPath dir)
     if(GLTi_strStartsWith(path "./") then
-      configPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
+      configPath = if(boundp('GLTv_bootstrap) then
+        GLTi_assocGet('configFilePath GLTv_bootstrap)
+      else
+        nil)
       dir = GLTi_pathParent(configPath)
       when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
         dir = "/"

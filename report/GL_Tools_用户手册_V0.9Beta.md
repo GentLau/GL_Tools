@@ -45,7 +45,7 @@
 | 场景 | 如何使用 |
 |------|---------|
 | 日常 EDA 脚本集合 | 将多个脚本目录加入源目录，Scan 后统一管理加载 |
-| 项目切换 | 维护不同的 `.cfg` 配置文件，启动 Virtuoso 时指定不同配置 |
+| 项目切换 | 维护不同的 `.dat` 配置文件，启动 Virtuoso 时指定不同配置 |
 | 快捷命令入口 | 把常用 `load` 路径或 SKILL 表达式做成 CMD 预设，菜单一键执行 |
 | 团队工具分发 | 第三方工具通过插件接口挂载到 GL_Tools 菜单，随脚本加载自动出现 |
 
@@ -64,10 +64,10 @@
 
 ```lisp
 loadi("/path/to/GL_Tools.il")
-GLT_init("/path/to/your/GLT_config.cfg")
+GLT_init()
 ```
 
-`GLT_init` 的参数是配置文件的完整路径，加载时会自动把装配体自身路径登记好，无需额外参数。
+零参 `GLT_init()` 会自动使用当前工作目录下的 `GLT_config.dat`；也可显式传入配置文件路径（如 `GLT_init("/path/to/your/GLT_config.dat")`）。加载时会自动把装配体自身路径登记好，无需额外参数。
 
 > **提示**：也可以将上述两行加入你的 `~/.cdsinit` 文件，每次启动 Virtuoso 时自动加载 GL_Tools。菜单项通过延时机制注册，确保在 GUI 事件循环启动后正确挂载。
 
@@ -89,7 +89,7 @@ GLT_init("/path/to/your/GLT_config.cfg")
 
 初始化成功后，CIW 日志中会打印 `GL_Tools initialized`，同时 CIW 菜单栏末尾出现 **GL_Tools** 下拉菜单。
 
-> **注意**：同一 Virtuoso 会话内重复执行 `GLT_init`（无论传什么路径）只会刷新菜单，**不会切换配置文件**。切换配置需要重启 Virtuoso 后指定新的 `.cfg` 路径。
+> **注意**：同一 Virtuoso 会话内重复执行 `GLT_init`（无论传什么路径）只会刷新菜单，**不会切换配置文件**。切换配置需要重启 Virtuoso 后指定新的 `.dat` 路径。
 
 ---
 
@@ -116,7 +116,7 @@ GLT_init("/path/to/your/GLT_config.cfg")
 
 ```
 ┌─ File Paths ──────────────────────────────────┐
-│ Config File: [/path/to/config.cfg    ]  [View]│
+│ Config File: [/path/to/GLT_config.dat ]  [View]│
 │ Cache Dir:   [/path/to/cache      ] [Browse]  │
 │ [cache dir hint text                     ]    │
 └────────────────────────────────────────────────┘
@@ -357,15 +357,15 @@ Run 按钮按内容自动判定模式：文件路径逐行 `load`（每行结果
 
 ## 五、配置文件
 
-GL_Tools 的所有设置、脚本列表和 CMD 预设都保存在 `.cfg` 配置文件中。你可以在不同项目间维护多套配置：
+GL_Tools 的所有设置、脚本列表和 CMD 预设都保存在 `.dat` 配置文件中。你可以在不同项目间维护多套配置：
 
 ```lisp
 ; 项目 A 的 .cdsinit：
 loadi("/share/gltools/GL_Tools.il")
-GLT_init("/home/user/project_a/GLT_config.cfg")
+GLT_init("/home/user/project_a/GLT_config.dat")
 
 ; 项目 B 的 .cdsinit：
-GLT_init("/home/user/project_b/GLT_config.cfg")
+GLT_init("/home/user/project_b/GLT_config.dat")
 ```
 
 > **注意**：
@@ -409,11 +409,11 @@ A: 检查脚本文件是否存在、路径是否正确。若加载失败，CIW �
 
 ### Q: 配置文件被手动改坏了怎么办？
 
-A: 删除或重命名配置文件，重启 Virtuoso 后重新执行 `GLT_init("新路径.cfg")` 会用默认值创建全新配置。
+A: 删除或重命名配置文件，重启 Virtuoso 后重新执行 `GLT_init("新路径.dat")` 会用默认值创建全新配置。
 
 ### Q: 如何在不同项目间切换配置？
 
-A: 维护多个 `.cfg` 文件，在 `.cdsinit` 中指定不同路径。注意：同一会话内重复 `GLT_init` 不会切换配置，切换前需重启 Virtuoso。
+A: 维护多个 `.dat` 文件，在 `.cdsinit` 中指定不同路径。注意：同一会话内重复 `GLT_init` 不会切换配置，切换前需重启 Virtuoso。
 
 ### Q: 日志文件会不会无限变大？
 

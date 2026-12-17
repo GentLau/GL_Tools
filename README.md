@@ -34,8 +34,10 @@
 
 ```lisp
 loadi("/path/to/GL_Tools.il")
-GLT_init("/path/to/GLT_config.cfg")
+GLT_init()
 ```
+
+零参 `GLT_init()` 以当前工作目录为配置锚点，自动使用 `<当前工作目录>/GLT_config.dat`；也可以显式传入配置文件路径（如 `GLT_init("/path/to/GLT_config.dat")`）。
 
 也可以将上述两行加入 `~/.cdsinit`，随 Virtuoso 启动自动加载。
 

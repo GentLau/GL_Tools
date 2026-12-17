@@ -1,84 +1,13 @@
-;; b_persistence.il — 主配置与轻量化数据注册表持久化
+;; b_persistence.il — 通用 S-expression KV 持久化引擎
 ;;
-;; 职责：具名主配置读写、S-expression 语法预检、GLT_registry.dat 读写
+;; 职责：为任意 (key value) 配置文件提供统一的读取、类型校验、序列化与原子落盘；
+;;       不绑定业务键，未知键原样保留。主配置与 GLT_registry.dat 共用本引擎但物理分文件。
 ;; 依赖：u_string.il、u_list_assoc.il、u_path.il、b_file_io.il
-;; 对外函数：
-;;   GLTi_defaultConfig()                     — 默认主配置
-;;   GLTi_loadConfig(configFilePath)          — 加载主配置
-;;   GLTi_saveConfig(configFilePath, config)  — 保存主配置
-;;   GLTi_configCachePath(configFilePath, cacheDir) — 解析共享缓存目录
-;;   GLTi_dataRegistryPath(configFilePath)    — 推导 GLT_registry.dat 路径
-;;   GLTi_dataRegistryValueValid(value)       — 可序列化值白名单校验
-;;   GLTi_dataRegistryLoad(configFilePath)    — 读取数据注册表
-;;   GLTi_dataRegistrySave(configFilePath, entries) — 保存数据注册表
-
-;; ---------- 默认配置 ----------
-procedure(GLTi_defaultLogConfig()
-  list(
-    list('GLT_debug nil)
-    list('logFilePath "./GLT.log")
-    list('logToFile t)
-    list('logToCIW t)
-    list('maxLogLines 500)
-  )
-)
-procedure(GLTi_defaultConfig()
-  list(
-    list('cacheDir "./cache/")
-    list('cmdSavePath "./cmd/")
-    list('logConfig GLTi_defaultLogConfig())
-    list('skillSourceDirs nil)
-    list('skillScripts nil)
-    list('cmdPresets nil)
-  )
-)
-
-;; ---------- 配置读取/写入辅助 ----------
-
-;; 以默认 logConfig 为底，只覆盖已知日志子键
-procedure(GLTi_mergeLogConfig(value)
-  let((merged entry)
-    merged = GLTi_defaultLogConfig()
-    when(listp(value)
-      foreach(entry value
-        when(listp(entry) && length(entry) >= 2 &&
-             member(car(entry) '(GLT_debug logFilePath logToFile logToCIW maxLogLines))
-          merged = GLTi_assocSet(car(entry) cadr(entry) merged)
-        )
-      )
-    )
-    merged
-  )
-)
-
-;; 取记录中指定键（缺失补 nil），丢弃未知字段
-procedure(GLTi_configRecordProject(record keys)
-  let((result)
-    foreach(key keys
-      result = append1(result list(key GLTi_assocGet(key record)))
-    )
-    result
-  )
-)
-
-;; 投影列表中的每条记录
-procedure(GLTi_configListProject(records keys)
-  let((result)
-    when(listp(records)
-      foreach(entry records
-        when(listp(entry)
-          result = append1(result GLTi_configRecordProject(entry keys))
-        )
-      )
-    )
-    result
-  )
-)
 
 ;; 输入：filePath — S-expression 文件，label — 错误信息标签
 ;; 输出：(success info)
-;; 功能：字符串/转义/注释感知的括号配对预检，覆盖缺失括号、多余括号与未闭合字符串
-procedure(GLTi_persistencePrecheckSyntax(filePath label)
+;; 功能：字符串/转义/注释感知的括号配对预检
+procedure(GLTi_kvPrecheckSyntax(filePath label)
   prog((port readResult)
     port = nil
     readResult = errset(
@@ -131,69 +60,71 @@ procedure(GLTi_persistencePrecheckSyntax(filePath label)
   )
 )
 
-;; 输入：configFilePath — 配置文件路径
-;; 输出：(success info config)
-;;       文件不存在/为空返回 (t "" nil)；已有文件缺失 logConfig 或子键按默认值补齐
-;; 功能：读取具名主配置（内存与磁盘同构）。未知顶层键/记录字段忽略。
-procedure(GLTi_loadConfig(configFilePath)
-  prog((existsResult syntaxResult port readResult config hadAny expr key val)
-    existsResult = GLTi_fileExists(configFilePath)
-    if(car(existsResult) then
-      if(caddr(existsResult) then nil
-        else return(list(t "" nil))
-      )
-    else
+;; 可序列化值白名单：string/integer/float/bool/symbol 及递归纯 list
+procedure(GLTi_kvValueValid(value)
+  cond(
+    (stringp(value) t)
+    (numberp(value) t)
+    (symbolp(value) t)
+    (null(value) t)
+    (listp(value)
+      GLTi_kvValueValid(car(value)) &&
+      GLTi_kvValueValid(cdr(value))
+    )
+    (t nil)
+  )
+)
+
+;; 顶层 key：symbol 或非空字符串
+procedure(GLTi_kvKeyValid(key)
+  cond(
+    (stringp(key) strlen(GLTi_strTrim(key)) > 0)
+    (symbolp(key) t)
+    (t nil)
+  )
+)
+
+;; 输入：filePath — KV 文件路径，label — 错误信息标签
+;; 输出：(success info entries)；不存在/为空返回 (t "" nil)
+;; 功能：读取顶层 (key value) 表，保留全部键值与顺序；语法/结构错误返回可读原因
+procedure(GLTi_kvLoad(filePath label)
+  prog((existsResult syntaxResult port readResult entries expr key val)
+    existsResult = GLTi_fileExists(filePath)
+    unless(car(existsResult)
       return(list(nil cadr(existsResult) nil))
     )
-    syntaxResult = GLTi_persistencePrecheckSyntax(configFilePath "config")
+    unless(caddr(existsResult)
+      return(list(t "" nil))
+    )
+    syntaxResult = GLTi_kvPrecheckSyntax(filePath label)
     unless(car(syntaxResult)
       return(list(nil cadr(syntaxResult) nil))
     )
     port = nil
-    config = nil
-    hadAny = nil
+    entries = nil
     readResult = errset(
       unwindProtect(
         prog(()
-          port = infile(configFilePath)
-          unless(port return(list(nil "cannot open config file" nil)))
+          port = infile(filePath)
+          unless(port return(list(nil sprintf(nil "cannot open %s file" label) nil)))
           while(t
             expr = read(port)
             cond(
               (null(expr) return(t))
-              (expr == t nil)  ; read 对注释行返回 t
+              (expr == t nil)
               (t
                 unless(listp(expr) && length(expr) == 2
-                  return(list(nil "config syntax error" nil))
+                  return(list(nil sprintf(nil "%s syntax error: entry must be (key value)" label) nil))
                 )
                 key = car(expr)
                 val = cadr(expr)
-                hadAny = t
-                case(key
-                  ('cacheDir
-                    config = GLTi_assocSet('cacheDir val config)
-                  )
-                  ('cmdSavePath
-                    config = GLTi_assocSet('cmdSavePath val config)
-                  )
-                  ('logConfig
-                    config = GLTi_assocSet('logConfig GLTi_mergeLogConfig(val) config)
-                  )
-                  ('skillSourceDirs
-                    config = GLTi_assocSet('skillSourceDirs
-                      GLTi_configListProject(val '(path enabled)) config)
-                  )
-                  ('skillScripts
-                    config = GLTi_assocSet('skillScripts
-                      GLTi_configListProject(val '(enabled name path)) config)
-                  )
-                  ('cmdPresets
-                    config = GLTi_assocSet('cmdPresets
-                      GLTi_configListProject(val
-                        '(name path type menuEnabled reminderEnabled executionCount lastModifiedTime))
-                      config)
-                  )
+                unless(GLTi_kvKeyValid(key)
+                  return(list(nil sprintf(nil "%s syntax error: invalid key" label) nil))
                 )
+                unless(GLTi_kvValueValid(val)
+                  return(list(nil sprintf(nil "%s syntax error: unsupported value type" label) nil))
+                )
+                entries = append1(entries list(key val))
               )
             )
           )
@@ -205,71 +136,87 @@ procedure(GLTi_loadConfig(configFilePath)
     if(readResult then
       readResult = car(readResult)
       if(readResult == t then
-        when(hadAny && !assoc('logConfig config)
-          config = GLTi_assocSet('logConfig GLTi_defaultLogConfig() config)
-        )
-        return(list(t "" (if hadAny then config else nil)))
+        return(list(t "" entries))
       else
         return(readResult)
       )
     else
-      return(list(nil "config read failed" nil))
+      return(list(nil sprintf(nil "%s read failed" label) nil))
     )
   )
 )
 
-;; 输入：configFilePath — 配置文件路径，config — 具名主配置
+;; 输入：filePath — KV 文件路径，entries — list((key value), ...)，label — 错误标签
+;;       header — 可选文件头注释
 ;; 输出：(success info)
-;; 功能：递归创建父目录并按固定顶层键顺序写出；记录仅写规范字段（过滤运行期/未知字段）
-procedure(GLTi_saveConfig(configFilePath config)
-  prog((dirPath dirResult port writeOk cacheDir cmdSavePath logConfig sources scripts presets)
-    dirPath = GLTi_pathParent(configFilePath)
-    when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath configFilePath)
+;; 功能：校验可序列化类型后写临时文件并 rename 原子替换目标文件
+procedure(GLTi_kvSave(filePath entries label @optional header)
+  prog((dirPath dirResult tempPath writeOk renameOk port)
+    unless(listp(entries)
+      return(list(nil sprintf(nil "%s entries must be a list" label)))
+    )
+    foreach(entry entries
+      unless(listp(entry) && length(entry) == 2
+        return(list(nil sprintf(nil "%s entry must be (key value)" label)))
+      )
+      unless(GLTi_kvKeyValid(car(entry))
+        return(list(nil sprintf(nil "%s entry key is invalid" label)))
+      )
+      unless(GLTi_kvValueValid(cadr(entry))
+        return(list(nil "value is not serializable (unsupported type)"))
+      )
+    )
+    dirPath = GLTi_pathParent(filePath)
+    when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath filePath)
       dirResult = GLTi_ensureDirectory(dirPath)
       if(car(dirResult) then nil
         else return(list(nil cadr(dirResult)))
       )
     )
-    cacheDir = GLTi_assocGet('cacheDir config)
-    cmdSavePath = GLTi_assocGet('cmdSavePath config)
-    logConfig = GLTi_mergeLogConfig(GLTi_assocGet('logConfig config))
-    sources = GLTi_configListProject(GLTi_assocGet('skillSourceDirs config) '(path enabled))
-    scripts = GLTi_configListProject(GLTi_assocGet('skillScripts config) '(enabled name path))
-    presets = GLTi_configListProject(GLTi_assocGet('cmdPresets config)
-      '(name path type menuEnabled reminderEnabled executionCount lastModifiedTime))
+    tempPath = strcat(filePath ".tmp")
+    errset(deleteFile(tempPath) nil)
     port = nil
     writeOk = errset(
       unwindProtect(
         prog(()
-          port = outfile(configFilePath "w")
+          port = outfile(tempPath "w")
           if(port then nil else return(nil))
-          fprintf(port "; GL_Tools config — auto-generated, do not edit\n\n")
-          fprintf(port "(cacheDir %L)\n" cacheDir)
-          fprintf(port "(cmdSavePath %L)\n" cmdSavePath)
-          fprintf(port "(logConfig %L)\n" logConfig)
-          fprintf(port "(skillSourceDirs %L)\n" sources)
-          fprintf(port "(skillScripts %L)\n" scripts)
-          fprintf(port "(cmdPresets %L)\n" presets)
+          if(header then fprintf(port "%s" header))
+          foreach(entry entries
+            fprintf(port "(%L %L)\n" car(entry) cadr(entry))
+          )
           return(t)
         )
         prog(() when(port close(port)))
       )
       nil
     )
-    if(writeOk then
-      writeOk = car(writeOk)
-      if(writeOk then return(list(t ""))
-        else return(list(nil "cannot create config file"))
+    if(writeOk && car(writeOk) then
+      renameOk = errset(renameFile(tempPath filePath) nil)
+      if(renameOk && car(renameOk) then
+        return(list(t ""))
+      else
+        errset(deleteFile(tempPath) nil)
+        return(list(nil sprintf(nil "cannot replace %s file" label)))
       )
     else
-      return(list(nil "config write failed"))
+      errset(deleteFile(tempPath) nil)
+      return(list(nil sprintf(nil "cannot create %s file" label)))
     )
   )
 )
 
-;; 输入：configFilePath — 主配置文件路径，cacheDir — 生效配置中的缓存目录原串
-;; 输出：绝对化且带尾随 / 的路径字符串；无法解析返回 nil
-;; 功能：按配置文件目录解析 ./ 相对路径，不创建目录（由调用方按需创建）
+;; 主配置读写：与通用 KV 引擎同构，持久化层不做业务键白名单/默认值
+procedure(GLTi_loadConfig(configFilePath)
+  GLTi_kvLoad(configFilePath "config")
+)
+
+procedure(GLTi_saveConfig(configFilePath config)
+  GLTi_kvSave(configFilePath config "config"
+    "; GL_Tools config — auto-generated, do not edit\n\n")
+)
+
+;; 按配置文件目录解析 ./ 相对路径，不创建目录
 procedure(GLTi_configCachePath(configFilePath cacheDir)
   let((dir path)
     cond(
@@ -288,8 +235,6 @@ procedure(GLTi_configCachePath(configFilePath cacheDir)
   )
 )
 
-;; 轻量化数据注册表（GLT_registry.dat）
-
 ;; 推导主配置同目录下的 GLT_registry.dat 路径
 procedure(GLTi_dataRegistryPath(configFilePath)
   let((dir)
@@ -298,135 +243,5 @@ procedure(GLTi_dataRegistryPath(configFilePath)
       dir = "/"
     )
     GLTi_pathJoin(dir "GLT_registry.dat")
-  )
-)
-
-;; 可序列化值白名单：string/integer/float/symbol/nil 及递归纯 list
-procedure(GLTi_dataRegistryValueValid(value)
-  cond(
-    (stringp(value) t)
-    (numberp(value) t)
-    (symbolp(value) t)
-    (null(value) t)
-    (listp(value)
-      GLTi_dataRegistryValueValid(car(value)) &&
-      GLTi_dataRegistryValueValid(cdr(value))
-    )
-    (t nil)
-  )
-)
-
-;; 输入：configFilePath — 主配置文件路径
-;; 输出：(success info entries)；不存在/为空返回 (t "" nil)
-;; 功能：读取 GLT_registry.dat；损坏返回可读错误，不抛异常
-procedure(GLTi_dataRegistryLoad(configFilePath)
-  prog((registryPath existsResult syntaxResult port readResult entries expr key val)
-    registryPath = GLTi_dataRegistryPath(configFilePath)
-    existsResult = GLTi_fileExists(registryPath)
-    unless(car(existsResult)
-      return(list(nil cadr(existsResult) nil))
-    )
-    unless(caddr(existsResult)
-      return(list(t "" nil))
-    )
-    syntaxResult = GLTi_persistencePrecheckSyntax(registryPath "data registry")
-    unless(car(syntaxResult)
-      return(list(nil cadr(syntaxResult) nil))
-    )
-    port = nil
-    entries = nil
-    readResult = errset(
-      unwindProtect(
-        prog(()
-          port = infile(registryPath)
-          unless(port return(list(nil "cannot open data registry file" nil)))
-          while(t
-            expr = read(port)
-            cond(
-              (null(expr) return(t))
-              (expr == t nil)
-              (t
-                unless(listp(expr) && length(expr) == 2
-                  return(list(nil "data registry syntax error: entry must be (key value)" nil))
-                )
-                key = car(expr)
-                val = cadr(expr)
-                unless(stringp(key) && strlen(GLTi_strTrim(key)) > 0
-                  return(list(nil "data registry syntax error: key must be a non-empty string" nil))
-                )
-                unless(GLTi_dataRegistryValueValid(val)
-                  return(list(nil "data registry contains unsupported value type" nil))
-                )
-                entries = GLTi_assocSet(key val entries)
-              )
-            )
-          )
-        )
-        prog(() when(port close(port)))
-      )
-      nil
-    )
-    if(readResult then
-      readResult = car(readResult)
-      if(readResult == t then
-        return(list(t "" entries))
-      else
-        return(readResult)
-      )
-    else
-      return(list(nil "data registry read failed" nil))
-    )
-  )
-)
-
-;; 输入：configFilePath — 主配置文件路径，entries — list((key value), ...)
-;; 输出：(success info)
-;; 功能：校验后即时写出 GLT_registry.dat（递归创建父目录）
-procedure(GLTi_dataRegistrySave(configFilePath entries)
-  prog((registryPath dirPath dirResult port writeOk)
-    unless(listp(entries)
-      return(list(nil "data registry entries must be a list"))
-    )
-    foreach(entry entries
-      unless(listp(entry) && length(entry) == 2 &&
-             stringp(car(entry)) && strlen(GLTi_strTrim(car(entry))) > 0
-        return(list(nil "data registry entry must be (key value) with a non-empty string key"))
-      )
-      unless(GLTi_dataRegistryValueValid(cadr(entry))
-        return(list(nil "value is not serializable (unsupported type)"))
-      )
-    )
-    registryPath = GLTi_dataRegistryPath(configFilePath)
-    dirPath = GLTi_pathParent(registryPath)
-    when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath registryPath)
-      dirResult = GLTi_ensureDirectory(dirPath)
-      if(car(dirResult) then nil
-        else return(list(nil cadr(dirResult)))
-      )
-    )
-    port = nil
-    writeOk = errset(
-      unwindProtect(
-        prog(()
-          port = outfile(registryPath "w")
-          if(port then nil else return(nil))
-          fprintf(port "; GL_Tools lightweight data registry — auto-generated, do not edit\n\n")
-          foreach(entry entries
-            fprintf(port "(%L %L)\n" car(entry) cadr(entry))
-          )
-          return(t)
-        )
-        prog(() when(port close(port)))
-      )
-      nil
-    )
-    if(writeOk then
-      writeOk = car(writeOk)
-      if(writeOk then return(list(t ""))
-        else return(list(nil "cannot write data registry file"))
-      )
-    else
-      return(list(nil "data registry write failed"))
-    )
   )
 )

@@ -1,8 +1,8 @@
 # P-010：通用 KV 配置引擎、零参 GLT_init 与 f_ext_interface 拆分
 
 - **编号**：P-010
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-16-r6`（`1-整体架构与分层契约.md` v1.5、`2-前端UI与交互契约.md` v1.4、`3-后端接口与持久化格式.md` v1.5、`4-公开API与插件扩展规范.md` v1.5）
 - **开发铁律**：所有改动必须按 Day-1 全新干净设计落盘——**不做任何历史兼容、不做补丁式修补、减法优先**（旧刚性配置校验、旧强制传参断言、重复编解码代码直接删除，不保留兼容分支）。
@@ -70,3 +70,16 @@
 ## 4. 流转记录
 
 - **2026-12-16（总指挥 / Spec 设计）**：配合 `SPEC-2026-12-16-r6` 建卡并指派给 `主设计` 执行；完成后流转 `主测试` 回归，再交 `销卡侧` 复核归档。
+- **2026-12-17（主设计）**：P-010 实现完成，自测通过，流转 `主测试` 复验。
+
+## 5. 实现与自测记录（主设计，2026-12-17）
+
+- **零参初始化与路径冻结**：`GLT_init(@optional configFilePath loaderFilePath)` 已支持无参 / `nil` / 空串，默认 `<getWorkingDir()>/GLT_config.dat`；相对路径在首次调用时基于启动工作目录绝对化并冻结到 `GLTv_bootstrap.configFilePath`。后续切换工作目录后配置读写、日志、`./` 路径解析与 `GLT_getCacheDir()` 均锚定启动配置目录。`src/loader.il`、README 与用户手册中的旧必传参示例已清理。
+- **通用 KV 引擎**：`b_persistence.il` 收敛为 `GLTi_kvLoad` / `GLTi_kvSave` 一套引擎（语法预检、可序列化类型校验、递归建父目录、临时文件 + `renameFile` 原子替换、未知键/顺序保留），不再硬编码主配置业务键、不做集中式字段白名单或 record 投影；`GLTi_saveConfig`/`GLTi_loadConfig` 仅作语义别名，注册表经 `f_plugin_storage` 直接复用同一引擎。主配置与 `GLT_registry.dat` 保持物理独立，注册表按 Normative `doc3 §3.5` 位于 `<configDir>/GLT_registry.dat`。
+- **消费端默认与回退**：删除 `GLTi_defaultConfig` / `GLTi_mergeLogConfig` / 注册表专用读写与校验复制逻辑；日志默认归并下沉到 `b_log.il`（`GLTi_logConfigEffective`），cache/cmdSavePath 默认由 `f_basic_config.il`、`f_cmd_management.il`/`b_cmd.il` 消费端持有，skill/cmd 列表在消费端做类型守卫；窗口采集以内存配置为底，保留未知顶层键与 `logConfig` 未知子键。
+- **模块拆分**：`f_ext_interface.il`（菜单扩展与调试 API，473 行）、`f_lite_plugin.il`（轻量插件框架，566 行）、`f_plugin_storage.il`（`GLT_getCacheDir` / `GLT_reg*`，179 行）职责分离，无重复符号；`tools/wsl/build.py` 装配顺序补入两个新模块并重建 `release/GL_Tools.il`。
+- **自测**：
+  - `python tools/check_spec.py` 通过。
+  - Virtuoso 全量 17 模块回归：**1589 PASS / 0 FAIL**；22 个预期 CIW 错误（17 环境 + `b_script` 4 个故意坏脚本 + `b_cmd` 1 个故意语法错误）。
+  - 新增/更新用例覆盖零参/相对路径启用与路径冻结、未知顶层键与日志子键保留、错误类型消费端回退、注册表经通用引擎读写及 `GLT_getCacheDir` 默认/递归/绝对路径。
+  - `release/GL_Tools.il` 单文件加载 + 零参 `GLT_init()` 冒烟通过：配置路径为启动工作目录下 `GLT_config.dat`，切换工作目录后路径冻结，未知键保存后仍保留，`GLT_getCacheDir()` 返回启动配置目录下缓存路径。
