@@ -279,29 +279,32 @@ procedure(GLT_extConn_runCB(o_field g_scope)
 
         when(n~>instTerms
           foreach(it n~>instTerms
-            pinName = it~>term~>name
-            inst    = it~>inst
-            instLibName = inst~>libName
+            pinName = if(it~>term then it~>term~>name else nil)
+            ;; 未绑定实例（如依赖库缺失）可能没有 term；跳过无效 pin，避免提取中断
+            when(pinName
+              inst    = it~>inst
+              instLibName = inst~>libName
 
-            ;; 检查 lib 过滤 (先于 pin 过滤, 性能更优)
-            if(GLT_extConn_strInList(instLibName libFilterList) then
-              skippedCount = skippedCount + 1
-            else
-              ;; 检查 pin 过滤 (大小写不敏感)
-              if(GLT_extConn_strInListNoCase(pinName filterList) then
-                excludedCount = excludedCount + 1
+              ;; 检查 lib 过滤 (先于 pin 过滤, 性能更优)
+              if(GLT_extConn_strInList(instLibName libFilterList) then
+                skippedCount = skippedCount + 1
               else
-                instName = inst~>name
-                cellRef  = inst~>cellName
+                ;; 检查 pin 过滤 (大小写不敏感)
+                if(GLT_extConn_strInListNoCase(pinName filterList) then
+                  excludedCount = excludedCount + 1
+                else
+                  instName = inst~>name
+                  cellRef  = inst~>cellName
 
-                unless(instTable[instName]
-                  instTable[instName] = cellRef
+                  unless(instTable[instName]
+                    instTable[instName] = cellRef
+                  )
+                  unless(pinTable[instName]
+                    pinTable[instName] = nil
+                  )
+                  pinTable[instName] = cons(list(pinName netName) pinTable[instName])
+                  connCount = connCount + 1
                 )
-                unless(pinTable[instName]
-                  pinTable[instName] = nil
-                )
-                pinTable[instName] = cons(list(pinName netName) pinTable[instName])
-                connCount = connCount + 1
               )
             )
           )
@@ -429,10 +432,12 @@ procedure(GLT_extConn_strInList(str lst)
 procedure(GLT_extConn_strInListNoCase(str lst)
   let((found upperStr)
     found = nil
-    upperStr = upperCase(str)
-    foreach(item lst
-      when(equal(upperStr upperCase(item))
-        found = t
+    when(stringp(str) || symbolp(str)
+      upperStr = upperCase(str)
+      foreach(item lst
+        when((stringp(item) || symbolp(item)) && equal(upperStr upperCase(item))
+          found = t
+        )
       )
     )
     found

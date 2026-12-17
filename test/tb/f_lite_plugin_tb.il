@@ -366,6 +366,17 @@ procedure(TB_test_litePlugin_form_all_types()
       )
     )
   )
+
+  ;; 3. boolean 缺省 nil 必须可建表单（P-013 实机回归）
+  let((ret id spec form field)
+    ret = GLT_litePlugin("FT_BoolNil" 'TB_lp_dummyCb list(list("B" 'boolean nil)))
+    id = caddr(ret)
+    spec = list("FT_BoolNil" 'TB_lp_dummyCb list(list("B" 'boolean nil)))
+    form = GLTf_litePlugin_createForm(id spec)
+    field = form->GLT_lp_0
+    TB_assert(neq(field nil) "boolean nil default field created")
+    TB_assert(eq(field->value nil) "boolean nil default value nil")
+  )
   TB_report("GLT_litePlugin(form_all_types)")
 )
 
@@ -524,6 +535,8 @@ procedure(TB_test_litePlugin_registration_validation()
     list(list("I" 'int "42")) "int default must be an integer")
   TB_litePlugin_assertSpecRejected("float default invalid" "BadFloatDef" 'TB_lp_dummyCb
     list(list("F" 'float "x")) "float default must be a number")
+  TB_litePlugin_assertSpecRejected("boolean default invalid" "BadBoolDef" 'TB_lp_dummyCb
+    list(list("B" 'boolean "x")) "boolean default must be t or nil")
 
   ;; 2. 非法声明不写入注册表
   TB_assert(eq(GLTi_assocGet('plugins GLTi_assocGet('menuItems GLTv_registry)) nil)

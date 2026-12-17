@@ -105,6 +105,11 @@ procedure(GLTf_litePlugin_validateParamSpecs(paramSpecs)
             return(sprintf(nil "paramSpecs[%d] float default must be a number or nil, got %L" idx psDefault))
           )
         )
+        ('boolean
+          when(psDefault && !eq(psDefault t)
+            return(sprintf(nil "paramSpecs[%d] boolean default must be t or nil, got %L" idx psDefault))
+          )
+        )
         ('viewName
           optionEntry = assoc('viewTypes options)
           when(optionEntry
@@ -368,6 +373,7 @@ procedure(GLTf_litePlugin_createForm(id spec)
                      else case(psType
                        ('int       nil)
                        ('float     nil)
+                       ('boolean   nil)
                        ('libName   if(cv then cv~>libName else ""))
                        ('cellName  if(cv then cv~>cellName else ""))
                        ('viewName  "schematic")
@@ -375,7 +381,8 @@ procedure(GLTf_litePlugin_createForm(id spec)
                        ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
                        (t      "")))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
-        promptWidth = if(member(psType list('libName 'cellName 'viewName)) then 60 else 0)
+        ;; boolean 的文本在 buttonText 上；其余类型显式留出 prompt 标签宽度，避免标签被隐藏/截断
+        promptWidth = if(psType == 'boolean then 0 else 110)
         ;; libName/cellName/viewName 内联创建（仅用官方签名参数，不传联动关键字）
         field = case(psType
           ('libName

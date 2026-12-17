@@ -12,6 +12,7 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
   prog((loadResult configPath loaderPath cwd)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
+      GLTv_initDone = t
       GLTf_initSystemItems()
       GLTf_refreshCmdItems()
       GLTf_rebuildMenu()
@@ -21,6 +22,8 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
     when(!boundp('GLTv_bootstrap)
       GLTv_bootstrap = nil
     )
+    GLTv_initDone = nil
+    GLTv_menuDirty = nil
     loaderPath = loaderFilePath
     unless(stringp(loaderPath) && strlen(loaderPath) > 0
       loaderPath = if(GLTv_bootstrap then
@@ -64,8 +67,8 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
           if(listp(scripts) then length(scripts) else 0)))
       )
     )
-    hiEnqueueCmd("GLTf_rebuildMenu()")
-    GLTi_writeLog('DEBUG "Menu rebuild enqueued")
+    GLTv_initDone = t
+    GLTf_scheduleMenuRebuild()
     GLTi_writeLog('INFO "GL_Tools initialized")
     return(t)
   )

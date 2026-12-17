@@ -319,7 +319,7 @@ procedure(GLTf_invalidateLitePluginFormsInTree(nodes)
 
 ;; 向 GLTv_registry.menuItems.plugins 写入节点。type 接受 'item / 'separator / 'litePlugin。
 ;; children=nil 时为标准节点；非 nil 则作为 children 字段写入（如 litePlugin 的 spec）。
-;; 仅更新注册表，不重建菜单；菜单刷新由调用方或系统重建时机统一完成。
+;; 成功写入注册表后按运行期合并刷新机制延迟重建菜单（初始化前仅登记，首次 GLT_init 统一建菜单）。
 procedure(GLTf_registerNode(label type callback parent id children)
   prog((segments menuItems newNode ensureResult errorSeg oldNode)
     ; --- 归一化 parent ---
@@ -398,6 +398,7 @@ procedure(GLTf_registerNode(label type callback parent id children)
       reg = GLTi_assocSet('plugins menuItems reg)
       GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry))
     GLTi_writeLog('INFO sprintf(nil "Menu item added: %s (parent=%s)" id parent))
+    GLTf_scheduleMenuRebuild()
     return(list(t "" id))
   )
 )
@@ -418,10 +419,9 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
 ;;       status=t → 成功（即使 id 不存在也静默成功），info=""，result=""
 ;;       status=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
-;;       其整个 children 子树自动级联清理。仅更新注册表，不重建菜单；
-;;       菜单刷新由 GLTf_rebuildMenu() 等系统重建时机统一完成。
+;;       其整个 children 子树自动级联清理。成功删除后触发运行期合并刷新。
 procedure(GLT_removeMenuItem(id)
-  prog((reg plugins newPlugins)
+  prog((reg plugins newPlugins node)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
       return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
@@ -429,15 +429,14 @@ procedure(GLT_removeMenuItem(id)
     reg = GLTi_assocGet('menuItems GLTv_registry)
     plugins = GLTi_assocGet('plugins reg)
     ; --- 删除前同步失效被删节点（含级联子树）的轻量插件表单缓存 ---
-    let((node)
-      node = GLTf_findNodeById(plugins id)
-      when(node
-        GLTf_invalidateLitePluginFormsInTree(list(node))
-      )
+    node = GLTf_findNodeById(plugins id)
+    when(node
+      GLTf_invalidateLitePluginFormsInTree(list(node))
     )
     newPlugins = GLTf_removeFromTree(plugins id)
     reg = GLTi_assocSet('plugins newPlugins reg)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
+    when(node GLTf_scheduleMenuRebuild())
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
     return(list(t "" ""))
   )

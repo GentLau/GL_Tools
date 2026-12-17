@@ -108,7 +108,7 @@ procedure(GLT_debugTools_createForm()
     GLT_debugTools_form = hiCreateAppForm(
       ?name 'GLT_debugToolsForm
       ?formTitle "GL_Tools Debug Panel"
-      ?initialSize list(760 y + 110)
+      ?initialSize list(760 y + boxH + 20)
       ?dialogStyle 'modeless
       ?dontBlock t
       ?buttonLayout 'Empty

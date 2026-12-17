@@ -152,6 +152,8 @@ procedure(TB_test_pluginPureLogic()
   TB_assert(GLT_extConn_strInList("VDD" list("VDD" "VSS")) "strInList exact hit")
   TB_assert(not(GLT_extConn_strInList("vdd" list("VDD" "VSS"))) "strInList exact case")
   TB_assert(GLT_extConn_strInListNoCase("vdd" list("VDD" "VSS")) "strInListNoCase hit")
+  TB_assert(not(GLT_extConn_strInListNoCase(nil list("VDD"))) "strInListNoCase nil -> nil")
+  TB_assert(not(GLT_extConn_strInListNoCase(42 list("VDD"))) "strInListNoCase non-string -> nil")
 
   GLTv_config = list(list('logConfig list(list('GLT_debug t))))
   TB_assert(GLT_debugTools_readDebugState() "debug state reads true")

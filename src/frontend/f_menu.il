@@ -19,7 +19,8 @@ procedure(GLTf_menuCmdPresets()
     result
   )
 )
-;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode
+;; 对外函数：GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu, GLTf_menuBuildNode,
+;;           GLTf_scheduleMenuRebuild, GLTf_flushMenuRebuild
 
 ;; 内部：构造菜单节点
 procedure(GLTf_menuBuildNode(id label type callback children)
@@ -101,12 +102,34 @@ procedure(GLTf_menuBuildRenderableItems(nodes)
   )
 )
 
+;; 运行期注册表变更后的延迟合并刷新：初始化完成后只在首次脏标记时入队一次
+procedure(GLTf_scheduleMenuRebuild()
+  when(boundp('GLTv_initDone) && GLTv_initDone
+    unless(boundp('GLTv_menuDirty) && GLTv_menuDirty
+      GLTv_menuDirty = t
+      hiEnqueueCmd("GLTf_flushMenuRebuild()")
+      GLTi_writeLog('DEBUG "Menu rebuild enqueued")
+    )
+  )
+  t
+)
+
+;; 冲刷延迟队列：menuDirty 为真时重建一次，已清理的冗余队列项自动 no-op
+procedure(GLTf_flushMenuRebuild()
+  when(boundp('GLTv_menuDirty) && GLTv_menuDirty
+    GLTv_menuDirty = nil
+    GLTf_rebuildMenu()
+  )
+  t
+)
+
 ;; 输入：无（隐式读取 GLTv_registry.menuItems 三栏）
 ;; 输出：t / nil
 ;; 功能：拼接 system → plugins → [动态分隔线] → cmd 三栏，传入渲染器构建 SKILL menu 对象，
 ;;       销毁旧 GLTv_menu 后写入新对象并插入 CIW banner 末尾
 procedure(GLTf_rebuildMenu()
   prog((reg allItems menuItems ciwWindow bannerPos)
+    when(boundp('GLTv_menuDirty) GLTv_menuDirty = nil)
     ; 拼接三栏：system ++ plugins ++ [plugins 非空时插入分隔线] ++ cmd
     reg = GLTi_assocGet('menuItems GLTv_registry)
     allItems = append(GLTi_assocGet('system reg) GLTi_assocGet('plugins reg))

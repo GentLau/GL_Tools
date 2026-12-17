@@ -1104,28 +1104,64 @@ procedure(TB_test_stress()
 ;; @key id 参数测试
 ;; ===================================================================
 
-procedure(TB_test_menuApi_no_auto_rebuild()
-  printf("--- TB_test_menuApi_no_auto_rebuild ---\n")
+procedure(TB_test_menuApi_auto_coalesced()
+  printf("--- TB_test_menuApi_auto_coalesced ---\n")
   TB_reset()
   GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
   GLTv_config = list(list('logConfig list(
     list('GLT_debug nil) list('logToFile nil) list('logToCIW nil))))
   TB_ext_rebuildMenu_called = nil
   TB_ext_rebuildMenu_callCount = 0
+  GLTv_initDone = nil
+  GLTv_menuDirty = nil
   let((addRet id liteRet delRet)
     addRet = GLT_addMenuItem("NoAutoRebuild")
     TB_assert(eq(car(addRet) t) "addMenuItem success")
-    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "addMenuItem does not call GLTf_rebuildMenu")
+    TB_assert(eq(GLTv_menuDirty nil) "pre-init add does not schedule rebuild")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "pre-init add does not rebuild")
     id = caddr(addRet)
     liteRet = GLT_litePlugin("NoAutoRebuildLite" 'myFunc list(list("X" 'string "x")))
     TB_assert(eq(car(liteRet) t) "litePlugin success")
-    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "litePlugin does not call GLTf_rebuildMenu")
+    TB_assert(eq(GLTv_menuDirty nil) "pre-init litePlugin does not schedule rebuild")
     delRet = GLT_removeMenuItem(id)
     TB_assert(eq(car(delRet) t) "removeMenuItem success")
-    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "removeMenuItem does not call GLTf_rebuildMenu")
-    TB_assert(eq(TB_ext_rebuildMenu_called nil) "no rebuild flag set")
+    TB_assert(eq(GLTv_menuDirty nil) "pre-init remove does not schedule rebuild")
+
+    ; 初始化后一批连续 API 调用只置脏，不同步重建
+    GLTv_registry = list(list('menuItems list(list('system nil) list('cmd nil) list('plugins nil))) list('loadedPaths nil))
+    GLTv_initDone = t
+    GLTv_menuDirty = nil
+    TB_ext_rebuildMenu_callCount = 0
+    addRet = GLT_addMenuItem("AutoBatch")
+    id = caddr(addRet)
+    TB_assert(eq(car(addRet) t) "post-init add success")
+    TB_assert(eq(GLTv_menuDirty t) "post-init add sets menuDirty")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "post-init add does not rebuild synchronously")
+    TB_assert(eq(car(GLT_litePlugin("AutoBatchLite" 'myFunc list(list("X" 'string "x")))) t)
+      "post-init litePlugin success")
+    TB_assert(eq(car(GLT_removeMenuItem(id)) t) "post-init remove success")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 0) "batch coalesced, no sync rebuild")
+
+    ; 冲刷后清脏并只重建一次；再次冲刷为 no-op
+    GLTf_flushMenuRebuild()
+    TB_assert(eq(GLTv_menuDirty nil) "flush clears menuDirty")
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 1) "flush rebuilds once")
+    GLTf_flushMenuRebuild()
+    TB_assert(eq(TB_ext_rebuildMenu_callCount 1) "second flush is no-op")
+
+    ; 拒绝/未命中的注册调用不调度
+    GLTv_menuDirty = nil
+    TB_assert(eq(car(GLT_addMenuItem("BadType" ?type 'bad)) nil) "invalid type rejected")
+    TB_assert(eq(GLTv_menuDirty nil) "rejected add does not schedule")
+    TB_assert(eq(car(GLT_removeMenuItem("bad_id")) nil) "invalid remove id rejected")
+    TB_assert(eq(GLTv_menuDirty nil) "rejected remove does not schedule")
+    TB_assert(eq(car(GLT_removeMenuItem("GLT_Menu_ext_NoExist")) t) "missing id idempotent success")
+    TB_assert(eq(GLTv_menuDirty nil) "missing-id remove does not schedule")
+
+    GLTv_initDone = nil
+    GLTv_menuDirty = nil
   )
-  TB_report("GLT_addMenuItem/GLT_removeMenuItem(no_auto_rebuild)")
+  TB_report("GLT_addMenuItem/GLT_removeMenuItem(auto_coalesced)")
 )
 
 procedure(TB_test_addMenuItem_explicit_id()
@@ -1471,7 +1507,7 @@ procedure(TB_run_ext_interface()
   TB_test_add_remove_readd_cycle()
   TB_test_cascade_rebuild()
   TB_test_stress()
-  TB_test_menuApi_no_auto_rebuild()
+  TB_test_menuApi_auto_coalesced()
   TB_test_debugOn_debugOff()
   TB_test_debug_state()
   printf("\n")
