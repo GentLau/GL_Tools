@@ -1,0 +1,48 @@
+# P-012：V1.0 发布前文档同步与仓库卫生收口
+
+- **编号**：P-012
+- **状态**：待处理
+- **当前责任人**：主设计（文档同步） / 运维（仓库清理）
+- **优先级**：P2
+- **关联 Spec**：`SPEC-2026-12-16-r6`
+- **开发铁律**：减法优先——过时、冗余、与现状冲突的文档和历史垃圾直接删除或重写，不留历史包袱。
+
+---
+
+## 1. 背景与目标
+
+经过 `P-007`～`P-010` 的大瘦身与架构升级，代码和 Spec 已达到 V1.0 准发布水准，但外围文档和仓库文件仍有明显漂移与残留：
+- `README.md` 仍提及已删除的旧文件（如 `u_persistence_codec` 等）；
+- `report/GL_Tools_用户手册_V0.9Beta.md` 未同步 `GLT_getCacheDir`、`GLT_reg*` 与通用 KV 配置行为；
+- `report/内部辅助函数记录.md` 仍残留已删除的 `enabled` 字段和旧模块划分；
+- `report/detail/` 中提交了 21 个旧运行 `.log` 文件（含 165 KB `f_ext.log`），`test/bugs/未关闭/make_bug_cards.py` 已废弃（现行卡片一律手写）却仍留在未关闭目录中。
+
+---
+
+## 2. 必须完成的改动
+
+### 2.1 文档与 `SPEC-2026-12-16-r6` 对齐
+- **`README.md`**：删除所有已移除旧文件引用，更新模块清单（体现 `f_lite_plugin.il`、`f_plugin_storage.il` 与 `b_persistence.il` 通用 KV 引擎）以及零参 `GLT_init()` 启动说明。
+- **用户手册与插件指南（`report/`）**：
+  - 核对并同步 `report/GL_Tools_用户手册_V0.9Beta.md`（可顺手去 Beta 化或更新至当前版本），补齐零参 `GLT_init()`、工作目录锚定、通用 KV 配置（未知键保留）与 `Cache Dir` 说明；
+  - 核对 `report/第三方插件开发指南_V1.0Alpha.md`、`report/轻量化插件开发指南_V1.0Alpha.md`、`report/轻量化注册用户手册.md`，合并或删除内容重复的碎片文档，确保与 `doc4`（`SPEC-2026-12-16-r6`）100% 一致；
+  - 更新或清理 `report/内部辅助函数记录.md`，去除已删除的 `enabled` 与过时模块记录。
+
+### 2.2 仓库卫生清理
+- 删除废弃脚本：`git rm test/bugs/未关闭/make_bug_cards.py`（并确认 `test/bugs/README.md` 无失效引用）。
+- 清理历史提交的临时运行日志：`git rm report/detail/*.log`（保留 `.gitkeep`），并在 `.gitignore` 中忽略 `report/detail/*.log`，避免后续每次跑测都把大体积 `.log` 刷进 Git 历史。
+- 检查 `test/tb/nanotest/`：保留仍有价值的专项脚本或并入正式 TB，清理无意义的 18 行残留草稿（如 `nanotest_config_merge.il` 若已被正式 `b_persistence_tb.il` 完整覆盖则直接删除）。
+
+---
+
+## 3. 验收标准
+
+1. 全仓文档（`README.md`、`report/`）零引用已删除源码文件（`u_persistence_codec`、`u_cmd_support`、`u_validation`）及已废弃字段 `enabled`。
+2. `report/detail/` 下不再追踪 `.log` 文件，`.gitignore` 已配置忽略规则。
+3. `test/bugs/未关闭/make_bug_cards.py` 已删除，`python3 tools/check_spec.py` 全绿。
+
+---
+
+## 4. 流转记录
+
+- **2026-12-16（总指挥 / Spec 设计）**：随 `C001` 建卡，可与 `P-011` 并行推进，完成后交 `销卡侧` 复核归档。
