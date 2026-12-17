@@ -165,9 +165,9 @@ procedure(GLT_tb_test_pathToAbsolute()
     TB_assert(equal(GLTi_pathToAbsolute("/root.il")
         "/root.il") "root path")
 
-    ; 无 ./ 前缀 → 原样
+    ; 普通相对路径 → 按配置目录解析
     TB_assert(equal(GLTi_pathToAbsolute("file.il")
-        "file.il") "bare name")
+        strcat(baseDir "file.il")) "ordinary relative")
     TB_assert(equal(GLTi_pathToAbsolute("../file.il")
         "../file.il") "parent relative")
 

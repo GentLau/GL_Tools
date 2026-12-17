@@ -26,7 +26,7 @@ procedure(GLTi_pathIsValid(path)
       return(nil)
     )
     str = GLTi_strTrim(path)
-    cond(
+    return(cond(
       (GLTi_strEqual(str "") nil)
       (GLTi_strEqual(str ".") nil)
       (GLTi_strEqual(str "./") nil)
@@ -34,7 +34,7 @@ procedure(GLTi_pathIsValid(path)
       (GLTi_strStartsWith(str "../") nil)
       (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
       (t t)
-    )
+    ))
   )
 )
 
