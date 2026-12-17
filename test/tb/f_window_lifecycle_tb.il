@@ -8,6 +8,8 @@
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
 GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
 GLT_tb_pendingDeletePath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_pending.il")
+GLT_tb_reuseCmdPath = strcat(GLT_tb_envRoot "/temp/foo.il")
+GLT_tb_reuseConfigPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_reuse.cfg")
 
 unless(boundp('GLTi_strEqual)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -49,6 +51,9 @@ unless(boundp('GLTf_cmdSavePathFieldBlurCB)
 unless(boundp('GLTf_submitCB)
   loadi(strcat(GLT_tb_envRoot "/src/frontend/f_window_lifecycle.il"))
 )
+unless(boundp('GLT_debugOn)
+  loadi(strcat(GLT_tb_envRoot "/src/frontend/f_ext_interface.il"))
+)
 
 TB_called_sourceDirsRefresh = nil
 TB_called_skillReportRefresh = nil
@@ -84,6 +89,10 @@ procedure(GLTf_skillReportFieldRefresh()
 
 procedure(GLTf_skillRecordLoadResult(force previousLoaded failures loaded)
   GLTv_registry = GLTi_assocSet('loadedPaths loaded GLTv_registry)
+  t
+)
+
+procedure(GLTf_cmdPrunePendingDeleteFiles()
   t
 )
 
