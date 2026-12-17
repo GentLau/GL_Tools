@@ -92,10 +92,6 @@ procedure(GLTf_skillRecordLoadResult(force previousLoaded failures loaded)
   t
 )
 
-procedure(GLTf_cmdPrunePendingDeleteFiles()
-  t
-)
-
 procedure(GLTf_cmdPresetsReportFieldRefresh()
   TB_called_cmdPresetsRefresh = t
 )
@@ -513,6 +509,119 @@ procedure(TB_test_cancelCB()
   TB_report("GLTf_cancelCB")
 )
 
+procedure(TB_test_cancelPreservesRuntimeState()
+  printf("\n=== GLTf_cancelCB(runtime state) ===\n")
+  TB_reset()
+  GLTv_config = list(
+    list('cacheDir "./cache/")
+    list('cmdSavePath "./cmd/")
+    list('logConfig list(
+      list('GLT_debug nil)
+      list('logFilePath "/saved/log")
+      list('logToFile nil)
+      list('logToCIW t)
+      list('maxLogLines 500)
+    ))
+    list('cmdPresets list(TB_preset("Keep" "/keep.il" 0 "" t)))
+  )
+  GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
+  ; 开窗期间外部切换 debug 与累加执行计数，同时窗口草稿新增预设
+  GLT_debugOn()
+  GLTv_config = GLTi_assocSet('cmdPresets
+    list(
+      GLTi_assocSet('executionCount 5
+        car(GLTi_assocGet('cmdPresets GLTv_config)))
+      TB_preset("Draft" "/draft.il" 0 "" t)
+    )
+    GLTv_config)
+  GLTv_windowForm = 'SomeForm
+  GLTv_doneInProgress = t
+  GLTf_cancelCB('SomeForm)
+  TB_assert(eq(GLTi_assocGet('GLT_debug
+      GLTi_assocGet('logConfig GLTv_config)) t)
+    "cancel preserves external GLT_debug")
+  let((presets)
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    TB_assert(equal(length(presets) 1) "cancel rolls back draft preset")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "Keep")
+      "snapshot preset kept")
+    TB_assert(equal(GLTi_assocGet('executionCount car(presets)) 5)
+      "cancel preserves external executionCount")
+  )
+  TB_report("GLTf_cancelCB(runtime state)")
+)
+
+procedure(TB_test_removeReaddPreservesFile()
+  printf("\n=== Remove -> command Add -> Submit keeps file ===\n")
+  TB_reset()
+  TB_reset_lifecycle_flags()
+  when(isFile(GLT_tb_reuseCmdPath) deleteFile(GLT_tb_reuseCmdPath))
+  when(isFile(GLT_tb_reuseConfigPath) deleteFile(GLT_tb_reuseConfigPath))
+  let((p readResult presets)
+    p = outfile(GLT_tb_reuseCmdPath "w")
+    when(p fprintf(p "println(1)\n") close(p))
+    GLTv_bootstrap = list(list('configFilePath GLT_tb_reuseConfigPath))
+    GLTv_config = list(
+      list('cacheDir "./cache/")
+      list('cmdSavePath strcat(GLT_tb_envRoot "/temp"))
+      list('logConfig list(
+        list('GLT_debug nil)
+        list('logFilePath strcat(GLT_tb_envRoot "/temp/tb_lifecycle_reuse.log"))
+        list('logToFile nil)
+        list('logToCIW t)
+        list('maxLogLines 500)
+      ))
+      list('cmdPresets list(
+        list(
+          list('name "foo")
+          list('path GLT_tb_reuseCmdPath)
+          list('type 'cmd)
+          list('menuEnabled t)
+          list('reminderEnabled nil)
+          list('executionCount 0)
+          list('lastModifiedTime "")
+        )
+      ))
+    )
+    GLTv_pendingDeleteFiles = nil
+    TB_cmdPresetsReportField_choices = list(
+      list("v" "cmd" "foo" GLT_tb_reuseCmdPath "0" "" "x"))
+    TB_selected_cmdPresets = list(0)
+    GLTf_cmdRemoveButtonCB(nil nil)
+    TB_assert(member(GLT_tb_reuseCmdPath GLTv_pendingDeleteFiles)
+      "Remove queues command file")
+    TB_assert(isFile(GLT_tb_reuseCmdPath) "Remove keeps command file")
+
+    TB_cmdSavePathField_value = strcat(GLT_tb_envRoot "/temp")
+    TB_cmdNameField_value = "foo"
+    TB_cmdCommandField_value = "println(2)"
+    TB_cmdReminderCheck_value = nil
+    TB_cacheDirField_value = "./cache/"
+    TB_logFileField_value = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_reuse.log")
+    TB_logToFileCheck_value = nil
+    TB_logToCIWCheck_value = t
+    TB_maxLogLinesField_value = "500"
+    GLTf_cmdAddButtonCB(nil nil)
+    readResult = GLTi_readFileContent(GLT_tb_reuseCmdPath)
+    TB_assert(index(caddr(readResult) "println(2)") "Add rewrites re-added file")
+    presets = GLTi_assocGet('cmdPresets GLTv_config)
+    TB_assert(equal(length(presets) 1) "re-added preset present")
+    TB_assert(not(member(GLT_tb_reuseCmdPath GLTv_pendingDeleteFiles))
+      "Add prunes re-referenced pending path")
+
+    ; 重注入陈旧待删项，确保 Submit 也按当前引用保护
+    GLTv_pendingDeleteFiles = list(GLT_tb_reuseCmdPath)
+    GLTf_submitCB('TB_fakeForm)
+    TB_assert(eq(GLTv_pendingDeleteFiles nil) "Submit clears pending queue")
+    TB_assert(isFile(GLT_tb_reuseCmdPath) "Submit keeps referenced command file")
+    readResult = GLTi_readFileContent(GLT_tb_reuseCmdPath)
+    TB_assert(index(caddr(readResult) "println(2)") "Submit preserves new command content")
+  )
+  when(isFile(GLT_tb_reuseCmdPath) deleteFile(GLT_tb_reuseCmdPath))
+  when(isFile(GLT_tb_reuseConfigPath) deleteFile(GLT_tb_reuseConfigPath))
+  TB_report("f_window_lifecycle(remove-readd-submit)")
+)
+
 procedure(TB_run_window_lifecycle()
   printf("\n########## f_window_lifecycle tests ##########\n")
   TB_test_mergeCmdPresets()
@@ -525,6 +634,8 @@ procedure(TB_run_window_lifecycle()
   TB_test_submitCB()
   TB_test_submitInvalidPathBlocked()
   TB_test_cancelCB()
+  TB_test_cancelPreservesRuntimeState()
+  TB_test_removeReaddPreservesFile()
   TB_report("f_window_lifecycle")
 )
 
