@@ -236,6 +236,7 @@ procedure(GLTf_createConfigForm()
       ?dontBlock t
       ?buttonLayout '(OKCancelApply (Defaults GLTf_defaultsCB))
       ?callback list('GLTf_submitCB 'GLTf_cancelCB)
+      ?unmapAfterCB t
       ?fields list(list(tabFields 10:10 760:690))
     )
 
@@ -394,6 +395,7 @@ procedure(GLTf_submitCB(form)
     if(GLTv_doneInProgress then
       GLTi_writeLog('WARN "Submit blocked: already in progress")
       return(nil))
+    when(hiIsForm(form) hiSetCallbackStatus(form nil))
     GLTv_doneInProgress = t
     unwindProtect(
       prog(nil
@@ -402,6 +404,7 @@ procedure(GLTf_submitCB(form)
         unless(car(validated)
           GLTi_writeLog('WARN sprintf(nil "Submit aborted: %s" cadr(validated)))
           GLTf_showWarningDialog("Invalid Configuration" cadr(validated))
+          when(hiIsForm(form) hiSetCallbackStatus(form nil))
           return(nil))
 
         config = cadr(validated)
@@ -425,10 +428,12 @@ procedure(GLTf_submitCB(form)
           answer = GLTf_askYesNoDialog("Save Failed" "Write failed. Retry?")
           unless(answer
             GLTi_writeLog('INFO "Save retry declined")
+            when(hiIsForm(form) hiSetCallbackStatus(form nil))
             return(nil))
           saveResult = GLTi_saveConfig(GLTi_assocGet('configFilePath GLTv_bootstrap) GLTv_config)
           unless(car(saveResult)
             GLTi_writeLog('ERROR sprintf(nil "Save failed on retry: %s, changes lost" cadr(saveResult)))
+            when(hiIsForm(form) hiSetCallbackStatus(form nil))
             return(nil))
         )
 
@@ -456,6 +461,7 @@ procedure(GLTf_submitCB(form)
         GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
         GLTi_writeLog('INFO "Submit completed")
+        when(hiIsForm(form) hiSetCallbackStatus(form t))
         return(t)
       )
       GLTv_doneInProgress = nil
