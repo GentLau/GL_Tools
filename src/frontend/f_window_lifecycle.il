@@ -325,11 +325,11 @@ procedure(GLTf_pathFieldError(label value isDir)
       ((!stringp(value)) sprintf(nil "%s: must be a string" label))
       (GLTi_strEqual(str "") sprintf(nil "%s: value is empty" label))
       (isDir
-        if(GLTi_pathNormalizeDir(str) then nil
+        if(GLTi_pathNormalizeDir(str) then nil else
           sprintf(nil "%s: invalid directory path" label))
       )
       (t
-        if(GLTi_pathNormalizeFile(str) then nil
+        if(GLTi_pathNormalizeFile(str) then nil else
           sprintf(nil "%s: invalid file path" label))
       )
     )
