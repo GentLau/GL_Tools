@@ -4,7 +4,7 @@
 ;; 记录结构：
 ;;   skillSourceDirs: ((path s) (enabled b))
 ;;   skillScripts:    ((enabled b) (name s) (path s))
-;;   运行期 status 由 GLTv_registry.loadedPaths 派生
+;;   运行期 status 由 loadedPaths / failedPaths 派生三态
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -115,6 +115,9 @@ procedure(TB_test_getStatus()
     "path in loadedPaths -> loaded")
   TB_assert(GLTi_strEqual(GLTf_skillGetStatus(TB_script(nil "b.il" "/b.il")) "unloaded")
     "path not in loadedPaths -> unloaded")
+  GLTv_registry = GLTi_assocSet('failedPaths list("/b.il") GLTv_registry)
+  TB_assert(GLTi_strEqual(GLTf_skillGetStatus(TB_script(nil "b.il" "/b.il")) "failed")
+    "path in failedPaths -> failed")
   TB_report("GLTf_skillGetStatus")
 )
 
@@ -445,6 +448,9 @@ procedure(TB_test_skillLoadButtons()
   TB_assert(TB_dialogCalled('info) "failures -> info dialog")
   TB_assert(member("/b.il" GLTi_assocGet('loadedPaths GLTv_registry)) "success path recorded")
   TB_assert(not(member("/a.il" GLTi_assocGet('loadedPaths GLTv_registry))) "failure path not marked")
+  TB_assert(member("/a.il" GLTi_assocGet('failedPaths GLTv_registry)) "failure path marked failed")
+  TB_assert(GLTi_strEqual(GLTf_skillGetStatus(TB_script(t "a.il" "/a.il")) "failed")
+    "failed status visible")
   ; empty scripts
   TB_reset()
   GLTv_config = list(list('skillScripts nil))
@@ -461,6 +467,17 @@ procedure(TB_test_skillLoadButtons()
   TB_loadResult = list(t list(list('failures nil)) list("/a.il"))
   GLTf_reloadAllButtonCB(nil nil)
   TB_assert(member("/a.il" GLTi_assocGet('loadedPaths GLTv_registry)) "reloadAll keeps loadedPaths")
+  ; reload all failure marks failed while keeping loadedPaths
+  TB_reset()
+  GLTv_config = list(list('skillScripts list(TB_script(t "a.il" "/a.il"))))
+  GLTv_registry = GLTi_assocSet('loadedPaths list("/a.il") GLTv_registry)
+  TB_loadResult = list(t
+    list(list('failures list(list("/a.il" "syntax error"))))
+    list("/a.il"))
+  GLTf_reloadAllButtonCB(nil nil)
+  TB_assert(member("/a.il" GLTi_assocGet('failedPaths GLTv_registry)) "reload failure marked failed")
+  TB_assert(GLTi_strEqual(GLTf_skillGetStatus(TB_script(t "a.il" "/a.il")) "failed")
+    "reload failure overrides loaded status")
   TB_report("GLTf_skillApplyButtonCB/GLTf_reloadAllButtonCB")
 )
 

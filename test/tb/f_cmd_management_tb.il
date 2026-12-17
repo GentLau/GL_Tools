@@ -315,6 +315,8 @@ procedure(TB_test_removePreset()
       TB_assert(isFile(cmdPath) "cmd-type preset file retained until Submit")
       TB_assert(member(cmdPath GLTv_pendingDeleteFiles) "removed cmd path queued for Submit")
     )
+    GLTv_pendingDeleteFiles = nil
+    when(isFile(cmdPath) deleteFile(cmdPath))
   )
   TB_report("GLTf_cmdRemoveButtonCB")
 )
@@ -413,6 +415,7 @@ procedure(TB_test_addButtonModes()
   ; command mode
   TB_reset()
   GLTv_config = TB_fcmdConfig()
+  GLTv_config = GLTi_assocSet('cmdSavePath "/saved/cmd/" GLTv_config)
   TB_cmdSavePathField_value = GLT_tb_tempDir
   TB_cmdCommandField_value = "println(1)"
   TB_cmdNameField_value = "TBFCmdA"
@@ -422,6 +425,8 @@ procedure(TB_test_addButtonModes()
     TB_assert(equal(length(presets) 1) "command add creates preset")
     TB_assert(eq(GLTi_assocGet('type car(presets)) 'cmd) "command type=cmd")
     TB_assert(GLTi_strEqual(GLTi_assocGet('name car(presets)) "TBFCmdA") "command name")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('path car(presets))
+      strcat(GLT_tb_tempDir "/TBFCmdA.il")) "command uses current IL Save Path field")
   )
   when(isFile(strcat(GLT_tb_tempDir "/TBFCmdA.il")) deleteFile(strcat(GLT_tb_tempDir "/TBFCmdA.il")))
   ; multi-file with empty name
