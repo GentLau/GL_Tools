@@ -1,8 +1,8 @@
 # 前端 UI 与交互契约
 
-> 版本：v1.4
+> 版本：v1.5
 > 日期：2026-12-16
-> Supersedes：`v1.3`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
+> Supersedes：`v1.4`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
 > 状态：Normative（配置窗口三页功能语义、路径文法与校验合同、CMD 三模式规则、窗口生命周期与 CIW 菜单契约唯一口径）
 > 范围：定义用户可见的界面功能、字段语义、交互规则与菜单契约，不规定像素坐标、内部回调函数名或控件封装方式；后端持久化格式见[后端接口与持久化格式](3-后端接口与持久化格式.md)，插件接入见[公开API与插件扩展规范](4-公开API与插件扩展规范.md)。
 
@@ -133,7 +133,10 @@ system 栏（config + 分隔线） → plugins 栏（插件树，支持任意深
 
 ### 6.2 重建触发点与 CMD 运行期行为
 
-- **重建触发点（唯一清单）**：首次 `GLT_init` 末尾（异步等待 CIW 就绪）、重复调用 `GLT_init` 刷新、窗口级 Submit 成功。运行期调用菜单/插件注册与注销 API 不自动触发重建（见[公开API §2.3](4-公开API与插件扩展规范.md)）。
+- **菜单重建与自动合并刷新契约**：严格区分**草稿编辑态**与**运行期注册表变更**——
+  - **草稿态不刷新**：配置窗口内未点击底部 `OK` / `Apply` 提交前的 CMD 菜单勾选与增删属于窗口草稿，不修改 CIW 菜单（点 `Cancel` 完整回滚；提交成功时统一重建）；
+  - **系统级重建点**：首次 `GLT_init` 末尾（异步等待 CIW 就绪）、重复调用 `GLT_init`、配置窗口底部 Submit 成功；
+  - **运行期自动合并刷新**：初始化完成后，凡通过 `GLT_addMenuItem`、`GLT_litePlugin` 或 `GLT_removeMenuItem` 成功修改运行期 `plugins` 菜单注册表（含 Skill Management 页内 `Apply` / `Reload All` 加载插件、CIW 手工 `load` 插件或直接调用菜单 API），均自动触发一次**延迟合并重建**——同一批次内连续多次注册/注销合并为单次 CIW 菜单重建（0 抖动、不递归）；初始化前调用仅写入注册表，待首次 `GLT_init` 统一构建（见[公开API §2.3](4-公开API与插件扩展规范.md)）。
 - **CMD 菜单项点击契约**：
   1. 查找对应预设（不存在则弹窗告警）；
   2. 对比文件最新 `mtime`：若文件缺失则报错中止；若已变更则清零 `executionCount` 并更新 `mtime`；

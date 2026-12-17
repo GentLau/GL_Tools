@@ -1,0 +1,62 @@
+# P-014：运行期菜单注册表自动合并刷新（`SPEC-2026-12-17-r7`）
+
+- **编号**：P-014
+- **状态**：待处理
+- **当前责任人**：主设计
+- **优先级**：P0
+- **关联 Spec**：`SPEC-2026-12-17-r7`（`2-前端UI与交互契约.md` v1.5、`4-公开API与插件扩展规范.md` v1.6）
+- **开发铁律**：Day-1 全新干净设计、零历史兼容、减法优先——废止旧 `P-004` 方案 B 的“不自动重建”注释与旧测试断言，不保留兼容开关。
+
+---
+
+## 1. 背景与架构原则
+
+`P-004` 方案 B 将 `GLT_addMenuItem`、`GLT_litePlugin`、`GLT_removeMenuItem` 限定为“只写注册表不刷新菜单”，虽然规避了批量加载抖动，但导致两类真实的反直觉体验：
+1. 在 `GLT_init()` 之后于 CIW 手工 `load` 插件或直接调用 `GLT_addMenuItem` / `GLT_removeMenuItem`，菜单不会立刻更新，必须再手动调一次 `GLT_init()`；
+2. 在 Skill Management 页内点击页内 **`Apply`** 或 **`Reload All`** 加载新插件后，脚本已经真实 `load` 进内存并注册成功，但只要没点窗口最底部的 `OK`，CIW 菜单仍不出现。
+
+`SPEC-2026-12-17-r7` 已确立清晰边界：**草稿编辑态不改菜单；已生效的运行期注册表变更自动合并刷新**。
+
+---
+
+## 2. 必须完成的改动
+
+### 2.1 统一延迟合并刷新机制（`src/frontend/f_menu.il`）
+- 引入统一的调度与冲刷机制（如 `GLTf_scheduleMenuRebuild()` 与 `GLTf_flushMenuRebuild()`，配合极简脏标记如 `menuDirty`）：
+  1. **初始化前静默跳过**：若 `GLT_init` 尚未完成初始化（如用户在 `.cdsinit` 里先 `load` 插件再调 `GLT_init()`），`GLTf_scheduleMenuRebuild()` 不入队，节点留在 `GLTv_registry`，待首次 `GLT_init` 末尾统一建菜单；
+  2. **初始化后自动合并**：若已初始化且 `menuDirty` 为 `nil`，则置 `menuDirty = t` 并通过 `hiEnqueueCmd("GLTf_flushMenuRebuild()")` 排入一次延迟刷新；同一批加载里无论连续调用多少次菜单 API，均只入队 **1 次**，等当前批量脚本执行结束、CIW 回到事件循环后合并执行 1 次菜单重建（0 抖动、0 递归）；
+  3. **冲刷与幂等清理**：`GLTf_flushMenuRebuild()` 检查 `menuDirty` 为真时清零 `menuDirty` 并调用 `GLTf_rebuildMenu()`；当 `GLTf_rebuildMenu()` 被直接同步调用（如重复 `GLT_init()`、窗口 Submit 成功）时，也顺手清零 `menuDirty`，使之前尚未执行的冗余队列项自动变为 no-op。
+- 首次 `GLT_init()` 末尾也可统一走 `GLTf_scheduleMenuRebuild()`（或直接入队并保持 `menuDirty` 一致），避免 `GLT_init()` 加载 `skillScripts` 期间与末尾重复建两次菜单。
+
+### 2.2 接入运行期注册表变更点（`src/frontend/f_ext_interface.il`）
+- 在 `GLTf_registerNode`（覆盖 `GLT_addMenuItem` 与 `GLT_litePlugin`）与 `GLT_removeMenuItem` 成功修改 `GLTv_registry.menuItems.plugins` 时，调用 `GLTf_scheduleMenuRebuild()`；
+- 校验失败或被拒绝的调用不得触发刷新；
+- 同步更新函数头注释，删除旧 `P-004`“不自动重建菜单”的过时表述。
+- **保持草稿态不变**：配置窗口内 CMD 页的 `Insert to Menu` / `Remove from Menu` / `Insert All to Menu` / `Refresh` 在点底部 `OK`/`Apply` 之前仍仅修改表单草稿，不触发 CIW 菜单重建（`Cancel` 可干净回滚）。
+
+### 2.3 文档、构建产物与测试同步
+- 更新 `report/` 中仍写着“注册后不自动重建菜单、需手动 `GLT_init()`”的过时段落（如用户手册、第三方插件开发指南、轻量化插件开发指南）；
+- 重新生成 `release/GL_Tools.il`；
+- 替换 `test/tb/f_ext_interface_tb.il` 中旧的 `TB_test_menuApi_no_auto_rebuild` 断言，按 `SPEC-2026-12-17-r7` 补齐以下验证：
+  1. 初始化前调用 `GLT_addMenuItem` / `GLT_litePlugin` / `GLT_removeMenuItem` 不入队重建；
+  2. 初始化后单次调用上述 API 各触发 1 次延迟合并调度；
+  3. 同一批次连续调用多次（如 10 次注册/注销），仅触发 **1 次** `hiEnqueueCmd`；冲刷执行后 `menuDirty` 复位，后续再次调用可重新调度；
+  4. 直接同步调用 `GLTf_rebuildMenu()` 会清零 `menuDirty`，使残留待冲刷项变为 no-op；
+  5. 拒绝/失败的注册调用不触发调度；
+  6. 首次 `GLT_init()` 加载包含多个菜单注册的 `skillScripts` 时，不会在加载途中同步重建，最终只合并建一次菜单。
+
+---
+
+## 3. 验收标准
+
+1. `python3 tools/check_spec.py` 通过（`SPEC-2026-12-17-r7`）；`python3 tools/ftp/lint.py src` 与 `test/tb` 均 **0 告警**。
+2. 全部 20 个 TB 模块回归 **0 FAIL**。
+3. 实机（或合入 `P-013` 人类点击验收）验证以下两条场景立刻生效、无需二次 `GLT_init()`：
+   - `GLT_init()` 后在 CIW 手工 `load` 一个插件 → CIW `GL_Tools` 菜单栏立刻出现新菜单项；
+   - 在 Skill Management 页内添加插件脚本并仅点页内 `Apply` / `Reload All`（不点底部 `OK`）→ CIW `GL_Tools` 菜单栏立刻出现新菜单项。
+
+---
+
+## 4. 流转记录
+
+- **2026-12-16（总指挥 / Spec 设计）**：随 `C003`（`SPEC-2026-12-17-r7`）建卡指派 `主设计`；实现并重编 `release/GL_Tools.il` 后交 `主测试` 回归（与 `P-013` 人类点击验收协同完成），最后交 `销卡侧` 归档。
