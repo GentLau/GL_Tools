@@ -74,7 +74,7 @@ procedure(GLTf_buildField(label type default fieldSym)
 ;; ref/skuiref/chap3: list(func arg) → 调用 func(arg)
 
 procedure(GLTf_builtPluginFormCB(label)
-  let((spec funcName paramSpecs fields y idx runBtn form)
+  prog((spec funcName paramSpecs fields y idx runBtn form)
     spec = GLTv_builtPlugins[label]
     unless(spec
       printf("ERROR: Plugin spec not found for '%s'\n" label)
@@ -121,6 +121,7 @@ procedure(GLTf_builtPluginFormCB(label)
     form->GLT_builtPluginSpec = spec
     form->GLT_builtPluginFieldSyms = fieldSyms
     hiDisplayForm(form)
+    return(t)
   )
 )
 

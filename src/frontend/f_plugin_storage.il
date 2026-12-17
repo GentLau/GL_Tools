@@ -23,7 +23,7 @@ procedure(GLTf_dataRegistryKeyValid(key)
 
 ;; 读取注册表并校验 registry 专用键约束（非空字符串键）
 procedure(GLTf_registryLoad(configPath)
-  let((loadResult)
+  prog((loadResult)
     loadResult = GLTi_kvLoad(GLTi_dataRegistryPath(configPath) "data registry")
     when(car(loadResult)
       foreach(entry caddr(loadResult)
@@ -32,7 +32,7 @@ procedure(GLTf_registryLoad(configPath)
         )
       )
     )
-    loadResult
+    return(loadResult)
   )
 )
 

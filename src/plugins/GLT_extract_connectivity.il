@@ -210,7 +210,7 @@ procedure(GLT_extConn_viewCB(o_field g_scope)
 ;; Run 回调: 读取窗口参数 → 打开 cellView → 执行提取
 ;; 签名遵循 hiCreateButton callback 规范: (o_field g_scope)
 procedure(GLT_extConn_runCB(o_field g_scope)
-  let((cv libName cellName viewName filterStr libFilterStr outPath
+  prog((cv libName cellName viewName filterStr libFilterStr outPath
        filterList libFilterList
        outPort instTable pinTable
        nets instName cellRef instLibName pinName netName
@@ -379,6 +379,7 @@ procedure(GLT_extConn_runCB(o_field g_scope)
         outPath length(allInsts) connCount excludedCount skippedCount
       )
     )
+    return(t)
   )
 )
 
@@ -386,7 +387,7 @@ procedure(GLT_extConn_runCB(o_field g_scope)
 
 ;; 解析空格/制表符分隔的过滤列表 → list
 procedure(GLT_extConn_parseFilterList(str)
-  let((result current ch i len)
+  prog((result current ch i len)
     result = nil
     current = ""
     unless(stringp(str)
@@ -407,7 +408,7 @@ procedure(GLT_extConn_parseFilterList(str)
     unless(equal(current "")
       result = append1(result current)
     )
-    result
+    return(result)
   )
 )
 

@@ -1,7 +1,7 @@
 # GL_Tools
 
 > Cadence Virtuoso SKILL 脚本管理与命令执行工具集  
-> 版本：V0.9Beta | 更新：2026-07-10
+> 版本：V0.94Beta | 更新：2026-12-17（对齐 SPEC-2026-12-16-r6）
 
 ---
 
@@ -13,7 +13,7 @@
 - ⚡ **命令预设系统**：将常用路径或 SKILL 表达式封装为命名 CMD，支持单文件、批量文件、表达式三种模式
 - 📋 **CIW 菜单快速执行**：启用的 CMD 自动出现在菜单栏，一键执行并跟踪计数与文件变更
 - 📝 **完整日志系统**：同时输出到 CIW 与文件，自动轮转防止日志膨胀
-- 💾 **持久化配置**：所有设置为 S-expression 格式，可切换多套配置文件
+- 💾 **通用 KV 配置**：主配置与插件数据表采用统一的 S-expression KV 引擎，未知键原样保留；插件数据通过 `GLT_reg*` 与 `GLT_getCacheDir()` 独立存取
 
 ---
 
@@ -43,7 +43,7 @@ GLT_init()
 
 初始化成功后 CIW 打印：
 ```
-GL_Tools V0.9Beta initialized.
+GL_Tools initialized
 ```
 
 ---
@@ -57,31 +57,35 @@ GL_Tools/
 ├── release/
 │   └── GL_Tools.il            # ★ 装配体单文件
 ├── src/
-│   ├── loader.il              # 装配入口
-│   ├── frontend/              # UI 前端 (菜单、窗口、配置)
+│   ├── loader.il              # 快速启动脚本（零参 GLT_init）
+│   ├── frontend/              # UI 前端（菜单、窗口、配置、扩展接口）
 │   │   ├── f_bootstrap.il
 │   │   ├── f_basic_config.il
 │   │   ├── f_globals.il
-│   │   └── ...
-│   ├── backend/               # 业务后端 (文件IO、脚本、持久化、日志)
+│   │   ├── f_skill_management.il
+│   │   ├── f_cmd_management.il
+│   │   ├── f_menu.il
+│   │   ├── f_widget_wrappers.il
+│   │   ├── f_ext_interface.il
+│   │   ├── f_lite_plugin.il
+│   │   ├── f_plugin_storage.il
+│   │   └── f_window_lifecycle.il
+│   ├── backend/               # 业务后端（文件IO、通用 KV 持久化、脚本、CMD、日志）
 │   │   ├── b_file_io.il
+│   │   ├── b_log.il
+│   │   ├── b_cmd.il
 │   │   ├── b_script.il
-│   │   ├── b_persistence.il
-│   │   └── b_log.il
-│   ├── utils/                 # 工具函数 (字符串、路径、验证、命令支持等)
-│   │   ├── u_cmd_support.il
+│   │   └── b_persistence.il   # 通用 S-expression KV 引擎
+│   ├── utils/                 # 工具函数（字符串、路径、关联表）
 │   │   ├── u_path.il
 │   │   ├── u_string.il
-│   │   ├── u_validation.il
-│   │   └── ...
+│   │   └── u_list_assoc.il
 │   └── plugins/               # 内置示例插件
 │       ├── GLT_extract_connectivity.il
 │       ├── GLT_debug_tools.il
 │       └── GLT_lib_swap.il
 ├── test/
 │   ├── tb/                    # SKILL 测试平台
-│   │   ├── nanotest/
-│   │   └── plugins/
 │   ├── docs/                  # 测试流程与依赖矩阵
 │   └── bugs/                  # Bug 卡：未关闭/待观察/已关闭
 ├── spec/
@@ -94,13 +98,13 @@ GL_Tools/
 │   ├── V0.9Beta用户测试问题记录.md
 │   └── ...
 ├── tools/                     # 辅助脚本
-│   ├── release.py             # 装配发布脚本
-│   └── ftp/
-│       └── sync.py            # FTP 同步
-├── ref/                       # 参考文档
-│   ├── sklangref/             # SKILL 语言参考手册 (HTML)
-│   └── skuiref/               # SKILL UI 参考手册
-└── GLT_env/                   # 测试环境配置
+│   ├── check_spec.py          # Spec 基线检查
+│   ├── release.py             # 版本更新/发布（调用 build.py）
+│   ├── ftp/                   # lint.py / parens.py / sync.py
+│   └── wsl/                   # build.py 单一装配源与批量测试运行脚本
+└── ref/                       # 参考文档
+    ├── sklangref/             # SKILL 语言参考手册 (HTML)
+    └── skuiref/               # SKILL UI 参考手册
 ```
 
 ---

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-check_il.py — SKILL 文件非法字符检查工具
+lint.py — SKILL 文件非法字符与静态规则检查工具
 
 检测项：
   1. UTF-8 BOM (EF BB BF)
@@ -8,10 +8,11 @@ check_il.py — SKILL 文件非法字符检查工具
   3. 非 ASCII 字符（中文、全角符号、弯引号等）
   4. 行尾空白
   5. Tab 缩进
+  6. procedure 内 return() 未被 prog() 包裹（忽略注释与字符串）
 
 用法：
-  python check_il.py <路径>         — 检查单个文件或目录（递归扫描 .il/.ils）
-  python check_il.py --fix <路径>   — 检查并自动修复 BOM、CRLF、行尾空白
+  python tools/ftp/lint.py <路径>         — 检查单个文件或目录（递归扫描 .il/.ils）
+  python tools/ftp/lint.py --fix <路径>   — 检查并自动修复 BOM、CRLF、行尾空白
 """
 
 import os
@@ -76,6 +77,94 @@ def check_tabs(data: bytes) -> list[str]:
     for i, line in enumerate(text.split('\n'), 1):
         if line.startswith('\t'):
             issues.append(f"Tab: line {i} uses tab indentation")
+    return issues
+
+
+def _skill_tokens(text: str):
+    """Tokenize enough SKILL to ignore comments/strings and track parens."""
+    tokens = []
+    i = 0
+    line = 1
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == '\n':
+            line += 1
+            i += 1
+            continue
+        if ch.isspace():
+            i += 1
+            continue
+        if ch == ';':
+            j = text.find('\n', i)
+            if j < 0:
+                break
+            i = j
+            continue
+        if ch == '"':
+            i += 1
+            while i < n:
+                c = text[i]
+                if c == '\\':
+                    if i + 1 < n and text[i + 1] == '\n':
+                        line += 1
+                    i += 2
+                    continue
+                if c == '"':
+                    i += 1
+                    break
+                if c == '\n':
+                    line += 1
+                i += 1
+            continue
+        if ch in '()':
+            tokens.append((ch, ch, line))
+            i += 1
+            continue
+        start = i
+        while i < n and not text[i].isspace() and text[i] not in '();"':
+            i += 1
+        tokens.append(('atom', text[start:i], line))
+    return tokens
+
+
+def check_return_without_prog(data: bytes) -> list[str]:
+    """Flag return() inside a procedure but outside any enclosing prog()."""
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError:
+        return []
+    tokens = _skill_tokens(text)
+    issues = []
+    stack = []
+    pending_proc = False
+    pending_prog = False
+    i = 0
+    while i < len(tokens):
+        kind, value, line = tokens[i]
+        if kind == '(':
+            stack.append({'proc': pending_proc, 'prog': pending_prog})
+            pending_proc = False
+            pending_prog = False
+        elif kind == ')':
+            if stack:
+                stack.pop()
+            pending_proc = False
+            pending_prog = False
+        else:
+            nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+            if value == 'procedure' and nxt and nxt[0] == '(':
+                pending_proc = True
+            elif value == 'prog' and nxt and nxt[0] == '(':
+                pending_prog = True
+            elif value == 'return' and nxt and nxt[0] == '(':
+                in_proc = any(frame['proc'] for frame in stack)
+                in_prog = any(frame['prog'] for frame in stack)
+                if in_proc and not in_prog:
+                    issues.append(
+                        f"Return without prog: line {line}: return() must be inside prog()"
+                    )
+        i += 1
     return issues
 
 
@@ -180,6 +269,7 @@ def main():
     checks = [
         ("BOM", check_bom),
         ("CRLF", check_crlf),
+        ("Return without prog", check_return_without_prog),
     ]
     if args.all:
         checks += [

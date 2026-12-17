@@ -1,8 +1,8 @@
 # P-011：测试体系收口、SKILL 静态护栏与 IC618/IC231 实机 GUI 端到端验收
 
 - **编号**：P-011
-- **状态**：待处理
-- **当前责任人**：主设计（先修静态缺陷与护栏，随后交 `主测试` 完成 TB 拆分、补测与双版本实机验收）
+- **状态**：待复验
+- **当前责任人**：主测试（§2.1 静态缺陷修复与护栏已完成；待完成 §2.2 TB 拆分补测与 §2.3 双版本实机验收）
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-16-r6`、`spec/research/Virtuoso_HI_GUI行为与回调指南.md`
 - **开发铁律**：Day-1 干净实现、零历史兼容、减法优先。
@@ -58,3 +58,8 @@
 ## 4. 流转记录
 
 - **2026-12-16（总指挥 / Spec 设计）**：随 `C001` 建卡，先交 `主设计` 完成静态缺陷修复与 `lint.py` 护栏，再流转 `主测试` 完成 TB 拆分补测与 IC618/IC231 实机 GUI 验收，最后交 `销卡侧` 关单。
+- **2026-12-17（C001 主设计）**：§2.1 完成并交 `主测试`：
+  - 修复 `f_plugin_storage.il::GLTf_registryLoad`（`let`→`prog` + 末尾 `return(loadResult)`）、`GLT_extract_connectivity.il::GLT_extConn_runCB`（`let`→`prog` + 成功末尾 `return(t)`）与 `GLT_extConn_parseFilterList`（`let`→`prog` + 末尾 `return(result)`）。
+  - 清理 `f_cmd_management.il::GLTf_cmdAddMultiFileRound` 中旧 `let→prog` 残留注释块。
+  - `tools/ftp/lint.py` 新增 `Return without prog` 静态规则（跳过注释与字符串字面量，跟踪 `procedure`/`prog` 作用域）；同步修复 `test/tb/nanotest/nanotest_build_plugin.il` 的同类违规（`nanotest_config_merge.il` 已由运维清理）。
+  - 自测：`python tools/ftp/lint.py src` = 23 clean / 0 issues；`python tools/ftp/lint.py test/tb` = 21 clean / 0 issues；负向样例确认 `let` 内 `return()` 会被规则检出；P-010 的 `f_plugin_storage` 修复已同步重编 `release/GL_Tools.il`（19 文件装配）。

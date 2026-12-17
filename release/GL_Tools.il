@@ -2364,12 +2364,6 @@ procedure(GLTf_cmdAddMultiFileRound(existingPresets cmdInput)
     GLTf_cmdPresetsReportFieldRefresh()
     GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel GLTi_assocGet('hint info))
     remaining = GLTi_assocGet('remaining info)
-    ; 注：本应在此设置快速路径——全成功时 remaining 三列表全空则提前返回。
-    ; 但后端 buildInfo 永远包含 remaining 键（即使子列表全空），条件永假；
-    ; 且 let→prog 迁移存在回归风险，此版本暂注释。
-    ; unless(remaining
-    ;   return(nil)
-    ; )
     fileNotFound = GLTi_assocGet('fileNotFound remaining)
     nameConflict = GLTi_assocGet('nameConflict remaining)
     pathConflict = GLTi_assocGet('pathConflict remaining)
@@ -4185,7 +4179,7 @@ procedure(GLTf_dataRegistryKeyValid(key)
 
 ;; 读取注册表并校验 registry 专用键约束（非空字符串键）
 procedure(GLTf_registryLoad(configPath)
-  let((loadResult)
+  prog((loadResult)
     loadResult = GLTi_kvLoad(GLTi_dataRegistryPath(configPath) "data registry")
     when(car(loadResult)
       foreach(entry caddr(loadResult)
@@ -4194,7 +4188,7 @@ procedure(GLTf_registryLoad(configPath)
         )
       )
     )
-    loadResult
+    return(loadResult)
   )
 )
 

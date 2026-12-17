@@ -1,7 +1,7 @@
 # GL_Tools 用户手册
 
 > **版本**：V0.94Beta
-> **日期**：2026-08-25
+> **日期**：2026-12-17
 > **面向读者**：Cadence Virtuoso EDA 用户、SKILL 脚本开发者
 
 ---
@@ -73,7 +73,7 @@ GLT_init()
 
 ### 2.3 首次运行
 
-首次运行时，如果指定的配置文件不存在，GL_Tools 会使用内置默认值创建空白配置：
+首次运行时，如果配置文件不存在或为空，各功能模块使用以下默认值工作；在配置窗口首次提交后生成或写入配置文件：
 
 | 配置项 | 默认值 |
 |--------|--------|
@@ -86,6 +86,8 @@ GLT_init()
 | `skillSourceDirs` / `skillScripts` / `cmdPresets` | 空 |
 
 > 默认路径 `./...` 表示"配置文件所在目录"下的相对路径。
+>
+> 首次 `GLT_init` 会把配置路径归一化为绝对路径并冻结；之后即使切换 CIW 工作目录，配置读写、`./` 相对路径、脚本扫描、日志和缓存目录仍以该配置目录为基准，不会发生漂移。
 
 初始化成功后，CIW 日志中会打印 `GL_Tools initialized`，同时 CIW 菜单栏末尾出现 **GL_Tools** 下拉菜单。
 
@@ -132,9 +134,9 @@ GLT_init()
 
 **File Paths（文件路径）**
 
-- **Config File**：当前使用的配置文件完整路径（只读，由 `GLT_init` 参数决定）。
+- **Config File**：当前使用的配置文件完整路径（只读，由首次 `GLT_init` 固化；零参时为启动工作目录下的 `GLT_config.dat`）。
 - **View**：点击打开配置文件查看（不存在时弹窗提示）。
-- **Cache Dir**：缓存目录，支持绝对路径（`/...`）或相对路径（`./...`）。输入框自带 **Browse** 目录选择按钮，下方提示告诉你路径状态：
+- **Cache Dir**：插件共享临时缓存目录，支持绝对路径（`/...`）或相对路径（`./...`）。插件通过 `GLT_getCacheDir()` 获取已绝对化且自动创建的路径；输入框自带 **Browse** 目录选择按钮，下方提示告诉你路径状态：
   - `Empty` — 未填写
   - （空白）— 与已保存值一致
   - `Save required` — 已修改但未保存
@@ -341,7 +343,7 @@ Run 按钮按内容自动判定模式：文件路径逐行 `load`（每行结果
 
 - 日志同时输出到 CIW 和文件时，格式为带时间戳和级别的前缀：`[时间][级别] 内容`
 - 日志级别：`ERROR` > `WARN` > `INFO` > `DEBUG`
-- DEBUG 级别日志默认关闭，可在 CIW 中调用 `GLT_debugOn()` 开启，`GLT_debugOff()` 关闭
+- DEBUG 级别日志默认关闭，可在 CIW 中调用 `GLT_debugOn()` 开启、`GLT_debugOff()` 关闭；该开关为内存临时开关，不写盘，窗口级 Submit 后才持久化 `GLT_debug`
 - 日志文件达到 `maxLogLines` 后自动轮转为 `.bak`，避免文件无限增长
 - 在 Basic Config 页点击 **View** 可快速打开日志文件
 
@@ -351,7 +353,7 @@ Run 按钮按内容自动判定模式：文件路径逐行 `load`（每行结果
 |------|------|
 | `GLT_debugOn()` | 开启 DEBUG 级别日志 |
 | `GLT_debugOff()` | 关闭 DEBUG 级别日志 |
-| `GLT_debug_state()` | 打印全部全局变量的当前值到 CIW（排查问题用） |
+| `GLT_debug_state()` | 打印核心运行态的只读摘要到 CIW（启动环境、配置、注册表、版本、日志计数、菜单句柄） |
 
 ---
 
@@ -371,6 +373,8 @@ GLT_init("/home/user/project_b/GLT_config.dat")
 > **注意**：
 > - 配置文件由 GL_Tools 自动生成和维护，请通过配置窗口操作，不要手动编辑。如果配置文件损坏，删除后重启 Virtuoso 重新 `GLT_init` 即可用默认值重建。
 > - 同一会话内无法用 `GLT_init` 切换配置（重复调用只会刷新菜单），切换配置需要重启 Virtuoso。
+> - 主配置是通用 S-expression KV 表（每行 `(key value)`）。持久化层不绑定业务键，未知顶层键与 `logConfig` 未知子键在窗口保存时原样保留；各控件模块自行处理缺失键和非法类型的默认值回退。
+> - 插件轻量键值独立保存在同目录的 `GLT_registry.dat`，通过 `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 即时代存，不会污染主配置。
 
 ---
 
@@ -385,7 +389,14 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 
 第三方工具注册的菜单项出现在 GL_Tools 菜单的 `config` 分隔线之后，可组织为多级子菜单。如果你使用团队分发的插件脚本，只需把它们放进源目录扫描加载即可；也可以在 CIW 中直接 `load` 插件文件。
 
-> 会话中途 `load` 的插件，其菜单项会在下次菜单刷新时出现（打开配置窗口点 OK/Apply，或在 CIW 执行 `GLTf_rebuildMenu()`）。
+> 会话中途 `load` 的插件，其菜单项会在下次菜单刷新时出现（打开配置窗口点 OK/Apply，或在 CIW 重复执行 `GLT_init()`）。
+
+插件数据与缓存接口：
+
+| 接口 | 用途 |
+|------|------|
+| `GLT_getCacheDir()` | 返回已绝对化且带尾随 `/` 的插件共享缓存目录（不存在时自动创建） |
+| `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` | 读写 `<configDir>/GLT_registry.dat` 中的扁平键值（即时落盘） |
 
 ---
 
@@ -393,11 +404,11 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 
 ### Q: 菜单没有出现？
 
-A: GL_Tools 使用延迟注册机制。如果从 `.cdsinit` 加载，菜单会在 GUI 启动后自动出现。若仍不出现，在 CIW 中手动执行 `GLTf_rebuildMenu()`。
+A: GL_Tools 使用延迟注册机制。如果从 `.cdsinit` 加载，菜单会在 GUI 启动后自动出现。若仍不出现，可在 CIW 中重复执行 `GLT_init()` 刷新菜单（幂等，忽略新传入参数）。
 
 ### Q: 插件 load 后菜单项没有出现？
 
-A: 插件注册只写入注册表，菜单在下次系统重建时机更新。打开配置窗口点 OK / Apply，或在 CIW 执行 `GLTf_rebuildMenu()` 即可。
+A: 插件注册只写入注册表，菜单在下次系统重建时机更新。打开配置窗口点 OK / Apply，或在 CIW 重复执行 `GLT_init()` 刷新菜单即可。
 
 ### Q: CMD 的执行次数为什么被清零了？
 

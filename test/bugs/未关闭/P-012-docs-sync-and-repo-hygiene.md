@@ -1,8 +1,8 @@
 # P-012：V1.0 发布前文档同步与仓库卫生收口
 
 - **编号**：P-012
-- **状态**：进行中（仓库卫生已完成，待文档同步）
-- **当前责任人**：主设计（文档同步）
+- **状态**：待复核
+- **当前责任人**：销卡侧
 - **优先级**：P2
 - **关联 Spec**：`SPEC-2026-12-16-r6`
 - **开发铁律**：减法优先——过时、冗余、与现状冲突的文档和历史垃圾直接删除或重写，不留历史包袱。
@@ -51,3 +51,8 @@
   - 移除当前被跟踪的 20 个 `report/detail/*.log`（保留 `.gitkeep`），`.gitignore` 明确忽略 `report/detail/*.log`。
   - 删除 `test/tb/nanotest/nanotest_config_merge.il`（`GLTf_configMerge` 原型已被现行实现淘汰）；保留 `nanotest_build_plugin.il`（调研文档引用）与 `nanotest_hierarchical_menu.il`（层次化菜单专项脚本）。
   - 验证：`git ls-files 'report/detail/*.log'` 为空、`python tools/check_spec.py` 全绿。文档同步仍待主设计完成。
+- **2026-12-17（C001 主设计，文档同步）**：
+  - `README.md` 清理已删除的 `u_cmd_support` / `u_validation` 文件引用，模块树同步为 `f_lite_plugin.il`、`f_plugin_storage.il`、`b_persistence.il` 通用 KV 引擎与零参 `GLT_init()`；并去除不存在的 `GLT_env/` 目录项。
+  - `report/GL_Tools_用户手册_V0.9Beta.md` 已同步零参启动、配置路径冻结、通用 KV（未知键/未知日志子键保留）、`Cache Dir` 与 `GLT_getCacheDir()` / `GLT_reg*`；用户侧内部 `GLTf_rebuildMenu()` 入口改为重复调用 `GLT_init()`。
+  - `report/第三方插件开发指南_V1.0Alpha.md`、`report/轻量化插件开发指南_V1.0Alpha.md` 已对齐 r6，修正前置条件与示例插件数量；删除过时的重复文档 `report/轻量化注册用户手册.md` 与陈旧记录 `report/内部辅助函数记录.md`。
+  - 现役 README/手册/指南已无已删除源码文件与废弃 `enabled` 字段引用；历史评审/调研报告（P-001/P-005/P-006 等）保留当时证据原文。`python tools/check_spec.py` 通过。
