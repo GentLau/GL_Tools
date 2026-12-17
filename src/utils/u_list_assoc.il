@@ -6,6 +6,7 @@
 ;;   GLTi_listAppend(list, item)          — 列表追加
 ;;   GLTi_listFilter(list, predicate)     — 列表过滤
 ;;   GLTi_listUniqueBy(list, keyFn)       — 按 key 去重
+;;   GLTi_deepCopy(value)                 — 纯列表结构深拷贝
 ;;   GLTi_assocGet(key, alist)            — 读取 assoc 值
 ;;   GLTi_assocSet(key, value, alist)     — 更新 assoc 值
 
@@ -38,6 +39,22 @@ procedure(GLTi_listUniqueBy(list keyFn)
       )
     )
     result
+  )
+)
+
+;; 输入：value — 任意纯列表结构（字符串/数字/符号等原子共享）
+;; 输出：递归复制所有列表节点后的新结构
+;; 功能：为窗口快照等场景提供深拷贝，避免后续对配置列表的修改污染快照
+procedure(GLTi_deepCopy(value)
+  if(listp(value) then
+    let((result)
+      foreach(item value
+        result = append1(result GLTi_deepCopy(item))
+      )
+      result
+    )
+  else
+    value
   )
 )
 

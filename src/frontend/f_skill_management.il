@@ -3,7 +3,7 @@
 ;; 记录结构：
 ;;   skillSourceDirs: ((path string) (enabled bool))
 ;;   skillScripts:    ((enabled bool) (name string) (path string))
-;; 运行期 status 由 GLTv_registry.loadedPaths（已成功加载绝对路径集合）派生
+;; 运行期 status 由 loadedPaths（成功）与 failedPaths（最近一次失败）派生，三态不落盘
 ;; 依赖：u_string.il、u_path.il、b_script.il、b_log.il、f_widget_wrappers.il
 
 procedure(GLTf_skillValidRecords(raw)
@@ -227,15 +227,59 @@ procedure(GLTf_removeScriptButtonCB(o_field g_scope)
 )
 
 ;; ---------- 加载 ----------
+;; 更新运行期三态索引：成功路径入 loadedPaths，最近一次失败路径入 failedPaths
+procedure(GLTf_skillRecordLoadResult(forceReload previousLoaded failures loaded)
+  let((failedThis succeededThis failedPrev result absPath)
+    failedThis = nil
+    when(listp(failures)
+      foreach(f failures
+        when(listp(f) && stringp(car(f))
+          absPath = GLTi_pathToAbsolute(car(f))
+          unless(member(absPath failedThis)
+            failedThis = cons(absPath failedThis)
+          )
+        )
+      )
+    )
+    succeededThis = nil
+    foreach(s GLTf_skillScriptList()
+      when(listp(s) && GLTi_assocGet('enabled s) && stringp(GLTi_assocGet('path s))
+        absPath = GLTi_pathToAbsolute(GLTi_assocGet('path s))
+        when((forceReload || !member(absPath previousLoaded)) &&
+             !member(absPath failedThis)
+          succeededThis = cons(absPath succeededThis)
+        )
+      )
+    )
+    failedPrev = GLTi_assocGet('failedPaths GLTv_registry)
+    when(!listp(failedPrev) failedPrev = nil)
+    result = nil
+    foreach(p failedPrev
+      unless(member(p succeededThis) || member(p failedThis)
+        result = append1(result p)
+      )
+    )
+    foreach(p failedThis
+      unless(member(p result)
+        result = append1(result p)
+      )
+    )
+    GLTv_registry = GLTi_assocSet('loadedPaths loaded GLTv_registry)
+    GLTv_registry = GLTi_assocSet('failedPaths result GLTv_registry)
+    t
+  )
+)
+
 procedure(GLTf_skillLoadScripts(force action)
-  let((scripts result info failures loaded)
+  let((scripts result info failures loaded previousLoaded)
     scripts = GLTf_skillScriptList()
-    result = GLTi_loadScripts(scripts force GLTi_assocGet('loadedPaths GLTv_registry))
+    previousLoaded = GLTi_assocGet('loadedPaths GLTv_registry)
+    result = GLTi_loadScripts(scripts force previousLoaded)
     if(car(result) then
       info = cadr(result)
       loaded = caddr(result)
-      GLTv_registry = GLTi_assocSet('loadedPaths loaded GLTv_registry)
       failures = GLTi_assocGet('failures info)
+      GLTf_skillRecordLoadResult(force previousLoaded failures loaded)
       GLTf_skillReportFieldRefresh()
       when(failures && length(failures) > 0
         GLTf_skillShowLoadResult(action failures)
@@ -304,9 +348,14 @@ procedure(GLTf_skillReportFieldRefresh()
   )
 )
 procedure(GLTf_skillGetStatus(script)
-  if(member(GLTi_pathToAbsolute(GLTi_assocGet('path script))
-           GLTi_assocGet('loadedPaths GLTv_registry))
-    "loaded"
-    "unloaded"
+  let((absPath failed loaded)
+    absPath = GLTi_pathToAbsolute(GLTi_assocGet('path script))
+    failed = GLTi_assocGet('failedPaths GLTv_registry)
+    loaded = GLTi_assocGet('loadedPaths GLTv_registry)
+    cond(
+      (member(absPath failed) "failed")
+      (member(absPath loaded) "loaded")
+      (t "unloaded")
+    )
   )
 )

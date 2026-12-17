@@ -9,16 +9,23 @@ procedure(GLTf_cacheDirDefault()
 procedure(GLTf_cacheDirEffective()
   let((value)
     value = GLTi_assocGet('cacheDir GLTv_config)
-    if(GLTi_pathIsValid(value) then
-      value
+    if(GLTi_pathNormalizeDir(value)) then
+      GLTi_pathNormalizeDir(value)
     else
       GLTf_cacheDirDefault()
     )
   )
 )
 procedure(GLTf_logFilePathEffective()
-  GLTi_assocGet('logFilePath
-    GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
+  let((value)
+    value = GLTi_assocGet('logFilePath
+      GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
+    if(GLTi_pathNormalizeFile(value)) then
+      GLTi_pathNormalizeFile(value)
+    else
+      "./GLT.log"
+    )
+  )
 )
 
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
@@ -44,12 +51,11 @@ procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_source
   t
 )
 procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
-  let((savedValue finalValue)
+  let((savedValue)
     savedValue = GLTf_cacheDirEffective()
-    finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t savedValue
-      "Cache dir invalid, reverted to saved")
+    GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t)
     GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
-      finalValue savedValue "Invalid path format")
+      GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField) savedValue "Invalid path format")
   )
 )
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
@@ -61,12 +67,11 @@ procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
   )
 )
 procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
-  let((savedValue finalValue)
+  let((savedValue)
     savedValue = GLTf_logFilePathEffective()
-    finalValue = GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil savedValue
-      "Log file path invalid, reverted to saved")
+    GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil)
     GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
-      finalValue savedValue "Invalid path format")
+      GLTf_fieldRead('tabPage_Basic_Config 'logFileField) savedValue "Invalid path format")
   )
 )
 procedure(GLTf_logViewButtonCB(o_field g_scope)

@@ -1,6 +1,6 @@
 ;; f_globals.il — 前端全局变量声明
 ;;
-;; 职责：声明并初始化全部 GLTv_* 全局变量（10 个）
+;; 职责：声明并初始化全部 GLTv_* 全局变量（12 个）
 ;; 依赖：无
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
 
@@ -17,6 +17,8 @@ GLTv_config = nil
 ;; 8.3 Window — 窗口运行时
 GLTv_windowForm = nil
 GLTv_doneInProgress = nil
+GLTv_configSnapshot = nil
+GLTv_pendingDeleteFiles = nil
 
 ;; 8.4 Registry — 注册表（内存索引，不落盘）
 GLTv_registry = list(
@@ -26,6 +28,7 @@ GLTv_registry = list(
     list('plugins  nil)
   ))
   list('loadedPaths nil)
+  list('failedPaths nil)
 )
 
 ;; 8.5 Log — 日志计数器（内存状态，不落盘）

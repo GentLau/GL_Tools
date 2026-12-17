@@ -4,6 +4,9 @@
 ;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith）
 ;; 对外函数：
 ;;   GLTi_pathIsValid(path)               — 路径格式校验
+;;   GLTi_pathNormalize(path)             — 路径文法校验并补全 ./ 前缀
+;;   GLTi_pathNormalizeDir(path)          — 规范化目录路径（补尾 /）
+;;   GLTi_pathNormalizeFile(path)         — 规范化文件路径（拒绝尾 /）
 ;;   GLTi_pathEnsureTrailingSlash(dirPath) — 目录路径补尾 /
 ;;   GLTi_pathToAbsolute(path)             — 相对路径→绝对路径
 ;;   GLTi_pathIsFileLine(line)            — 判定单行是否为 .il/.ils 文件路径
@@ -14,19 +17,58 @@
 
 ;; 输入：path — 待校验路径字符串
 ;; 输出：t 或 nil
-;; 功能：校验路径格式合法性。
-;;       合法：以 / 开头的绝对路径，或以 ./ 开头的相对路径
-;;       非法：裸名、.、./、..、../、路径任意位置含 ../
+;; 功能：校验路径文法。校验前去除首尾空白：
+;;       合法：/ 开头绝对路径；./ 开头或普通相对路径（如 cache/、GLT.log）
+;;       非法：空串、裸 .、./、..、../、任意位置含 .. 上溯段
 procedure(GLTi_pathIsValid(path)
-  cond(
-    (GLTi_strEqual(path "") nil)
-    (GLTi_strEqual(path ".") nil)
-    (GLTi_strEqual(path "./") nil)
-    (GLTi_strEqual(path "..") nil)
-    (GLTi_strStartsWith(path "../") nil)
-    ((!GLTi_strStartsWith(path "/") && !GLTi_strStartsWith(path "./")) nil)
-    (pcreMatchp("(^|/)\\.\\.(/|$)" path) nil)
-    (t t)
+  if(!stringp(path) then nil
+    let((str)
+      str = GLTi_strTrim(path)
+      cond(
+        (GLTi_strEqual(str "") nil)
+        (GLTi_strEqual(str ".") nil)
+        (GLTi_strEqual(str "./") nil)
+        (GLTi_strEqual(str "..") nil)
+        (GLTi_strStartsWith(str "../") nil)
+        (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
+        (t t)
+      )
+    )
+  )
+)
+
+;; 输入：path — 待规范化路径字符串
+;; 输出：合法路径的规范化字符串（普通相对路径自动补 ./ 前缀并去首尾空白）；否则 nil
+procedure(GLTi_pathNormalize(path)
+  prog((str)
+    when(stringp(path)
+      str = GLTi_strTrim(path)
+      when(GLTi_pathIsValid(str)
+        unless(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./")
+          str = strcat("./" str)
+        )
+        return(str)
+      )
+    )
+    return(nil)
+  )
+)
+
+;; 输入：path — 目录路径
+;; 输出：规范化后的目录路径（保证尾随 /），非法返回 nil
+procedure(GLTi_pathNormalizeDir(path)
+  let((p)
+    p = GLTi_pathNormalize(path)
+    if(p then GLTi_pathEnsureTrailingSlash(p) else nil)
+  )
+)
+
+;; 输入：path — 文件路径
+;; 输出：规范化后的文件路径（拒绝尾随 /），非法返回 nil
+procedure(GLTi_pathNormalizeFile(path)
+  let((p)
+    p = GLTi_pathNormalize(path)
+    if(p && !GLTi_strEndsWith(p "/") then p else nil)
   )
 )
 
@@ -45,14 +87,17 @@ procedure(GLTi_pathEnsureTrailingSlash(dirPath)
 ;; 输出：t 或 nil
 ;; 功能：判断一行是否为 .il 或 .ils 文件路径
 procedure(GLTi_pathIsFileLine(line)
-  if(GLTi_pathIsValid(line) then
-    if(GLTi_strEndsWith(line ".il") || GLTi_strEndsWith(line ".ils") then
-      t
+  let((str)
+    str = if(stringp(line) then GLTi_strTrim(line) else "")
+    if(GLTi_pathIsValid(str) && !GLTi_strEndsWith(str "/") then
+      if(GLTi_strEndsWith(str ".il") || GLTi_strEndsWith(str ".ils") then
+        t
+      else
+        nil
+      )
     else
       nil
     )
-  else
-    nil
   )
 )
 
@@ -130,11 +175,16 @@ procedure(GLTi_pathResolveFrom(path baseDir)
 )
 
 ;; 输入：path — 路径字符串
-;; 输出：若以 ./ 开头则拼入 config 文件目录返回绝对路径，否则原样返回
+;; 输出：非绝对路径（含普通相对路径）拼入 config 文件目录返回绝对路径，绝对路径原样返回
 ;; 特许读取：GLTv_bootstrap.configFilePath
 procedure(GLTi_pathToAbsolute(path)
-  let((configPath dir)
-    if(GLTi_strStartsWith(path "./") then
+  let((configPath dir p rel)
+    p = if(stringp(path) then GLTi_strTrim(path) else "")
+    if(GLTi_strStartsWith(p "/") then
+      p
+    else if(GLTi_strEqual(p "") then
+      ""
+    else
       configPath = if(boundp('GLTv_bootstrap) then
         GLTi_assocGet('configFilePath GLTv_bootstrap)
       else
@@ -143,16 +193,15 @@ procedure(GLTi_pathToAbsolute(path)
       when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
         dir = "/"
       )
-      let((rel)
-        rel = substring(path 3)
-        if(GLTi_strEqual(rel "") then
-          GLTi_pathEnsureTrailingSlash(dir)
-        else
-          GLTi_pathJoin(dir rel)
-        )
+      rel = p
+      while(GLTi_strStartsWith(rel "./")
+        rel = substring(rel 3)
       )
-    else
-      path
+      if(GLTi_strEqual(rel "") then
+        GLTi_pathEnsureTrailingSlash(dir)
+      else
+        GLTi_pathJoin(dir rel)
+      )
     )
   )
 )

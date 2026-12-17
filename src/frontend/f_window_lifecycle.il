@@ -33,19 +33,36 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
   )
 )
 procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
-  if(oldConfig then
-    GLTi_assocSet('cmdPresets
-      GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
-        GLTi_assocGet('cmdPresets oldConfig))
-      diskConfig)
-  else
+  let((oldRawLog diskLog)
+    if(oldConfig && listp(diskConfig) then
+      diskConfig = GLTi_assocSet('cmdPresets
+        GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
+          GLTi_assocGet('cmdPresets oldConfig))
+        diskConfig)
+      oldRawLog = GLTi_assocGet('logConfig oldConfig)
+      when(listp(oldRawLog)
+        diskLog = GLTi_assocGet('logConfig diskConfig)
+        unless(listp(diskLog) diskLog = nil)
+        diskLog = GLTi_assocSet('GLT_debug
+          GLTi_assocGet('GLT_debug GLTi_logConfigEffective(oldRawLog))
+          diskLog)
+        diskConfig = GLTi_assocSet('logConfig diskLog diskConfig)
+      )
+    )
     diskConfig
   )
 )
 
 ;; 打开配置窗口：首次创建或复用已有窗口；加载成功且非空时以磁盘配置为准并按 (name,path) 保留运行期字段
 procedure(GLTf_openConfigForm()
-  let((loadResult)
+  let((loadResult oldDebug)
+    oldDebug = if(listp(GLTv_config) &&
+                   listp(GLTi_assocGet('logConfig GLTv_config)) then
+      GLTi_assocGet('GLT_debug
+        GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
+    else
+      nil
+    )
     loadResult = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
     if(GLTv_windowForm then
       if(car(loadResult) && caddr(loadResult) then
@@ -63,12 +80,17 @@ procedure(GLTf_openConfigForm()
           GLTi_writeLog('DEBUG "Config form created, config loaded fresh")
         else
           GLTv_config = nil
+          when(oldDebug
+            GLTv_config = list(list('logConfig list(list('GLT_debug t))))
+          )
           GLTi_writeLog('INFO "Config form created, using consumer defaults")
         )
       else
         GLTi_writeLog('WARN "Config form created, load failed")
       )
     )
+    GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
+    GLTv_pendingDeleteFiles = nil
     GLTf_fillConfigForm()
     hiDisplayForm(GLTv_windowForm)
     t
@@ -295,96 +317,105 @@ procedure(GLTf_collectConfigData()
   )
 )
 
-;; 配置字段校验：合法返回规范化值，非法回退已保存值
-procedure(GLTf_valConfigField(fieldName value savedValue)
-  cond(
-    ((fieldName == 'cacheDir || fieldName == 'logFilePath || fieldName == 'cmdSavePath)
-      let((str)
-        str = if(stringp(value) then GLTi_strTrim(value) else "")
-        if(GLTi_strEqual(str "") then savedValue
-          else if(GLTi_pathIsValid(str) then str else savedValue)
-        )
+;; 路径字段校验：返回 nil 表示合法，否则返回 "字段: 原因"
+procedure(GLTf_pathFieldError(label value isDir)
+  let((str)
+    str = if(stringp(value) then GLTi_strTrim(value) else "")
+    cond(
+      (GLTi_strEqual(str "") sprintf(nil "%s: value is empty" label))
+      (isDir
+        if(GLTi_pathNormalizeDir(str) then nil
+          sprintf(nil "%s: invalid directory path" label))
+      )
+      (t
+        if(GLTi_pathNormalizeFile(str) then nil
+          sprintf(nil "%s: invalid file path" label))
       )
     )
-    ((fieldName == 'maxLogLines)
-      let((s checkStr)
-        s = if(stringp(value) then GLTi_strTrim(value) else value)
-        checkStr = if(fixp(s) then sprintf(nil "%d" s)
-          else if(stringp(s) then s else ""))
-        if(pcreMatchp("^(0|[1-9][0-9]*)$" checkStr) then s else savedValue)
-      )
-    )
-    (t if(stringp(value) then GLTi_strTrim(value) else ""))
   )
 )
 
-;; 校验 config 对象各消费字段，其余键原样保留
+;; 校验 config 对象各消费字段并规范化路径；其余键原样保留
+;; 返回 (t config) 或 (nil 错误信息)
 procedure(GLTf_validateConfigData(config)
-  let((validatedConfig key val savedVal savedLog logNew)
+  let((validatedConfig errors key val logNew err message)
     validatedConfig = nil
-    savedLog = GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
+    errors = nil
     foreach(entry config
       key = car(entry)
       val = cadr(entry)
       cond(
         ((key == 'cacheDir)
-          validatedConfig = cons(list(key
-            GLTf_valConfigField(key val GLTf_cacheDirEffective())) validatedConfig)
+          err = GLTf_pathFieldError("Cache Dir" val t)
+          if(err then errors = append1(errors err)
+            else validatedConfig = cons(list(key GLTi_pathNormalizeDir(val)) validatedConfig)
+          )
         )
         ((key == 'cmdSavePath)
-          validatedConfig = cons(list(key
-            GLTf_valConfigField(key val GLTf_cmdSavePathEffective())) validatedConfig)
+          err = GLTf_pathFieldError("IL Save Path" val t)
+          if(err then errors = append1(errors err)
+            else validatedConfig = cons(list(key GLTi_pathNormalizeDir(val)) validatedConfig)
+          )
         )
         ((key == 'logConfig)
           logNew = GLTi_logConfigEffective(val)
-          logNew = GLTi_assocSet('logFilePath
-            GLTf_valConfigField('logFilePath
-              GLTi_assocGet('logFilePath logNew)
-              GLTi_assocGet('logFilePath savedLog))
-            logNew)
-          logNew = GLTi_assocSet('maxLogLines
-            GLTf_valConfigField('maxLogLines
-              GLTi_assocGet('maxLogLines logNew)
-              GLTi_assocGet('maxLogLines savedLog))
-            logNew)
-          validatedConfig = cons(list(key logNew) validatedConfig)
+          err = GLTf_pathFieldError("Log File"
+            GLTi_assocGet('logFilePath logNew) nil)
+          if(err then errors = append1(errors err)
+            else
+              logNew = GLTi_assocSet('logFilePath
+                GLTi_pathNormalizeFile(GLTi_assocGet('logFilePath logNew))
+                logNew)
+              validatedConfig = cons(list(key logNew) validatedConfig)
+          )
         )
         (t
           validatedConfig = cons(entry validatedConfig)
         )
       )
     )
-    list(t reverse(validatedConfig))
+    if(errors then
+      message = ""
+      foreach(err errors
+        message = if(GLTi_strEqual(message "") then err else strcat(message "\n" err))
+      )
+      list(nil message)
+    else
+      list(t reverse(validatedConfig))
+    )
   )
 )
 
 ;; 窗口底部标准完成按钮统一回调（Apply / OK / Close / Quit）
 procedure(GLTf_submitCB(form)
-  prog((config validated saveResult answer loadResult)
+  prog((config validated saveResult answer loadResult previousLoaded info
+        path deleteResult)
     if(GLTv_doneInProgress then
       GLTi_writeLog('WARN "Submit blocked: already in progress")
       return(nil))
     GLTv_doneInProgress = t
     unwindProtect(
       prog(nil
-        GLTf_cacheDirFieldBlurCB(nil nil)
-        GLTf_logFileFieldBlurCB(nil nil)
-        GLTf_cmdSavePathFieldBlurCB(nil nil)
-        ; 字段规范化统一在 Submit 执行，避免 HI change/blur 联动
-
         config = GLTf_collectConfigData()
         validated = GLTf_validateConfigData(config)
         unless(car(validated)
-          GLTi_writeLog('WARN "Submit aborted: validation failed")
+          GLTi_writeLog('WARN sprintf(nil "Submit aborted: %s" cadr(validated)))
+          GLTf_showWarningDialog("Invalid Configuration" cadr(validated))
           return(nil))
 
         config = cadr(validated)
         GLTv_config = config
+        GLTf_fieldSet('tabPage_Basic_Config 'cacheDirField GLTi_assocGet('cacheDir config))
+        GLTf_fieldSet('tabPage_Basic_Config 'logFileField
+          GLTi_assocGet('logFilePath GLTi_assocGet('logConfig config)))
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_assocGet('cmdSavePath config))
 
-        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil
-          GLTi_assocGet('loadedPaths GLTv_registry))
+        previousLoaded = GLTi_assocGet('loadedPaths GLTv_registry)
+        loadResult = GLTi_loadScripts(GLTi_assocGet('skillScripts config) nil previousLoaded)
         when(car(loadResult)
-          GLTv_registry = GLTi_assocSet('loadedPaths caddr(loadResult) GLTv_registry)
+          info = cadr(loadResult)
+          GLTf_skillRecordLoadResult(nil previousLoaded
+            GLTi_assocGet('failures info) caddr(loadResult))
         )
 
         saveResult = GLTi_saveConfig(GLTi_assocGet('configFilePath GLTv_bootstrap) GLTv_config)

@@ -102,29 +102,29 @@ procedure(GLTf_reportChoices(page field)
 
 ;; 路径字段 Hint 刷新：text 为空 / 与已保存一致 / 可保存 / 非法
 procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText)
-  let((text)
+  let((text str)
+    str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
-      (GLTi_strEqual(value "") text = "Empty")
-      (GLTi_strEqual(value savedValue)
-        text = if(GLTi_pathIsValid(value) then "" else invalidText))
-      (GLTi_pathIsValid(value) text = "Save required")
+      (GLTi_strEqual(str "") text = "Empty")
+      (GLTi_strEqual(str savedValue)
+        text = if(GLTi_pathIsValid(str) then "" else invalidText))
+      (GLTi_pathIsValid(str) text = "Save required")
       (t text = invalidText)
     )
     GLTf_fieldSet(page hintField text)
   )
 )
 
-;; 路径字段输入校验：合法则规范化（可选补尾 /），否则回退已保存值
-procedure(GLTf_pathFieldNormalize(page field ensureTrailing savedValue warnText)
+;; 路径字段输入规范化：合法则写回规范化值（目录保证尾 /，文件拒绝尾 /），非法保持用户输入
+procedure(GLTf_pathFieldNormalize(page field ensureTrailing)
   let((value finalValue)
     value = GLTf_fieldRead(page field)
-    if(GLTi_pathIsValid(value) then
-      finalValue = if(ensureTrailing then GLTi_pathEnsureTrailingSlash(value) else value)
+    finalValue = if(ensureTrailing then
+      GLTi_pathNormalizeDir(value)
     else
-      GLTi_writeLog('WARN sprintf(nil "%s: %s" warnText savedValue))
-      finalValue = savedValue
+      GLTi_pathNormalizeFile(value)
     )
-    GLTf_fieldSet(page field finalValue)
+    when(finalValue GLTf_fieldSet(page field finalValue))
     finalValue
   )
 )
