@@ -28,12 +28,16 @@ procedure(GLTf_cmdSavePathDefault()
 procedure(GLTf_cmdSavePathEffective()
   let((value)
     value = GLTi_assocGet('cmdSavePath GLTv_config)
-    if(GLTi_pathIsValid(value) then
-      value
+    if(GLTi_pathNormalizeDir(value)) then
+      GLTi_pathNormalizeDir(value)
     else
       GLTf_cmdSavePathDefault()
     )
   )
+)
+;; 当前 IL Save Path 输入框的规范化目录值；非法返回 nil
+procedure(GLTf_cmdSavePathFieldNormalized()
+  GLTi_pathNormalizeDir(GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField))
 )
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
@@ -42,12 +46,11 @@ procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sou
   t
 )
 procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
-  let((savedValue finalValue)
+  let((savedValue)
     savedValue = GLTf_cmdSavePathEffective()
-    finalValue = GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField
-      t savedValue "CMD save path invalid, reverted to saved")
+    GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField t)
     GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
-      finalValue savedValue "Invalid dir path format")
+      GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField) savedValue "Invalid dir path format")
   )
 )
 
@@ -105,7 +108,7 @@ procedure(GLTf_cmdRunButtonCB(o_field g_scope)
 )
 
 procedure(GLTf_cmdAddButtonCB(o_field g_scope)
-  prog((content mode name cmdInput opts result answer)
+  prog((content mode name cmdInput opts result answer savePath)
     content = GLTf_fieldRead('tabPage_CMD_Management 'cmdCommandField)
     if(GLTi_strEqual(GLTi_strTrim(content) "") then
       GLTi_writeLog('WARN "CMD add rejected: empty content")
@@ -150,10 +153,19 @@ procedure(GLTf_cmdAddButtonCB(o_field g_scope)
           return(nil)
         )
         GLTi_writeLog('DEBUG sprintf(nil "CMD add (command): %s" name))
+        savePath = GLTf_cmdSavePathFieldNormalized()
+        unless(savePath
+          GLTi_writeLog('WARN "CMD add (command) rejected: invalid IL Save Path")
+          GLTf_fieldSet('tabPage_CMD_Management 'cmdHintLabel "Invalid IL Save Path")
+          GLTf_showWarningDialog("Invalid Path"
+            "IL Save Path is not a valid directory path. Please correct it and retry.")
+          return(nil)
+        )
+        GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField savePath)
         cmdInput = GLTf_buildCmdInput()
         opts = GLTf_buildAddOpts(nil nil)
         result = GLTi_addCommandCmd(
-          GLTf_cmdSavePathEffective()
+          savePath
           GLTf_cmdPresets()
           cmdInput opts)
         if(car(result) then
@@ -324,7 +336,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil 'overwrite)
               result2 = GLTi_addCommandCmd(
-                GLTf_cmdSavePathEffective()
+                GLTf_cmdSavePathFieldNormalized()
                 GLTf_cmdPresets()
                 cmdInput opts)
               GLTf_cmdAddHandleCommandResult(result2 mode)
@@ -342,7 +354,7 @@ procedure(GLTf_cmdAddHandleCommandResult(result mode)
               cmdInput = GLTf_buildCmdInput()
               opts = GLTf_buildAddOpts(nil nil)
               result2 = GLTi_addCommandCmd(
-                GLTf_cmdSavePathEffective()
+                GLTf_cmdSavePathFieldNormalized()
                 GLTf_cmdPresets()
                 cmdInput opts)
               GLTf_cmdAddHandleCommandResult(result2 mode)
@@ -416,7 +428,13 @@ procedure(GLTf_cmdRemoveButtonCB(o_field g_scope)
             && GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path sp)) found = t))
           if(found then
             when(GLTi_assocGet('type p) == 'cmd
-              GLTi_deleteCmdFile(GLTi_assocGet('path p)))
+              let((path)
+                path = GLTi_assocGet('path p)
+                unless(member(path GLTv_pendingDeleteFiles)
+                  GLTv_pendingDeleteFiles = append1(GLTv_pendingDeleteFiles path)
+                )
+              )
+            )
           else
             newPresets = cons(p newPresets)
           )

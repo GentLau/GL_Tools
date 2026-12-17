@@ -216,21 +216,24 @@ procedure(GLTi_saveConfig(configFilePath config)
     "; GL_Tools config — auto-generated, do not edit\n\n")
 )
 
-;; 按配置文件目录解析 ./ 相对路径，不创建目录
+;; 按配置文件目录解析相对缓存路径，不创建目录
 procedure(GLTi_configCachePath(configFilePath cacheDir)
-  let((dir path)
+  let((dir path rel)
+    path = GLTi_pathNormalizeDir(cacheDir)
     cond(
-      ((!stringp(cacheDir)) nil)
-      (GLTi_strStartsWith(cacheDir "/") GLTi_pathEnsureTrailingSlash(cacheDir))
-      (GLTi_strStartsWith(cacheDir "./")
+      ((!path) nil)
+      (GLTi_strStartsWith(path "/") path)
+      (t
         dir = GLTi_pathParent(configFilePath)
         when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
           dir = "/"
         )
-        path = GLTi_pathJoin(dir substring(cacheDir 3))
-        GLTi_pathEnsureTrailingSlash(path)
+        rel = path
+        while(GLTi_strStartsWith(rel "./")
+          rel = substring(rel 3)
+        )
+        GLTi_pathEnsureTrailingSlash(GLTi_pathJoin(dir rel))
       )
-      (t nil)
     )
   )
 )

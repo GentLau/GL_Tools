@@ -43,10 +43,8 @@ procedure(GLT_getCacheDir()
     unless(configPath
       return(nil)
     )
-    cacheDir = GLTi_assocGet('cacheDir GLTv_config)
-    unless(stringp(cacheDir) && strlen(cacheDir) > 0
-      cacheDir = "./cache/"
-    )
+    cacheDir = GLTi_pathNormalizeDir(GLTi_assocGet('cacheDir GLTv_config))
+    unless(cacheDir cacheDir = "./cache/")
     path = GLTi_configCachePath(configPath cacheDir)
     unless(path
       return(nil)

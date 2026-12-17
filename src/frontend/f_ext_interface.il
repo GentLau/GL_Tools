@@ -96,36 +96,39 @@ procedure(GLTf_resolveIdConflict(menuItems id parent label)
   )
 )
 
-;; 输入：pathStr — parent 路径字符串（如 "/Tools/Import/"）
+;; 输入：pathStr — parent 路径字符串（如 "/Tools/Import/"、"Tools/Import"）
 ;; 输出：nil（根层级）、list of string（路径段列表）、或 'error（格式非法）
-;; 功能：校验 "/A/B/" 格式，剥去首尾 "/" 后按 "/" 拆分，返回段列表
-;;       "/"、""、nil 均返回 nil（根层级）
+;; 功能：自动归一化 ""/nil/"/" 为根；"Tools"、"/Tools"、"/Tools/" 均归一化为
+;;       "/Tools/"；含空段（如 "//"）或纯空白段返回 'error
 procedure(GLTf_parseParentPath(pathStr)
-  prog((str len inner)
-    unless(stringp(pathStr)
+  prog((str segments clean seg)
+    if(!stringp(pathStr) then
       return(nil)
     )
-    str = pathStr
-    len = strlen(str)
-    if(len == 0 then
+    str = GLTi_strTrim(pathStr)
+    if(strlen(str) == 0 || GLTi_strEqual(str "/") then
       return(nil)
     )
-    unless(substring(str 1 1) == "/"
-      GLTi_writeLog('WARN sprintf(nil "GLTf_parseParentPath: '%s' must start with /" str))
+    ; 去掉可选的首尾单斜杠；多余斜杠会在分段时按空段拒绝
+    when(GLTi_strStartsWith(str "/")
+      str = substring(str 2 strlen(str) - 1)
+    )
+    when(GLTi_strEndsWith(str "/")
+      str = substring(str 1 strlen(str) - 1)
+    )
+    if(strlen(str) == 0 then
       return('error)
     )
-    unless(substring(str len 1) == "/"
-      GLTi_writeLog('WARN sprintf(nil "GLTf_parseParentPath: '%s' must end with /" str))
-      return('error)
+    segments = GLTi_strSplitBy(str "/")
+    clean = nil
+    foreach(seg segments
+      seg = GLTi_strTrim(seg)
+      when(GLTi_strEqual(seg "")
+        return('error)
+      )
+      clean = append1(clean seg)
     )
-    if(len == 1 then
-      return(nil)
-    )
-    inner = substring(str 2 len - 2)
-    if(strlen(inner) == 0 then
-      return(nil)
-    )
-    return(GLTi_strSplitBy(inner "/"))
+    return(clean)
   )
 )
 

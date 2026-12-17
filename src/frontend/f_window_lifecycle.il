@@ -431,6 +431,16 @@ procedure(GLTf_submitCB(form)
             return(nil))
         )
 
+        foreach(path GLTv_pendingDeleteFiles
+          deleteResult = GLTi_deleteCmdFile(path)
+          unless(car(deleteResult)
+            GLTi_writeLog('WARN sprintf(nil "Delete pending CMD file failed: %s (%s)"
+              path cadr(deleteResult)))
+          )
+        )
+        GLTv_pendingDeleteFiles = nil
+        GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
+
         GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
           GLTf_cacheDirEffective() "Invalid path format")
@@ -441,6 +451,7 @@ procedure(GLTf_submitCB(form)
           GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
           GLTf_cmdSavePathEffective() "Invalid dir path format")
 
+        GLTf_skillReportFieldRefresh()
         GLTf_refreshCmdItems()
         GLTf_rebuildMenu()
         GLTi_writeLog('INFO "Submit completed")
@@ -454,6 +465,11 @@ procedure(GLTf_submitCB(form)
 ;; Cancel 按钮回调
 procedure(GLTf_cancelCB(form)
   GLTi_writeLog('DEBUG "Config form cancelled")
+  when(boundp('GLTv_configSnapshot)
+    GLTv_config = GLTi_deepCopy(GLTv_configSnapshot)
+    GLTv_configSnapshot = nil
+  )
+  GLTv_pendingDeleteFiles = nil
   GLTv_windowForm = nil
   GLTv_doneInProgress = nil
   t
