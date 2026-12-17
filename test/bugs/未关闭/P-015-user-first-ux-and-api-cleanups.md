@@ -61,4 +61,4 @@
   - `f_skill_management.il` / `f_globals.il`：`failedPaths` 运行期索引与 `unloaded/loaded/failed` 三态；Apply / Reload All / Submit 加载后更新，Reload All 失败立即标 `failed`。
   - `f_ext_interface.il`：`parent` 支持 `""`/nil/`/`/无斜杠/缺尾斜杠自动归一化，仅拒绝空段与纯空白段；显式 `id` 自动补 `GLT_Menu_ext_` 前缀并返回最终 id。
   - 同步更新 README、用户手册、第三方插件开发指南、轻量化插件开发指南至 r8；同步更新 u_path/f_basic/f_skill/f_cmd/f_window/f_ext/litePlugin 相关 TB 旧断言并补 r8 用例。
-  - 验证：20 个 TB 模块 **1704 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` 与 `test/tb` 0 issues；`tools/check_spec.py` 通过。最终 `release/GL_Tools.il` 已与 P-013/P-014 修复合并重编，待主测试在 r8 release 上一次性完成 P-013/P-014/P-015 复验。
+  - 验证：20 个 TB 模块 **1711 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` 与 `test/tb` 0 issues；`tools/check_spec.py` 通过。最终 `release/GL_Tools.il` 已与 P-013/P-014 修复合并重编，待主测试在 r8 release 上一次性完成 P-013/P-014/P-015 复验。
