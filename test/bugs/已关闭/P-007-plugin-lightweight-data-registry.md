@@ -5,10 +5,10 @@
 | 级别 | P2 |
 | 归属 | 主设计 |
 | 当前责任人 | 销卡侧 |
-| 状态 | 待销卡 |
+| 状态 | 已关闭 |
 | 位置 | src/backend/、src/frontend/f_ext_interface.il、test/tb/ |
 | 首报 | 2026-12-16 |
-| 最近更新 | 2026-12-16 |
+| 最近更新 | 2026-12-17 |
 
 ## 现象
 
@@ -36,6 +36,7 @@
 - [x] `GLT_getCacheDir()`、`GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 符合 `SPEC-2026-12-16-r5`（`doc3 §3.5` 与 `doc4 §5`）
 - [x] `GLT_registry.dat` 独立落盘于主配置同级目录，不污染主配置，不被 `Scan & Add` 误扫
 - [x] 补齐对应 TB 用例并通过全量回归，由 `主测试` 复验后转 `销卡侧` 关闭
+- [x] `销卡侧` 完成销卡门禁复核并归档（2026-12-17）
 
 ## 实现与自测记录（主设计，2026-12-16）
 
@@ -53,6 +54,16 @@
 4. **全量回归**：17 个主测试模块 **1574 PASS / 0 FAIL**；预期错误为 17 条环境 `virtuoso_setup.il` 缺失、`b_script` 4 条、`b_cmd` 1 条、`f_cmd` 1 条负向表达式语法输出。
 
 **复验结论：通过，转销卡侧处理。**
+
+## 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：本卡按 `SPEC-2026-12-16-r5` 的 `GLT_getCacheDir()`、`GLT_reg*` 与主配置同级目录 `GLT_registry.dat` 契约验收；当前 `SPEC-2026-12-16-r6` 将主配置与数据表进一步收敛为通用 KV 引擎、迁移注册表目录并拆分 `f_ext_interface`，由新卡 `P-010` 跟踪落盘，不影响本卡已完成范围。
+2. **实现**：`GLT_getCacheDir()` 与 `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 已在 `src/frontend/f_ext_interface.il` 定义；`src/backend/b_persistence.il` 提供注册表路径推导、白名单校验、读写与错误隔离（`GLTi_dataRegistryPath` 等），`GLT_registry.dat` 独立于主配置。复核当前 HEAD 与卡内实现记录一致。
+3. **测试**：复核 `report/detail/`（2026-12-16 20:47 批次，17 模块）：`f_ext_interface_tb` 626 条 `[PASS]`，其中 `GLT_getCacheDir` 8/8、`GLT_reg*(uninitialized/validation)` 15/15、`GLT_reg*(roundtrip/prefix)` 31/31、`GLT_reg*(corrupt file)` 4/4；17 模块按 `[PASS]` 行合计 **1574 PASS / 0 FAIL**。release 冒烟（17 文件装配体加载、`GLT_init`、`GLT_reg*`、`GLT_getCacheDir()`）与卡内主测试记录一致。
+4. **文档**：`report/第三方插件开发指南_V1.0Alpha.md` 与 `report/轻量化插件开发指南_V1.0Alpha.md` 已包含 `GLT_getCacheDir()`、`GLT_reg*` 与 `GLT_registry.dat` 说明；本卡不涉及用户手册或 CHANGELOG 变更。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
 
 ---
 

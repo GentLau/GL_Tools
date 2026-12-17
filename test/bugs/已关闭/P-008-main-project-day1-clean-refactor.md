@@ -5,10 +5,10 @@
 | 级别 | P1 |
 | 归属 | 主设计 |
 | 当前责任人 | 销卡侧 |
-| 状态 | 待销卡 |
+| 状态 | 已关闭 |
 | 位置 | src/frontend/、src/backend/、src/utils/、test/tb/、tools/ |
 | 首报 | 2026-12-16 |
-| 最近更新 | 2026-12-16 |
+| 最近更新 | 2026-12-17 |
 
 ## 现象
 
@@ -68,6 +68,7 @@
 - [x] 空壳 `enabled`、死函数、重复建目录/hint 逻辑与冗余机械包装已剥离干净
 - [x] 4 处边界偏差修复到位，双装配脚本已收口并重编 `release/GL_Tools.il`
 - [x] `主测试` 按新设计完成 TB 同步更新与全量回归（0 FAIL）后转 `销卡侧` 关闭
+- [x] `销卡侧` 完成销卡门禁复核并归档（2026-12-17）
 
 ## 实现与自测记录（主设计，2026-12-16）
 
@@ -97,6 +98,16 @@
 5. **旧兼容清理确认**：`src/utils/u_persistence_codec.il`、`u_cmd_support.il`、`u_validation.il` 已删除且无引用；`GLT_addMenuItem` / 菜单节点无 `enabled`；`f_widget_wrappers` 无逐字段包装；`tb_util` 无旧桩；`test/tb` 无位置元组旧断言。
 
 **复验结论：通过，转销卡侧处理。**
+
+## 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：本卡按 `SPEC-2026-12-16-r5` 执行主项目的干净重构；`SPEC-2026-12-16-r6` 的零参 `GLT_init`、通用 KV 配置引擎与 `f_ext_interface` 拆分已另建 `P-010` 跟踪，不阻断本卡。
+2. **实现**：复核当前仓库：`src/utils/u_persistence_codec.il`、`u_cmd_support.il`、`u_validation.il` 与 `tools/ftp/assemble.py` 均已删除；`tools/wsl/build.py` 是唯一装配源（`ORDER` 17 项），`tools/release.py` 通过该脚本装配；`src/` 为 21 个 `.il` 文件（`splitlines` 计 5606 行），`release/GL_Tools.il` 含 17 个源文件段（构建输出 4914 行）。`f_widget_wrappers.il` 已收口为通用字段/报表/文件/对话框 helper；`b_script` 真实错误透传、`b_cmd` 的 `pathConflict` 分支、`f_window_lifecycle` 的 `(name, path)` 合并实现均存在。
+3. **测试**：复核 `report/detail/`（2026-12-16 20:47 批次）：17 个模块日志按 `[PASS]` 行合计 **1574 PASS / 0 FAIL**；关键模块 `b_cmd` 80、`b_persistence` 93、`b_script` 73、`f_cmd_management` 87、`f_window_lifecycle` 95、`f_ext_interface` 626，与卡内主测试复验记录一致；无 `[FAIL]` 行。release 冒烟与卡内记录一致。
+4. **文档**：`test/README.md`（17 模块）与 `test/docs/tb_dependency_matrix.md`、`test/docs/测试流程.md` 已同步删除旧测试模块与旧桩；插件开发指南相关契约已由 spec设计在 r5/r6 同步。`report/内部辅助函数记录.md` 为 2026-06-02 的历史内部记录，仍列出若干已删除 helper 名，建议后续单独清理（非用户手册/指南/CHANGELOG，不阻断本卡）。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
 
 ---
 
