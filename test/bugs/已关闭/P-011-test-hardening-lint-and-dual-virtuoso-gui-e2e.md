@@ -1,7 +1,7 @@
 # P-011：测试体系收口、SKILL 静态护栏与 IC618/IC231 实机 GUI 端到端验收
 
 - **编号**：P-011
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-16-r6`、`spec/research/Virtuoso_HI_GUI行为与回调指南.md`
@@ -89,3 +89,13 @@
 5. **证据清理**：临时 GUI 截图、驱动脚本与探针位于 `/tmp/glt_p011`、`/tmp/glt_p010_smoke` 等临时目录，验收完成后已删除，未写入仓库。
 
 **复验结论：通过，转销卡侧处理。**
+
+## 6. 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **验收 1（静态护栏）**：`tools/ftp/lint.py` 已新增 `Return without prog` 规则并跳过注释与字符串；复核 `python tools/ftp/lint.py src` 为 23 文件 0 告警，`python tools/ftp/lint.py test/tb` 为 24 文件 0 告警；`f_plugin_storage.il::GLTf_registryLoad` 与 `GLT_extract_connectivity.il` 的 `GLT_extConn_runCB`、`GLT_extConn_parseFilterList` 均已改为 `prog` 包裹。`python tools/check_spec.py` 全绿。
+2. **验收 2（TB 拆分/覆盖/回归）**：`f_ext_interface_tb.il` 325 PASS、`f_lite_plugin_tb.il` 246 PASS、`f_plugin_storage_tb.il` 67 PASS、`plugins_tb.il` 51 PASS；复核 20 模块日志按 `[PASS]` 行合计 **1662 PASS / 0 FAIL**。`tools/wsl/_run20*.sh` 的 `TBS` 为 20 模块，`test/README.md` 与 `test/docs/tb_dependency_matrix.md` 已同步。公开 `GLT_*` 函数 API 均有 TB 引用；公开只读常量 `GLT_litePlugin_version` 未单独断言，属常量而非行为 API，记录为非阻断观察。
+3. **验收 3（双版本 GUI）**：按主测试复验记录，IC618 与 IC231 均以同哈希发布产物（19 文件/4882 行）通过零参启动、CIW 菜单、三页签配置、未知键保留、litePlugin / `GLT_reg*` / 注册表隔离验收；临时截图与探针已清理。复核 `f_window_lifecycle.il` 的 `maxLogLines` 字符串写入修复、`f_widget_wrappers.il` 的 `GLTf_reportSelected` / `GLTf_reportChoices` 条件分支修复与 `GLT_debug_tools.il` 调试状态读取修复均已落地，当前 `release/GL_Tools.il` 与源码装配结果一致。
+4. **文档**：`test/README.md`、`test/docs/tb_dependency_matrix.md`、`test/docs/测试流程.md` 已同步 20 模块与拆分后的 TB；本卡为测试与缺陷收口，不涉及 `report/` 用户手册、指南或 CHANGELOG 变更。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。

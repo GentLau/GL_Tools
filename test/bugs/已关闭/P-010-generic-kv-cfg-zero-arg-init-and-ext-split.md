@@ -1,7 +1,7 @@
 # P-010：通用 KV 配置引擎、零参 GLT_init 与 f_ext_interface 拆分
 
 - **编号**：P-010
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-16-r6`（`1-整体架构与分层契约.md` v1.5、`2-前端UI与交互契约.md` v1.4、`3-后端接口与持久化格式.md` v1.5、`4-公开API与插件扩展规范.md` v1.5）
@@ -105,3 +105,14 @@
    - 在拆分后的 `test/tb/f_plugin_storage_tb.il` 新增 `GLT_reg*(non-string key)`：注册表预置符号 key 后，`GLT_regGet` 返回默认值、`GLT_regKeys` 返回 nil、`GLT_regSet`/`GLT_regRemove` 返回可读错误且不覆盖损坏文件，全程无运行时异常。
 
 **复验结论：通过，转销卡侧处理。**
+
+## 7. 销卡记录（销卡侧 · 2026-12-17）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：实现与 `SPEC-2026-12-16-r6` 一致；零参 `GLT_init(@optional configFilePath loaderFilePath)`、`b_persistence.il` 单一通用 KV 引擎、`f_ext_interface` 三模块拆分与构建清单均按 r6 落地。`GLT_registry.dat` 按 Normative `doc3 §3.5` 位于 `<configDir>/GLT_registry.dat`；卡 §2.2 文本中的 `<cacheDir>` 为建卡初稿表述，以规范与实现为准。
+2. **验收 1（零参/路径冻结）**：`src/frontend/f_bootstrap.il` 已实现无参、`nil`、空串默认落在 `<getWorkingDir()>/GLT_config.dat`，相对路径首次调用即绝对化并冻结；`f_bootstrap_tb` 60 PASS 覆盖 `GLT_init(nil)`、`GLT_init("")`、相对路径初始化后切换 cwd 及缓存目录锚定。IC618/IC231 发布态冒烟按主测试复验记录通过。
+3. **验收 2（KV 引擎）**：`b_persistence.il` 仅保留 `GLTi_kvLoad` / `GLTi_kvSave` 一套引擎（`GLTi_loadConfig` / `GLTi_saveConfig` 为语义别名）；`f_plugin_storage.il` 经同一引擎读写注册表，主配置与注册表物理分文件；`b_persistence_tb` 94 PASS、`f_window_lifecycle_tb` 108 PASS 覆盖未知顶层键/未知日志子键保留、类型错误回退与注册表非字符串 key 负向场景。
+4. **验收 3/4（拆分/产物/回归）**：`f_ext_interface.il` 473 行、`f_lite_plugin.il` 566 行、`f_plugin_storage.il` 179 行；`tools/wsl/build.py` ORDER 19 文件，销卡时按当前源码重算装配体与 `release/GL_Tools.il` 完全一致（构建计数 4882 行）。复核 `report/detail/` 当前 20 模块日志按 `[PASS]` 行合计 **1662 PASS / 0 FAIL**；`python tools/ftp/lint.py src`（23 文件）与 `python tools/ftp/lint.py test/tb`（24 文件）均 0 告警；`python tools/check_spec.py` 全绿。
+5. **文档**：README、用户手册与两份插件指南已在 P-012 同步 r6（零参启动、通用 KV、Cache Dir、`GLT_getCacheDir()` / `GLT_reg*`）；本卡无遗留文档变更。
+6. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
