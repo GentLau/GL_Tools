@@ -7,6 +7,7 @@
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
 GLT_tb_configPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_config.cfg")
+GLT_tb_pendingDeletePath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_pending.il")
 
 unless(boundp('GLTi_strEqual)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
@@ -420,6 +421,11 @@ procedure(TB_test_submitCB()
   TB_logToFileCheck_value = nil
   TB_logToCIWCheck_value = t
   TB_maxLogLinesField_value = "200"
+  let((p)
+    p = outfile(GLT_tb_pendingDeletePath "w")
+    when(p fprintf(p "println(1)\n") close(p))
+  )
+  GLTv_pendingDeleteFiles = list(GLT_tb_pendingDeletePath)
   GLTf_submitCB('TB_fakeForm)
   TB_assert(eq(GLTv_doneInProgress nil) "submit clears done flag")
   TB_assert(TB_rebuildMenu_called "submit rebuilds menu")
@@ -443,8 +449,42 @@ procedure(TB_test_submitCB()
   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "submit refreshes cache hint")
   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "submit refreshes log hint")
   TB_assert(GLTi_strEqual(TB_cmdSavePathHintLabel_value "") "submit refreshes cmd hint")
+  TB_assert(not(isFile(GLT_tb_pendingDeletePath)) "submit executes pending delete queue")
+  TB_assert(eq(GLTv_pendingDeleteFiles nil) "submit clears pending delete queue")
+  TB_assert(neq(GLTv_configSnapshot nil) "submit updates config snapshot")
   when(isFile(GLT_tb_configPath) deleteFile(GLT_tb_configPath))
   TB_report("GLTf_submitCB")
+)
+
+procedure(TB_test_submitInvalidPathBlocked()
+  printf("\n=== GLTf_submitCB(invalid path) ===\n")
+  TB_reset()
+  TB_reset_lifecycle_flags()
+  when(isFile(GLT_tb_configPath) deleteFile(GLT_tb_configPath))
+  GLTv_bootstrap = list(list('configFilePath GLT_tb_configPath))
+  GLTv_config = list(
+    list('cacheDir "/saved/cache/")
+    list('cmdSavePath "/saved/cmd/")
+    list('logConfig list(
+      list('GLT_debug nil)
+      list('logFilePath "/saved/log")
+      list('logToFile nil)
+      list('logToCIW t)
+      list('maxLogLines 500)
+    ))
+  )
+  TB_cacheDirField_value = ""
+  TB_cmdSavePathField_value = "/saved/cmd"
+  TB_logFileField_value = "/saved/log"
+  TB_maxLogLinesField_value = "500"
+  GLTf_submitCB('TB_fakeForm)
+  TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Configuration")
+    "invalid submit shows warning dialog")
+  TB_assert(not(isFile(GLT_tb_configPath)) "invalid submit does not write config")
+  TB_assert(eq(GLTv_doneInProgress nil) "invalid submit clears done flag")
+  TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir GLTv_config) "/saved/cache/")
+    "invalid submit leaves memory config unchanged")
+  TB_report("GLTf_submitCB(invalid path)")
 )
 
 procedure(TB_test_cancelCB()
@@ -474,6 +514,7 @@ procedure(TB_run_window_lifecycle()
   TB_test_defaultsCB()
   TB_test_badTypeFallback()
   TB_test_submitCB()
+  TB_test_submitInvalidPathBlocked()
   TB_test_cancelCB()
   TB_report("f_window_lifecycle")
 )
