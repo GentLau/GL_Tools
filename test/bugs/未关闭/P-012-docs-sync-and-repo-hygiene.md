@@ -1,8 +1,8 @@
 # P-012：V1.0 发布前文档同步与仓库卫生收口
 
 - **编号**：P-012
-- **状态**：待处理
-- **当前责任人**：主设计（文档同步） / 运维（仓库清理）
+- **状态**：进行中（仓库卫生已完成，待文档同步）
+- **当前责任人**：主设计（文档同步）
 - **优先级**：P2
 - **关联 Spec**：`SPEC-2026-12-16-r6`
 - **开发铁律**：减法优先——过时、冗余、与现状冲突的文档和历史垃圾直接删除或重写，不留历史包袱。
@@ -15,7 +15,7 @@
 - `README.md` 仍提及已删除的旧文件（如 `u_persistence_codec` 等）；
 - `report/GL_Tools_用户手册_V0.9Beta.md` 未同步 `GLT_getCacheDir`、`GLT_reg*` 与通用 KV 配置行为；
 - `report/内部辅助函数记录.md` 仍残留已删除的 `enabled` 字段和旧模块划分；
-- `report/detail/` 中提交了 21 个旧运行 `.log` 文件（含 165 KB `f_ext.log`），`test/bugs/未关闭/make_bug_cards.py` 已废弃（现行卡片一律手写）却仍留在未关闭目录中。
+- `report/detail/` 中提交了 20 个旧运行 `.log` 文件（含 165 KB `f_ext.log`），`test/bugs/未关闭/make_bug_cards.py` 已废弃（现行卡片一律手写）却仍留在未关闭目录中。
 
 ---
 
@@ -46,3 +46,8 @@
 ## 4. 流转记录
 
 - **2026-12-16（总指挥 / Spec 设计）**：随 `C001` 建卡，可与 `P-011` 并行推进，完成后交 `销卡侧` 复核归档。
+- **2026-12-17（运维）**：仓库卫生清理完成：
+  - 删除废弃脚本 `test/bugs/未关闭/make_bug_cards.py`，`test/bugs/README.md`、`test/README.md` 同步移除引用；Bug 卡改为手写流程。
+  - 移除当前被跟踪的 20 个 `report/detail/*.log`（保留 `.gitkeep`），`.gitignore` 明确忽略 `report/detail/*.log`。
+  - 删除 `test/tb/nanotest/nanotest_config_merge.il`（`GLTf_configMerge` 原型已被现行实现淘汰）；保留 `nanotest_build_plugin.il`（调研文档引用）与 `nanotest_hierarchical_menu.il`（层次化菜单专项脚本）。
+  - 验证：`git ls-files 'report/detail/*.log'` 为空、`python tools/check_spec.py` 全绿。文档同步仍待主设计完成。
