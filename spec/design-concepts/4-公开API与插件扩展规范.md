@@ -1,8 +1,8 @@
 # 公开 API 与插件扩展规范
 
-> 版本：v1.8
-> 日期：2026-12-17
-> Supersedes：`v1.7`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
+> 版本：v1.9
+> 日期：2026-12-18
+> Supersedes：`v1.8`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
 > 状态：Normative（全部核心公开 `GLT_*` API、层次化菜单模型、冲突裁决、`GLT_litePlugin`、轻量化数据注册表与插件缓存目录接口唯一口径）
 > 范围：定义 GL_Tools 面向用户脚本与第三方插件的全部对外稳定契约，不锁死内部辅助函数与缓存变量名；整体架构与诊断例外见[整体架构 §2](1-整体架构与分层契约.md)，CIW 菜单拼装与重建触发点见[前端 §6](2-前端UI与交互契约.md)，持久化格式见[后端 §3](3-后端接口与持久化格式.md)。
 
@@ -12,9 +12,9 @@
 
 | 符号与签名 | 返回值 | 契约说明 |
 | --- | --- | --- |
-| `GLT_init(@optional configFilePath loaderFilePath)` | 恒返回 `t` | 系统唯一初始化入口，支持零参开箱即用：`configFilePath` 省略、为 `nil` 或空串时默认使用 `"./GLT_config.dat"`，所有路径均交由宿主 CIW 原生解析（见[后端 §1](3-后端接口与持久化格式.md)）；`loaderFilePath` 可选，缺省由装配体预埋的自身路径提供，用于脚本扫描排除工具自身。已初始化后重复调用仅刷新菜单（幂等，忽略新传入参数） |
+| `GLT_init(@optional configFilePath loaderFilePath)` | 恒返回 `t` | 系统唯一初始化入口，支持零参开箱即用：`configFilePath` 省略、为 `nil` 或空串时默认使用 `"./GLT_config.dat"`，所有路径均交由宿主 CIW 原生解析（见[后端 §1](3-后端接口与持久化格式.md)）；`loaderFilePath` 可选，缺省由装配体预埋的自身路径提供，用于脚本扫描排除工具自身。已初始化后重复调用保持幂等仅刷新菜单；若显式传入与当前配置不同的非空 `configFilePath`，须向 CIW 输出 `WARN` 提示已初始化并沿用原配置 |
 | `GLT_addMenuItem(label @key (callback ...) (type 'item) (parent "/") (id nil))` | `(ok info id)` | 向 `plugins` 栏注册菜单项（`'item`）或分隔线（`'separator`），返回最终节点 `id` |
-| `GLT_removeMenuItem(id)` | `(ok info payload)` | 按 `id` 精确删除扩展节点（删除 `submenu` 时级联清理子树，并失效关联轻量插件表单缓存）；成功返回 `(t "" "")`，拒绝返回 `(nil "<reason>" nil)` |
+| `GLT_removeMenuItem(id)` | `(ok info)` | 按 `id` 精确删除扩展节点（删除 `submenu` 时级联清理子树，并失效关联轻量插件表单缓存）；成功返回 `(t "")`，拒绝返回 `(nil "<reason>")` |
 | `GLT_litePlugin(label funcName paramSpecs @optional parent)` | `(ok info id)` | 轻量化插件注册：按参数声明自动生成交互表单并在点击 `Run` 时调用 `funcName` |
 | `GLT_getCacheDir()` | string 或 `nil` | 获取已绝对路径化且带尾随 `/` 的插件共享临时缓存目录（不存在时自动创建，见 §5） |
 | `GLT_regGet(key @optional default)` | 值或 `default` | 轻量化数据注册表读取（见 §5） |
@@ -23,7 +23,7 @@
 | `GLT_regKeys(@optional prefix)` | key 列表 | 列出轻量化数据注册表中的全部键（或按前缀过滤，见 §5） |
 | `GLT_debugOn()` / `GLT_debugOff()` | `t` | **会话运行态开关**：动态开启/关闭当前会话调试日志，不主动写盘，且**重开配置窗口时保留当前会话态**（不被打开配置窗静默覆盖回磁盘旧值），直至再次调用开关或在窗口提交修改 |
 | `GLT_debug_state()` | 打印输出 | 诊断命令：在 CIW 打印核心运行态只读摘要（启动环境、生效配置、菜单与加载索引、版本、日志计数与菜单句柄） |
-| `GLT_litePlugin_version` | string 常量 | 只读公开常量，标识轻量插件模块版本 |
+| `GLTv_version` | string 常量 | 只读公开常量，标识 GL_Tools 主程序版本（轻量插件作为核心内置模块不再单设独立版本号） |
 
 - **前置前提**：调用菜单或插件注册接口前必须已加载 GL_Tools 使注册表就绪（不强制要求 `GLT_init` 已完成），否则拒绝注册并返回结构化失败；调用 `GLT_getCacheDir()` 与 `GLT_reg*` 接口前需已完成 `GLT_init` 以确定配置目录位置。
 
@@ -74,8 +74,8 @@
 | `'int` | 整数输入 | `nil`（空） | integer（若 `optionsAlist` 声明 `(acceptNil t)` 则允许空值传 `nil`）。**严格校验**：必须拒绝非法字符串与数字前缀截断（如 `"12abc"`、`"12.9"`）；若声明 `(range (min max))` 则校验闭区间范围；校验失败时中止 `Run` 并给出错误提示，禁止静默截断或向目标函数传入意外 `nil` |
 | `'float` | 浮点输入 | `nil`（空） | float（支持 `(acceptNil t)` 与 `(range (min max))`；同样必须严格校验，禁止静默前缀截断，校验失败中止 `Run`） |
 | `'boolean` | 布尔开关 | `nil`（未勾选） | `t` / `nil` |
-| `'file` | 文件选择器 | 用户主目录下以清洗后的安全参数名生成的默认路径 | string |
-| `'dir` | 目录选择器 | 用户主目录路径 | string |
+| `'file` | 文件选择器 | `""`（空串，由用户自行填写或浏览选择，不伪造不存在的默认文件名） | string |
+| `'dir` | 目录选择器 | `"./"`（当前 CIW 工作目录，禁止硬编码任何私有/共享目录前缀） | string |
 | `'libName` | Library 下拉选择 | 当前编辑 cellView 的 `libName`（无则 `""`） | string |
 | `'cellName` | Cell 下拉选择 | 当前编辑 cellView 的 `cellName`（无则 `""`） | string |
 | `'viewName` | View 下拉选择 | `"schematic"` | string。默认仅过滤 DFII view type `'("schematic")`；支持在 `optionsAlist` 中指定 `(viewTypes l_viewTypes)`（按 DFII view type 过滤，如 `'("schematic" "schematicSymbol" "maskLayout")`）或 `(viewTypes 'all)`（关闭过滤显示全部视图）。注：DFII 过滤匹配的是 view type 而非 view 名称，若传入全部未注册的 view type，宿主 HI 会忽略过滤并回退显示全部视图 |

@@ -1,8 +1,8 @@
 # GL_Tools Spec
 
-- **Release ID**：`SPEC-2026-12-18-r9`
+- **Release ID**：`SPEC-2026-12-18-r10`
 - **日期**：2026-12-18
-- **Normative 内容哈希**：`2b91f769c4d4dc7255e2a65347dc22908a71258dfbd7aece4e0791481590e04f`
+- **Normative 内容哈希**：`578e3b457ce44dc6e43f04e7a6195e615cbfad43e04d2ace39a0df6c08bd5b05`
 
 > 状态：Normative 导航索引（已收敛为 4 份纯设计概念基线，不含测试规范）
 > 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
@@ -27,7 +27,7 @@
 | --- | --- |
 | [1-整体架构与分层契约.md](design-concepts/1-整体架构与分层契约.md) | GUI 工具定位与减法原则、三层架构与单向依赖、五类概念状态域、SKILL 命名空间隔离与分发/错误隔离边界 |
 | [2-前端UI与交互契约.md](design-concepts/2-前端UI与交互契约.md) | 配置窗口三页功能（含 `Cache Dir` 插件缓存目录）与实机视觉基线、路径文法与消费端自持校验、CMD 三模式真值表、窗口生命周期与 CIW 菜单契约 |
-| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端能力职责边界、相对路径基准、通用 S-expression KV 持久化格式（主配置与 `GLT_registry.dat` 共享引擎、未知键保留）与日志轮转合同 |
+| [3-后端接口与持久化格式.md](design-concepts/3-后端接口与持久化格式.md) | 后端能力职责边界、CIW 原生路径解析、通用 S-expression KV 持久化格式（主配置与 `GLT_registry.dat` 共享引擎、未知键保留）与日志轮转合同 |
 | [4-公开API与插件扩展规范.md](design-concepts/4-公开API与插件扩展规范.md) | `GLT_*` 公开 API（含 `GLT_init` 零参默认工作目录）、层次化菜单模型、`GLT_litePlugin` 契约、插件临时缓存（`GLT_getCacheDir`）与轻量化数据注册表（`GLT_reg*`） |
 
 ## 调研文档（`research/`）

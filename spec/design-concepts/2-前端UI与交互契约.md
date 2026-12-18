@@ -1,8 +1,8 @@
 # 前端 UI 与交互契约
 
-> 版本：v1.7
-> 日期：2026-12-17
-> Supersedes：`v1.6`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
+> 版本：v1.8
+> 日期：2026-12-18
+> Supersedes：`v1.7`；旧稿 `h_01_UI_design.md`、`h_补充_add_button_execution_paths.md`、`l_06_workflows.md`、`m_04_function_spec.md`
 > 状态：Normative（配置窗口三页功能语义、路径文法与校验合同、CMD 三模式规则、窗口生命周期与 CIW 菜单契约唯一口径）
 > 范围：定义用户可见的界面功能、字段语义、交互规则与菜单契约，不规定像素坐标、内部回调函数名或控件封装方式；后端持久化格式见[后端接口与持久化格式](3-后端接口与持久化格式.md)，插件接入见[公开API与插件扩展规范](4-公开API与插件扩展规范.md)。
 
@@ -104,7 +104,7 @@
 | 文件不存在或内容为空 | 回退至默认配置 | 保留当前内存配置并记告警日志 |
 | 语法/读取失败 | 记告警日志并保留当前内存配置 | 保留当前内存配置并记告警日志 |
 
-- **运行期字段保留口径**：从磁盘重载配置时，(1) `cmdPresets` 以 **`(name, path)` 组合键**匹配内存既有预设，命中时保留 `executionCount` 与 `lastModifiedTime`（未命中项沿用磁盘值，仅在内存而不在磁盘中的条目随重载丢弃）；(2) 当前会话经 `GLT_debugOn()`/`GLT_debugOff()` 切换的调试日志状态在重开窗口时予以保留，不因打开窗口被磁盘旧值静默覆盖。
+- **运行期字段保留口径**：`cmdPresets` 的 `executionCount` 与 `lastModifiedTime` 属于本次会话运行期状态（不落盘，见[后端 §3.3](3-后端接口与持久化格式.md)）。从磁盘重载配置时：(1) `cmdPresets` 以 **`(name, path)` 组合键**匹配内存既有预设，命中时保留内存中的 `executionCount` 与 `lastModifiedTime`（未命中项按 `executionCount=0` 与文件当前 `mtime` 初始化，仅在内存而不在磁盘中的条目随重载丢弃）；(2) 当前会话经 `GLT_debugOn()`/`GLT_debugOff()` 切换的调试日志状态在重开窗口时予以保留，不因打开窗口被磁盘旧值静默覆盖。
 
 ### 5.2 提交（`OK` / `Apply`）、`Defaults` 与 `Cancel`
 
