@@ -40,7 +40,6 @@ GLTv_menu = nil
 GLTv_menuDirty = nil
 
 ;; 8.7 LitePlugin — 轻量插件
-GLT_litePlugin_version = "V1.0.1"
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
 )
@@ -1139,8 +1138,36 @@ procedure(GLTi_loadConfig(configFilePath)
   GLTi_kvLoad(configFilePath "config")
 )
 
+;; cmdPresets 只落盘静态配置键；executionCount / lastModifiedTime 属于运行期状态
+procedure(GLTi_configForSave(config)
+  let((presets cleaned)
+    when(config && listp(config) && assoc('cmdPresets config)
+      presets = GLTi_assocGet('cmdPresets config)
+      when(listp(presets)
+        foreach(p presets
+          when(listp(p)
+            let((staticPreset)
+              foreach(entry p
+                when(listp(entry) && length(entry) == 2 &&
+                     member(car(entry) '(name path type menuEnabled reminderEnabled))
+                  staticPreset = append1(staticPreset entry)
+                )
+              )
+              when(staticPreset
+                cleaned = append1(cleaned staticPreset)
+              )
+            )
+          )
+        )
+        config = GLTi_assocSet('cmdPresets cleaned config)
+      )
+    )
+    config
+  )
+)
+
 procedure(GLTi_saveConfig(configFilePath config)
-  GLTi_kvSave(configFilePath config "config"
+  GLTi_kvSave(configFilePath GLTi_configForSave(config) "config"
     "; GL_Tools config — auto-generated, do not edit\n\n")
 )
 
@@ -2136,6 +2163,30 @@ procedure(GLTf_cmdPresets()
         when(listp(r)
           result = append1(result r)
         )
+      )
+    )
+    result
+  )
+)
+
+;; cmdPresets 运行期字段初始化：executionCount=0，lastModifiedTime=当前文件 mtime
+procedure(GLTf_initCmdPresetRuntime(preset)
+  let((path mtimeResult mtime)
+    path = GLTi_assocGet('path preset)
+    mtime = nil
+    when(stringp(path) && strlen(path) > 0
+      mtimeResult = GLTi_getFileModifiedTime(path)
+      when(car(mtimeResult) mtime = caddr(mtimeResult))
+    )
+    GLTi_assocSet('lastModifiedTime mtime
+      GLTi_assocSet('executionCount 0 preset))
+  )
+)
+procedure(GLTf_initCmdPresetsRuntime(presets)
+  let((result)
+    when(listp(presets)
+      foreach(p presets
+        when(listp(p) result = append1(result GLTf_initCmdPresetRuntime(p)))
       )
     )
     result
@@ -3605,16 +3656,16 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
 )
 
 ;; 输入：id — 待移除菜单项的唯一标识（必须以 "GLT_Menu_ext_" 开头）
-;; 输出：list(t / nil, info, result)
-;;       status=t → 成功（即使 id 不存在也静默成功），info=""，result=""
-;;       status=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝
+;; 输出：(ok info)
+;;       ok=t → 成功（即使 id 不存在也静默成功），info=""
+;;       ok=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝，info=<reason>
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
 ;;       其整个 children 子树自动级联清理。成功删除后触发运行期合并刷新。
 procedure(GLT_removeMenuItem(id)
   prog((reg plugins newPlugins node)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
-      return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
+      return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id)))
     )
     reg = GLTi_assocGet('menuItems GLTv_registry)
     plugins = GLTi_assocGet('plugins reg)
@@ -3628,7 +3679,7 @@ procedure(GLT_removeMenuItem(id)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     when(node GLTf_scheduleMenuRebuild())
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
-    return(list(t "" ""))
+    return(list(t ""))
   )
 )
 
@@ -4041,8 +4092,8 @@ procedure(GLTf_litePlugin_createForm(id spec)
                        ('libName   if(cv then cv~>libName else ""))
                        ('cellName  if(cv then cv~>cellName else ""))
                        ('viewName  "schematic")
-                       ('file  sprintf(nil "/share/%s/%s" getShellEnvVar("USER") GLTf_sanitizeName(label)))
-                       ('dir   sprintf(nil "/share/%s/" getShellEnvVar("USER")))
+                       ('file  "")
+                       ('dir   "./")
                        (t      "")))
         fieldSym = concat(sprintf(nil "GLT_lp_%d" idx))
         ;; boolean 的文本在 buttonText 上；其余类型显式留出 prompt 标签宽度，避免标签被隐藏/截断
@@ -4445,7 +4496,7 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
           if(old then
             GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
               GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
-          else p))
+          else GLTf_initCmdPresetRuntime(p)))
       )
     )
     result
@@ -4453,19 +4504,24 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
 )
 procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
   let((oldRawLog diskLog)
-    if(oldConfig && listp(diskConfig) then
+    if(diskConfig && listp(diskConfig) then
       diskConfig = GLTi_assocSet('cmdPresets
         GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
-          GLTi_assocGet('cmdPresets oldConfig))
+          if(oldConfig && listp(oldConfig) then
+            GLTi_assocGet('cmdPresets oldConfig)
+          else
+            nil))
         diskConfig)
-      oldRawLog = GLTi_assocGet('logConfig oldConfig)
-      when(listp(oldRawLog)
-        diskLog = GLTi_assocGet('logConfig diskConfig)
-        unless(listp(diskLog) diskLog = nil)
-        diskLog = GLTi_assocSet('GLT_debug
-          GLTi_assocGet('GLT_debug GLTi_logConfigEffective(oldRawLog))
-          diskLog)
-        diskConfig = GLTi_assocSet('logConfig diskLog diskConfig)
+      when(oldConfig && listp(oldConfig)
+        oldRawLog = GLTi_assocGet('logConfig oldConfig)
+        when(listp(oldRawLog)
+          diskLog = GLTi_assocGet('logConfig diskConfig)
+          unless(listp(diskLog) diskLog = nil)
+          diskLog = GLTi_assocSet('GLT_debug
+            GLTi_assocGet('GLT_debug GLTi_logConfigEffective(oldRawLog))
+            diskLog)
+          diskConfig = GLTi_assocSet('logConfig diskLog diskConfig)
+        )
       )
     )
     diskConfig
@@ -4943,7 +4999,8 @@ procedure(GLTf_defaultsCB(form)
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
 ;; 职责：零参/可选路径初始化、加载通用配置、启动脚本与菜单
-;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）
+;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）、
+;;       u_path.il（GLTi_pathSame）、f_cmd_management.il（GLTf_initCmdPresetsRuntime）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
@@ -4952,9 +5009,18 @@ procedure(GLTf_defaultsCB(form)
 ;; 功能：首次调用时确定配置路径（缺省 "./GLT_config.dat"，交由 CIW 原生解析）；
 ;;       重复调用仅刷新菜单（幂等）
 procedure(GLT_init(@optional configFilePath loaderFilePath)
-  prog((loadResult configPath loaderPath)
+  prog((loadResult configPath loaderPath newConfigPath)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
+      newConfigPath = nil
+      when(stringp(configFilePath) && strlen(GLTi_strTrim(configFilePath)) > 0
+        newConfigPath = GLTi_strTrim(configFilePath)
+        when(!GLTi_pathSame(newConfigPath GLTi_assocGet('configFilePath GLTv_bootstrap))
+          GLTi_writeLog('WARN sprintf(nil
+            "GL_Tools already initialized with config '%s'; ignoring new configFilePath '%s'"
+            GLTi_assocGet('configFilePath GLTv_bootstrap) newConfigPath))
+        )
+      )
       GLTv_initDone = t
       GLTf_initSystemItems()
       GLTf_refreshCmdItems()
@@ -4996,6 +5062,11 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
       GLTv_config = nil
       GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using consumer defaults"
         cadr(loadResult)))
+    )
+    when(GLTv_config && assoc('cmdPresets GLTv_config)
+      GLTv_config = GLTi_assocSet('cmdPresets
+        GLTf_initCmdPresetsRuntime(GLTi_assocGet('cmdPresets GLTv_config))
+        GLTv_config)
     )
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()

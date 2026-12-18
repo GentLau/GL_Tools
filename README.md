@@ -1,7 +1,7 @@
 # GL_Tools
 
 > Cadence Virtuoso SKILL 脚本管理与命令执行工具集  
-> 版本：V1.0.1 | 更新：2026-12-18（对齐 SPEC-2026-12-18-r9）
+> 版本：V1.0.1 | 更新：2026-12-18（对齐 SPEC-2026-12-18-r10）
 
 ---
 
@@ -15,6 +15,7 @@
 - 📝 **完整日志系统**：同时输出到 CIW 与文件，自动轮转防止日志膨胀
 - 💾 **通用 KV 配置**：主配置与插件数据表采用统一的 S-expression KV 引擎，未知键原样保留；插件数据通过 `GLT_reg*` 与 `GLT_getCacheDir()` 独立存取
 - 🧭 **用户优先交互**：Cancel 真回滚、路径非法 Submit 明拦、脚本状态三态反馈、插件 parent/id 自动归一化；路径统一交由 CIW 原生解析
+- 🧹 **自然化与清洁发布**：无私人硬编码路径；CMD 运行期计数与 mtime 不落盘；公开 API 返回值统一
 
 ---
 
@@ -58,7 +59,6 @@ GL_Tools/
 ├── release/
 │   └── GL_Tools.il            # ★ 装配体单文件
 ├── src/
-│   ├── loader.il              # 快速启动脚本（零参 GLT_init）
 │   ├── frontend/              # UI 前端（菜单、窗口、配置、扩展接口）
 │   │   ├── f_bootstrap.il
 │   │   ├── f_basic_config.il

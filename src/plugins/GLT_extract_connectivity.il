@@ -16,6 +16,27 @@ GLT_extConn_form = nil
 ;; ---- 版本号（全局常量，参照主程序 GLTv_version） ----
 GLT_extConn_version = "V1.0.1"
 
+;; 默认输出路径：优先使用插件共享缓存目录，否则回退当前工作目录
+procedure(GLT_extConn_defaultOutPath(cellName)
+  let((cacheDir fileName)
+    cellName = if(stringp(cellName) then GLTi_strTrim(cellName) else "")
+    fileName = if(strlen(cellName) > 0 then
+      strcat(cellName "_netlist.txt")
+    else
+      "netlist.txt"
+    )
+    cacheDir = nil
+    when(isCallable('GLT_getCacheDir)
+      cacheDir = GLT_getCacheDir()
+    )
+    if(stringp(cacheDir) && strlen(cacheDir) > 0 then
+      strcat(cacheDir fileName)
+    else
+      strcat("./" fileName)
+    )
+  )
+)
+
 ;; 窗口创建
 procedure(GLT_extConn_createForm(@optional (cv nil))
   let((fields
@@ -31,11 +52,7 @@ procedure(GLT_extConn_createForm(@optional (cv nil))
     defaultView = if(cv then cv~>viewName else "schematic")
     defaultFilter    = "VDD VSS VNW VPW"
     defaultLibFilter = "basic"
-    defaultOutPath   = if(cv then
-      sprintf(nil "/share/%s/%s_netlist.txt" getShellEnvVar("USER") cv~>cellName)
-    else
-      sprintf(nil "/share/%s/netlist.txt" getShellEnvVar("USER"))
-    )
+    defaultOutPath   = GLT_extConn_defaultOutPath(if(cv then cv~>cellName else nil))
 
     ;; ---- 互动式 Library / Cell / View 三级联动 ----
     libField = ddHiCreateLibraryComboField(
@@ -163,11 +180,7 @@ procedure(GLT_extConn_fillForm(cv)
     defaultLib  = if(cv then cv~>libName  else "")
     defaultCell = if(cv then cv~>cellName else "")
     defaultView = if(cv then cv~>viewName else "schematic")
-    defaultOutPath = if(cv then
-      sprintf(nil "/share/%s/%s_netlist.txt" getShellEnvVar("USER") cv~>cellName)
-    else
-      sprintf(nil "/share/%s/netlist.txt" getShellEnvVar("USER"))
-    )
+    defaultOutPath = GLT_extConn_defaultOutPath(if(cv then cv~>cellName else nil))
     GLT_extConn_form->libField->value     = defaultLib
     GLT_extConn_form->cellField->value    = defaultCell
     GLT_extConn_form->viewField->value    = defaultView
@@ -182,8 +195,7 @@ procedure(GLT_extConn_cellChangedCB(form)
   let((cellName)
     cellName = form->cellField->value
     when(cellName && neq(cellName "")
-      form->outPathField->value = sprintf(nil "/share/%s/%s_netlist.txt"
-        getShellEnvVar("USER") cellName)
+      form->outPathField->value = GLT_extConn_defaultOutPath(cellName)
     )
   )
 )
@@ -435,8 +447,10 @@ procedure(GLT_extConn_strInListNoCase(str lst)
     when(stringp(str) || symbolp(str)
       upperStr = upperCase(str)
       foreach(item lst
-        when((stringp(item) || symbolp(item)) && equal(upperStr upperCase(item))
-          found = t
+        when(stringp(item) || symbolp(item)
+          when(equal(upperStr upperCase(item))
+            found = t
+          )
         )
       )
     )

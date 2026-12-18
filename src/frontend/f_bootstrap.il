@@ -1,7 +1,8 @@
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
 ;; 职责：零参/可选路径初始化、加载通用配置、启动脚本与菜单
-;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）
+;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）、
+;;       u_path.il（GLTi_pathSame）、f_cmd_management.il（GLTf_initCmdPresetsRuntime）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
@@ -10,9 +11,18 @@
 ;; 功能：首次调用时确定配置路径（缺省 "./GLT_config.dat"，交由 CIW 原生解析）；
 ;;       重复调用仅刷新菜单（幂等）
 procedure(GLT_init(@optional configFilePath loaderFilePath)
-  prog((loadResult configPath loaderPath)
+  prog((loadResult configPath loaderPath newConfigPath)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
+      newConfigPath = nil
+      when(stringp(configFilePath) && strlen(GLTi_strTrim(configFilePath)) > 0
+        newConfigPath = GLTi_strTrim(configFilePath)
+        when(!GLTi_pathSame(newConfigPath GLTi_assocGet('configFilePath GLTv_bootstrap))
+          GLTi_writeLog('WARN sprintf(nil
+            "GL_Tools already initialized with config '%s'; ignoring new configFilePath '%s'"
+            GLTi_assocGet('configFilePath GLTv_bootstrap) newConfigPath))
+        )
+      )
       GLTv_initDone = t
       GLTf_initSystemItems()
       GLTf_refreshCmdItems()
@@ -54,6 +64,11 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
       GLTv_config = nil
       GLTi_writeLog('WARN sprintf(nil "Config load failed: %s, using consumer defaults"
         cadr(loadResult)))
+    )
+    when(GLTv_config && assoc('cmdPresets GLTv_config)
+      GLTv_config = GLTi_assocSet('cmdPresets
+        GLTf_initCmdPresetsRuntime(GLTi_assocGet('cmdPresets GLTv_config))
+        GLTv_config)
     )
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()

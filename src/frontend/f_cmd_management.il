@@ -23,6 +23,30 @@ procedure(GLTf_cmdPresets()
   )
 )
 
+;; cmdPresets 运行期字段初始化：executionCount=0，lastModifiedTime=当前文件 mtime
+procedure(GLTf_initCmdPresetRuntime(preset)
+  let((path mtimeResult mtime)
+    path = GLTi_assocGet('path preset)
+    mtime = nil
+    when(stringp(path) && strlen(path) > 0
+      mtimeResult = GLTi_getFileModifiedTime(path)
+      when(car(mtimeResult) mtime = caddr(mtimeResult))
+    )
+    GLTi_assocSet('lastModifiedTime mtime
+      GLTi_assocSet('executionCount 0 preset))
+  )
+)
+procedure(GLTf_initCmdPresetsRuntime(presets)
+  let((result)
+    when(listp(presets)
+      foreach(p presets
+        when(listp(p) result = append1(result GLTf_initCmdPresetRuntime(p)))
+      )
+    )
+    result
+  )
+)
+
 ;; 当前生效配置中是否存在引用同一路径身份的 CMD 预设
 procedure(GLTf_cmdPresetPathReferenced(path)
   let((found)

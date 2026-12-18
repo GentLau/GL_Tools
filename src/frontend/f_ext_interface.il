@@ -431,16 +431,16 @@ procedure(GLT_addMenuItem(label @key (callback 'GLTf_emptyCallback) (type 'item)
 )
 
 ;; 输入：id — 待移除菜单项的唯一标识（必须以 "GLT_Menu_ext_" 开头）
-;; 输出：list(t / nil, info, result)
-;;       status=t → 成功（即使 id 不存在也静默成功），info=""，result=""
-;;       status=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝
+;; 输出：(ok info)
+;;       ok=t → 成功（即使 id 不存在也静默成功），info=""
+;;       ok=nil → id 不以 "GLT_Menu_ext_" 开头被拒绝，info=<reason>
 ;; 功能：递归遍历注册表树按 id 精确删除节点。type='submenu 节点被删除时
 ;;       其整个 children 子树自动级联清理。成功删除后触发运行期合并刷新。
 procedure(GLT_removeMenuItem(id)
   prog((reg plugins newPlugins node)
     unless(GLTi_strStartsWith(id "GLT_Menu_ext_")
       GLTi_writeLog('WARN sprintf(nil "GLT_removeMenuItem rejected: id '%L' must start with 'GLT_Menu_ext_'" id))
-      return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id) nil))
+      return(list(nil sprintf(nil "id must start with 'GLT_Menu_ext_', got: %L" id)))
     )
     reg = GLTi_assocGet('menuItems GLTv_registry)
     plugins = GLTi_assocGet('plugins reg)
@@ -454,7 +454,7 @@ procedure(GLT_removeMenuItem(id)
     GLTv_registry = GLTi_assocSet('menuItems reg GLTv_registry)
     when(node GLTf_scheduleMenuRebuild())
     GLTi_writeLog('INFO sprintf(nil "Menu item removed: %s" id))
-    return(list(t "" ""))
+    return(list(t ""))
   )
 )
 

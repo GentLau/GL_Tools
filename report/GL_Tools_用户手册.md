@@ -3,7 +3,7 @@
 > **版本**：V1.0.1
 > **日期**：2026-12-18
 > **面向读者**：Cadence Virtuoso EDA 用户、SKILL 脚本开发者
-> **规范基线**：`SPEC-2026-12-18-r9`
+> **规范基线**：`SPEC-2026-12-18-r10`
 
 ---
 
@@ -92,7 +92,7 @@ GLT_init()
 
 初始化成功后，CIW 日志中会打印 `GL_Tools initialized`，同时 CIW 菜单栏末尾出现 **GL_Tools** 下拉菜单。
 
-> **注意**：同一 Virtuoso 会话内重复执行 `GLT_init`（无论传什么路径）只会刷新菜单，**不会切换配置文件**。切换配置需要重启 Virtuoso 后指定新的 `.dat` 路径。
+> **注意**：同一 Virtuoso 会话内重复执行 `GLT_init` 只会刷新菜单，**不会切换配置文件**；若显式传入与当前配置不同的非空路径，会在 CIW 输出 `WARN` 并沿用原配置。切换配置需要重启 Virtuoso 后指定新的 `.dat` 路径。
 
 ---
 
@@ -280,7 +280,7 @@ Add 时可能遇到冲突，会弹出对话框让你选择：
 
 > OK / Apply 保存时：路径类配置字段为空或非法会弹窗明确指出字段与原因并中止提交、留在窗口内；写盘失败会弹窗询问是否重试。保存成功后 CIW 菜单立即更新。
 >
-> 打开配置窗口时会重新从磁盘读取配置（**保留本次会话中的执行计数与修改时间**），因此菜单执行 CMD 累计的计数不会因为打开窗口而丢失。
+> 打开配置窗口时会重新从磁盘读取配置（**保留本次会话中的执行计数与修改时间**），因此菜单执行 CMD 累计的计数不会因为打开窗口而丢失。`executionCount` 与 `lastModifiedTime` 属于运行期内存状态，不写入 `.dat`；重启 Virtuoso 后新条目以 `executionCount=0` 与关联文件当前 `mtime` 初始化。
 
 ---
 
@@ -366,7 +366,7 @@ GL_Tools 的所有设置、脚本列表和 CMD 预设都保存在 `.dat` 配置�
 
 ```lisp
 ; 项目 A 的 .cdsinit：
-loadi("/share/gltools/GL_Tools.il")
+loadi("/path/to/GL_Tools.il")
 GLT_init("/home/user/project_a/GLT_config.dat")
 
 ; 项目 B 的 .cdsinit：
@@ -375,8 +375,9 @@ GLT_init("/home/user/project_b/GLT_config.dat")
 
 > **注意**：
 > - 配置文件由 GL_Tools 自动生成和维护，请通过配置窗口操作，不要手动编辑。如果配置文件损坏，删除后重启 Virtuoso 重新 `GLT_init` 即可用默认值重建。
-> - 同一会话内无法用 `GLT_init` 切换配置（重复调用只会刷新菜单），切换配置需要重启 Virtuoso。
+> - 同一会话内无法用 `GLT_init` 切换配置（重复调用只会刷新菜单；显式传入不同非空路径会输出 WARN 并沿用原配置），切换配置需要重启 Virtuoso。
 > - 主配置是通用 S-expression KV 表（每行 `(key value)`）。持久化层不绑定业务键，未知顶层键与 `logConfig` 未知子键在窗口保存时原样保留；各控件模块自行处理缺失键和非法类型的默认值回退。
+> - `cmdPresets` 的 `executionCount` / `lastModifiedTime` 为运行期字段，不落盘；重载时按 `(name, path)` 保留内存态，新条目从 0 与文件当前 `mtime` 初始化。
 > - 插件轻量键值独立保存在同目录的 `GLT_registry.dat`，通过 `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 即时代存，不会污染主配置。
 
 ---
@@ -399,7 +400,7 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 | 接口 | 用途 |
 |------|------|
 | `GLT_getCacheDir()` | 返回已绝对化且带尾随 `/` 的插件共享缓存目录（不存在时自动创建） |
-| `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` | 读写 `<configDir>/GLT_registry.dat` 中的扁平键值（即时落盘） |
+| `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` | 读写配置文件同目录的 `GLT_registry.dat` 中的扁平键值（即时落盘） |
 
 ---
 
@@ -442,7 +443,7 @@ A: 不会。达到 `maxLogLines` 上限后自动轮转为 `.bak` 重新开始。
 | **V0.9Beta** | 2026-06-30 | 首个发布版本 |
 | **V0.94Beta** | 2026-08 | 插件接口（`GLT_addMenuItem` 关键字参数）、轻量化插件（`GLT_litePlugin`）、层级子菜单等 |
 | **V1.0.0** | 2026-12-18 | 原生 CIW 路径解析、r8 体验收口、菜单自动合并刷新与死代码清理 |
-| **V1.0.1** | 2026-12-18 | 当前版本：正式文档采用固定文件名且不再带 Beta/Alpha 后缀、全仓文档交叉链接校验与 CHANGELOG 补全 |
+| **V1.0.1** | 2026-12-18 | 当前版本：正式文档常青命名与 CHANGELOG 补全；r10 清除私人路径、`cmdPresets` 运行态不落盘、公开 API 返回值收口 |
 
 ---
 

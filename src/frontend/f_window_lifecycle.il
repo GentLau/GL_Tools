@@ -26,7 +26,7 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
           if(old then
             GLTi_assocSet('lastModifiedTime GLTi_assocGet('lastModifiedTime old)
               GLTi_assocSet('executionCount GLTi_assocGet('executionCount old) p))
-          else p))
+          else GLTf_initCmdPresetRuntime(p)))
       )
     )
     result
@@ -34,19 +34,24 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
 )
 procedure(GLTf_mergeDiskConfig(diskConfig oldConfig)
   let((oldRawLog diskLog)
-    if(oldConfig && listp(diskConfig) then
+    if(diskConfig && listp(diskConfig) then
       diskConfig = GLTi_assocSet('cmdPresets
         GLTf_mergeCmdPresets(GLTi_assocGet('cmdPresets diskConfig)
-          GLTi_assocGet('cmdPresets oldConfig))
+          if(oldConfig && listp(oldConfig) then
+            GLTi_assocGet('cmdPresets oldConfig)
+          else
+            nil))
         diskConfig)
-      oldRawLog = GLTi_assocGet('logConfig oldConfig)
-      when(listp(oldRawLog)
-        diskLog = GLTi_assocGet('logConfig diskConfig)
-        unless(listp(diskLog) diskLog = nil)
-        diskLog = GLTi_assocSet('GLT_debug
-          GLTi_assocGet('GLT_debug GLTi_logConfigEffective(oldRawLog))
-          diskLog)
-        diskConfig = GLTi_assocSet('logConfig diskLog diskConfig)
+      when(oldConfig && listp(oldConfig)
+        oldRawLog = GLTi_assocGet('logConfig oldConfig)
+        when(listp(oldRawLog)
+          diskLog = GLTi_assocGet('logConfig diskConfig)
+          unless(listp(diskLog) diskLog = nil)
+          diskLog = GLTi_assocSet('GLT_debug
+            GLTi_assocGet('GLT_debug GLTi_logConfigEffective(oldRawLog))
+            diskLog)
+          diskConfig = GLTi_assocSet('logConfig diskLog diskConfig)
+        )
       )
     )
     diskConfig

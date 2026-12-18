@@ -1,8 +1,8 @@
 # P-023：SPEC r10 自然化收口（去 `/share/` 硬编码、CMD 运行态不落盘、API 统一）
 
 - **编号**：P-023
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **目标版本**：`V1.0.1`（完成本卡后发 `v1.0.1`）
 - **优先级**：P0（发 `v1.0.1` 前必须收口，消除开源仓私有路径与历史包袱）
 - **关联 Spec**：`SPEC-2026-12-18-r10`
@@ -52,3 +52,15 @@
 4. `python3 tools/check_spec.py`、`python3 tools/ftp/lint.py src`、`python3 tools/ftp/lint.py test/tb` 全绿；
 5. **IC618** 全量 20 TB 模块 100% PASS，且单文件 `release/GL_Tools.il` 实机冒烟通过（含 `GLT_extract_connectivity` 默认输出路径与 `GLT_litePlugin` `'file`/`'dir` 默认值验证）；
 6. 推送 `main` 并归档本卡，**暂不打 `v1.0.1` tag**，等待总设计复核。
+
+---
+
+## 3. 流转记录
+
+- **2026-12-18（总指挥 / Spec 设计）**：随 `C008` 的 r10 收口建卡，指派 `主设计`；完成自然化清理与发布物同步后交 `主测试` 回归确认。
+- **2026-12-18（主设计）**：r10 改造完成并交 `主测试`（仅 IC618，未自行打 `v1.0.1` tag）：
+  - 删除 `src/loader.il`，移除 README 目录树引用；`f_lite_plugin` 的 `'file` / `'dir` 缺省值改为 `""` / `"./"`；`GLT_extract_connectivity` 5 处默认输出改为 `GLT_extConn_defaultOutPath`（优先 `GLT_getCacheDir()`，否则回退当前目录）；`src/`、`release/GL_Tools.il` 与三份正式手册零 `/share/` 或私人路径残留。
+  - `GLTi_saveConfig` 仅落盘 `cmdPresets` 静态字段（`name`、`path`、`type`、`menuEnabled`、`reminderEnabled`）；`GLT_init` 与配置窗重载时按 `(name, path)` 保留运行期字段，未命中项以执行计数 0 与文件当前 mtime 初始化；新增 `GLTf_initCmdPresetsRuntime` / `GLTf_initCmdPresetRuntime`。
+  - `GLT_removeMenuItem` 返回值收口为 2 元组 `(ok info)`；删除 `GLT_litePlugin_version`；`GLT_init` 重复传入经 CIW 规范化后不同的非空配置路径时输出 WARN 并沿用原配置。
+  - README、`CHANGELOG.md`（V1.0.1 的 r10 项）、三份正式手册同步 `SPEC-2026-12-18-r10` 与行为变化；TB 新增/更新持久化、运行态初始化、重复初始化 WARN、2 元组、lite 默认值、extract 默认输出路径等断言。
+  - 验证：IC618 全量 20 TB 模块 **1719 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src`（22 files）/ `test/tb`（24 files）均 0 issues；`release/GL_Tools.il` 重编为 19 文件 / 5097 行并同步。Release 冒烟确认：`GLT_extract_connectivity` 默认输出使用缓存目录且可回退 `./`，litePlugin `'file` / `'dir` 默认值为 `""` / `"./"`，`GLT_removeMenuItem` 返回长度 2，写盘配置无 `executionCount`。

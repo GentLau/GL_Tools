@@ -39,7 +39,6 @@ GLTv_menu = nil
 GLTv_menuDirty = nil
 
 ;; 8.7 LitePlugin — 轻量插件
-GLT_litePlugin_version = "V1.0.1"
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
 )

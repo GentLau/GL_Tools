@@ -220,8 +220,36 @@ procedure(GLTi_loadConfig(configFilePath)
   GLTi_kvLoad(configFilePath "config")
 )
 
+;; cmdPresets 只落盘静态配置键；executionCount / lastModifiedTime 属于运行期状态
+procedure(GLTi_configForSave(config)
+  let((presets cleaned)
+    when(config && listp(config) && assoc('cmdPresets config)
+      presets = GLTi_assocGet('cmdPresets config)
+      when(listp(presets)
+        foreach(p presets
+          when(listp(p)
+            let((staticPreset)
+              foreach(entry p
+                when(listp(entry) && length(entry) == 2 &&
+                     member(car(entry) '(name path type menuEnabled reminderEnabled))
+                  staticPreset = append1(staticPreset entry)
+                )
+              )
+              when(staticPreset
+                cleaned = append1(cleaned staticPreset)
+              )
+            )
+          )
+        )
+        config = GLTi_assocSet('cmdPresets cleaned config)
+      )
+    )
+    config
+  )
+)
+
 procedure(GLTi_saveConfig(configFilePath config)
-  GLTi_kvSave(configFilePath config "config"
+  GLTi_kvSave(configFilePath GLTi_configForSave(config) "config"
     "; GL_Tools config — auto-generated, do not edit\n\n")
 )
 

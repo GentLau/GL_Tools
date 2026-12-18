@@ -7,6 +7,9 @@
 
 ## V1.0.1 (2026-12-18)
 
+- 对齐 `SPEC-2026-12-18-r10`：清除 `src/loader.il` 私人快捷加载桩与 `f_lite_plugin` / `GLT_extract_connectivity` 中的 `/share/` 硬编码；`extract_connectivity` 默认输出优先使用 `GLT_getCacheDir()`，否则回退当前目录
+- `cmdPresets` 的 `executionCount` / `lastModifiedTime` 运行期字段不落盘；加载/重开窗口时按 `(name, path)` 保留内存态，新条目以执行计数 0 与文件当前 mtime 初始化
+- `GLT_removeMenuItem` 返回值收口为 2 元组 `(ok info)`；移除冗余版本常量 `GLT_litePlugin_version`；`GLT_init` 重复传入不同配置路径时输出 WARN 并沿用原配置
 - 正式手册改为常青文件名：`GL_Tools_用户手册.md`、`第三方插件开发指南.md`、`轻量化插件开发指南.md`
 - 全仓更新手册引用并校验 README 与正式手册相对 Markdown 链接，历史已关闭卡与旧 CHANGELOG 条目保留原历史记录
 - 补全 `CHANGELOG.md` 的 `V1.0.0` 与 `V1.0.1` 变更记录
