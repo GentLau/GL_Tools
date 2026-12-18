@@ -1,7 +1,39 @@
 # GL_Tools 全版本 CHANGELOG
 
-> V0.1 ~ V0.9，累计 100+ 次提交。
+> V0.1 ~ V1.0.1，累计 100+ 次提交。
 > 提交信息整理自 git log，按版本归类。
+
+---
+
+## V1.0.1 (2026-12-18)
+
+- 正式手册改为常青文件名：`GL_Tools_用户手册.md`、`第三方插件开发指南.md`、`轻量化插件开发指南.md`
+- 全仓更新手册引用并校验 README 与正式手册相对 Markdown 链接，历史已关闭卡与旧 CHANGELOG 条目保留原历史记录
+- 补全 `CHANGELOG.md` 的 `V1.0.0` 与 `V1.0.1` 变更记录
+- 主程序与内置插件版本标识升至 `V1.0.1`，重新装配 `release/GL_Tools.il`
+- IC618 全量单测回归通过（不自行打 `v1.0.1` Tag，推送待总设计复核）
+
+---
+
+## V1.0.0 (2026-12-18)
+
+#### 架构与持久化
+- 支持零参 `GLT_init()`；主配置与 `GLT_registry.dat` 共用通用 S-expression KV 持久化引擎（`b_persistence.il`），未知键原样保留、物理文件隔离
+- `src/` 模块拆分瘦身，统一装配为单文件发布产物 `release/GL_Tools.il`
+- 菜单扩展/轻量插件/插件存储拆分（`f_ext_interface.il`、`f_lite_plugin.il`、`f_plugin_storage.il`），移除遗留 `u_persistence_codec` / `u_cmd_support` / `u_validation`
+
+#### 路径模型
+- 彻底抛弃自定义 cfg 相对路径解析，所有路径交由 Virtuoso CIW / 操作系统原生解析；`GLT_getCacheDir()` 使用 `simplifyFilename` 返回规范绝对目录
+- `GLT_init` 默认配置路径改为 `./GLT_config.dat`，`../`、`~/`、环境变量与绝对路径按宿主语义工作
+
+#### UX 与交互
+- 运行期菜单注册表变更自动延迟合并刷新（`SPEC-2026-12-17-r7`）
+- `Cancel` 真回滚、`'cmd` 受管文件延迟删除、`IL Save Path` 所见即所得、路径非法 Submit 明确拦截、脚本 `unloaded/loaded/failed` 三态、插件 `parent`/`id` 自动归一化（`SPEC-2026-12-17-r8`）
+- 配置窗口非法路径校验失败保持窗口；插件 API 路径与空 ID 校验补齐
+
+#### 质量与内置插件
+- 修复 `extract_connectivity` 悬空 pin 空指针、`litePlugin` boolean 缺省值与 prompt 标签显示、Debug Panel 初始高度裁切
+- 完成 IC618 S1–S8 真实人手点击 E2E 验收与全量回归；清理全仓死代码/空回调/无意义薄壳，版本常量统一至正式版
 
 ---
 

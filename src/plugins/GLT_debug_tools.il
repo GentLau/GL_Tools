@@ -5,7 +5,7 @@
 ;; 用法: load "GLT_debug_tools.il"
 
 GLT_debugTools_form = nil
-GLT_debugTools_version = "V1.0.0"
+GLT_debugTools_version = "V1.0.1"
 
 ;; 表单创建
 procedure(GLT_debugTools_createForm()
