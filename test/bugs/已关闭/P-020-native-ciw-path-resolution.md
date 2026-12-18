@@ -1,7 +1,7 @@
 # P-020：彻底抛弃自解析路径，统一交由 CIW 原生解析（`SPEC-2026-12-18-r9`）
 
 - **编号**：P-020
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-18-r9`（`1-整体架构与分层契约.md` v1.6、`2-前端UI与交互契约.md` v1.7、`3-后端接口与持久化格式.md` v1.7、`4-公开API与插件扩展规范.md` v1.8）
@@ -83,3 +83,13 @@
 ### 5.3 结论
 
 r9 最终 release 的 20 TB、lint、check_spec、静态残留检查与 IC618 核心路径冒烟全部通过；`/tmp/p020*` 临时夹具、Xvfb/IC618 会话与截图已清理。本卡转 `销卡侧` 复核归档。
+
+## 6. 销卡记录（销卡侧 · 2026-12-18）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：实现与 `SPEC-2026-12-18-r9` 一致；`python tools/check_spec.py` 通过（4 份 Normative 文件头有效、51 条相对链接、26 处跨文档章节引用）。
+2. **实现**：复核 `src/`：`GLTi_configCachePath`、`GLTi_pathResolveFrom`、`GLTi_pathToAbsolute`、`GLTi_pathIsValid`、通用 `GLTi_pathNormalize` 均已无残留；`src/backend`、`src/utils` 无 `GLTv_bootstrap` 读取；`GLT_init` 缺省配置路径为 `./GLT_config.dat`，`GLT_getCacheDir()` 使用 `simplifyFilename`，`b_persistence` / `b_file_io` / `b_log` / `b_script` / `b_cmd` 的 I/O 与身份比对改用 CIW 原生解析；`u_path.il` 仅保留最小形态守卫与路径工具。
+3. **测试与产物**：当前 20 模块日志按 `[PASS]` 行合计 **1723 PASS / 0 FAIL**，25 条 CIW 错误均为预期（20 环境 + `b_script` 4 + `b_cmd` 1）；`lint.py src`（23 文件）/`test/tb`（24 文件）0 告警；`release/GL_Tools.il` SHA256 `8c5b7534…1412` 与当前源码重编结果一致（19 文件、构建计数 5117 行）。
+4. **实机与文档**：按主测试复验记录，最终 r9 release 在 IC618 上完成零参 `GLT_init()`、`cache/` / `../` 相对路径、配置保存、Skill 加载、CMD 执行与 `GLT_getCacheDir()` 冒烟，0 应用层 `*Error*`；`README.md`、用户手册与两份插件指南已同步 CIW 原生路径语义，现役文档无旧 cfg 锚定/禁止 `..` 表述。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
