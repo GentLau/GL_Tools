@@ -1,7 +1,7 @@
 # P-022：V1.0.1 发布文档、CHANGELOG 与全仓链接收口
 
 - **编号**：P-022
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **目标版本**：`V1.0.1`
 - **优先级**：P1
@@ -80,3 +80,13 @@
 - **回归**：`python tools/ftp/lint.py src` 23 文件 0 issues；`python tools/ftp/lint.py test/tb` 24 文件 0 issues；`python tools/check_spec.py` PASS；IC618 全量 20 TB 模块 **1691 PASS / 0 FAIL**（25 个预期 CIW 错误）。
 - **版本冒烟**：IC618 `virtuoso -nographE` 加载最终 release 与 3 个内置插件无错误，输出 `P022_RELEASE_VERSION="V1.0.1"`、`P022_PLUGIN_VERSIONS lite="V1.0.1" debug="V1.0.1" extract="V1.0.1"`，0 应用层 `*Error*`。
 - **Tag 约束**：未创建 `v1.0.1` tag；当前 tag 仅有 `v1.0.0`。临时 `/tmp/p022*` 已清理；`git status` 干净。本卡转 `销卡侧` 复核归档。
+
+## 6. 销卡记录（销卡侧 · 2026-12-18）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **文档常青化与链接**：`report/GL_Tools_用户手册.md`、`report/第三方插件开发指南.md`、`report/轻量化插件开发指南.md` 已存在，旧 `_V0.9Beta` / `_V1.0Alpha` 文件不存在；独立复核 README 与三份手册的相对 Markdown 链接共 34 条、0 失效；全仓旧文件名仅保留在 `report/CHANGELOG.md` 历史旧版本条目中，符合本卡约定。
+2. **CHANGELOG**：顶部摘要已更新至 V1.0.1；包含 `## V1.0.1 (2026-12-18)` 与 `## V1.0.0 (2026-12-18)` 章节，覆盖架构/持久化、CIW 原生路径、r7/r8 UX、质量与内置插件及死代码清理等要求内容。
+3. **版本与产物**：`GLTv_version`、`GLT_litePlugin_version`、`GLT_debugTools_version`、`GLT_extConn_version` 均为 `"V1.0.1"`；README 与三份手册元信息头为 V1.0.1（日期 2026-12-18，对齐 r9）；`release/GL_Tools.il` SHA256 `e14b7647…58a2b` 与当前源码重编结果一致（19 文件、构建计数 5026 行）；当前 tag 仅有 `v1.0.0`，未创建 `v1.0.1`，符合卡内约束。
+4. **校验与回归**：当前 20 模块日志按 `[PASS]` 行合计 **1691 PASS / 0 FAIL**，25 条 CIW 错误均为预期；`lint.py src`（23 文件）/`test/tb`（24 文件）0 告警；`python tools/check_spec.py` PASS（实际入口，卡内验收路径为 `tools/ftp/` 笔误）。
+5. **归档**：按主测试复验记录 IC618 发布态版本冒烟通过（V1.0.1、0 应用层 `*Error*`），临时夹具已清理；卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
