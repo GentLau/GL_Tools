@@ -1,8 +1,8 @@
 # P-020：彻底抛弃自解析路径，统一交由 CIW 原生解析（`SPEC-2026-12-18-r9`）
 
 - **编号**：P-020
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-18-r9`（`1-整体架构与分层契约.md` v1.6、`2-前端UI与交互契约.md` v1.7、`3-后端接口与持久化格式.md` v1.7、`4-公开API与插件扩展规范.md` v1.8）
 - **开发铁律**：Day-1 干净减法设计、零历史兼容——彻底删除自造的“相对 cfg 目录解析”逻辑与旧测试断言，不保留兼容开关。
@@ -59,3 +59,27 @@
   - `GLT_init` 缺省配置路径改为 `"./GLT_config.dat"`（省略/nil/空串），不再调用 `getWorkingDir()` 强制固化；`GLT_getCacheDir()` 使用 `simplifyFilename(cacheDir)` 返回规范绝对目录。
   - README、用户手册、第三方插件开发指南、轻量化插件开发指南同步 r9 原生路径语义；TB 删除旧“相对 cfg 锚定 / cwd 冻结 / 禁止 `..`”断言，补充普通相对路径、`./`、`../`、`~/`、环境变量、绝对路径、原生身份去重与待删路径比对用例。
   - 验证：20 个 TB 模块 **1723 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` / `test/tb` 0 issues；`tools/check_spec.py` 通过；最终 r9 `release/GL_Tools.il` 已重编并同步。Release 冒烟确认 `GLT_init("cfg/GLT_config.dat")` 保留原始路径、`GLT_getCacheDir()` 经 `simplifyFilename` 返回绝对目录，`../cache` / `~/GLT.log` 等路径通过最小守卫。
+
+## 5. 主测试最终复验记录（2026-12-18，r9）
+
+### 5.1 静态与回归
+
+- **最终产物**：`release/GL_Tools.il` 与源码重编一致，19 文件装配，SHA256 `8c5b7534040bdf826eefb01bb375e54099170bc80ce6727c0ba2119093c91412`；测试环境 release 哈希一致。
+- **静态残留**：`src/` 中 `GLTi_configCachePath`、`GLTi_pathResolveFrom`、`GLTi_pathToAbsolute`、`GLTi_pathIsValid`、`GLTi_pathNormalize` 均无残留；`src/backend`、`src/utils` 对 `GLTv_bootstrap` / `configFilePath` 无读取。
+- **lint/规范**：`python tools/ftp/lint.py src` 23 文件 0 issues；`python tools/ftp/lint.py test/tb` 24 文件 0 issues；`python tools/check_spec.py` PASS（`SPEC-2026-12-18-r9`）。
+- **全量 TB**：20 模块 **1723 PASS / 0 FAIL**（25 个预期 CIW 错误：20 环境 + `b_script` 4 故意坏脚本 + `b_cmd` 1 故意语法错误）。
+
+### 5.2 IC618 实机核心路径冒烟
+
+- 环境：IC618 `6.1.8-64b`，Xvfb `127.0.0.1:169`（1400×1000×24）+ openbox；在 `/tmp/p020/IC618/work` 启动 CIW，真实键盘加载 `release/GL_Tools.il` 并执行零参 `GLT_init()`。
+- **零参初始化**：`GLTv_bootstrap.configFilePath="./GLT_config.dat"`，保留原生相对路径而未固化绝对路径；`GLT_init()` 返回 t。
+- **Skill 加载**：配置中的相对脚本 `skills/p020_skill.il` 由初始化加载，日志出现 `P020_SKILL_LOADED`。
+- **`cache/` 相对路径**：配置 `cacheDir="cache/"`；`GLT_getCacheDir()` 经 CIW 原生 `simplifyFilename` 返回 `/tmp/p020/IC618/work/cache/`，目录自动创建。
+- **`../` 相对路径**：配置 `logFilePath="../GLT.log"`；日志实际写入父目录 `/tmp/p020/IC618/GLT.log`（含 `Scripts loaded`、`GL_Tools initialized`、`Submit completed`），未按 cfg 目录重算。
+- **配置保存**：鼠标打开配置窗，显示 Config File `./GLT_config.dat`、Cache Dir `cache/`、Log File `../GLT.log`；将 `Max Log Lines` 从 500 改为 600 并点击 `OK`，磁盘配置保留相对路径且 `maxLogLines=600`；窗口正常关闭。
+- **CMD 执行**：配置预置相对命令路径 `cmds/p020_cmd.il`；从 CIW `GL_Tools` 菜单真实点击 `P020Cmd`，日志出现 `P020_CMD_RAN` 与 `CMD executed: cmds/p020_cmd.il`。
+- **错误**：最终 IC618 冒烟日志 0 应用层 `*Error*`、0 `Submit blocked`，无弹窗死锁；IC231 未执行。
+
+### 5.3 结论
+
+r9 最终 release 的 20 TB、lint、check_spec、静态残留检查与 IC618 核心路径冒烟全部通过；`/tmp/p020*` 临时夹具、Xvfb/IC618 会话与截图已清理。本卡转 `销卡侧` 复核归档。
