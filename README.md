@@ -1,7 +1,7 @@
 # GL_Tools
 
 > Cadence Virtuoso SKILL 脚本管理与命令执行工具集  
-> 版本：V1.0.0 | 更新：2026-12-18（对齐 SPEC-2026-12-18-r9）
+> 版本：V1.0.1 | 更新：2026-12-18（对齐 SPEC-2026-12-18-r9）
 
 ---
 
@@ -94,7 +94,7 @@ GL_Tools/
 │   ├── design-concepts/       # 设计、规范与实现约束
 │   └── research/              # 调研与证据
 ├── report/                    # 报告与手册
-│   ├── GL_Tools_用户手册_V0.9Beta.md
+│   ├── GL_Tools_用户手册.md
 │   ├── CHANGELOG.md
 │   ├── V0.9Beta用户测试问题记录.md
 │   └── ...
@@ -112,7 +112,7 @@ GL_Tools/
 
 ## 使用文档
 
-详细操作说明请参阅 [GL_Tools 用户手册 (V0.9Beta)](report/GL_Tools_用户手册_V0.9Beta.md)。
+详细操作说明请参阅 [GL_Tools 用户手册](report/GL_Tools_用户手册.md)。
 
 - 规范与调研目录：[spec/README.md](spec/README.md)
 - 测试与 Bug 卡：[test/README.md](test/README.md)、[test/bugs/README.md](test/bugs/README.md)
