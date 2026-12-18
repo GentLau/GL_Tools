@@ -1,124 +1,110 @@
 # GL_Tools
 
-> Cadence Virtuoso SKILL 脚本管理与命令执行工具集  
-> 版本：V1.0.1 | 更新：2026-12-18（对齐 SPEC-2026-12-18-r10）
+> 面向 Cadence Virtuoso IC6.1.8 的单文件 SKILL 工具箱与插件底座  
+> 当前版本：**V1.0.1** | 规范基线：`SPEC-2026-12-18-r10`
 
----
+模拟与版图工程师的 `.cdsinit` 往往越积越乱：几十个 `.il` 脚本靠手敲 `load()`，常用命令靠翻历史记录复制粘贴，想给自己的小脚本挂个菜单还得啃几百行 Cadence HI 表单代码。
 
-## 概述
+**GL_Tools** 把这些杂事收进一个**单文件、零外部依赖的 CIW 下拉菜单**——放进一个 `release/GL_Tools.il`，两行代码启动，脚本管理、快捷命令和自定义图形插件全部就位。
 
-**GL_Tools** 是面向 Cadence Virtuoso IC 平台的 SKILL 工具集，直接集成到 CIW 菜单栏中，提供统一的脚本管理、命令预设与快捷执行能力。
+![CIW GL_Tools 菜单栏](spec/design-concepts/assets/ciw-menu.png)
 
-- 🗂️ **集中管理 SKILL 脚本**：配置源目录、扫描 `.il`/`.ils` 文件、按需启用/禁用、一键加载
-- ⚡ **命令预设系统**：将常用路径或 SKILL 表达式封装为命名 CMD，支持单文件、批量文件、表达式三种模式
-- 📋 **CIW 菜单快速执行**：启用的 CMD 自动出现在菜单栏，一键执行并跟踪计数与文件变更
-- 📝 **完整日志系统**：同时输出到 CIW 与文件，自动轮转防止日志膨胀
-- 💾 **通用 KV 配置**：主配置与插件数据表采用统一的 S-expression KV 引擎，未知键原样保留；插件数据通过 `GLT_reg*` 与 `GLT_getCacheDir()` 独立存取
-- 🧭 **用户优先交互**：Cancel 真回滚、路径非法 Submit 明拦、脚本状态三态反馈、插件 parent/id 自动归一化；路径统一交由 CIW 原生解析
-- 🧹 **自然化与清洁发布**：无私人硬编码路径；CMD 运行期计数与 mtime 不落盘；公开 API 返回值统一
+## 30 秒上手
 
----
-
-## 环境要求
-
-| 项目 | 说明 |
-|------|------|
-| 平台 | Cadence Virtuoso IC6.1.8+ |
-| 依赖 | CIW 标准 SKILL UI 函数（`hiCreatePulldownMenu` 等） |
-| 发布文件 | `release/GL_Tools.il`（单文件装配体） |
-
----
-
-## 快速开始
-
-1. 将 `release/GL_Tools.il` 放到 Virtuoso 可访问路径
-2. 在 CIW 中输入：
+1. 从 [GitHub Releases](https://github.com/GentLau/GL_Tools/releases) 下载或直接取仓库中的单文件发布物 `release/GL_Tools.il`。
+2. 在 Virtuoso CIW 中执行（或写入 `~/.cdsinit` 随启动自动加载）：
 
 ```lisp
 loadi("/path/to/GL_Tools.il")
 GLT_init()
 ```
 
-零参 `GLT_init()` 默认使用 `./GLT_config.dat`，路径统一交由 CIW 原生解析；也可以显式传入配置文件路径（如 `GLT_init("/path/to/GLT_config.dat")`）。
+CIW 打印 `GL_Tools initialized` 后，菜单栏即出现 `GL_Tools` 下拉菜单。
 
-也可以将上述两行加入 `~/.cdsinit`，随 Virtuoso 启动自动加载。
+- 零参 `GLT_init()` 默认在当前工作目录使用 `./GLT_config.dat`；
+- 如需指定个人固定配置，直接传入路径即可，例如 `GLT_init("~/.GL_Tools/GLT_config.dat")`；
+- 工具内所有路径（`./`、`../`、`~/`、绝对路径）**完全交由 Virtuoso CIW 原生解析**，不自造特殊路径规则。
 
-初始化成功后 CIW 打印：
+## 三大核心能力
+
+### 1. Skill 脚本管家（扫描、启停、热重载）
+配置一个或多个脚本源目录，一键 `Scan & Add` 自动发现 `.il`/`.ils` 文件（自动排除工具自身并去重）。勾选启用后点击 `Apply` 或 `Reload All` 即可加载，列表实时反馈运行期三态（`unloaded` / `loaded` / `failed`），加载出错直接弹窗定位失败脚本与真实报错。
+
+![Page 2 — Skill Management](spec/design-concepts/assets/page2-skill-management.png)
+
+### 2. CMD 快捷命令预设（把常用脚本和表达式变成菜单按钮）
+在 `CMD Management` 中，无论是单个脚本路径、批量多行脚本路径，还是几行 SKILL 表达式，都能一键封装为命名命令并挂载到 CIW 菜单栏：
+- **命令模式**自动将表达式保存为 `<IL Save Path>/<name>.il`（所见即所得，直接按当前输入框路径落盘）；
+- **防误触重跑提醒**（`Confirm on re-run`）：同一 Virtuoso 会话内重复点击时弹窗二次确认；文件修改后自动重置计数。
+
+![Page 3 — CMD Management](spec/design-concepts/assets/page3-cmd-management.png)
+
+### 3. 五分钟把普通 SKILL 函数升级成带界面的插件
+写完一个纯 SKILL 业务函数后，**无需手写一行 HI 表单代码**，调用 `GLT_litePlugin` 声明参数表，即可自动生成带校验和 **Library / Cell / View 三级联动** 的非阻塞交互窗口并挂载进 CIW 菜单：
+
+```lisp
+procedure(GLT_demo_run(lib cell view threshold dryRun)
+  printf("Run on %s/%s/%s (th=%.3f, dryRun=%L)
+" lib cell view threshold dryRun)
+)
+
+GLT_litePlugin(
+  "Quick Check"
+  'GLT_demo_run
+  '(("Library"   libName)
+    ("Cell"      cellName)
+    ("View"      viewName "schematic")
+    ("Threshold" float    0.5   ((range (0.0 10.0))))
+    ("Dry Run"   boolean  t))
+  "MyTools"
+)
 ```
-GL_Tools initialized
-```
 
----
+需要更复杂的自定义界面时，框架同样提供完整的菜单树注册 API（`GLT_addMenuItem` / `GLT_removeMenuItem`）、临时缓存目录（`GLT_getCacheDir`）以及独立落盘的轻量键值注册表（`GLT_regGet` / `GLT_regSet`）。
 
-## 项目结构
+![Page 1 — Basic Config](spec/design-concepts/assets/page1-basic-config.png)
 
-```
+## 工程克制与设计原则
+
+GL_Tools 面向真实 IC 生产环境，刻意在底盘上保持克制与透明：
+
+- **单文件分发与符号隔离**：核心三层代码装配为单个 `release/GL_Tools.il`，全工程严格前缀隔离（`GLT_*` 公开 API、`GLTf_*` 前端、`GLTi_*` 后端/工具、`GLTv_*` 状态），不污染 CIW 全局符号。
+- **人眼可读的通用 KV 配置**：主配置（`GLT_config.dat`）与插件注册表（`GLT_registry.dat`）采用同一套标准 S-expression KV 引擎，物理文件分离；未知键原样保留，运行期临时状态（脚本加载态、CMD 执行计数与 mtime）绝不污染配置文件。
+- **符合直觉的交互语义**：`Cancel` 真正回滚内存配置并取消待删的受管 `.il` 文件；路径非法在 `OK`/`Apply` 时明确拦截，绝不静默回退旧值；运行期插件增删或脚本重载后，CIW 菜单自动防抖合并刷新。
+- **严格的错误隔离**：所有磁盘 I/O、脚本加载与表达式求值均做异常捕获并转为可读提示，绝不因单个脚本异常导致 Virtuoso 会话中断。
+
+## 文档导航
+
+按你的使用角色直接跳转：
+
+| 你想做什么 | 推荐阅读 |
+| --- | --- |
+| 日常使用配置窗口、脚本管理与 CMD 预设 | [GL_Tools 用户手册](report/GL_Tools_用户手册.md) |
+| 把纯 SKILL 函数快速包装成带参数表单的菜单插件（90% 场景） | [轻量化插件开发指南](report/轻量化插件开发指南.md) |
+| 开发自定义 HI 界面、多级菜单树与持久化存储的完整插件 | [第三方插件开发指南](report/第三方插件开发指南.md) |
+| 查看版本演进历史 | [CHANGELOG](report/CHANGELOG.md) |
+| 了解架构分层、交互契约与公开 API 唯一规范 | [Spec 规范目录](spec/README.md) |
+
+## 仓库结构速览
+
+```text
 GL_Tools/
-├── README.md                  # 本文件
-├── .gitignore
-├── release/
-│   └── GL_Tools.il            # ★ 装配体单文件
+├── release/GL_Tools.il       # 单文件发布装配体（下载即用）
 ├── src/
-│   ├── frontend/              # UI 前端（菜单、窗口、配置、扩展接口）
-│   │   ├── f_bootstrap.il
-│   │   ├── f_basic_config.il
-│   │   ├── f_globals.il
-│   │   ├── f_skill_management.il
-│   │   ├── f_cmd_management.il
-│   │   ├── f_menu.il
-│   │   ├── f_widget_wrappers.il
-│   │   ├── f_ext_interface.il
-│   │   ├── f_lite_plugin.il
-│   │   ├── f_plugin_storage.il
-│   │   └── f_window_lifecycle.il
-│   ├── backend/               # 业务后端（文件IO、通用 KV 持久化、脚本、CMD、日志）
-│   │   ├── b_file_io.il
-│   │   ├── b_log.il
-│   │   ├── b_cmd.il
-│   │   ├── b_script.il
-│   │   └── b_persistence.il   # 通用 S-expression KV 引擎
-│   ├── utils/                 # 工具函数（字符串、路径、关联表）
-│   │   ├── u_path.il
-│   │   ├── u_string.il
-│   │   └── u_list_assoc.il
-│   └── plugins/               # 内置示例插件
-│       ├── GLT_extract_connectivity.il
-│       ├── GLT_debug_tools.il
-│       └── GLT_lib_swap.il
-├── test/
-│   ├── tb/                    # SKILL 测试平台
-│   ├── docs/                  # 测试流程与依赖矩阵
-│   └── bugs/                  # Bug 卡：未关闭/待观察/已关闭
-├── spec/
-│   ├── README.md              # 规范目录索引
-│   ├── design-concepts/       # 设计、规范与实现约束
-│   └── research/              # 调研与证据
-├── report/                    # 报告与手册
-│   ├── GL_Tools_用户手册.md
-│   ├── CHANGELOG.md
-│   ├── V0.9Beta用户测试问题记录.md
-│   └── ...
-├── tools/                     # 辅助脚本
-│   ├── check_spec.py          # Spec 基线检查
-│   ├── release.py             # 版本更新/发布（调用 build.py）
-│   ├── ftp/                   # lint.py / parens.py / sync.py
-│   └── wsl/                   # build.py 单一装配源与批量测试运行脚本
-└── ref/                       # 参考文档
-    ├── sklangref/             # SKILL 语言参考手册 (HTML)
-    └── skuiref/               # SKILL UI 参考手册
+│   ├── frontend/             # 启动、三页配置窗、CIW 菜单、插件扩展与存储接口
+│   ├── backend/              # 文件 I/O、通用 KV 持久化、脚本/CMD 执行、双通道日志
+│   ├── utils/                # 字符串、路径、关联表纯工具原语
+│   └── plugins/              # 内置示例插件（connectivity 提取、诊断面板、库替换）
+├── spec/design-concepts/     # 4 份 Normative 设计规范与实机视觉基线截图
+├── report/                   # 用户手册、插件开发指南与 CHANGELOG
+├── test/                     # 20 个 SKILL 单元测试模块（IC618 全量回归）与问题卡归档
+└── tools/                    # 单文件构建、静态 lint 与 Spec 校验脚本
 ```
 
----
+## 运行环境
 
-## 使用文档
-
-详细操作说明请参阅 [GL_Tools 用户手册](report/GL_Tools_用户手册.md)。
-
-- 规范与调研目录：[spec/README.md](spec/README.md)
-- 测试与 Bug 卡：[test/README.md](test/README.md)、[test/bugs/README.md](test/bugs/README.md)
-- Agent 岗位与权限：[GL_Tools开发团队Agent人员名单](report/GL_Tools开发团队Agent人员名单.md)
-
----
+- **平台**：Cadence Virtuoso IC6.1.8+
+- **依赖**：Virtuoso CIW 标准 SKILL / HI 环境（无第三方依赖）
 
 ## License
 
