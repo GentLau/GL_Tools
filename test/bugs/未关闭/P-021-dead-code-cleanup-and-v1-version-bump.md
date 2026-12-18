@@ -1,8 +1,8 @@
 # P-021：全仓死代码/冗余薄壳清零与 V1.0.0 版本号收口
 
 - **编号**：P-021
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P1（`v1.0.0` 打 Tag 前最后一次纯代码减法与版本号收口）
 - **关联 Spec**：`SPEC-2026-12-18-r9`（本卡不改 Spec）
 - **开发铁律**：减法优先、零历史兼容——死函数、死参数、无意义薄壳与旧 Beta/Alpha 版本号直接清理。
@@ -55,3 +55,8 @@
 ## 4. 流转记录
 
 - **2026-12-18（总指挥 / Spec 设计）**：随 `C007` 建卡指派 `主设计`；清理并重编 `release/GL_Tools.il` 后交 `主测试` 回归确认，再由 `销卡侧` 归档，归档后即可打 `v1.0.0` Tag。
+- **2026-12-18（主设计）**：死代码清理与 V1.0.0 版本号收口完成并交 `主测试`：
+  - 删除 5 个死函数：`GLTf_cacheDirFieldBlurCB`、`GLTf_logFileFieldBlurCB`、`GLTf_cmdSavePathFieldBlurCB`、`GLTf_pathFieldNormalize`、`GLTf_skillUpdateListItem`。
+  - 删除空回调 `GLTf_cmdCommandFieldChangedCB` 及窗口控件无效绑定；删除 `GLTf_cmdSavePathDefault` 转发壳并改直接调用 `GLTi_cmdSavePathDefault`；`GLTf_pathHintRefresh` 移除未使用 `field` 参数并同步所有调用点；`f_basic_config` 的有效路径计算改为单次局部变量；config/log 查看按钮合并为 `GLTf_viewFileWithDialog(path label)`；删除 `GLTi_listAppend` / `GLTi_listFilter` 及其 TB。
+  - 版本常量统一：`GLTv_version` / `GLT_litePlugin_version` / `GLT_debugTools_version` / `GLT_extConn_version` 全部改为 `"V1.0.0"`；同步 README、用户手册版本号与 TB 版本断言。
+  - 验证：20 个 TB 模块 **1691 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src`（23 files）/ `test/tb`（24 files）均 0 issues；`tools/check_spec.py` 通过；最终 `release/GL_Tools.il` 重编为 19 文件 / 5026 行（较 r9 进一步减重），Release 冒烟确认版本 `V1.0.0`。

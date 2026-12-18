@@ -52,17 +52,11 @@ procedure(GLTf_cmdPrunePendingDeleteFiles()
     remaining
   )
 )
-procedure(GLTf_cmdSavePathDefault()
-  GLTi_cmdSavePathDefault()
-)
 procedure(GLTf_cmdSavePathEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('cmdSavePath GLTv_config)
-    if(GLTi_pathNormalizeDir(value) then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTf_cmdSavePathDefault()
-    )
+    normalized = GLTi_pathNormalizeDir(value)
+    if(normalized then normalized else GLTi_cmdSavePathDefault())
   )
 )
 ;; 当前 IL Save Path 输入框的规范化目录值；非法返回 nil
@@ -71,17 +65,9 @@ procedure(GLTf_cmdSavePathFieldNormalized()
 )
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+  GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
     t_latestTextValue GLTf_cmdSavePathEffective() "Invalid dir path format")
   t
-)
-procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_cmdSavePathEffective()
-    GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField t)
-    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
-      GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField) savedValue "Invalid dir path format")
-  )
 )
 
 procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
@@ -96,10 +82,6 @@ procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
   )
 )
 
-
-procedure(GLTf_cmdCommandFieldChangedCB()
-  t
-)
 
 procedure(GLTf_cmdRunButtonCB(o_field g_scope)
   let((content mode result)

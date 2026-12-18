@@ -195,8 +195,7 @@ procedure(GLTf_createConfigForm()
         ?defValue nil) 370:135 180:30)
       list(hiCreateMLTextField(?name 'cmdCommandField ?prompt "Command:"
         ?value ""
-        ?defValue ""
-        ?changeCB 'GLTf_cmdCommandFieldChangedCB) 30:170 590:110 120)
+        ?defValue "") 30:170 590:110 120)
       list(hiCreateButton(?name 'cmdRunButton ?buttonText "Run"
         ?callback 'GLTf_cmdRunButtonCB) 630:170 80:25)
       list(hiCreateLabel(?name 'cmdHintLabel ?labelText " ") 210:305 500:25)
@@ -453,13 +452,13 @@ procedure(GLTf_submitCB(form)
         GLTv_pendingDeleteFiles = nil
         GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
 
-        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
           GLTf_cacheDirEffective() "Invalid path format")
-        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
           GLTf_logFilePathEffective() "Invalid path format")
-        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
           GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
           GLTf_cmdSavePathEffective() "Invalid dir path format")
 
@@ -500,7 +499,7 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logDefaults))
     GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField
       sprintf(nil "%d" GLTi_assocGet('maxLogLines logDefaults)))
-    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTf_cmdSavePathDefault())
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_cmdSavePathDefault())
 
     GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
     GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
@@ -508,13 +507,13 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nil)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField "")
 
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
       GLTf_cacheDirEffective() "Invalid path format")
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
       GLTf_logFilePathEffective() "Invalid path format")
-    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
       GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
       GLTf_cmdSavePathEffective() "Invalid dir path format")
     t

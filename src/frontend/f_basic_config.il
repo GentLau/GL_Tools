@@ -7,89 +7,57 @@ procedure(GLTf_cacheDirDefault()
   "./cache/"
 )
 procedure(GLTf_cacheDirEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('cacheDir GLTv_config)
-    if(GLTi_pathNormalizeDir(value) then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTf_cacheDirDefault()
-    )
+    normalized = GLTi_pathNormalizeDir(value)
+    if(normalized then normalized else GLTf_cacheDirDefault())
   )
 )
 procedure(GLTf_logFilePathEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('logFilePath
       GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
-    if(GLTi_pathNormalizeFile(value) then
-      GLTi_pathNormalizeFile(value)
+    normalized = GLTi_pathNormalizeFile(value)
+    if(normalized then normalized else "./GLT.log")
+  )
+)
+
+;; 查看文件：存在则打开，否则告警；config 与 log 按钮共用此实现
+procedure(GLTf_viewFileWithDialog(path label)
+  let((existsResult)
+    existsResult = GLTi_fileExists(path)
+    if(car(existsResult) && caddr(existsResult) then
+      GLTi_writeLog('DEBUG sprintf(nil "%s viewed: %s" label path))
+      GLTf_openFileView(path)
     else
-      "./GLT.log"
+      if(car(existsResult) then
+        GLTi_writeLog('WARN sprintf(nil "%s not found: %s" label path))
+      else
+        GLTi_writeLog('ERROR sprintf(nil "%s check failed: %s" label cadr(existsResult)))
+      )
+      GLTf_showWarningDialog("File Not Found" sprintf(nil "%s does not exist:\n%s" label path))
     )
   )
 )
 
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
-  let((path existsResult)
-    path = GLTi_assocGet('configFilePath GLTv_bootstrap)
-    existsResult = GLTi_fileExists(path)
-    if(car(existsResult) && caddr(existsResult) then
-      GLTi_writeLog('DEBUG sprintf(nil "Config file viewed: %s" path))
-      GLTf_openFileView(path)
-    else
-      if(car(existsResult) then
-        GLTi_writeLog('WARN sprintf(nil "Config file not found: %s" path))
-      else
-        GLTi_writeLog('ERROR sprintf(nil "Config file check failed: %s" cadr(existsResult)))
-      )
-      GLTf_showWarningDialog("File Not Found" sprintf(nil "Config file does not exist:\n%s" path))
-    )
-  )
+  GLTf_viewFileWithDialog(GLTi_assocGet('configFilePath GLTv_bootstrap) "Config file")
 )
 procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
     t_latestTextValue GLTf_cacheDirEffective() "Invalid path format")
   t
-)
-procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_cacheDirEffective()
-    GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t)
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
-      GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField) savedValue "Invalid path format")
-  )
 )
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((savedValue)
     savedValue = GLTf_logFilePathEffective()
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
       t_latestTextValue savedValue "Invalid path format")
     t
   )
 )
-procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_logFilePathEffective()
-    GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil)
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
-      GLTf_fieldRead('tabPage_Basic_Config 'logFileField) savedValue "Invalid path format")
-  )
-)
 procedure(GLTf_logViewButtonCB(o_field g_scope)
-  let((logPath existsResult)
-    logPath = GLTf_logFilePathEffective()
-    existsResult = GLTi_fileExists(logPath)
-    if(car(existsResult) && caddr(existsResult) then
-      GLTi_writeLog('DEBUG sprintf(nil "Log file viewed: %s" logPath))
-      GLTf_openFileView(logPath)
-    else
-      if(car(existsResult) then
-        GLTi_writeLog('WARN sprintf(nil "Log file not found: %s" logPath))
-      else
-        GLTi_writeLog('ERROR sprintf(nil "Log file check failed: %s" cadr(existsResult)))
-      )
-      GLTf_showWarningDialog("File Not Found" sprintf(nil "Log file does not exist:\n%s" logPath))
-    )
-  )
+  GLTf_viewFileWithDialog(GLTf_logFilePathEffective() "Log file")
 )
 procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)

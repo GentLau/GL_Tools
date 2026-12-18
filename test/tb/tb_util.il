@@ -9,7 +9,7 @@
 printf("TB_SHELL_BUILD 2026-12-16\n")
 
 ;; ---- version ----
-GLT_tb_version = "V0.94Beta"
+GLT_tb_version = "V1.0.0"
 
 ;; ---- counters ----
 TB_total = 0

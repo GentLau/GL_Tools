@@ -25,40 +25,8 @@ procedure(TB_report(testName)
   printf("Total: %d  Passed: %d  Failed: %d\n" TB_total TB_passed TB_failed)
 )
 
-unless(boundp('GLTi_listAppend)
+unless(boundp('GLTi_listUniqueBy)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
-)
-
-procedure(GLT_tb_test_listAppend()
-  printf("=== GLTi_listAppend ===\n")
-  ; 基本行为
-  TB_assert(equal(equal(GLTi_listAppend(nil "a") '("a")) t) "append to empty")
-  TB_assert(equal(equal(GLTi_listAppend('("a") "b") '("a" "b")) t) "append to list")
-  ; 项目场景：保持顺序、追加复杂元素
-  TB_assert(equal(equal(GLTi_listAppend('(1 2) 3) '(1 2 3)) t) "append preserves order")
-  TB_assert(equal(equal(GLTi_listAppend('((a 1)) '(b 2)) '((a 1) (b 2))) t) "append list item")
-  TB_report("GLT_tb_test_listAppend")
-)
-
-procedure(GLT_tb_is_gt_two(x)
-  x > 2
-)
-
-procedure(GLT_tb_is_even(x)
-  fix(x / 2) * 2 == x
-)
-
-procedure(GLT_tb_test_listFilter()
-  printf("=== GLTi_listFilter ===\n")
-  ; 基本行为
-  TB_assert(equal(length(GLTi_listFilter('(1 2 3 4 5) 'GLT_tb_is_gt_two)) 3) "filter >2 count")
-  TB_assert(equal(length(GLTi_listFilter('(1 2) 'GLT_tb_is_gt_two)) 0) "filter >2 none")
-  ; 项目场景：部分保留 / 全保留 / 全过滤 / 空输入
-  TB_assert(equal(equal(GLTi_listFilter('(1 2 3 4) 'GLT_tb_is_even) '(2 4)) t) "filter even values")
-  TB_assert(equal(equal(GLTi_listFilter('(3 4 5) 'GLT_tb_is_gt_two) '(3 4 5)) t) "filter all kept")
-  TB_assert(equal(equal(GLTi_listFilter('(1 1 1) 'GLT_tb_is_gt_two) nil) t) "filter all removed")
-  TB_assert(equal(equal(GLTi_listFilter(nil 'GLT_tb_is_gt_two) nil) t) "filter empty list")
-  TB_report("GLT_tb_test_listFilter")
 )
 
 procedure(GLT_tb_test_listUniqueBy()
@@ -108,8 +76,6 @@ procedure(GLT_tb_test_assocSet()
 )
 
 procedure(GLT_tb_run_list_assoc()
-  GLT_tb_test_listAppend()
-  GLT_tb_test_listFilter()
   GLT_tb_test_listUniqueBy()
   GLT_tb_test_assocGet()
   GLT_tb_test_assocSet()

@@ -39,16 +39,12 @@ procedure(TB_run_basic_config()
 
   printf("\n--- cacheDirField ---\n")
   TB_test_cacheDirFieldChangedCB()
-  TB_test_cacheDirFieldBlurCB_valid()
-  TB_test_cacheDirFieldBlurCB_invalid()
 
   printf("\n--- cacheDirHintLabel ---\n")
   TB_test_cacheDirHintLabelRefresh_all()
 
   printf("\n--- logFileField ---\n")
   TB_test_logFileFieldChangedCB()
-  TB_test_logFileFieldBlurCB_valid()
-  TB_test_logFileFieldBlurCB_invalid()
 
   printf("\n--- logFileHintLabel ---\n")
   TB_test_logFileHintLabelRefresh_all()
@@ -123,45 +119,19 @@ procedure(TB_test_cacheDirFieldChangedCB()
   TB_report("GLTf_cacheDirFieldChangedCB")
 )
 
-procedure(TB_test_cacheDirFieldBlurCB_valid()
-  TB_reset()
-  TB_cacheDirField_value = "/test/cache"
-  GLTv_config = list(list('cacheDir "/saved/cache"))
-  GLTf_cacheDirFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_cacheDirField_value "/test/cache/") "valid -> append trailing slash")
-  TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "hint: Save required")
-  TB_report("GLTf_cacheDirFieldBlurCB(valid)")
-)
-
-procedure(TB_test_cacheDirFieldBlurCB_invalid()
-  TB_reset()
-  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
-  GLTv_logLineCount = nil
-  GLTv_config = list(
-    list('cacheDir "/saved/cache")
-    list('logConfig list(
-      list('GLT_debug t) list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0))))
-  TB_cacheDirField_value = ""
-  GLTf_cacheDirFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_cacheDirField_value "") "empty input preserved, not silently reverted")
-  TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Empty") "hint: empty")
-  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
-  TB_report("GLTf_cacheDirFieldBlurCB(invalid)")
-)
-
 ;; ===================================================================
 ;; cacheDirHintLabel
 ;; ===================================================================
 
 procedure(TB_test_cacheDirHintLabelRefresh_all()
   TB_reset()
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "" "/saved" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel "" "/saved" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Empty") "empty -> Empty")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "/same" "/same" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel "/same" "/same" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "") "same valid -> empty")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel "/new" "/old" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel "/new" "/old" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "diff valid -> Save required")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel " ../cache " "/saved" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel " ../cache " "/saved" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_cacheDirHintLabel_value "Save required") "parent relative path accepted")
   TB_report("GLTf_cacheDirHintLabelRefresh(all)")
 )
@@ -179,43 +149,19 @@ procedure(TB_test_logFileFieldChangedCB()
   TB_report("GLTf_logFileFieldChangedCB")
 )
 
-procedure(TB_test_logFileFieldBlurCB_valid()
-  TB_reset()
-  TB_logFileField_value = "/test/log"
-  GLTv_config = list(list('logConfig list(list('logFilePath "/saved/log"))))
-  GLTf_logFileFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_logFileField_value "/test/log") "valid -> keep")
-  TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "hint: Save required")
-  TB_report("GLTf_logFileFieldBlurCB(valid)")
-)
-
-procedure(TB_test_logFileFieldBlurCB_invalid()
-  TB_reset()
-  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
-  GLTv_logLineCount = nil
-  GLTv_config = list(list('logConfig list(
-    list('GLT_debug t) list('logFilePath GLT_tb_logPath) list('logToFile t) list('logToCIW nil) list('maxLogLines 0))))
-  TB_logFileField_value = ""
-  GLTf_logFileFieldBlurCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_logFileField_value "") "empty input preserved, not silently reverted")
-  TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Empty") "hint: empty")
-  when(isFile(GLT_tb_logPath) deleteFile(GLT_tb_logPath))
-  TB_report("GLTf_logFileFieldBlurCB(invalid)")
-)
-
 ;; ===================================================================
 ;; logFileHintLabel
 ;; ===================================================================
 
 procedure(TB_test_logFileHintLabelRefresh_all()
   TB_reset()
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "" "/saved" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel "" "/saved" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Empty") "empty -> Empty")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "/same" "/same" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel "/same" "/same" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "") "same valid -> empty")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel "/new" "/old" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel "/new" "/old" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "diff valid -> Save required")
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel " ../log " "/saved" "Invalid path format")
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel " ../log " "/saved" "Invalid path format")
   TB_assert(GLTi_strEqual(TB_logFileHintLabel_value "Save required") "parent relative log path accepted")
   TB_report("GLTf_logFileHintLabelRefresh(all)")
 )

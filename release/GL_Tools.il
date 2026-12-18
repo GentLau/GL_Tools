@@ -6,7 +6,7 @@
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
-GLTv_version = "V0.94Beta"
+GLTv_version = "V1.0.0"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
@@ -40,7 +40,7 @@ GLTv_menu = nil
 GLTv_menuDirty = nil
 
 ;; 8.7 LitePlugin — 轻量插件
-GLT_litePlugin_version = "V1.0Alpha"
+GLT_litePlugin_version = "V1.0.0"
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
 )
@@ -341,26 +341,10 @@ procedure(GLTi_pathSame(pathA pathB)
 ;; 职责：提供无状态的列表与关联表基础操作
 ;; 依赖：无
 ;; 对外函数：
-;;   GLTi_listAppend(list, item)          — 列表追加
-;;   GLTi_listFilter(list, predicate)     — 列表过滤
 ;;   GLTi_listUniqueBy(list, keyFn)       — 按 key 去重
 ;;   GLTi_deepCopy(value)                 — 纯列表结构深拷贝
 ;;   GLTi_assocGet(key, alist)            — 读取 assoc 值
 ;;   GLTi_assocSet(key, value, alist)     — 更新 assoc 值
-
-;; 输入：list — 原列表，item — 待追加元素
-;; 输出：追加后的新列表
-;; 功能：将 item 追加到 list 末尾，返回新列表
-procedure(GLTi_listAppend(list item)
-  append1(list item)
-)
-
-;; 输入：list — 原列表，predicate — 判定函数（接受一个元素，返回 t/nil）
-;; 输出：过滤后的新列表
-;; 功能：保留 predicate 返回 t 的元素
-procedure(GLTi_listFilter(list predicate)
-  setof(item list funcall(predicate item))
-)
 
 ;; 输入：list — 原列表，keyFn — 键提取函数（接受一个元素，返回键值）
 ;; 输出：按 key 去重后的新列表（保留首次出现的元素）
@@ -1667,7 +1651,7 @@ procedure(GLTf_reportChoices(page field)
 )
 
 ;; 路径字段 Hint 刷新：text 为空 / 与已保存一致 / 可保存 / 非法
-procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText)
+procedure(GLTf_pathHintRefresh(page hintField value savedValue invalidText)
   let((text str)
     str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
@@ -1677,20 +1661,6 @@ procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText
       (t text = "Save required")
     )
     GLTf_fieldSet(page hintField text)
-  )
-)
-
-;; 路径字段输入规范化：合法则写回规范化值（目录保证尾 /，文件拒绝尾 /），非法保持用户输入
-procedure(GLTf_pathFieldNormalize(page field ensureTrailing)
-  let((value finalValue)
-    value = GLTf_fieldRead(page field)
-    finalValue = if(ensureTrailing then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTi_pathNormalizeFile(value)
-    )
-    when(finalValue GLTf_fieldSet(page field finalValue))
-    finalValue
   )
 )
 
@@ -1724,89 +1694,57 @@ procedure(GLTf_cacheDirDefault()
   "./cache/"
 )
 procedure(GLTf_cacheDirEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('cacheDir GLTv_config)
-    if(GLTi_pathNormalizeDir(value) then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTf_cacheDirDefault()
-    )
+    normalized = GLTi_pathNormalizeDir(value)
+    if(normalized then normalized else GLTf_cacheDirDefault())
   )
 )
 procedure(GLTf_logFilePathEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('logFilePath
       GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config)))
-    if(GLTi_pathNormalizeFile(value) then
-      GLTi_pathNormalizeFile(value)
+    normalized = GLTi_pathNormalizeFile(value)
+    if(normalized then normalized else "./GLT.log")
+  )
+)
+
+;; 查看文件：存在则打开，否则告警；config 与 log 按钮共用此实现
+procedure(GLTf_viewFileWithDialog(path label)
+  let((existsResult)
+    existsResult = GLTi_fileExists(path)
+    if(car(existsResult) && caddr(existsResult) then
+      GLTi_writeLog('DEBUG sprintf(nil "%s viewed: %s" label path))
+      GLTf_openFileView(path)
     else
-      "./GLT.log"
+      if(car(existsResult) then
+        GLTi_writeLog('WARN sprintf(nil "%s not found: %s" label path))
+      else
+        GLTi_writeLog('ERROR sprintf(nil "%s check failed: %s" label cadr(existsResult)))
+      )
+      GLTf_showWarningDialog("File Not Found" sprintf(nil "%s does not exist:\n%s" label path))
     )
   )
 )
 
 procedure(GLTf_configFileViewButtonCB(o_field g_scope)
-  let((path existsResult)
-    path = GLTi_assocGet('configFilePath GLTv_bootstrap)
-    existsResult = GLTi_fileExists(path)
-    if(car(existsResult) && caddr(existsResult) then
-      GLTi_writeLog('DEBUG sprintf(nil "Config file viewed: %s" path))
-      GLTf_openFileView(path)
-    else
-      if(car(existsResult) then
-        GLTi_writeLog('WARN sprintf(nil "Config file not found: %s" path))
-      else
-        GLTi_writeLog('ERROR sprintf(nil "Config file check failed: %s" cadr(existsResult)))
-      )
-      GLTf_showWarningDialog("File Not Found" sprintf(nil "Config file does not exist:\n%s" path))
-    )
-  )
+  GLTf_viewFileWithDialog(GLTi_assocGet('configFilePath GLTv_bootstrap) "Config file")
 )
 procedure(GLTf_cacheDirFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+  GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
     t_latestTextValue GLTf_cacheDirEffective() "Invalid path format")
   t
-)
-procedure(GLTf_cacheDirFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_cacheDirEffective()
-    GLTf_pathFieldNormalize('tabPage_Basic_Config 'cacheDirField t)
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
-      GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField) savedValue "Invalid path format")
-  )
 )
 procedure(GLTf_logFileFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((savedValue)
     savedValue = GLTf_logFilePathEffective()
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
       t_latestTextValue savedValue "Invalid path format")
     t
   )
 )
-procedure(GLTf_logFileFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_logFilePathEffective()
-    GLTf_pathFieldNormalize('tabPage_Basic_Config 'logFileField nil)
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
-      GLTf_fieldRead('tabPage_Basic_Config 'logFileField) savedValue "Invalid path format")
-  )
-)
 procedure(GLTf_logViewButtonCB(o_field g_scope)
-  let((logPath existsResult)
-    logPath = GLTf_logFilePathEffective()
-    existsResult = GLTi_fileExists(logPath)
-    if(car(existsResult) && caddr(existsResult) then
-      GLTi_writeLog('DEBUG sprintf(nil "Log file viewed: %s" logPath))
-      GLTf_openFileView(logPath)
-    else
-      if(car(existsResult) then
-        GLTi_writeLog('WARN sprintf(nil "Log file not found: %s" logPath))
-      else
-        GLTi_writeLog('ERROR sprintf(nil "Log file check failed: %s" cadr(existsResult)))
-      )
-      GLTf_showWarningDialog("File Not Found" sprintf(nil "Log file does not exist:\n%s" logPath))
-    )
-  )
+  GLTf_viewFileWithDialog(GLTf_logFilePathEffective() "Log file")
 )
 procedure(GLTf_maxLogLinesFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
   let((value)
@@ -1865,16 +1803,6 @@ procedure(GLTf_skillScriptPathExists(path scripts)
       when(GLTi_pathSame(GLTi_assocGet('path s) path) found = t)
     )
     found
-  )
-)
-
-;; 通用：替换列表指定下标元素
-procedure(GLTf_skillUpdateListItem(lst idx newItem)
-  let((result i)
-    for(i 0 length(lst) - 1
-      result = cons(if(i == idx then newItem else nth(i lst)) result)
-    )
-    reverse(result)
   )
 )
 
@@ -2243,17 +2171,11 @@ procedure(GLTf_cmdPrunePendingDeleteFiles()
     remaining
   )
 )
-procedure(GLTf_cmdSavePathDefault()
-  GLTi_cmdSavePathDefault()
-)
 procedure(GLTf_cmdSavePathEffective()
-  let((value)
+  let((value normalized)
     value = GLTi_assocGet('cmdSavePath GLTv_config)
-    if(GLTi_pathNormalizeDir(value) then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTf_cmdSavePathDefault()
-    )
+    normalized = GLTi_pathNormalizeDir(value)
+    if(normalized then normalized else GLTi_cmdSavePathDefault())
   )
 )
 ;; 当前 IL Save Path 输入框的规范化目录值；非法返回 nil
@@ -2262,17 +2184,9 @@ procedure(GLTf_cmdSavePathFieldNormalized()
 )
 ;; 读取变量：GLTv_config.cmdSavePath、GLTv_config.cmdPresets
 procedure(GLTf_cmdSavePathFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
-  GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+  GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
     t_latestTextValue GLTf_cmdSavePathEffective() "Invalid dir path format")
   t
-)
-procedure(GLTf_cmdSavePathFieldBlurCB(o_field g_scope)
-  let((savedValue)
-    savedValue = GLTf_cmdSavePathEffective()
-    GLTf_pathFieldNormalize('tabPage_CMD_Management 'cmdSavePathField t)
-    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
-      GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField) savedValue "Invalid dir path format")
-  )
 )
 
 procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceOfChange)
@@ -2287,10 +2201,6 @@ procedure(GLTf_cmdNameFieldChangedCB(o_field g_scope t_latestTextValue g_sourceO
   )
 )
 
-
-procedure(GLTf_cmdCommandFieldChangedCB()
-  t
-)
 
 procedure(GLTf_cmdRunButtonCB(o_field g_scope)
   let((content mode result)
@@ -4704,8 +4614,7 @@ procedure(GLTf_createConfigForm()
         ?defValue nil) 370:135 180:30)
       list(hiCreateMLTextField(?name 'cmdCommandField ?prompt "Command:"
         ?value ""
-        ?defValue ""
-        ?changeCB 'GLTf_cmdCommandFieldChangedCB) 30:170 590:110 120)
+        ?defValue "") 30:170 590:110 120)
       list(hiCreateButton(?name 'cmdRunButton ?buttonText "Run"
         ?callback 'GLTf_cmdRunButtonCB) 630:170 80:25)
       list(hiCreateLabel(?name 'cmdHintLabel ?labelText " ") 210:305 500:25)
@@ -4962,13 +4871,13 @@ procedure(GLTf_submitCB(form)
         GLTv_pendingDeleteFiles = nil
         GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
 
-        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
           GLTf_cacheDirEffective() "Invalid path format")
-        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+        GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
           GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
           GLTf_logFilePathEffective() "Invalid path format")
-        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+        GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
           GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
           GLTf_cmdSavePathEffective() "Invalid dir path format")
 
@@ -5009,7 +4918,7 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_Basic_Config 'logToCIWCheck GLTi_assocGet('logToCIW logDefaults))
     GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField
       sprintf(nil "%d" GLTi_assocGet('maxLogLines logDefaults)))
-    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTf_cmdSavePathDefault())
+    GLTf_fieldSet('tabPage_CMD_Management 'cmdSavePathField GLTi_cmdSavePathDefault())
 
     GLTf_fieldSet('tabPage_Skill_Management 'sourceDirInputField "")
     GLTf_fieldSet('tabPage_Skill_Management 'scriptPathField "")
@@ -5017,13 +4926,13 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nil)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField "")
 
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirField 'cacheDirHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
       GLTf_cacheDirEffective() "Invalid path format")
-    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileField 'logFileHintLabel
+    GLTf_pathHintRefresh('tabPage_Basic_Config 'logFileHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'logFileField)
       GLTf_logFilePathEffective() "Invalid path format")
-    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathField 'cmdSavePathHintLabel
+    GLTf_pathHintRefresh('tabPage_CMD_Management 'cmdSavePathHintLabel
       GLTf_fieldRead('tabPage_CMD_Management 'cmdSavePathField)
       GLTf_cmdSavePathEffective() "Invalid dir path format")
     t

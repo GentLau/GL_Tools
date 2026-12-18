@@ -41,16 +41,6 @@ procedure(GLTf_skillScriptPathExists(path scripts)
   )
 )
 
-;; 通用：替换列表指定下标元素
-procedure(GLTf_skillUpdateListItem(lst idx newItem)
-  let((result i)
-    for(i 0 length(lst) - 1
-      result = cons(if(i == idx then newItem else nth(i lst)) result)
-    )
-    reverse(result)
-  )
-)
-
 ;; ---------- 源目录 ----------
 procedure(GLTf_addSourceButtonCB(o_field g_scope)
   let((value normalized)

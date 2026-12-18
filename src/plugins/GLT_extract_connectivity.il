@@ -14,7 +14,7 @@
 ;; ---- 全局变量: 窗口句柄 ----
 GLT_extConn_form = nil
 ;; ---- 版本号（全局常量，参照主程序 GLTv_version） ----
-GLT_extConn_version = "V1.0Alpha"
+GLT_extConn_version = "V1.0.0"
 
 ;; 窗口创建
 procedure(GLT_extConn_createForm(@optional (cv nil))

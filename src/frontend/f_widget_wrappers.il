@@ -101,7 +101,7 @@ procedure(GLTf_reportChoices(page field)
 )
 
 ;; 路径字段 Hint 刷新：text 为空 / 与已保存一致 / 可保存 / 非法
-procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText)
+procedure(GLTf_pathHintRefresh(page hintField value savedValue invalidText)
   let((text str)
     str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
@@ -111,20 +111,6 @@ procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText
       (t text = "Save required")
     )
     GLTf_fieldSet(page hintField text)
-  )
-)
-
-;; 路径字段输入规范化：合法则写回规范化值（目录保证尾 /，文件拒绝尾 /），非法保持用户输入
-procedure(GLTf_pathFieldNormalize(page field ensureTrailing)
-  let((value finalValue)
-    value = GLTf_fieldRead(page field)
-    finalValue = if(ensureTrailing then
-      GLTi_pathNormalizeDir(value)
-    else
-      GLTi_pathNormalizeFile(value)
-    )
-    when(finalValue GLTf_fieldSet(page field finalValue))
-    finalValue
   )
 )
 
