@@ -6,7 +6,7 @@
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
-GLTv_version = "V1.0.0"
+GLTv_version = "V1.0.1"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
@@ -40,7 +40,7 @@ GLTv_menu = nil
 GLTv_menuDirty = nil
 
 ;; 8.7 LitePlugin — 轻量插件
-GLT_litePlugin_version = "V1.0.0"
+GLT_litePlugin_version = "V1.0.1"
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
 )
