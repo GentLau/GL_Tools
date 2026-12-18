@@ -1,8 +1,8 @@
 # P-022：V1.0.1 发布文档、CHANGELOG 与全仓链接收口
 
 - **编号**：P-022
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **目标版本**：`V1.0.1`
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-18-r9`（本卡不改 Spec）
@@ -69,3 +69,14 @@
   - `report/CHANGELOG.md` 顶部摘要更新至 V1.0.1，并补全 `V1.0.0 (2026-12-18)` 与 `V1.0.1 (2026-12-18)` 章节；三份手册元信息头/日期/版本与 `SPEC-2026-12-18-r9` 对齐。
   - 代码版本常量与 TB 断言升级至 `V1.0.1`；`release/GL_Tools.il` 重新装配（19 文件 / 5026 行）并同步，Release 冒烟确认 `V1.0.1`。
   - 验证（仅 IC618）：20 个 TB 模块 **1691 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src` / `test/tb` 均 0 issues。
+
+## 5. 主测试回归确认（2026-12-18）
+
+- **最终产物**：`release/GL_Tools.il` 19 文件 / 5026 行，SHA256 `e14b76478a4d493057b30beebd80e15a459c1adee597e63c75e8cac5dd158a2b`；与源码重编结果一致，远端测试环境哈希一致。
+- **文档常青化**：`report/GL_Tools_用户手册.md`、`report/第三方插件开发指南.md`、`report/轻量化插件开发指南.md` 均存在，旧 `_V0.9Beta` / `_V1.0Alpha` 文件已不存在；旧文件名仅保留在历史 `CHANGELOG.md` 的旧版本条目中。
+- **链接校验**：独立解析 README 与三份正式手册中的相对 Markdown 链接，共 **34 条，0 失效**。
+- **CHANGELOG**：包含完整 `## V1.0.1 (2026-12-18)` 与 `## V1.0.0 (2026-12-18)` 章节，覆盖架构/持久化、CIW 原生路径、r7/r8 UX 与质量/内置插件修复；顶部摘要更新至 V1.0.1。
+- **版本对齐**：`release/GL_Tools.il`、`src/` 的 `GLTv_version` / `GLT_litePlugin_version` / `GLT_debugTools_version` / `GLT_extConn_version`、README 与三份手册元信息头均为 `V1.0.1`；`src/` 无旧 Beta/Alpha 版本字符串。
+- **回归**：`python tools/ftp/lint.py src` 23 文件 0 issues；`python tools/ftp/lint.py test/tb` 24 文件 0 issues；`python tools/check_spec.py` PASS；IC618 全量 20 TB 模块 **1691 PASS / 0 FAIL**（25 个预期 CIW 错误）。
+- **版本冒烟**：IC618 `virtuoso -nographE` 加载最终 release 与 3 个内置插件无错误，输出 `P022_RELEASE_VERSION="V1.0.1"`、`P022_PLUGIN_VERSIONS lite="V1.0.1" debug="V1.0.1" extract="V1.0.1"`，0 应用层 `*Error*`。
+- **Tag 约束**：未创建 `v1.0.1` tag；当前 tag 仅有 `v1.0.0`。临时 `/tmp/p022*` 已清理；`git status` 干净。本卡转 `销卡侧` 复核归档。
