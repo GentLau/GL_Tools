@@ -83,7 +83,9 @@ procedure(GLTi_writeLog(level msg)
     logToFile   = GLTi_assocGet('logToFile logSub)
     logToCIW    = GLTi_assocGet('logToCIW logSub)
     logFilePath = GLTi_assocGet('logFilePath logSub)
-    logFilePath = GLTi_pathToAbsolute(logFilePath)
+    when(stringp(logFilePath) && strlen(GLTi_strTrim(logFilePath)) > 0
+      logFilePath = simplifyFilename(logFilePath)
+    )
     maxLines    = GLTi_assocGet('maxLogLines logSub)
     debug       = GLTi_assocGet('GLT_debug logSub)
 

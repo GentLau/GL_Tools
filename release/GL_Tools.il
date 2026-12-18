@@ -200,82 +200,49 @@ procedure(GLTi_strSplitBy(text separator)
 ;; ========== utils/u_path.il ==========
 ;; u_path.il — 路径处理小接口
 ;;
-;; 职责：提供无状态的路径校验与操作
-;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith）
+;; 职责：提供无状态的路径形态守卫与原生路径身份比较
+;; 说明：所有路径解析统一交由宿主 CIW / 操作系统原生函数（simplifyFilename 等），
+;;       本模块不再以配置文件目录为基准重算相对路径，也不设置 .. / ~ / 环境变量禁令。
+;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith, GLTi_strTrim）
 ;; 对外函数：
-;;   GLTi_pathIsValid(path)               — 路径格式校验
-;;   GLTi_pathNormalize(path)             — 路径文法校验并补全 ./ 前缀
-;;   GLTi_pathNormalizeDir(path)          — 规范化目录路径（补尾 /）
-;;   GLTi_pathNormalizeFile(path)         — 规范化文件路径（拒绝尾 /）
+;;   GLTi_pathNormalizeDir(path)          — 去空白、非空守卫并补尾随 /
+;;   GLTi_pathNormalizeFile(path)         — 去空白、非空且不得以 / 结尾
 ;;   GLTi_pathEnsureTrailingSlash(dirPath) — 目录路径补尾 /
-;;   GLTi_pathToAbsolute(path)             — 相对路径→绝对路径
-;;   GLTi_pathIsFileLine(line)            — 判定单行是否为 .il/.ils 文件路径
+;;   GLTi_pathIsFileLine(line)            — 判定单行是否为可执行 .il/.ils 文件行
 ;;   GLTi_pathJoin(dir, name)             — 路径拼接
 ;;   GLTi_pathParent(path)                — 提取父目录
 ;;   GLTi_pathBasename(path)              — 提取文件名
 ;;   GLTi_pathStripExt(path)              — 去 .il/.ils 后缀
+;;   GLTi_pathSame(pathA, pathB)          — 调用 CIW 原生 simplifyFilename 判定同一路径
 
-;; 输入：path — 待校验路径字符串
-;; 输出：t 或 nil
-;; 功能：校验路径文法。校验前去除首尾空白：
-;;       合法：/ 开头绝对路径；./ 开头或普通相对路径（如 cache/、GLT.log）
-;;       非法：空串、裸 .、./、..、../、任意位置含 .. 上溯段
-procedure(GLTi_pathIsValid(path)
-  prog((str)
-    unless(stringp(path)
-      return(nil)
-    )
-    str = GLTi_strTrim(path)
-    return(cond(
-      (GLTi_strEqual(str "") nil)
-      (GLTi_strEqual(str ".") nil)
-      (GLTi_strEqual(str "./") nil)
-      (GLTi_strEqual(str "..") nil)
-      (GLTi_strStartsWith(str "../") nil)
-      (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
-      (t t)
-    ))
-  )
-)
-
-;; 输入：path — 待规范化路径字符串
-;; 输出：合法路径的规范化字符串（普通相对路径自动补 ./ 前缀并去首尾空白）；否则 nil
-procedure(GLTi_pathNormalize(path)
-  prog((str)
-    when(stringp(path)
-      str = GLTi_strTrim(path)
-      when(GLTi_pathIsValid(str)
-        unless(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./")
-          str = strcat("./" str)
-        )
-        return(str)
-      )
-    )
-    return(nil)
-  )
-)
-
-;; 输入：path — 目录路径
-;; 输出：规范化后的目录路径（保证尾随 /），非法返回 nil
+;; 输入：path — 目录路径字符串
+;; 输出：去首尾空白且保证尾随 / 的路径字符串；空/非字符串返回 nil
 procedure(GLTi_pathNormalizeDir(path)
-  let((p)
-    p = GLTi_pathNormalize(path)
-    if(p then GLTi_pathEnsureTrailingSlash(p) else nil)
+  let((str)
+    if(stringp(path) then
+      str = GLTi_strTrim(path)
+      if(GLTi_strEqual(str "") then nil else GLTi_pathEnsureTrailingSlash(str))
+    else
+      nil
+    )
   )
 )
 
-;; 输入：path — 文件路径
-;; 输出：规范化后的文件路径（拒绝尾随 /），非法返回 nil
+;; 输入：path — 文件路径字符串
+;; 输出：去首尾空白且不以 / 结尾的路径字符串；空/非字符串/尾随 / 返回 nil
 procedure(GLTi_pathNormalizeFile(path)
-  let((p)
-    p = GLTi_pathNormalize(path)
-    if(p && !GLTi_strEndsWith(p "/") then p else nil)
+  let((str)
+    if(stringp(path) then
+      str = GLTi_strTrim(path)
+      if(GLTi_strEqual(str "") || GLTi_strEndsWith(str "/") then nil else str)
+    else
+      nil
+    )
   )
 )
 
 ;; 输入：dirPath — 目录路径字符串
-;; 输出：以 / 结尾的规范化目录路径
-;; 功能：确保目录路径以 / 结尾
+;; 输出：以 / 结尾的路径字符串
 procedure(GLTi_pathEnsureTrailingSlash(dirPath)
   cond(
     (GLTi_strEqual(dirPath "") "")
@@ -286,16 +253,16 @@ procedure(GLTi_pathEnsureTrailingSlash(dirPath)
 
 ;; 输入：line — 单行文本
 ;; 输出：t 或 nil
-;; 功能：判断一行是否为 .il 或 .ils 文件路径
+;; 功能：判定一行是否为可执行文件行：去首尾空白后非空、不含空白、
+;;       不以 / 结尾且以 .il/.ils 结尾（路径其余形态交由 CIW 原生解析）
 procedure(GLTi_pathIsFileLine(line)
   let((str)
     str = if(stringp(line) then GLTi_strTrim(line) else "")
-    if(GLTi_pathIsValid(str) && !GLTi_strEndsWith(str "/") then
-      if(GLTi_strEndsWith(str ".il") || GLTi_strEndsWith(str ".ils") then
-        t
-      else
-        nil
-      )
+    if(!GLTi_strEqual(str "") &&
+       !pcreMatchp("\\s" str) &&
+       !GLTi_strEndsWith(str "/") &&
+       (GLTi_strEndsWith(str ".il") || GLTi_strEndsWith(str ".ils")) then
+      t
     else
       nil
     )
@@ -303,8 +270,8 @@ procedure(GLTi_pathIsFileLine(line)
 )
 
 ;; 输入：dir — 目录路径，name — 文件名
-;; 输出：拼接后的完整路径字符串
-;; 功能：按路径规则拼接目录和文件名。若 dir 不以 / 结尾则自动补上
+;; 输出：拼接后的路径字符串
+;; 功能：若 dir 不以 / 结尾则自动补上
 procedure(GLTi_pathJoin(dir name)
   cond(
     (GLTi_strEqual(dir "") name)
@@ -354,57 +321,17 @@ procedure(GLTi_pathStripExt(path)
   )
 )
 
-;; 输入：path — 路径字符串
-;; 输出：基于 baseDir 解析非绝对路径后的绝对路径字符串
-;; 功能：剥离前导 ./ 后与 baseDir 拼接；绝对路径原样返回
-procedure(GLTi_pathResolveFrom(path baseDir)
-  let((p base rel)
-    p = if(stringp(path) then path else "")
-    cond(
-      (GLTi_strEqual(p "") "")
-      (GLTi_strStartsWith(p "/") p)
-      (t
-        base = if(stringp(baseDir) then baseDir else "")
-        rel = p
-        while(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        GLTi_pathJoin(base rel)
-      )
-    )
-  )
-)
-
-;; 输入：path — 路径字符串
-;; 输出：非绝对路径（含普通相对路径）拼入 config 文件目录返回绝对路径，绝对路径原样返回
-;; 特许读取：GLTv_bootstrap.configFilePath
-procedure(GLTi_pathToAbsolute(path)
-  let((configPath dir p rel)
-    p = if(stringp(path) then GLTi_strTrim(path) else "")
-    cond(
-      (GLTi_strStartsWith(p "/") p)
-      (GLTi_strEqual(p "") "")
-      ((!GLTi_pathIsValid(p) && !GLTi_strEqual(p "./")) p)
-      (t
-        configPath = if(boundp('GLTv_bootstrap) then
-          GLTi_assocGet('configFilePath GLTv_bootstrap)
-        else
-          nil)
-        dir = GLTi_pathParent(configPath)
-        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
-          dir = "/"
-        )
-        rel = p
-        when(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        if(GLTi_strEqual(rel "") then
-          GLTi_pathEnsureTrailingSlash(dir)
-        else
-          GLTi_pathJoin(dir rel)
-        )
-      )
-    )
+;; 输入：pathA / pathB — 两个路径字符串
+;; 输出：t / nil
+;; 功能：通过宿主 CIW 原生 simplifyFilename 解析后比较身份；
+;;       ./a.il 与 a.il、相对与绝对路径指向同一文件时视为相同
+procedure(GLTi_pathSame(pathA pathB)
+  if(stringp(pathA) && stringp(pathB) &&
+     strlen(GLTi_strTrim(pathA)) > 0 && strlen(GLTi_strTrim(pathB)) > 0 then
+    GLTi_strEqual(simplifyFilename(GLTi_strTrim(pathA))
+                  simplifyFilename(GLTi_strTrim(pathB)))
+  else
+    nil
   )
 )
 
@@ -505,7 +432,7 @@ procedure(GLTi_assocSet(key value alist)
 ;; b_file_io.il — 文件系统基础操作模块
 ;;
 ;; 职责：文件存在检查、读取、写入、删除、修改时间获取
-;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathToAbsolute）
+;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathParent）
 ;; 对外函数：
 ;;   GLTi_fileExists(path)                   — 检查文件是否存在
 ;;   GLTi_getFileModifiedTime(path)          — 获取文件最后修改时间
@@ -520,7 +447,7 @@ procedure(GLTi_assocSet(key value alist)
 ;; 功能：检查指定路径的文件是否存在（不包含目录）
 procedure(GLTi_fileExists(path)
   let((result)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     result = errset(isFile(path) nil)
     if(result then
       result = car(result)
@@ -537,7 +464,7 @@ procedure(GLTi_fileExists(path)
 ;; 功能：获取文件的最后修改时间，转为 "HH:MM:SS DD/MM/YY" 格式字符串便于存储和比较
 procedure(GLTi_getFileModifiedTime(path)
   let((existsResult mtimeResult tm)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     existsResult = GLTi_fileExists(path)
     if(car(existsResult) then
       if(caddr(existsResult) then
@@ -566,7 +493,7 @@ procedure(GLTi_getFileModifiedTime(path)
 ;; 功能：读取指定路径文件的全部文本内容
 procedure(GLTi_readFileContent(path)
   let((content port readOk)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     content = ""
     port = nil
     readOk = errset(
@@ -597,7 +524,7 @@ procedure(GLTi_readFileContent(path)
 ;; 功能：递归创建父目录后写入文件。已存在的目录不影响，权限错误会被捕获
 procedure(GLTi_writeCmdFile(path content)
   prog((dirPath port writeOk createResult)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     dirPath = GLTi_pathParent(path)
     when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath path)
       createResult = GLTi_ensureDirectory(dirPath)
@@ -633,10 +560,10 @@ procedure(GLTi_writeCmdFile(path content)
 ;; 功能：从上到下逐级创建不存在的父目录。已存在视为成功
 procedure(GLTi_ensureDirectory(dirPath)
   prog((parent ok dirResult createResult)
+    when(stringp(dirPath) dirPath = simplifyFilename(dirPath))
     when(strlen(dirPath) > 1 && GLTi_strEndsWith(dirPath "/")
       dirPath = substring(dirPath 1 strlen(dirPath) - 1)
     )
-    dirPath = GLTi_pathToAbsolute(dirPath)
     dirResult = errset(isDir(dirPath) nil)
     if(dirResult then
       dirResult = car(dirResult)
@@ -666,7 +593,7 @@ procedure(GLTi_ensureDirectory(dirPath)
 ;; 功能：删除指定路径的文件。文件不存在视为成功（幂等）
 procedure(GLTi_deleteCmdFile(path)
   let((result)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     result = errset(
       prog( ()
         deleteFile(path)
@@ -768,7 +695,9 @@ procedure(GLTi_writeLog(level msg)
     logToFile   = GLTi_assocGet('logToFile logSub)
     logToCIW    = GLTi_assocGet('logToCIW logSub)
     logFilePath = GLTi_assocGet('logFilePath logSub)
-    logFilePath = GLTi_pathToAbsolute(logFilePath)
+    when(stringp(logFilePath) && strlen(GLTi_strTrim(logFilePath)) > 0
+      logFilePath = simplifyFilename(logFilePath)
+    )
     maxLines    = GLTi_assocGet('maxLogLines logSub)
     debug       = GLTi_assocGet('GLT_debug logSub)
 
@@ -873,50 +802,64 @@ procedure(GLTi_writeLog(level msg)
 ;; 职责：源目录扫描、按路径去重、脚本加载（真实错误透传）
 ;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il
 ;; 数据结构：脚本条目 ((enabled bool) (name string) (path string))
-;;           loadedPaths 为本次会话已成功加载的绝对路径集合（由前端持有）
+;;           loadedPaths 为本次会话已成功加载的路径身份集合（经 CIW 原生 simplifyFilename 规范化，由前端持有）
 
 ;; 输入：sourceDirs — 源目录记录列表，existingScripts — 现有脚本记录，
 ;;       selfPath — 工具自身路径（排除）
 ;; 输出：(t info newScripts)；info 含 hint/scannedCount/addedCount/skippedCount/skippedInfo
 procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
-  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount)
+  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount
+       selfKey)
     allFiles = nil
     existingPaths = nil
     when(!listp(sourceDirs) sourceDirs = nil)
     when(!listp(existingScripts) existingScripts = nil)
     scannedCount = 0
     skippedCount = 0
+    selfKey = if(stringp(selfPath) && strlen(GLTi_strTrim(selfPath)) > 0 then
+      simplifyFilename(selfPath)
+    else
+      nil
+    )
     foreach(script existingScripts
       when(listp(script)
-        existingPaths = cons(GLTi_assocGet('path script) existingPaths)
+        let((scriptPath)
+          scriptPath = GLTi_assocGet('path script)
+          when(stringp(scriptPath) && strlen(GLTi_strTrim(scriptPath)) > 0
+            existingPaths = cons(simplifyFilename(scriptPath) existingPaths)
+          )
+        )
       )
     )
     foreach(dir sourceDirs
       when(listp(dir) && GLTi_assocGet('enabled dir)
         let((dirPath dirFiles)
-          dirPath = GLTi_pathToAbsolute(GLTi_assocGet('path dir))
-          dirFiles = errset(getDirFiles(dirPath) nil)
-          if(dirFiles then
-            dirFiles = car(dirFiles)
-            foreach(fileName dirFiles
-              when(pcreMatchp("\\.il[s]?$" fileName)
-                let((fullPath existsResult)
-                  fullPath = GLTi_pathJoin(dirPath fileName)
-                  unless(GLTi_strEqual(fullPath selfPath)
-                    existsResult = GLTi_fileExists(fullPath)
-                    if(car(existsResult) && caddr(existsResult) then
-                      allFiles = cons(fullPath allFiles)
-                      scannedCount = scannedCount + 1
-                    else
-                      skippedInfo = cons(list(GLTi_pathBasename(fullPath) cadr(existsResult)) skippedInfo)
-                      skippedCount = skippedCount + 1
+          dirPath = GLTi_pathNormalizeDir(GLTi_assocGet('path dir))
+          when(dirPath
+            dirFiles = errset(getDirFiles(simplifyFilename(dirPath)) nil)
+            if(dirFiles then
+              dirFiles = car(dirFiles)
+              foreach(fileName dirFiles
+                when(pcreMatchp("\\.il[s]?$" fileName)
+                  let((fullPath existsResult fullKey)
+                    fullPath = GLTi_pathJoin(dirPath fileName)
+                    fullKey = simplifyFilename(fullPath)
+                    unless(selfKey && GLTi_strEqual(fullKey selfKey)
+                      existsResult = GLTi_fileExists(fullPath)
+                      if(car(existsResult) && caddr(existsResult) then
+                        allFiles = cons(fullPath allFiles)
+                        scannedCount = scannedCount + 1
+                      else
+                        skippedInfo = cons(list(GLTi_pathBasename(fullPath) cadr(existsResult)) skippedInfo)
+                        skippedCount = skippedCount + 1
+                      )
                     )
                   )
                 )
               )
+            else
+              GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath))
             )
-          else
-            GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath))
           )
         )
       )
@@ -924,17 +867,20 @@ procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
     newScripts = nil
     addedCount = 0
     foreach(fullPath allFiles
-      if(member(fullPath existingPaths) then
-        skippedInfo = cons(list(GLTi_pathBasename(fullPath) "already loaded") skippedInfo)
-        skippedCount = skippedCount + 1
-      else
-        newScripts = cons(list(
-          list('enabled t)
-          list('name GLTi_pathBasename(fullPath))
-          list('path fullPath)
-        ) newScripts)
-        existingPaths = cons(fullPath existingPaths)
-        addedCount = addedCount + 1
+      let((fullKey)
+        fullKey = simplifyFilename(fullPath)
+        if(member(fullKey existingPaths) then
+          skippedInfo = cons(list(GLTi_pathBasename(fullPath) "already loaded") skippedInfo)
+          skippedCount = skippedCount + 1
+        else
+          newScripts = cons(list(
+            list('enabled t)
+            list('name GLTi_pathBasename(fullPath))
+            list('path fullPath)
+          ) newScripts)
+          existingPaths = cons(fullKey existingPaths)
+          addedCount = addedCount + 1
+        )
       )
     )
     list(t
@@ -962,8 +908,8 @@ procedure(GLTi_loadScripts(scriptList forceReload loadedPaths)
     foreach(script scriptList
       enabled = if(listp(script) then GLTi_assocGet('enabled script) else nil)
       path = if(listp(script) then GLTi_assocGet('path script) else nil)
-      when(enabled && stringp(path) && strlen(path) > 0
-        absPath = GLTi_pathToAbsolute(path)
+      when(enabled && stringp(path) && strlen(GLTi_strTrim(path)) > 0
+        absPath = simplifyFilename(path)
         if(forceReload || !member(absPath newLoadedPaths) then
           loadResult = errset(load(absPath) nil)
           errInfo = errset.errset
@@ -998,6 +944,9 @@ procedure(GLTi_loadScripts(scriptList forceReload loadedPaths)
 ;; 功能：字符串/转义/注释感知的括号配对预检
 procedure(GLTi_kvPrecheckSyntax(filePath label)
   prog((port readResult)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     port = nil
     readResult = errset(
       unwindProtect(
@@ -1078,6 +1027,9 @@ procedure(GLTi_kvKeyValid(key)
 ;; 功能：读取顶层 (key value) 表，保留全部键值与顺序；语法/结构错误返回可读原因
 procedure(GLTi_kvLoad(filePath label)
   prog((existsResult syntaxResult port readResult entries expr key val)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     existsResult = GLTi_fileExists(filePath)
     unless(car(existsResult)
       return(list(nil cadr(existsResult) nil))
@@ -1141,6 +1093,9 @@ procedure(GLTi_kvLoad(filePath label)
 ;; 功能：校验可序列化类型后写临时文件并 rename 原子替换目标文件
 procedure(GLTi_kvSave(filePath entries label @optional header)
   prog((dirPath dirResult tempPath writeOk renameOk port)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     unless(listp(entries)
       return(list(nil sprintf(nil "%s entries must be a list" label)))
     )
@@ -1205,36 +1160,19 @@ procedure(GLTi_saveConfig(configFilePath config)
     "; GL_Tools config — auto-generated, do not edit\n\n")
 )
 
-;; 按配置文件目录解析相对缓存路径，不创建目录
-procedure(GLTi_configCachePath(configFilePath cacheDir)
-  let((dir path rel)
-    path = GLTi_pathNormalizeDir(cacheDir)
-    cond(
-      ((!path) nil)
-      (GLTi_strStartsWith(path "/") path)
-      (t
-        dir = GLTi_pathParent(configFilePath)
-        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
-          dir = "/"
-        )
-        rel = path
-        while(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        GLTi_pathEnsureTrailingSlash(GLTi_pathJoin(dir rel))
-      )
-    )
-  )
-)
-
 ;; 推导主配置同目录下的 GLT_registry.dat 路径
 procedure(GLTi_dataRegistryPath(configFilePath)
   let((dir)
     dir = GLTi_pathParent(configFilePath)
+    when(GLTi_strEqual(dir configFilePath) dir = "")
     when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
       dir = "/"
     )
-    GLTi_pathJoin(dir "GLT_registry.dat")
+    if(GLTi_strEqual(dir "") then
+      "GLT_registry.dat"
+    else
+      GLTi_pathJoin(dir "GLT_registry.dat")
+    )
   )
 )
 
@@ -1283,7 +1221,7 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
     pathHit = nil
     foreach(preset existingPresets
       when(GLTi_strEqual(name GLTi_assocGet('name preset)) nameHit = t)
-      when(GLTi_strEqual(path GLTi_assocGet('path preset)) pathHit = t)
+      when(GLTi_pathSame(path GLTi_assocGet('path preset)) pathHit = t)
     )
     cond(
       (nameHit && pathHit 'bothConflict)
@@ -1296,7 +1234,11 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
 procedure(GLTi_presetReplace(presets field value newEntry)
   let((result)
     foreach(p presets
-      result = cons(if(GLTi_strEqual(GLTi_assocGet(field p) value) then newEntry else p) result)
+      result = cons(if(if(field == 'path then
+                        GLTi_pathSame(GLTi_assocGet(field p) value)
+                      else
+                        GLTi_strEqual(GLTi_assocGet(field p) value))
+                    then newEntry else p) result)
     )
     reverse(result)
   )
@@ -1309,7 +1251,7 @@ procedure(GLTi_presetMenuEnabled(presets name path)
     menu = t
     foreach(p presets
       when(!found && (GLTi_strEqual(GLTi_assocGet('name p) name) ||
-                      GLTi_strEqual(GLTi_assocGet('path p) path))
+                      GLTi_pathSame(GLTi_assocGet('path p) path))
         found = t
         menu = GLTi_assocGet('menuEnabled p)
       )
@@ -1500,7 +1442,6 @@ procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
         nil))
     )
     cmdSavePath = GLTi_pathNormalizeDir(cmdSavePath)
-    cmdSavePath = GLTi_pathToAbsolute(cmdSavePath)
     filePath = GLTi_pathJoin(cmdSavePath strcat(name ".il"))
     conflictKind = GLTi_detectCmdConflict(existingPresets name filePath)
     when(conflictKind && !action
@@ -1554,7 +1495,10 @@ procedure(GLTi_executeFile(content)
     results = nil
     len = length(lines)
     for(i 0 len - 1
-      filePath = GLTi_pathToAbsolute(nth(i lines))
+      filePath = GLTi_strTrim(nth(i lines))
+      when(stringp(filePath) && strlen(filePath) > 0
+        filePath = simplifyFilename(filePath)
+      )
       loadResult = errset(load(filePath) nil)
       errInfo = errset.errset
       if(loadResult then
@@ -1628,7 +1572,7 @@ procedure(GLTi_addMultiFileCmd_buildInfo(succeededCount fileNotFound nameConflic
 
 ;; ---------- 对话框/文件薄封装 ----------
 procedure(GLTf_openFileView(path)
-  errset(view(GLTi_pathToAbsolute(path)) nil)
+  when(stringp(path) errset(view(simplifyFilename(path)) nil))
   nil
 )
 procedure(GLTf_showWarningDialog(title message)
@@ -1727,11 +1671,10 @@ procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText
   let((text str)
     str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
+      ((!stringp(value)) text = invalidText)
       (GLTi_strEqual(str "") text = "Empty")
-      (GLTi_strEqual(str savedValue)
-        text = if(GLTi_pathIsValid(str) then "" else invalidText))
-      (GLTi_pathIsValid(str) text = "Save required")
-      (t text = invalidText)
+      (GLTi_strEqual(str savedValue) text = "")
+      (t text = "Save required")
     )
     GLTf_fieldSet(page hintField text)
   )
@@ -1911,7 +1854,7 @@ procedure(GLTf_skillScriptList()
 procedure(GLTf_skillSourceDirExists(path)
   let((found)
     foreach(d GLTf_skillSourceDirList()
-      when(GLTi_strEqual(GLTi_assocGet('path d) path) found = t)
+      when(GLTi_pathSame(GLTi_assocGet('path d) path) found = t)
     )
     found
   )
@@ -1919,7 +1862,7 @@ procedure(GLTf_skillSourceDirExists(path)
 procedure(GLTf_skillScriptPathExists(path scripts)
   let((found)
     foreach(s scripts
-      when(GLTi_strEqual(GLTi_assocGet('path s) path) found = t)
+      when(GLTi_pathSame(GLTi_assocGet('path s) path) found = t)
     )
     found
   )
@@ -2119,7 +2062,7 @@ procedure(GLTf_skillRecordLoadResult(forceReload previousLoaded failures loaded)
     when(listp(failures)
       foreach(f failures
         when(listp(f) && stringp(car(f))
-          absPath = GLTi_pathToAbsolute(car(f))
+          absPath = simplifyFilename(car(f))
           unless(member(absPath failedThis)
             failedThis = cons(absPath failedThis)
           )
@@ -2129,7 +2072,7 @@ procedure(GLTf_skillRecordLoadResult(forceReload previousLoaded failures loaded)
     succeededThis = nil
     foreach(s GLTf_skillScriptList()
       when(listp(s) && GLTi_assocGet('enabled s) && stringp(GLTi_assocGet('path s))
-        absPath = GLTi_pathToAbsolute(GLTi_assocGet('path s))
+        absPath = simplifyFilename(GLTi_assocGet('path s))
         when((forceReload || !member(absPath previousLoaded)) &&
              !member(absPath failedThis)
           succeededThis = cons(absPath succeededThis)
@@ -2234,7 +2177,7 @@ procedure(GLTf_skillReportFieldRefresh()
 )
 procedure(GLTf_skillGetStatus(script)
   let((absPath failed loaded)
-    absPath = GLTi_pathToAbsolute(GLTi_assocGet('path script))
+    absPath = simplifyFilename(GLTi_assocGet('path script))
     failed = GLTi_assocGet('failedPaths GLTv_registry)
     loaded = GLTi_assocGet('loadedPaths GLTv_registry)
     cond(
@@ -2250,7 +2193,7 @@ procedure(GLTf_skillGetStatus(script)
 ;;
 ;; 职责：模式判定、三种 Add、Run、Remove、Refresh、Transfer、menuEnabled 切换、报表回填
 ;; 依赖：u_string.il（GLTi_strEqual, GLTi_strTrim, GLTi_strSplitLines）
-;;       u_path.il（GLTi_pathIsValid, GLTi_pathIsFileLine, GLTi_pathEnsureTrailingSlash）
+;;       u_path.il（GLTi_pathNormalizeDir, GLTi_pathIsFileLine, GLTi_pathSame）
 ;;       b_file_io.il（GLTi_getFileModifiedTime, GLTi_readFileContent, GLTi_deleteCmdFile）
 ;;       b_cmd.il（GLTi_addSingleFileCmd, GLTi_addMultiFileCmd, GLTi_addCommandCmd,
 ;;                GLTi_executeFile, GLTi_executeExpr）
@@ -2271,15 +2214,13 @@ procedure(GLTf_cmdPresets()
   )
 )
 
-;; 当前生效配置中是否存在引用该绝对路径的 CMD 预设
+;; 当前生效配置中是否存在引用同一路径身份的 CMD 预设
 procedure(GLTf_cmdPresetPathReferenced(path)
-  let((absPath found)
-    absPath = GLTi_pathToAbsolute(path)
+  let((found)
     found = nil
     when(stringp(path) && strlen(GLTi_strTrim(path)) > 0
       foreach(p GLTf_cmdPresets()
-        when(listp(p) && stringp(GLTi_assocGet('path p)) &&
-             GLTi_strEqual(GLTi_pathToAbsolute(GLTi_assocGet('path p)) absPath)
+        when(listp(p) && GLTi_pathSame(GLTi_assocGet('path p) path)
           found = t
         )
       )
@@ -2934,7 +2875,7 @@ procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
             path = GLTi_assocGet('path p)
             let((dup)
               dup = nil
-              foreach(s scripts when(GLTi_strEqual(GLTi_assocGet('path s) path) dup = t))
+              foreach(s scripts when(GLTi_pathSame(GLTi_assocGet('path s) path) dup = t))
               if(dup then
                 dups = append1(dups GLTi_assocGet('name p))
               else
@@ -4433,10 +4374,11 @@ procedure(GLT_getCacheDir()
     )
     cacheDir = GLTi_pathNormalizeDir(GLTi_assocGet('cacheDir GLTv_config))
     unless(cacheDir cacheDir = "./cache/")
-    path = GLTi_configCachePath(configPath cacheDir)
-    unless(path
+    path = simplifyFilename(cacheDir)
+    unless(stringp(path) && strlen(path) > 0
       return(nil)
     )
+    path = GLTi_pathEnsureTrailingSlash(path)
     makePath = if(GLTi_strEndsWith(path "/") then
       substring(path 1 strlen(path) - 1)
     else
@@ -4585,7 +4527,7 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
         foreach(o oldPresets
           when(listp(o) &&
                GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
-               GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
+               GLTi_pathSame(GLTi_assocGet('path p) GLTi_assocGet('path o))
             old = o
           )
         )
@@ -5091,16 +5033,17 @@ procedure(GLTf_defaultsCB(form)
 ;; ========== frontend/f_bootstrap.il ==========
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
-;; 职责：零参/可选路径初始化、固化配置绝对路径、加载通用配置、启动脚本与菜单
+;; 职责：零参/可选路径初始化、加载通用配置、启动脚本与菜单
 ;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
 ;; 输入：configFilePath — 可选配置文件路径；loaderFilePath — 可选工具自身路径
 ;; 输出：恒返回 t
-;; 功能：首次调用时按启动工作目录固化配置绝对路径；重复调用仅刷新菜单（幂等）
+;; 功能：首次调用时确定配置路径（缺省 "./GLT_config.dat"，交由 CIW 原生解析）；
+;;       重复调用仅刷新菜单（幂等）
 procedure(GLT_init(@optional configFilePath loaderFilePath)
-  prog((loadResult configPath loaderPath cwd)
+  prog((loadResult configPath loaderPath)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
       GLTv_initDone = t
@@ -5122,11 +5065,10 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
       else
         nil)
     )
-    cwd = getWorkingDir()
-    if(stringp(configFilePath) && !GLTi_strEqual(configFilePath "") then
-      configPath = GLTi_pathResolveFrom(configFilePath cwd)
+    if(stringp(configFilePath) && strlen(GLTi_strTrim(configFilePath)) > 0 then
+      configPath = GLTi_strTrim(configFilePath)
     else
-      configPath = GLTi_pathJoin(cwd "GLT_config.dat")
+      configPath = "./GLT_config.dat"
     )
     GLTv_bootstrap = list(
       list('configFilePath configPath)

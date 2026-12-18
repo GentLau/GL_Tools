@@ -2,7 +2,7 @@
 ;;
 ;; 职责：模式判定、三种 Add、Run、Remove、Refresh、Transfer、menuEnabled 切换、报表回填
 ;; 依赖：u_string.il（GLTi_strEqual, GLTi_strTrim, GLTi_strSplitLines）
-;;       u_path.il（GLTi_pathIsValid, GLTi_pathIsFileLine, GLTi_pathEnsureTrailingSlash）
+;;       u_path.il（GLTi_pathNormalizeDir, GLTi_pathIsFileLine, GLTi_pathSame）
 ;;       b_file_io.il（GLTi_getFileModifiedTime, GLTi_readFileContent, GLTi_deleteCmdFile）
 ;;       b_cmd.il（GLTi_addSingleFileCmd, GLTi_addMultiFileCmd, GLTi_addCommandCmd,
 ;;                GLTi_executeFile, GLTi_executeExpr）
@@ -23,15 +23,13 @@ procedure(GLTf_cmdPresets()
   )
 )
 
-;; 当前生效配置中是否存在引用该绝对路径的 CMD 预设
+;; 当前生效配置中是否存在引用同一路径身份的 CMD 预设
 procedure(GLTf_cmdPresetPathReferenced(path)
-  let((absPath found)
-    absPath = GLTi_pathToAbsolute(path)
+  let((found)
     found = nil
     when(stringp(path) && strlen(GLTi_strTrim(path)) > 0
       foreach(p GLTf_cmdPresets()
-        when(listp(p) && stringp(GLTi_assocGet('path p)) &&
-             GLTi_strEqual(GLTi_pathToAbsolute(GLTi_assocGet('path p)) absPath)
+        when(listp(p) && GLTi_pathSame(GLTi_assocGet('path p) path)
           found = t
         )
       )
@@ -686,7 +684,7 @@ procedure(GLTf_cmdTransferButtonCB(o_field g_scope)
             path = GLTi_assocGet('path p)
             let((dup)
               dup = nil
-              foreach(s scripts when(GLTi_strEqual(GLTi_assocGet('path s) path) dup = t))
+              foreach(s scripts when(GLTi_pathSame(GLTi_assocGet('path s) path) dup = t))
               if(dup then
                 dups = append1(dups GLTi_assocGet('name p))
               else

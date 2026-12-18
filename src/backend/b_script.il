@@ -3,50 +3,64 @@
 ;; 职责：源目录扫描、按路径去重、脚本加载（真实错误透传）
 ;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il
 ;; 数据结构：脚本条目 ((enabled bool) (name string) (path string))
-;;           loadedPaths 为本次会话已成功加载的绝对路径集合（由前端持有）
+;;           loadedPaths 为本次会话已成功加载的路径身份集合（经 CIW 原生 simplifyFilename 规范化，由前端持有）
 
 ;; 输入：sourceDirs — 源目录记录列表，existingScripts — 现有脚本记录，
 ;;       selfPath — 工具自身路径（排除）
 ;; 输出：(t info newScripts)；info 含 hint/scannedCount/addedCount/skippedCount/skippedInfo
 procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
-  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount)
+  let((allFiles existingPaths newScripts skippedInfo skippedCount scannedCount addedCount
+       selfKey)
     allFiles = nil
     existingPaths = nil
     when(!listp(sourceDirs) sourceDirs = nil)
     when(!listp(existingScripts) existingScripts = nil)
     scannedCount = 0
     skippedCount = 0
+    selfKey = if(stringp(selfPath) && strlen(GLTi_strTrim(selfPath)) > 0 then
+      simplifyFilename(selfPath)
+    else
+      nil
+    )
     foreach(script existingScripts
       when(listp(script)
-        existingPaths = cons(GLTi_assocGet('path script) existingPaths)
+        let((scriptPath)
+          scriptPath = GLTi_assocGet('path script)
+          when(stringp(scriptPath) && strlen(GLTi_strTrim(scriptPath)) > 0
+            existingPaths = cons(simplifyFilename(scriptPath) existingPaths)
+          )
+        )
       )
     )
     foreach(dir sourceDirs
       when(listp(dir) && GLTi_assocGet('enabled dir)
         let((dirPath dirFiles)
-          dirPath = GLTi_pathToAbsolute(GLTi_assocGet('path dir))
-          dirFiles = errset(getDirFiles(dirPath) nil)
-          if(dirFiles then
-            dirFiles = car(dirFiles)
-            foreach(fileName dirFiles
-              when(pcreMatchp("\\.il[s]?$" fileName)
-                let((fullPath existsResult)
-                  fullPath = GLTi_pathJoin(dirPath fileName)
-                  unless(GLTi_strEqual(fullPath selfPath)
-                    existsResult = GLTi_fileExists(fullPath)
-                    if(car(existsResult) && caddr(existsResult) then
-                      allFiles = cons(fullPath allFiles)
-                      scannedCount = scannedCount + 1
-                    else
-                      skippedInfo = cons(list(GLTi_pathBasename(fullPath) cadr(existsResult)) skippedInfo)
-                      skippedCount = skippedCount + 1
+          dirPath = GLTi_pathNormalizeDir(GLTi_assocGet('path dir))
+          when(dirPath
+            dirFiles = errset(getDirFiles(simplifyFilename(dirPath)) nil)
+            if(dirFiles then
+              dirFiles = car(dirFiles)
+              foreach(fileName dirFiles
+                when(pcreMatchp("\\.il[s]?$" fileName)
+                  let((fullPath existsResult fullKey)
+                    fullPath = GLTi_pathJoin(dirPath fileName)
+                    fullKey = simplifyFilename(fullPath)
+                    unless(selfKey && GLTi_strEqual(fullKey selfKey)
+                      existsResult = GLTi_fileExists(fullPath)
+                      if(car(existsResult) && caddr(existsResult) then
+                        allFiles = cons(fullPath allFiles)
+                        scannedCount = scannedCount + 1
+                      else
+                        skippedInfo = cons(list(GLTi_pathBasename(fullPath) cadr(existsResult)) skippedInfo)
+                        skippedCount = skippedCount + 1
+                      )
                     )
                   )
                 )
               )
+            else
+              GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath))
             )
-          else
-            GLTi_writeLog('DEBUG sprintf(nil "getDirFiles failed for %s" dirPath))
           )
         )
       )
@@ -54,17 +68,20 @@ procedure(GLTi_scanSkillScripts(sourceDirs existingScripts selfPath)
     newScripts = nil
     addedCount = 0
     foreach(fullPath allFiles
-      if(member(fullPath existingPaths) then
-        skippedInfo = cons(list(GLTi_pathBasename(fullPath) "already loaded") skippedInfo)
-        skippedCount = skippedCount + 1
-      else
-        newScripts = cons(list(
-          list('enabled t)
-          list('name GLTi_pathBasename(fullPath))
-          list('path fullPath)
-        ) newScripts)
-        existingPaths = cons(fullPath existingPaths)
-        addedCount = addedCount + 1
+      let((fullKey)
+        fullKey = simplifyFilename(fullPath)
+        if(member(fullKey existingPaths) then
+          skippedInfo = cons(list(GLTi_pathBasename(fullPath) "already loaded") skippedInfo)
+          skippedCount = skippedCount + 1
+        else
+          newScripts = cons(list(
+            list('enabled t)
+            list('name GLTi_pathBasename(fullPath))
+            list('path fullPath)
+          ) newScripts)
+          existingPaths = cons(fullKey existingPaths)
+          addedCount = addedCount + 1
+        )
       )
     )
     list(t
@@ -92,8 +109,8 @@ procedure(GLTi_loadScripts(scriptList forceReload loadedPaths)
     foreach(script scriptList
       enabled = if(listp(script) then GLTi_assocGet('enabled script) else nil)
       path = if(listp(script) then GLTi_assocGet('path script) else nil)
-      when(enabled && stringp(path) && strlen(path) > 0
-        absPath = GLTi_pathToAbsolute(path)
+      when(enabled && stringp(path) && strlen(GLTi_strTrim(path)) > 0
+        absPath = simplifyFilename(path)
         if(forceReload || !member(absPath newLoadedPaths) then
           loadResult = errset(load(absPath) nil)
           errInfo = errset.errset

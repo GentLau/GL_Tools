@@ -12,7 +12,7 @@ GLT_tb_envRoot = "/share/jtliu/GLT_env"
 unless(boundp('GLTi_strEqual)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_string.il"))
 )
-unless(boundp('GLTi_pathToAbsolute)
+unless(boundp('GLTi_pathNormalizeDir)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
 )
 unless(boundp('GLTi_assocGet)
@@ -154,13 +154,15 @@ procedure(TB_test_addSourceButtonCB()
   GLTf_addSourceButtonCB(nil nil)
   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Empty") "empty warning")
   TB_assert(eq(GLTi_assocGet('skillSourceDirs GLTv_config) nil) "empty not added")
-  ; invalid
+  ; parent relative path accepted by r9 (no cfg anchoring / no .. ban)
   TB_reset()
   GLTv_config = list(list('skillSourceDirs list()))
   TB_sourceDirInputField_value = "../bad"
   GLTf_addSourceButtonCB(nil nil)
-  TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "invalid path warning")
-  TB_assert(eq(GLTi_assocGet('skillSourceDirs GLTv_config) nil) "invalid not added")
+  TB_assert(equal(length(GLTi_assocGet('skillSourceDirs GLTv_config)) 1)
+    "parent relative source accepted")
+  TB_assert(GLTi_strEqual(GLTi_assocGet('path car(GLTi_assocGet('skillSourceDirs GLTv_config)))
+    "../bad/") "parent relative source normalized")
   TB_report("GLTf_addSourceButtonCB")
 )
 
@@ -325,7 +327,7 @@ procedure(TB_test_addScriptButtonCB()
   ; invalid path
   TB_reset()
   GLTv_config = TB_skillConfig()
-  TB_scriptPathField_value = "../bad"
+  TB_scriptPathField_value = "../bad/"
   GLTf_addScriptButtonCB(nil nil)
   TB_assert(GLTi_strEqual(TB_lastDialogTitle('warning) "Invalid Path") "invalid script warning")
   TB_assert(eq(GLTi_assocGet('skillScripts GLTv_config) nil) "invalid not added")

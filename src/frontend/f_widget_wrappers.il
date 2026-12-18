@@ -6,7 +6,7 @@
 
 ;; ---------- 对话框/文件薄封装 ----------
 procedure(GLTf_openFileView(path)
-  errset(view(GLTi_pathToAbsolute(path)) nil)
+  when(stringp(path) errset(view(simplifyFilename(path)) nil))
   nil
 )
 procedure(GLTf_showWarningDialog(title message)
@@ -105,11 +105,10 @@ procedure(GLTf_pathHintRefresh(page field hintField value savedValue invalidText
   let((text str)
     str = if(stringp(value) then GLTi_strTrim(value) else "")
     cond(
+      ((!stringp(value)) text = invalidText)
       (GLTi_strEqual(str "") text = "Empty")
-      (GLTi_strEqual(str savedValue)
-        text = if(GLTi_pathIsValid(str) then "" else invalidText))
-      (GLTi_pathIsValid(str) text = "Save required")
-      (t text = invalidText)
+      (GLTi_strEqual(str savedValue) text = "")
+      (t text = "Save required")
     )
     GLTf_fieldSet(page hintField text)
   )

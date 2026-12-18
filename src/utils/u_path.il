@@ -1,81 +1,48 @@
 ;; u_path.il — 路径处理小接口
 ;;
-;; 职责：提供无状态的路径校验与操作
-;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith）
+;; 职责：提供无状态的路径形态守卫与原生路径身份比较
+;; 说明：所有路径解析统一交由宿主 CIW / 操作系统原生函数（simplifyFilename 等），
+;;       本模块不再以配置文件目录为基准重算相对路径，也不设置 .. / ~ / 环境变量禁令。
+;; 依赖：u_string.il（GLTi_strEqual, GLTi_strStartsWith, GLTi_strEndsWith, GLTi_strTrim）
 ;; 对外函数：
-;;   GLTi_pathIsValid(path)               — 路径格式校验
-;;   GLTi_pathNormalize(path)             — 路径文法校验并补全 ./ 前缀
-;;   GLTi_pathNormalizeDir(path)          — 规范化目录路径（补尾 /）
-;;   GLTi_pathNormalizeFile(path)         — 规范化文件路径（拒绝尾 /）
+;;   GLTi_pathNormalizeDir(path)          — 去空白、非空守卫并补尾随 /
+;;   GLTi_pathNormalizeFile(path)         — 去空白、非空且不得以 / 结尾
 ;;   GLTi_pathEnsureTrailingSlash(dirPath) — 目录路径补尾 /
-;;   GLTi_pathToAbsolute(path)             — 相对路径→绝对路径
-;;   GLTi_pathIsFileLine(line)            — 判定单行是否为 .il/.ils 文件路径
+;;   GLTi_pathIsFileLine(line)            — 判定单行是否为可执行 .il/.ils 文件行
 ;;   GLTi_pathJoin(dir, name)             — 路径拼接
 ;;   GLTi_pathParent(path)                — 提取父目录
 ;;   GLTi_pathBasename(path)              — 提取文件名
 ;;   GLTi_pathStripExt(path)              — 去 .il/.ils 后缀
+;;   GLTi_pathSame(pathA, pathB)          — 调用 CIW 原生 simplifyFilename 判定同一路径
 
-;; 输入：path — 待校验路径字符串
-;; 输出：t 或 nil
-;; 功能：校验路径文法。校验前去除首尾空白：
-;;       合法：/ 开头绝对路径；./ 开头或普通相对路径（如 cache/、GLT.log）
-;;       非法：空串、裸 .、./、..、../、任意位置含 .. 上溯段
-procedure(GLTi_pathIsValid(path)
-  prog((str)
-    unless(stringp(path)
-      return(nil)
-    )
-    str = GLTi_strTrim(path)
-    return(cond(
-      (GLTi_strEqual(str "") nil)
-      (GLTi_strEqual(str ".") nil)
-      (GLTi_strEqual(str "./") nil)
-      (GLTi_strEqual(str "..") nil)
-      (GLTi_strStartsWith(str "../") nil)
-      (pcreMatchp("(^|/)\\.\\.(/|$)" str) nil)
-      (t t)
-    ))
-  )
-)
-
-;; 输入：path — 待规范化路径字符串
-;; 输出：合法路径的规范化字符串（普通相对路径自动补 ./ 前缀并去首尾空白）；否则 nil
-procedure(GLTi_pathNormalize(path)
-  prog((str)
-    when(stringp(path)
-      str = GLTi_strTrim(path)
-      when(GLTi_pathIsValid(str)
-        unless(GLTi_strStartsWith(str "/") || GLTi_strStartsWith(str "./")
-          str = strcat("./" str)
-        )
-        return(str)
-      )
-    )
-    return(nil)
-  )
-)
-
-;; 输入：path — 目录路径
-;; 输出：规范化后的目录路径（保证尾随 /），非法返回 nil
+;; 输入：path — 目录路径字符串
+;; 输出：去首尾空白且保证尾随 / 的路径字符串；空/非字符串返回 nil
 procedure(GLTi_pathNormalizeDir(path)
-  let((p)
-    p = GLTi_pathNormalize(path)
-    if(p then GLTi_pathEnsureTrailingSlash(p) else nil)
+  let((str)
+    if(stringp(path) then
+      str = GLTi_strTrim(path)
+      if(GLTi_strEqual(str "") then nil else GLTi_pathEnsureTrailingSlash(str))
+    else
+      nil
+    )
   )
 )
 
-;; 输入：path — 文件路径
-;; 输出：规范化后的文件路径（拒绝尾随 /），非法返回 nil
+;; 输入：path — 文件路径字符串
+;; 输出：去首尾空白且不以 / 结尾的路径字符串；空/非字符串/尾随 / 返回 nil
 procedure(GLTi_pathNormalizeFile(path)
-  let((p)
-    p = GLTi_pathNormalize(path)
-    if(p && !GLTi_strEndsWith(p "/") then p else nil)
+  let((str)
+    if(stringp(path) then
+      str = GLTi_strTrim(path)
+      if(GLTi_strEqual(str "") || GLTi_strEndsWith(str "/") then nil else str)
+    else
+      nil
+    )
   )
 )
 
 ;; 输入：dirPath — 目录路径字符串
-;; 输出：以 / 结尾的规范化目录路径
-;; 功能：确保目录路径以 / 结尾
+;; 输出：以 / 结尾的路径字符串
 procedure(GLTi_pathEnsureTrailingSlash(dirPath)
   cond(
     (GLTi_strEqual(dirPath "") "")
@@ -86,16 +53,16 @@ procedure(GLTi_pathEnsureTrailingSlash(dirPath)
 
 ;; 输入：line — 单行文本
 ;; 输出：t 或 nil
-;; 功能：判断一行是否为 .il 或 .ils 文件路径
+;; 功能：判定一行是否为可执行文件行：去首尾空白后非空、不含空白、
+;;       不以 / 结尾且以 .il/.ils 结尾（路径其余形态交由 CIW 原生解析）
 procedure(GLTi_pathIsFileLine(line)
   let((str)
     str = if(stringp(line) then GLTi_strTrim(line) else "")
-    if(GLTi_pathIsValid(str) && !GLTi_strEndsWith(str "/") then
-      if(GLTi_strEndsWith(str ".il") || GLTi_strEndsWith(str ".ils") then
-        t
-      else
-        nil
-      )
+    if(!GLTi_strEqual(str "") &&
+       !pcreMatchp("\\s" str) &&
+       !GLTi_strEndsWith(str "/") &&
+       (GLTi_strEndsWith(str ".il") || GLTi_strEndsWith(str ".ils")) then
+      t
     else
       nil
     )
@@ -103,8 +70,8 @@ procedure(GLTi_pathIsFileLine(line)
 )
 
 ;; 输入：dir — 目录路径，name — 文件名
-;; 输出：拼接后的完整路径字符串
-;; 功能：按路径规则拼接目录和文件名。若 dir 不以 / 结尾则自动补上
+;; 输出：拼接后的路径字符串
+;; 功能：若 dir 不以 / 结尾则自动补上
 procedure(GLTi_pathJoin(dir name)
   cond(
     (GLTi_strEqual(dir "") name)
@@ -154,56 +121,16 @@ procedure(GLTi_pathStripExt(path)
   )
 )
 
-;; 输入：path — 路径字符串
-;; 输出：基于 baseDir 解析非绝对路径后的绝对路径字符串
-;; 功能：剥离前导 ./ 后与 baseDir 拼接；绝对路径原样返回
-procedure(GLTi_pathResolveFrom(path baseDir)
-  let((p base rel)
-    p = if(stringp(path) then path else "")
-    cond(
-      (GLTi_strEqual(p "") "")
-      (GLTi_strStartsWith(p "/") p)
-      (t
-        base = if(stringp(baseDir) then baseDir else "")
-        rel = p
-        while(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        GLTi_pathJoin(base rel)
-      )
-    )
-  )
-)
-
-;; 输入：path — 路径字符串
-;; 输出：非绝对路径（含普通相对路径）拼入 config 文件目录返回绝对路径，绝对路径原样返回
-;; 特许读取：GLTv_bootstrap.configFilePath
-procedure(GLTi_pathToAbsolute(path)
-  let((configPath dir p rel)
-    p = if(stringp(path) then GLTi_strTrim(path) else "")
-    cond(
-      (GLTi_strStartsWith(p "/") p)
-      (GLTi_strEqual(p "") "")
-      ((!GLTi_pathIsValid(p) && !GLTi_strEqual(p "./")) p)
-      (t
-        configPath = if(boundp('GLTv_bootstrap) then
-          GLTi_assocGet('configFilePath GLTv_bootstrap)
-        else
-          nil)
-        dir = GLTi_pathParent(configPath)
-        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configPath "/")
-          dir = "/"
-        )
-        rel = p
-        when(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        if(GLTi_strEqual(rel "") then
-          GLTi_pathEnsureTrailingSlash(dir)
-        else
-          GLTi_pathJoin(dir rel)
-        )
-      )
-    )
+;; 输入：pathA / pathB — 两个路径字符串
+;; 输出：t / nil
+;; 功能：通过宿主 CIW 原生 simplifyFilename 解析后比较身份；
+;;       ./a.il 与 a.il、相对与绝对路径指向同一文件时视为相同
+procedure(GLTi_pathSame(pathA pathB)
+  if(stringp(pathA) && stringp(pathB) &&
+     strlen(GLTi_strTrim(pathA)) > 0 && strlen(GLTi_strTrim(pathB)) > 0 then
+    GLTi_strEqual(simplifyFilename(GLTi_strTrim(pathA))
+                  simplifyFilename(GLTi_strTrim(pathB)))
+  else
+    nil
   )
 )

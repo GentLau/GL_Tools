@@ -45,10 +45,11 @@ procedure(GLT_getCacheDir()
     )
     cacheDir = GLTi_pathNormalizeDir(GLTi_assocGet('cacheDir GLTv_config))
     unless(cacheDir cacheDir = "./cache/")
-    path = GLTi_configCachePath(configPath cacheDir)
-    unless(path
+    path = simplifyFilename(cacheDir)
+    unless(stringp(path) && strlen(path) > 0
       return(nil)
     )
+    path = GLTi_pathEnsureTrailingSlash(path)
     makePath = if(GLTi_strEndsWith(path "/") then
       substring(path 1 strlen(path) - 1)
     else

@@ -1,8 +1,8 @@
 # P-020：彻底抛弃自解析路径，统一交由 CIW 原生解析（`SPEC-2026-12-18-r9`）
 
 - **编号**：P-020
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P0
 - **关联 Spec**：`SPEC-2026-12-18-r9`（`1-整体架构与分层契约.md` v1.6、`2-前端UI与交互契约.md` v1.7、`3-后端接口与持久化格式.md` v1.7、`4-公开API与插件扩展规范.md` v1.8）
 - **开发铁律**：Day-1 干净减法设计、零历史兼容——彻底删除自造的“相对 cfg 目录解析”逻辑与旧测试断言，不保留兼容开关。
@@ -53,3 +53,9 @@
 ## 4. 流转记录
 
 - **2026-12-17（总指挥 / Spec 设计）**：随 `C006`（`SPEC-2026-12-18-r9`）建卡指派 `主设计`；实现并重编 `release/GL_Tools.il` 后交 `主测试` 回归与 IC618 实机复验，再由 `销卡侧` 归档。
+- **2026-12-18（主设计）**：r9 原生路径改造完成并交 `主测试`：
+  - `u_path.il` 大瘦身：删除 `GLTi_pathToAbsolute`、`GLTi_pathResolveFrom`、`GLTi_pathIsValid`、通用 `GLTi_pathNormalize`；仅保留 `NormalizeDir`/`NormalizeFile` 最小形态守卫、文件名/父目录工具与 `GLTi_pathSame`（直接调用 `simplifyFilename` 做身份比对）。允许普通相对路径、`./`、`../`、`~/`、环境变量路径，不再强制补 `./` 或禁止上溯。
+  - 删除 `b_persistence.GLTi_configCachePath`；`GLTi_dataRegistryPath` 基于配置路径父目录拼接（无父目录时输出 `GLT_registry.dat`）；`GLTi_kvLoad`/`GLTi_kvSave` 使用原生 `simplifyFilename` 进行 I/O。`b_file_io`、`b_log`、`b_script`、`b_cmd`、`f_basic_config`、`f_cmd_management`、`f_skill_management`、`f_window_lifecycle`、`f_plugin_storage` 全部改用 CIW 原生路径解析或在身份比对处使用 `simplifyFilename`；Backend/Utils 已无 `GLTv_bootstrap` 读取。
+  - `GLT_init` 缺省配置路径改为 `"./GLT_config.dat"`（省略/nil/空串），不再调用 `getWorkingDir()` 强制固化；`GLT_getCacheDir()` 使用 `simplifyFilename(cacheDir)` 返回规范绝对目录。
+  - README、用户手册、第三方插件开发指南、轻量化插件开发指南同步 r9 原生路径语义；TB 删除旧“相对 cfg 锚定 / cwd 冻结 / 禁止 `..`”断言，补充普通相对路径、`./`、`../`、`~/`、环境变量、绝对路径、原生身份去重与待删路径比对用例。
+  - 验证：20 个 TB 模块 **1723 PASS / 0 FAIL**（25 个预期 CIW 错误）；`tools/ftp/lint.py src` / `test/tb` 0 issues；`tools/check_spec.py` 通过；最终 r9 `release/GL_Tools.il` 已重编并同步。Release 冒烟确认 `GLT_init("cfg/GLT_config.dat")` 保留原始路径、`GLT_getCacheDir()` 经 `simplifyFilename` 返回绝对目录，`../cache` / `~/GLT.log` 等路径通过最小守卫。

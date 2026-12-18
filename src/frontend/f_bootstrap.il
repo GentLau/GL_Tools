@@ -1,15 +1,16 @@
 ;; f_bootstrap.il — 系统启动入口模块
 ;;
-;; 职责：零参/可选路径初始化、固化配置绝对路径、加载通用配置、启动脚本与菜单
+;; 职责：零参/可选路径初始化、加载通用配置、启动脚本与菜单
 ;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
 ;; 输入：configFilePath — 可选配置文件路径；loaderFilePath — 可选工具自身路径
 ;; 输出：恒返回 t
-;; 功能：首次调用时按启动工作目录固化配置绝对路径；重复调用仅刷新菜单（幂等）
+;; 功能：首次调用时确定配置路径（缺省 "./GLT_config.dat"，交由 CIW 原生解析）；
+;;       重复调用仅刷新菜单（幂等）
 procedure(GLT_init(@optional configFilePath loaderFilePath)
-  prog((loadResult configPath loaderPath cwd)
+  prog((loadResult configPath loaderPath)
     when(boundp('GLTv_bootstrap) && GLTv_bootstrap &&
          GLTi_assocGet('configFilePath GLTv_bootstrap)
       GLTv_initDone = t
@@ -31,11 +32,10 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
       else
         nil)
     )
-    cwd = getWorkingDir()
-    if(stringp(configFilePath) && !GLTi_strEqual(configFilePath "") then
-      configPath = GLTi_pathResolveFrom(configFilePath cwd)
+    if(stringp(configFilePath) && strlen(GLTi_strTrim(configFilePath)) > 0 then
+      configPath = GLTi_strTrim(configFilePath)
     else
-      configPath = GLTi_pathJoin(cwd "GLT_config.dat")
+      configPath = "./GLT_config.dat"
     )
     GLTv_bootstrap = list(
       list('configFilePath configPath)

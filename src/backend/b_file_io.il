@@ -1,7 +1,7 @@
 ;; b_file_io.il — 文件系统基础操作模块
 ;;
 ;; 职责：文件存在检查、读取、写入、删除、修改时间获取
-;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathToAbsolute）
+;; 依赖：u_string.il（GLTi_strEqual），u_path.il（GLTi_pathParent）
 ;; 对外函数：
 ;;   GLTi_fileExists(path)                   — 检查文件是否存在
 ;;   GLTi_getFileModifiedTime(path)          — 获取文件最后修改时间
@@ -16,7 +16,7 @@
 ;; 功能：检查指定路径的文件是否存在（不包含目录）
 procedure(GLTi_fileExists(path)
   let((result)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     result = errset(isFile(path) nil)
     if(result then
       result = car(result)
@@ -33,7 +33,7 @@ procedure(GLTi_fileExists(path)
 ;; 功能：获取文件的最后修改时间，转为 "HH:MM:SS DD/MM/YY" 格式字符串便于存储和比较
 procedure(GLTi_getFileModifiedTime(path)
   let((existsResult mtimeResult tm)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     existsResult = GLTi_fileExists(path)
     if(car(existsResult) then
       if(caddr(existsResult) then
@@ -62,7 +62,7 @@ procedure(GLTi_getFileModifiedTime(path)
 ;; 功能：读取指定路径文件的全部文本内容
 procedure(GLTi_readFileContent(path)
   let((content port readOk)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     content = ""
     port = nil
     readOk = errset(
@@ -93,7 +93,7 @@ procedure(GLTi_readFileContent(path)
 ;; 功能：递归创建父目录后写入文件。已存在的目录不影响，权限错误会被捕获
 procedure(GLTi_writeCmdFile(path content)
   prog((dirPath port writeOk createResult)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     dirPath = GLTi_pathParent(path)
     when(!GLTi_strEqual(dirPath "") && !GLTi_strEqual(dirPath path)
       createResult = GLTi_ensureDirectory(dirPath)
@@ -129,10 +129,10 @@ procedure(GLTi_writeCmdFile(path content)
 ;; 功能：从上到下逐级创建不存在的父目录。已存在视为成功
 procedure(GLTi_ensureDirectory(dirPath)
   prog((parent ok dirResult createResult)
+    when(stringp(dirPath) dirPath = simplifyFilename(dirPath))
     when(strlen(dirPath) > 1 && GLTi_strEndsWith(dirPath "/")
       dirPath = substring(dirPath 1 strlen(dirPath) - 1)
     )
-    dirPath = GLTi_pathToAbsolute(dirPath)
     dirResult = errset(isDir(dirPath) nil)
     if(dirResult then
       dirResult = car(dirResult)
@@ -162,7 +162,7 @@ procedure(GLTi_ensureDirectory(dirPath)
 ;; 功能：删除指定路径的文件。文件不存在视为成功（幂等）
 procedure(GLTi_deleteCmdFile(path)
   let((result)
-    path = GLTi_pathToAbsolute(path)
+    when(stringp(path) path = simplifyFilename(path))
     result = errset(
       prog( ()
         deleteFile(path)

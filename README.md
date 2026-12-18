@@ -1,7 +1,7 @@
 # GL_Tools
 
 > Cadence Virtuoso SKILL 脚本管理与命令执行工具集  
-> 版本：V0.94Beta | 更新：2026-12-17（对齐 SPEC-2026-12-17-r8）
+> 版本：V0.94Beta | 更新：2026-12-18（对齐 SPEC-2026-12-18-r9）
 
 ---
 
@@ -14,7 +14,7 @@
 - 📋 **CIW 菜单快速执行**：启用的 CMD 自动出现在菜单栏，一键执行并跟踪计数与文件变更
 - 📝 **完整日志系统**：同时输出到 CIW 与文件，自动轮转防止日志膨胀
 - 💾 **通用 KV 配置**：主配置与插件数据表采用统一的 S-expression KV 引擎，未知键原样保留；插件数据通过 `GLT_reg*` 与 `GLT_getCacheDir()` 独立存取
-- 🧭 **用户优先交互**：Cancel 真回滚、路径非法 Submit 明拦、普通相对路径自动补全、脚本状态三态反馈、插件 parent/id 自动归一化
+- 🧭 **用户优先交互**：Cancel 真回滚、路径非法 Submit 明拦、脚本状态三态反馈、插件 parent/id 自动归一化；路径统一交由 CIW 原生解析
 
 ---
 
@@ -38,7 +38,7 @@ loadi("/path/to/GL_Tools.il")
 GLT_init()
 ```
 
-零参 `GLT_init()` 以当前工作目录为配置锚点，自动使用 `<当前工作目录>/GLT_config.dat`；也可以显式传入配置文件路径（如 `GLT_init("/path/to/GLT_config.dat")`）。
+零参 `GLT_init()` 默认使用 `./GLT_config.dat`，路径统一交由 CIW 原生解析；也可以显式传入配置文件路径（如 `GLT_init("/path/to/GLT_config.dat")`）。
 
 也可以将上述两行加入 `~/.cdsinit`，随 Virtuoso 启动自动加载。
 

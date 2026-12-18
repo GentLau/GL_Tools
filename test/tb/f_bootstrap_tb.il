@@ -14,7 +14,7 @@ unless(boundp('GLTi_strEqual)
 unless(boundp('GLTi_assocGet)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
 )
-unless(boundp('GLTi_pathToAbsolute)
+unless(boundp('GLTi_pathNormalizeDir)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
 )
 unless(boundp('GLTi_writeLog)
@@ -45,6 +45,7 @@ unless(boundp('GLTf_initSystemItems)
 GLT_tb_logPath = strcat(GLT_tb_envRoot "/temp/tb_boot_log.txt")
 GLT_tb_cfgPath = strcat(GLT_tb_envRoot "/temp/tb_boot_cfg.cfg")
 GLT_tb_badCfg  = strcat(GLT_tb_envRoot "/temp/tb_boot_bad.cfg")
+GLT_tb_bootOldCwd = nil
 GLTv_config = nil
 
 ;; ── 日志环境公共设置 ──
@@ -55,6 +56,8 @@ procedure(TB_boot_setup_log_env()
   when(isFile(strcat(GLT_tb_envRoot "/temp/GLT.log"))
     deleteFile(strcat(GLT_tb_envRoot "/temp/GLT.log")))
   GLTv_logLineCount = nil
+  unless(GLT_tb_bootOldCwd GLT_tb_bootOldCwd = getWorkingDir())
+  changeWorkingDir(strcat(GLT_tb_envRoot "/temp"))
   GLTv_config = list(
     list('logConfig list(
       list('GLT_debug t)
@@ -102,6 +105,10 @@ procedure(TB_boot_cleanup()
     deleteFile(strcat(GLT_tb_envRoot "/temp/GLT.log")))
   when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
   when(isFile(GLT_tb_badCfg) deleteFile(GLT_tb_badCfg))
+  when(GLT_tb_bootOldCwd
+    changeWorkingDir(GLT_tb_bootOldCwd)
+    GLT_tb_bootOldCwd = nil
+  )
   GLTv_logLineCount = nil
 )
 
@@ -318,21 +325,19 @@ procedure(TB_test_GLT_init_zeroArg()
     GLTv_config = nil
     TB_assert(eq(GLT_init() t) "zero-arg init returns t")
     cfgPath = GLTi_assocGet('configFilePath GLTv_bootstrap)
-    TB_assert(GLTi_strEqual(cfgPath strcat(cwd "/GLT_config.dat"))
-      "zero-arg uses cwd/GLT_config.dat")
+    TB_assert(GLTi_strEqual(cfgPath "./GLT_config.dat")
+      "zero-arg default config path is ./GLT_config.dat")
     TB_assert(equal(GLTv_config nil) "missing default config leaves empty table")
-    changeWorkingDir("/tmp")
-    TB_assert(GLTi_strEqual(GLTi_pathToAbsolute("./x.il") strcat(cwd "/x.il"))
-      "relative resolution frozen to startup config dir")
     changeWorkingDir(subDir)
     GLTv_bootstrap = nil
     GLTv_config = nil
     TB_assert(eq(GLT_init("sub2/GLT_config.dat") t) "relative path init returns t")
     TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap)
-      strcat(subDir "/sub2/GLT_config.dat"))
-      "relative init path anchored to startup cwd")
+      "sub2/GLT_config.dat")
+      "relative init path kept for CIW native resolution")
     changeWorkingDir(oldCwd)
     when(isFile(strcat(cwd "/GLT.log")) deleteFile(strcat(cwd "/GLT.log")))
+    when(isFile(strcat(subDir "/GLT.log")) deleteFile(strcat(subDir "/GLT.log")))
   )
   TB_report("GLT_init(zeroArg/relative)")
 )
@@ -354,37 +359,36 @@ procedure(TB_test_GLT_init_optionalVariants()
     GLTv_bootstrap = nil
     GLTv_config = nil
     TB_assert(eq(GLT_init(nil) t) "nil-arg init returns t")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) cfgPath)
-      "nil arg uses cwd/GLT_config.dat")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) "./GLT_config.dat")
+      "nil arg uses ./GLT_config.dat")
 
     GLTv_bootstrap = nil
     GLTv_config = nil
     TB_assert(eq(GLT_init("") t) "empty-string init returns t")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) cfgPath)
-      "empty string uses cwd/GLT_config.dat")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) "./GLT_config.dat")
+      "empty string uses ./GLT_config.dat")
 
     GLTv_bootstrap = nil
     GLTv_config = nil
     TB_assert(eq(GLT_init("nested/GLT_config.dat") t) "relative init returns t")
-    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) savedPath)
-      "relative path frozen at init cwd")
+    TB_assert(GLTi_strEqual(GLTi_assocGet('configFilePath GLTv_bootstrap) "nested/GLT_config.dat")
+      "relative path kept for CIW native resolution")
     GLTv_config = list(list('cacheDir "./cache/"))
 
-    changeWorkingDir("/tmp")
     let((saveRet loadRet)
       saveRet = GLTi_saveConfig(GLTi_assocGet('configFilePath GLTv_bootstrap) GLTv_config)
-      TB_assert(eq(car(saveRet) t) "save uses frozen config path after cwd switch")
-      TB_assert(isFile(savedPath) "config written under startup cwd")
-      TB_assert(GLTi_strEqual(GLT_getCacheDir() strcat(cwd "/nested/cache/"))
-        "cache dir anchored to frozen config dir after cwd switch")
+      TB_assert(eq(car(saveRet) t) "save resolves relative config path via CIW cwd")
+      TB_assert(isFile(savedPath) "config written under current cwd")
+      TB_assert(GLTi_strEqual(GLT_getCacheDir() strcat(cwd "/cache/"))
+        "cache dir resolves relative to CIW cwd, not config dir")
       loadRet = GLTi_loadConfig(GLTi_assocGet('configFilePath GLTv_bootstrap))
-      TB_assert(eq(car(loadRet) t) "reload uses frozen config path after cwd switch")
+      TB_assert(eq(car(loadRet) t) "reload resolves relative config path via CIW cwd")
       TB_assert(GLTi_strEqual(GLTi_assocGet('cacheDir caddr(loadRet)) "./cache/")
         "reloaded cacheDir value intact")
     )
     when(isFile(strcat(cwd "/GLT.log")) deleteFile(strcat(cwd "/GLT.log")))
     when(isFile(savedPath) deleteFile(savedPath))
-    when(isDir(strcat(cwd "/nested/cache/")) deleteDir(strcat(cwd "/nested/cache/")))
+    when(isDir(strcat(cwd "/cache/")) deleteDir(strcat(cwd "/cache/")))
     when(isDir(strcat(cwd "/nested/")) deleteDir(strcat(cwd "/nested/")))
     when(isFile(cfgPath) deleteFile(cfgPath))
     changeWorkingDir(oldCwd)

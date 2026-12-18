@@ -26,7 +26,7 @@ unless(boundp('GLTi_strEqual)
 unless(boundp('GLTi_assocGet)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_list_assoc.il"))
 )
-unless(boundp('GLTi_pathToAbsolute)
+unless(boundp('GLTi_pathNormalizeDir)
   loadi(strcat(GLT_tb_envRoot "/src/utils/u_path.il"))
 )
 unless(boundp('GLTi_fileExists)
@@ -221,17 +221,15 @@ procedure(GLT_tb_test_deleteCmdFile_readOnly()
 
 ;; --- 清理 ---
 ;; ── 相对路径测试 ──
-;; 所有 b_file_io 函数入口都会调 GLTi_pathToAbsolute，需要 GLTv_bootstrap
-
 GLT_tb_relDir = strcat(GLT_tb_tempDir "/tb_rel_test")
 GLT_tb_relFile = strcat(GLT_tb_relDir "/rel_test.txt")
 GLT_tb_relDeepFile = strcat(GLT_tb_relDir "/deep/nested/deep_rel.il")
+GLT_tb_relOldCwd = nil
 
 procedure(GLT_tb_setupRelEnv()
   unless(isDir(GLT_tb_relDir) createDir(GLT_tb_relDir))
-  GLTv_bootstrap = list(
-    list('configFilePath strcat(GLT_tb_relDir "/_tb_cfg_.cfg"))
-  )
+  unless(GLT_tb_relOldCwd GLT_tb_relOldCwd = getWorkingDir())
+  changeWorkingDir(GLT_tb_relDir)
 )
 
 procedure(GLT_tb_test_fileExists_rel()
@@ -327,6 +325,10 @@ procedure(GLT_tb_cleanup()
   when(isFile(strcat(GLT_tb_testSubdir "/test_write.il")) deleteFile(strcat(GLT_tb_testSubdir "/test_write.il")))
   when(isFile(GLT_tb_relFile) deleteFile(GLT_tb_relFile))
   when(isFile(GLT_tb_relDeepFile) deleteFile(GLT_tb_relDeepFile))
+  when(GLT_tb_relOldCwd
+    changeWorkingDir(GLT_tb_relOldCwd)
+    GLT_tb_relOldCwd = nil
+  )
   printf("  (temp files cleaned up; temp dir retained)\n")
 )
 

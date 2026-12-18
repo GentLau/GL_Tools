@@ -42,7 +42,7 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
     pathHit = nil
     foreach(preset existingPresets
       when(GLTi_strEqual(name GLTi_assocGet('name preset)) nameHit = t)
-      when(GLTi_strEqual(path GLTi_assocGet('path preset)) pathHit = t)
+      when(GLTi_pathSame(path GLTi_assocGet('path preset)) pathHit = t)
     )
     cond(
       (nameHit && pathHit 'bothConflict)
@@ -55,7 +55,11 @@ procedure(GLTi_detectCmdConflict(existingPresets name path)
 procedure(GLTi_presetReplace(presets field value newEntry)
   let((result)
     foreach(p presets
-      result = cons(if(GLTi_strEqual(GLTi_assocGet(field p) value) then newEntry else p) result)
+      result = cons(if(if(field == 'path then
+                        GLTi_pathSame(GLTi_assocGet(field p) value)
+                      else
+                        GLTi_strEqual(GLTi_assocGet(field p) value))
+                    then newEntry else p) result)
     )
     reverse(result)
   )
@@ -68,7 +72,7 @@ procedure(GLTi_presetMenuEnabled(presets name path)
     menu = t
     foreach(p presets
       when(!found && (GLTi_strEqual(GLTi_assocGet('name p) name) ||
-                      GLTi_strEqual(GLTi_assocGet('path p) path))
+                      GLTi_pathSame(GLTi_assocGet('path p) path))
         found = t
         menu = GLTi_assocGet('menuEnabled p)
       )
@@ -259,7 +263,6 @@ procedure(GLTi_addCommandCmd(cmdSavePath existingPresets cmdInput opts)
         nil))
     )
     cmdSavePath = GLTi_pathNormalizeDir(cmdSavePath)
-    cmdSavePath = GLTi_pathToAbsolute(cmdSavePath)
     filePath = GLTi_pathJoin(cmdSavePath strcat(name ".il"))
     conflictKind = GLTi_detectCmdConflict(existingPresets name filePath)
     when(conflictKind && !action
@@ -313,7 +316,10 @@ procedure(GLTi_executeFile(content)
     results = nil
     len = length(lines)
     for(i 0 len - 1
-      filePath = GLTi_pathToAbsolute(nth(i lines))
+      filePath = GLTi_strTrim(nth(i lines))
+      when(stringp(filePath) && strlen(filePath) > 0
+        filePath = simplifyFilename(filePath)
+      )
       loadResult = errset(load(filePath) nil)
       errInfo = errset.errset
       if(loadResult then

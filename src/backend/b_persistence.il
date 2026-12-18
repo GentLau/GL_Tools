@@ -9,6 +9,9 @@
 ;; 功能：字符串/转义/注释感知的括号配对预检
 procedure(GLTi_kvPrecheckSyntax(filePath label)
   prog((port readResult)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     port = nil
     readResult = errset(
       unwindProtect(
@@ -89,6 +92,9 @@ procedure(GLTi_kvKeyValid(key)
 ;; 功能：读取顶层 (key value) 表，保留全部键值与顺序；语法/结构错误返回可读原因
 procedure(GLTi_kvLoad(filePath label)
   prog((existsResult syntaxResult port readResult entries expr key val)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     existsResult = GLTi_fileExists(filePath)
     unless(car(existsResult)
       return(list(nil cadr(existsResult) nil))
@@ -152,6 +158,9 @@ procedure(GLTi_kvLoad(filePath label)
 ;; 功能：校验可序列化类型后写临时文件并 rename 原子替换目标文件
 procedure(GLTi_kvSave(filePath entries label @optional header)
   prog((dirPath dirResult tempPath writeOk renameOk port)
+    when(stringp(filePath) && strlen(GLTi_strTrim(filePath)) > 0
+      filePath = simplifyFilename(filePath)
+    )
     unless(listp(entries)
       return(list(nil sprintf(nil "%s entries must be a list" label)))
     )
@@ -216,35 +225,18 @@ procedure(GLTi_saveConfig(configFilePath config)
     "; GL_Tools config — auto-generated, do not edit\n\n")
 )
 
-;; 按配置文件目录解析相对缓存路径，不创建目录
-procedure(GLTi_configCachePath(configFilePath cacheDir)
-  let((dir path rel)
-    path = GLTi_pathNormalizeDir(cacheDir)
-    cond(
-      ((!path) nil)
-      (GLTi_strStartsWith(path "/") path)
-      (t
-        dir = GLTi_pathParent(configFilePath)
-        when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
-          dir = "/"
-        )
-        rel = path
-        while(GLTi_strStartsWith(rel "./")
-          rel = substring(rel 3)
-        )
-        GLTi_pathEnsureTrailingSlash(GLTi_pathJoin(dir rel))
-      )
-    )
-  )
-)
-
 ;; 推导主配置同目录下的 GLT_registry.dat 路径
 procedure(GLTi_dataRegistryPath(configFilePath)
   let((dir)
     dir = GLTi_pathParent(configFilePath)
+    when(GLTi_strEqual(dir configFilePath) dir = "")
     when(GLTi_strEqual(dir "") && GLTi_strStartsWith(configFilePath "/")
       dir = "/"
     )
-    GLTi_pathJoin(dir "GLT_registry.dat")
+    if(GLTi_strEqual(dir "") then
+      "GLT_registry.dat"
+    else
+      GLTi_pathJoin(dir "GLT_registry.dat")
+    )
   )
 )

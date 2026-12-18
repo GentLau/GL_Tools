@@ -18,7 +18,7 @@ procedure(GLTf_mergeCmdPresets(newPresets oldPresets)
         foreach(o oldPresets
           when(listp(o) &&
                GLTi_strEqual(GLTi_assocGet('name p) GLTi_assocGet('name o)) &&
-               GLTi_strEqual(GLTi_assocGet('path p) GLTi_assocGet('path o))
+               GLTi_pathSame(GLTi_assocGet('path p) GLTi_assocGet('path o))
             old = o
           )
         )
