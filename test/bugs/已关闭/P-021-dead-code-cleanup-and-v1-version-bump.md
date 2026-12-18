@@ -1,7 +1,7 @@
 # P-021：全仓死代码/冗余薄壳清零与 V1.0.0 版本号收口
 
 - **编号**：P-021
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **优先级**：P1（`v1.0.0` 打 Tag 前最后一次纯代码减法与版本号收口）
 - **关联 Spec**：`SPEC-2026-12-18-r9`（本卡不改 Spec）
@@ -70,3 +70,13 @@
 - **全量 TB**：20 模块 **1691 PASS / 0 FAIL**（25 个预期 CIW 错误：20 环境 + `b_script` 4 故意坏脚本 + `b_cmd` 1 故意语法错误）。
 - **Release 冒烟**：IC618 `virtuoso -nographE` 加载最终 `release/GL_Tools.il` 与 3 个内置插件无错误；输出 `P021_RELEASE_VERSION="V1.0.0"`、`P021_PLUGIN_VERSIONS lite="V1.0.0" debug="V1.0.0" extract="V1.0.0"`；冒烟日志 0 应用层 `*Error*`。
 - **卫生**：`/tmp/p021*` 临时夹具与 release 冒烟日志已清理；`git status` 干净。本卡转 `销卡侧` 复核归档。
+
+## 6. 销卡记录（销卡侧 · 2026-12-18）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：本卡不改 Spec；当前 `SPEC-2026-12-18-r9` 校验通过（51 条相对链接、26 处跨文档章节引用）。
+2. **清理**：复核 `src/` 与 `test/tb/`：`GLTf_cacheDirFieldBlurCB`、`GLTf_logFileFieldBlurCB`、`GLTf_cmdSavePathFieldBlurCB`、`GLTf_pathFieldNormalize`、`GLTf_skillUpdateListItem`、`GLTf_cmdCommandFieldChangedCB`、`GLTf_cmdSavePathDefault`、`GLTi_listAppend`、`GLTi_listFilter` 均无残留；`GLTf_pathHintRefresh` 已改为 5 参数并同步调用点；`GLTf_viewFileWithDialog` 合并实现与有效路径单次求值已落地。
+3. **版本**：`GLTv_version`、`GLT_litePlugin_version`、`GLT_debugTools_version`、`GLT_extConn_version` 均为 `"V1.0.0"`；`src/` 无 `Beta`/`Alpha` 版本字符串；README 与用户手册版本头为 `V1.0.0`，相关 TB 版本断言已同步。
+4. **产物与测试**：`release/GL_Tools.il` SHA256 `adc0e699…f6d0` 与当前源码重编结果一致（19 文件、构建计数 5026 行）；当前 20 模块日志按 `[PASS]` 行合计 **1691 PASS / 0 FAIL**，25 条 CIW 错误均为预期；`lint.py src`（23 文件）/`test/tb`（24 文件）0 告警；`check_spec.py` PASS。IC618 release 冒烟按主测试复验记录通过（版本 `V1.0.0`、0 应用层 `*Error*`）。
+5. **文档与归档**：README/用户手册版本号已同步；`report/` 旧版文件名及 README 链接标签仍含 `V0.9Beta`/`V1.0Alpha` 后缀，属文件命名遗留，不在本卡验收范围，建议后续文档整理时统一（非阻断）。卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
