@@ -118,7 +118,7 @@
 | M-08 | M / **退场** | doc4 §1 L13-22、§2.2 L41-42 | 公开 API 表有多处精度问题：`GLT_init` 实际始终返回 `t`；`GLTv_registry` 加载时即非 nil，注册 API 的前置检查实际是加载检查而非 `GLT_init`；“全部核心 GLTv_*”的 `GLT_debug_state` 实际只打印 6 项；未列公开常量 `GLT_litePlugin_version`；显式 `id` 注册不校验前缀而删除强制 `GLT_Menu_ext_`；重复 `GLT_init` 会忽略新传入的 config/loader 参数。对照：`f_bootstrap.il:24-31,45-56,76`、`f_globals.il:23-30,39`、`f_ext_interface.il:342-344,725-739,766-774`。 | 修正表格/前置条件/常量清单；补“显式 id 需满足删除前缀”或改注册校验；写明重复初始化参数语义。 |
 | M-09 | M / 建议 | doc3 §3.1 L33-44、§3.2 L50-51 | 默认值仅用于文件不存在/为空/加载失败；已有文件缺键时不逐键补默认（缺 `logConfig` 时日志会失败）；未知顶层键读取后写盘时会被丢弃。规范未说明。对照：`b_persistence.il:40-63,135-139`、`f_bootstrap.il:44-56`、`b_log.il:24-27`。 | 明确“仅整体回退默认”还是实现逐键合并；标明未知键保留/丢弃策略。 |
 | M-10 | M / **退场** | spec/README L20、L42；doc1 L51-52；doc3 L11-16 | README 规定“非 owner 不得复制完整定义，仅摘要+链接”，但后端无状态/日志特许/路径绝对化在 doc1 与 doc3 重复，提交顺序在 doc1、doc2 重复。 | 为每个主题指定唯一 owner，其余改为摘要+链接；修订后按 README 基线治理更新哈希。 |
-| M-11 | M / **退场** | report/第三方插件开发指南_V1.0Alpha.md:6,498；report/V0.9Beta用户测试问题记录.md:239 | 现役第三方插件开发指南两处 Markdown 链接到拟删除的 `spec/design-concepts/插件接口开发.md`；删除旧稿会造成活文档断链。历史问题记录也有旧稿引用。`tools/check_spec.py` 不检查 report 引用。 | 删除前将活指南链接改到 `4-公开API与插件扩展规范.md` 或对应新章节；历史引用加“已归档/已取代”说明；退场前全仓扫描旧文件名。 |
+| M-11 | M / **退场** | report/第三方插件开发指南.md:6,498；report/V0.9Beta用户测试问题记录.md:239 | 现役第三方插件开发指南两处 Markdown 链接到拟删除的 `spec/design-concepts/插件接口开发.md`；删除旧稿会造成活文档断链。历史问题记录也有旧稿引用。`tools/check_spec.py` 不检查 report 引用。 | 删除前将活指南链接改到 `4-公开API与插件扩展规范.md` 或对应新章节；历史引用加“已归档/已取代”说明；退场前全仓扫描旧文件名。 |
 | M-12 | M / 建议 | doc1 L5；spec/README L21 | `Supersedes` 额外列出 `代码设计规范.md`，但实际在 `report/`，且只声称取代“架构与命名条款”；其余章节是否仍有效不清，`report/内部辅助函数记录.md:5` 仍引用它。P-001 的清理范围仅 11 份，存在误读/误删风险。 | 写明真实路径与范围，明确旧文件不进 11 份清理清单；确认剩余条款仍在何处生效。 |
 | M-13 | M / 建议 | doc2 §2.3 L66、§3 L74、§4 L84 | 命令模式 Add 使用已保存的 `GLTv_config.cmdSavePath`，而编辑字段只在 Submit 时才写入 config；用户修改路径（Hint 显示 Save required）后直接 Add 仍写入旧保存目录。规范未说明当前输入值与已保存值的适用边界。 | 明确 Add 使用已保存值还是先应用当前路径；或修实现并补 UI 测试。 |
 | M-14 | M / 建议 | doc3 §3.3 L68 | `executionCount` 描述为“本次运行累计成功执行次数”，但会随 Submit 写入 `cmdPresets` 配置并在后续会话读回；清零时机（mtime 变化/Refresh）只在运行期行为中说明。 | 明确计数范围、持久化与清零规则，使描述与 `GLTf_menuUpdateCmdEntry`/save/load 行为一致。 |
@@ -187,7 +187,7 @@
 
 - 截至评审快照，11 份旧稿仍在 `spec/design-concepts/`；README L21 已声明“待 P-001 评审通过后统一清理，不纳入基线、不作现行规范”，索引口径已同步，但清理动作尚未执行。
 - 当前不满足退场条件：P-001 未通过；旧稿中的 Remove 物理删除、结构化载荷、模式/名称定义、Page3 交互、`enabled` 语义、写盘失败恢复、loadedPaths/status 等条款尚未完整迁入新稿（见对应 H/M 项）。
-- 外部引用需先修复：`report/第三方插件开发指南_V1.0Alpha.md:6,498` 链接旧稿 `插件接口开发.md`；`report/V0.9Beta用户测试问题记录.md:239` 仍引用旧稿 `轻量化注册方式设计方案.md`。
+- 外部引用需先修复：`report/第三方插件开发指南.md:6,498` 链接旧稿 `插件接口开发.md`；`report/V0.9Beta用户测试问题记录.md:239` 仍引用旧稿 `轻量化注册方式设计方案.md`。
 - 退场完成后还需更新 `spec/README.md`（移除“待 P-001 评审通过后清理”状态）、按基线治理刷新哈希/Release ID，并重跑 `tools/check_spec.py` 与全仓旧文件名扫描。
 
 ---

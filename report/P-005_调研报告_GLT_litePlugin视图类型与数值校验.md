@@ -43,7 +43,7 @@
 - [ref/skuiref/chap8.html](../ref/skuiref/chap8.html)：`ddHiCreateViewComboField`（第 4532–4858 行）、`hiCreateFloatField`（第 9227 行起）、`hiCreateIntField`（第 10895 行起）。
 - [ref/sklangref/arithmetic_re_atoi.html](../ref/sklangref/arithmetic_re_atoi.html)、[arithmetic_re_atof.html](../ref/sklangref/arithmetic_re_atof.html)。
 - [spec/design-concepts/4-公开API与插件扩展规范.md](../spec/design-concepts/4-公开API与插件扩展规范.md) §3.1（第 61–75 行）。
-- [report/轻量化插件开发指南_V1.0Alpha.md](轻量化插件开发指南_V1.0Alpha.md)（第 28–44 行）。
+- [report/轻量化插件开发指南.md](轻量化插件开发指南.md)（第 28–44 行）。
 - [report/V0.9Beta用户测试问题记录.md](V0.9Beta用户测试问题记录.md) 第 11 项（关联历史结论）。
 
 ### 2.2 实机探测
@@ -345,7 +345,7 @@ SKILL 手册与实机一致：不带第二个参数的 `atoi`/`atof` 按 C 的 `
 | 同文件 `GLTf_litePlugin_createForm` | 解析 `paramSpecs` 第 4 项 options；内联 `'viewName` 构造使用 options；自定义 `viewTypes` 且无 default 时按 spec 规则处理默认值 | 主设计 |
 | 同文件 `GLTf_litePluginRunCB` | 非法/空值/范围检查；严格 `atoi(raw t)`/`atof(raw t)` 回退；数值直通 | 主设计 |
 | `spec/design-concepts/4-公开API与插件扩展规范.md` §3.1 | 更新 `paramSpecs` 语法、viewTypes 语义与默认值规则；补充数值字段控件/转换口径 | spec设计 |
-| `report/轻量化插件开发指南_V1.0Alpha.md`（及必要的用户手册） | 更新 `'int`/`'float`/`'viewName` 控件说明，加入 viewType 映射与 options 示例 | 文档维护方（`spec设计`/`运维` 按权限） |
+| `report/轻量化插件开发指南.md`（及必要的用户手册） | 更新 `'int`/`'float`/`'viewName` 控件说明，加入 viewType 映射与 options 示例 | 文档维护方（`spec设计`/`运维` 按权限） |
 | `test/tb/f_ext_interface_tb.il` | 增补/调整无头用例；评估 combo 门控 | 主测试 |
 | `release/GL_Tools.il` | 源码合入后由构建发布责任方重新装配 | 运维/构建发布 |
 
