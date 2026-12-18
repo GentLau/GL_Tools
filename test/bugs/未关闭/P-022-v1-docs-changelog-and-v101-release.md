@@ -1,0 +1,59 @@
+# P-022：V1.0.1 发布文档、CHANGELOG 与全仓链接收口
+
+- **编号**：P-022
+- **状态**：待处理
+- **当前责任人**：主设计
+- **目标版本**：`V1.0.1`
+- **优先级**：P1
+- **关联 Spec**：`SPEC-2026-12-18-r9`（本卡不改 Spec）
+- **平台口径**：仅需验证 **IC618**（不需要 IC231）。
+- **开发铁律**：减法优先、零历史兼容——正式版面向用户的文档不得继续挂着 `V0.9Beta` / `V1.0Alpha` 文件名，也不得缺失 `V1.0.0` 变更记录。
+
+---
+
+## 1. 背景
+
+`v1.0.0` 已基于 `27850cf8` 正式发版，但仓库文档层仍有两处历史残留：
+1. `report/CHANGELOG.md` 仍停留在 `V0.9Beta (2026-07-10)`，缺少 `V1.0.0` 正式版的完整变更说明；
+2. 三份面向最终用户和插件开发者的核心手册虽然正文已对齐 `V1.0.0` / `SPEC-2026-12-18-r9`，但文件名仍带有 `_V0.9Beta` / `_V1.0Alpha` 旧后缀。
+
+---
+
+## 2. 必须完成的任务清单
+
+### 2.1 三份正式手册改为常青文件名（`git mv`）
+1. `report/GL_Tools_用户手册_V0.9Beta.md` → `report/GL_Tools_用户手册.md`
+2. `report/第三方插件开发指南_V1.0Alpha.md` → `report/第三方插件开发指南.md`
+3. `report/轻量化插件开发指南_V1.0Alpha.md` → `report/轻量化插件开发指南.md`
+
+> 同期检查上述三份手册正文的元信息头（版本号、日期、配套参考链接），统一对齐 `V1.0.1` 与 `SPEC-2026-12-18-r9`。
+
+### 2.2 全仓引用链接清零断链
+全局检索 `GL_Tools_用户手册_V0.9Beta`、`第三方插件开发指南_V1.0Alpha`、`轻量化插件开发指南_V1.0Alpha`（覆盖 `README.md`、`report/`、`spec/`、`tools/` 等，历史已关闭卡与历史 CHANGELOG 旧条目除外），全部更新为新文件名，并通过脚本校验 `README.md` 与 `report/` 正式手册中的所有相对 Markdown 链接均指向真实存在的文件。
+
+### 2.3 补全 `report/CHANGELOG.md`（`V1.0.0` 与 `V1.0.1`）
+更新 `report/CHANGELOG.md` 顶部摘要行，并新增：
+- **`## V1.0.1 (2026-12-18)`**：正式文档常青命名收口、全仓文档交叉链接校验与 `CHANGELOG.md` 补全、版本标识升至 `V1.0.1`。
+- **`## V1.0.0 (2026-12-18)`**：清晰概括 `SPEC-2026-12-18-r9` 与 `P-001`～`P-021` 的核心变更：
+  - 架构与持久化：零参 `GLT_init()`、通用 S-expression KV 持久化引擎（`b_persistence.il`，未知键原样保留，与 `GLT_registry.dat` 物理隔离）、单文件 `release/GL_Tools.il` 装配与 `src/` 模块拆分瘦身；
+  - 路径模型：彻底抛弃自定义 cfg 相对路径解析，所有路径交由 Virtuoso CIW 原生解析（`SPEC-2026-12-18-r9`）；
+  - UX 与交互：菜单变更自动防抖重建（`r7`）、`Cancel` 真回滚与 `'cmd` 受管文件延迟删除、`IL Save Path` 所见即所得、路径非法 Submit 明确拦截、脚本三态状态、插件 `parent`/`id` 自动归一化（`r8`）；
+  - 质量与内置插件：`extract_connectivity` 悬空 pin 修复、`litePlugin` 布尔参数修复、IC618 8 场景（S1–S8）真实人手点击 E2E 验收与死代码清零。
+
+### 2.4 统一升级版本标识至 `V1.0.1` 并重装发布物
+- 将以下版本常量更新为 `"V1.0.1"`：
+  - `src/frontend/f_globals.il`：`GLTv_version`、`GLT_litePlugin_version`
+  - `src/plugins/GLT_debug_tools.il`：`GLT_debugTools_version`
+  - `src/plugins/GLT_extract_connectivity.il`：`GLT_extConn_version`
+- 同步更新 `README.md` 版本号为 `V1.0.1`；
+- 重新装配 `release/GL_Tools.il`。
+
+---
+
+## 3. 验收标准
+
+1. `report/` 下三份核心手册已重命名为无 Beta/Alpha 后缀的常青文件名，旧文件名不存在；
+2. `README.md` 及三份正式手册内零失效相对链接；
+3. `report/CHANGELOG.md` 包含完整、准确的 `V1.0.0` 与 `V1.0.1` 章节；
+4. 代码版本常量、`README.md` 与重新装配的 `release/GL_Tools.il` 均已对齐 `V1.0.1`；
+5. `python3 tools/ftp/check_spec.py`、`python3 tools/ftp/lint.py` 及 **IC618** 全量单测回归 100% PASS（不自行打 `v1.0.1` tag，推送 `main` 待总设计复核）。
