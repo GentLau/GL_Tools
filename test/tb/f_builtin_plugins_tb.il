@@ -201,10 +201,12 @@ procedure(TB_test_builtinRegisterAndZeroStart()
   TB_assert(equal(GLTf_builtinConfigMap(list(list('builtinPlugins list(
     list('alpha t) list('beta nil)))))
     list(list('alpha t) list('beta nil))) "config map returns declared pairs")
-  TB_assert(GLTf_builtinPluginTarget(list(list('builtinPlugins list(list('alpha t))))
-    'alpha) "target t resolves true")
-  TB_assert(not(GLTf_builtinPluginTarget(list(list('builtinPlugins list(list('alpha nil))))
-    'alpha)) "target nil resolves false")
+  TB_assert(equal(cadr(assoc('alpha GLTf_builtinConfigMap(
+    list(list('builtinPlugins list(list('alpha t))))))) t)
+    "map target t resolves true")
+  TB_assert(equal(cadr(assoc('alpha GLTf_builtinConfigMap(
+    list(list('builtinPlugins list(list('alpha nil))))))) nil)
+    "map target nil resolves false")
   TB_report("builtin registration / zero self-start")
 )
 

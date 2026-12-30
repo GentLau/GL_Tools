@@ -58,7 +58,7 @@
 ### 2.1 环境要求
 
 - **平台**：Cadence Virtuoso IC6.1.8+（需 CIW 支持 `hiCreatePulldownMenu` 等 SKILL UI 函数）
-- **文件**：`GL_Tools.il`（单文件装配体，约 4900 行）
+- **文件**：`GL_Tools.il`（单文件装配体，约 7800 行，含自动打包的内置插件）
 
 ### 2.2 安装
 

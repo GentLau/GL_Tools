@@ -66,13 +66,15 @@ procedure(GLTf_builtinPluginsPageFields()
 
 ;; 回填内置插件勾选框：缺省未列出的一律 nil
 procedure(GLTf_fillBuiltinPluginFields(config)
-  when(listp(GLTv_builtinPlugins)
+  let((configMap configEntry target))
+    configMap = GLTf_builtinConfigMap(config)
     foreach(p GLTv_builtinPlugins
       when(listp(p)
-        let((key sym target)
+        let((key sym)
           key = GLTi_assocGet('key p)
           sym = GLTf_builtinPluginFieldSym(key)
-          target = GLTf_builtinPluginTarget(config key)
+          configEntry = assoc(key configMap)
+          target = if(configEntry then equal(cadr(configEntry) t) else nil)
           GLTf_fieldSet('tabPage_Basic_Config sym if(target then t else nil))
         )
       )
