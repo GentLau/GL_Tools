@@ -1,11 +1,11 @@
 ;; f_globals.il — 前端全局变量声明
 ;;
-;; 职责：声明并初始化全部 GLTv_* 全局变量（12 个）
+;; 职责：声明并初始化全部 GLTv_* 全局变量（14 个）
 ;; 依赖：无
 ;; 说明：本文件仅做变量声明与初始值设定，具体赋值由各前端模块完成
 
 ;; 8.0 Version — 软件版本号（全局常量，不落盘）
-GLTv_version = "V1.0.1"
+GLTv_version = "V1.1.0"
 
 ;; 8.1 Bootstrap — 启动环境（启动时一次性写入，之后全文件只读）
 GLTv_bootstrap = nil
@@ -42,3 +42,7 @@ GLTv_menuDirty = nil
 unless(boundp('GLTv_litePluginForms)
   GLTv_litePluginForms = makeTable("litePluginForms" nil)
 )
+
+;; 8.8 BuiltinPlugins — 声明式内置插件元数据与运行期激活表
+GLTv_builtinPlugins = nil
+GLTv_builtinActive = nil

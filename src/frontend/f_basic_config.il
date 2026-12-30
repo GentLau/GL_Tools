@@ -22,6 +22,95 @@ procedure(GLTf_logFilePathEffective()
   )
 )
 
+;; Page 1 底部动态 Built-in Plugins 字段（完全由 GLTv_builtinPlugins 元数据生成）
+procedure(GLTf_builtinPluginsPageFields()
+  let((plugins count rows frameHeight fields idx key label sym col row x y)
+    plugins = if(listp(GLTv_builtinPlugins) then GLTv_builtinPlugins else nil)
+    count = if(listp(plugins) then length(plugins) else 0)
+    if(count == 0 then
+      nil
+    else
+      rows = quotient(count + 1 2)
+      frameHeight = 60 + rows * 40
+      fields = list(list(
+        hiCreateFrameField(?name 'builtinPluginsFrame ?labelText "Built-in Plugins")
+        10:325 740:frameHeight 16))
+      idx = 0
+      foreach(p plugins
+        when(listp(p)
+          key = GLTi_assocGet('key p)
+          label = GLTi_assocGet('label p)
+          when(key && stringp(label)
+            col = remainder(idx 2)
+            row = quotient(idx 2)
+            x = if(col == 0 then 30 else 390)
+            y = 355 + row * 40
+            sym = GLTf_builtinPluginFieldSym(key)
+            fields = append1(fields list(
+              hiCreateBooleanButton(?name sym ?buttonText label
+                ?buttonLocation 'left ?value nil ?defValue nil)
+              x:y 330:30))
+            idx = idx + 1
+          )
+        )
+      )
+      fields
+    )
+  )
+)
+
+;; 回填内置插件勾选框：缺省未列出的一律 nil
+procedure(GLTf_fillBuiltinPluginFields(config)
+  when(listp(GLTv_builtinPlugins)
+    foreach(p GLTv_builtinPlugins
+      when(listp(p)
+        let((key sym target)
+          key = GLTi_assocGet('key p)
+          sym = GLTf_builtinPluginFieldSym(key)
+          target = GLTf_builtinPluginTarget(config key)
+          GLTf_fieldSet('tabPage_Basic_Config sym if(target then t else nil))
+        )
+      )
+    )
+  )
+)
+
+;; 采集内置插件勾选框；保留配置中未声明的未知 key
+procedure(GLTf_collectBuiltinPluginSettings()
+  let((existing result seen)
+    existing = GLTf_builtinConfigMap(GLTv_config)
+    foreach(p GLTv_builtinPlugins
+      when(listp(p)
+        let((key sym value)
+          key = GLTi_assocGet('key p)
+          sym = GLTf_builtinPluginFieldSym(key)
+          value = GLTf_fieldRead('tabPage_Basic_Config sym)
+          result = append1(result list(key if(value then t else nil)))
+          seen = cons(key seen)
+        )
+      )
+    )
+    foreach(e existing
+      unless(member(car(e) seen)
+        result = append1(result e)
+      )
+    )
+    result
+  )
+)
+
+;; Defaults：所有内置插件勾选框置 nil（不改内存/磁盘，Submit 后生效）
+procedure(GLTf_defaultsBuiltinPluginFields()
+  when(listp(GLTv_builtinPlugins)
+    foreach(p GLTv_builtinPlugins
+      when(listp(p)
+        GLTf_fieldSet('tabPage_Basic_Config
+          GLTf_builtinPluginFieldSym(GLTi_assocGet('key p)) nil)
+      )
+    )
+  )
+)
+
 ;; 查看文件：存在则打开，否则告警；config 与 log 按钮共用此实现
 procedure(GLTf_viewFileWithDialog(path label)
   let((existsResult)
