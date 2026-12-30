@@ -6,7 +6,7 @@
 ;; 依赖: GL_Tools 已加载 (提供 GLT_litePlugin)
 ;; 用法: load "GLT_lib_swap.il"
 
-GLT_libSwap_version = "V1.0"
+GLT_libSwap_version = "V1.1.0"
 
 ;; 核心功能：指定 cellView 中 instance 的库引用 A 替换为 B
 procedure(GLT_libSwap_run(lib cell view srcLib dstLib)
@@ -30,18 +30,18 @@ procedure(GLT_libSwap_run(lib cell view srcLib dstLib)
   )
 )
 
-;; 注册菜单 (Tools > Lib Swap A->B)
-let((ret)
-  ret = GLT_litePlugin("Lib Swap A->B" 'GLT_libSwap_run list(
-    list("Library"    'libName)
-    list("Cell"       'cellName)     ;; 联动上面的 lib
-    list("View"       'viewName "schematic")  ;; 联动 lib + cell
-    list("Source Lib (A)" 'libName)
-    list("Target Lib (B)" 'libName)
-  ) "/Tools/")
-  if(car(ret) then
-    printf("Loaded: GLT_lib_swap.il (%s)  id: %s\n" GLT_libSwap_version caddr(ret))
-  else
-    printf("WARN: GLT_lib_swap registration failed: %s\n" cadr(ret))
+;; 声明式内置插件：仅在用户启用时注册菜单 (Tools > Lib Swap A->B)
+procedure(GLT_libSwap_enable()
+  let((ret)
+    ret = GLT_litePlugin("Lib Swap A->B" 'GLT_libSwap_run list(
+      list("Library"    'libName)
+      list("Cell"       'cellName)     ;; 联动上面的 lib
+      list("View"       'viewName "schematic")  ;; 联动 lib + cell
+      list("Source Lib (A)" 'libName)
+      list("Target Lib (B)" 'libName)
+    ) "/Tools/")
+    if(car(ret) then list(caddr(ret)) else nil)
   )
 )
+
+GLT_registerBuiltinPlugin('libSwap "Lib Swap A->B" 'GLT_libSwap_enable)

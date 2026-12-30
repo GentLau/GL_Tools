@@ -9,7 +9,7 @@
 printf("TB_SHELL_BUILD 2026-12-16\n")
 
 ;; ---- version ----
-GLT_tb_version = "V1.0.1"
+GLT_tb_version = "V1.1.0"
 
 ;; ---- counters ----
 TB_total = 0
@@ -25,6 +25,7 @@ TB_logFileHintLabel_value = ""
 TB_logToFileCheck_value = t
 TB_logToCIWCheck_value = t
 TB_maxLogLinesField_value = ""
+TB_builtinPluginFieldValues = makeTable("TB_builtinPluginFieldValues" nil)
 
 ;; ---- Page2 widget state ----
 TB_sourceDirInputField_value = ""
@@ -76,6 +77,7 @@ procedure(TB_reset()
   TB_logToFileCheck_value = t
   TB_logToCIWCheck_value = t
   TB_maxLogLinesField_value = ""
+  TB_builtinPluginFieldValues = makeTable("TB_builtinPluginFieldValues" nil)
 
   TB_sourceDirInputField_value = ""
   TB_sourceDirsReportField_choices = nil
@@ -231,7 +233,7 @@ procedure(GLTf_fieldRead(page field)
         ((eq field 'logToFileCheck) TB_logToFileCheck_value)
         ((eq field 'logToCIWCheck) TB_logToCIWCheck_value)
         ((eq field 'maxLogLinesField) TB_maxLogLinesField_value)
-        (t nil)
+        (t TB_builtinPluginFieldValues[field])
       )
     )
     ((eq page 'tabPage_Skill_Management)
@@ -269,7 +271,7 @@ procedure(GLTf_fieldSet(page field value)
         ((eq field 'logToFileCheck) TB_logToFileCheck_value = value)
         ((eq field 'logToCIWCheck) TB_logToCIWCheck_value = value)
         ((eq field 'maxLogLinesField) TB_maxLogLinesField_value = value)
-        (t nil)
+        (t TB_builtinPluginFieldValues[field] = value)
       )
     )
     ((eq page 'tabPage_Skill_Management)

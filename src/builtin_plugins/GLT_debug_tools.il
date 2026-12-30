@@ -5,7 +5,7 @@
 ;; 用法: load "GLT_debug_tools.il"
 
 GLT_debugTools_form = nil
-GLT_debugTools_version = "V1.0.1"
+GLT_debugTools_version = "V1.1.0"
 
 ;; 表单创建
 procedure(GLT_debugTools_createForm()
@@ -192,9 +192,12 @@ procedure(GLT_debugTools_listPlugins()
 
 ;; Debug 状态
 procedure(GLT_debugTools_readDebugState()
-  let((logSub)
-    logSub = GLTi_logConfigEffective(GLTi_assocGet('logConfig GLTv_config))
-    if(logSub then GLTi_assocGet('GLT_debug logSub) else nil)
+  let((logEntry debugEntry)
+    logEntry = if(boundp('GLTv_config) && listp(GLTv_config) then
+      assoc('logConfig GLTv_config) else nil)
+    debugEntry = if(logEntry && listp(cadr(logEntry)) then
+      assoc('GLT_debug cadr(logEntry)) else nil)
+    if(debugEntry then cadr(debugEntry) else nil)
   )
 )
 
@@ -217,14 +220,12 @@ procedure(GLT_debugTools_debugToggleCB(value)
   if(value then GLT_debugOn() else GLT_debugOff())
 )
 
-;; 注册菜单
-
-let((ret)
-  ret = GLT_addMenuItem("debug panel" ?callback 'GLT_debugTools_openForm)
-  if(car(ret) then
-    printf("Loaded: GLT_debug_tools.il  (%s)\n" GLT_debugTools_version)
-    printf("  Menu: GL_Tools > debug panel  (id: %s)\n" caddr(ret))
-  else
-    printf("WARN: GLT_debug_tools registration failed: %s\n" cadr(ret))
+;; 声明式内置插件：仅在用户启用时注册菜单
+procedure(GLT_debugTools_enable()
+  let((ret)
+    ret = GLT_addMenuItem("debug panel" ?callback 'GLT_debugTools_openForm)
+    if(car(ret) then list(caddr(ret)) else nil)
   )
 )
+
+GLT_registerBuiltinPlugin('debugTools "Debug Panel" 'GLT_debugTools_enable)

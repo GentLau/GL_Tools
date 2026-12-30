@@ -14,12 +14,28 @@
 ;; ---- 全局变量: 窗口句柄 ----
 GLT_extConn_form = nil
 ;; ---- 版本号（全局常量，参照主程序 GLTv_version） ----
-GLT_extConn_version = "V1.0.1"
+GLT_extConn_version = "V1.1.0"
+
+;; 原生字符串裁剪（插件零依赖 GLTi_* 内部工具）
+procedure(GLT_extConn_trim(text)
+  let((a b)
+    text = if(stringp(text) then text else "")
+    a = 1
+    b = strlen(text)
+    while(a <= b && member(substring(text a 1) list(" " "\t" "\r" "\n"))
+      a = a + 1
+    )
+    while(b >= a && member(substring(text b 1) list(" " "\t" "\r" "\n"))
+      b = b - 1
+    )
+    if(a <= b then substring(text a b - a + 1) else "")
+  )
+)
 
 ;; 默认输出路径：优先使用插件共享缓存目录，否则回退当前工作目录
 procedure(GLT_extConn_defaultOutPath(cellName)
   let((cacheDir fileName)
-    cellName = if(stringp(cellName) then GLTi_strTrim(cellName) else "")
+    cellName = GLT_extConn_trim(cellName)
     fileName = if(strlen(cellName) > 0 then
       strcat(cellName "_netlist.txt")
     else
@@ -458,13 +474,12 @@ procedure(GLT_extConn_strInListNoCase(str lst)
   )
 )
 
-;; 向 GL_Tools 注册菜单 (Extract > connectivity)
-let((ret)
-  ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
-  if(car(ret) then
-    printf("Loaded: GLT_extract_connectivity.il  (%s)\n" GLT_extConn_version)
-    printf("  Menu: Extract > connectivity  (id: %s)\n" caddr(ret))
-  else
-    printf("WARN: GLT_extract_connectivity menu registration failed: %s\n" cadr(ret))
+;; 声明式内置插件：仅在用户启用时注册菜单
+procedure(GLT_extConn_enable()
+  let((ret)
+    ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
+    if(car(ret) then list(caddr(ret)) else nil)
   )
 )
+
+GLT_registerBuiltinPlugin('extractConn "Extract Connectivity" 'GLT_extConn_enable)
