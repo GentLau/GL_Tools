@@ -1,7 +1,7 @@
 # P-029：核心三张报表禁用列头排序（消除排序后行索引错位缺陷）
 
 - **编号**：P-029
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **目标版本**：`V1.1.1`
 - **优先级**：P1
@@ -53,3 +53,13 @@
   - **IC618 列头点击 E2E**：在真实配置窗夹具中准备三组乱序数据（源目录 `zdir/`、`adir/`、`mdir/`；脚本 `z_skill.il`、`a_skill.il`、`m_skill.il`；CMD 预设 `zCmd`、`aCmd`、`mCmd`），对源目录 `Source Dir`、脚本 `Name`、CMD `Name` 三张报表列头逐一点击核对：点击前后 `sourceChoices` / `skillChoices` / `cmdChoices` 行序与内容完全不变；未选中时点击列头仍为无选中；先选中第 2 行（索引 1）再点击列头，三张表选中索引均保持 `(1)`，行数据与底层配置一一对应。E2E 会话日志应用层 `*Error*`/`Submit blocked` 为 0 条。
   - **回归与静态检查**：IC618 全量 21 个 TB 模块 **1848 PASS / 0 FAIL**（其中 `f_win` 161 PASS，较 P-026 增加 17 条列头测试；26 个预期 CIW 错误）；`python tools/check_spec.py` PASS；`tools/ftp/lint.py src` 24 文件 0 issues，`tools/ftp/lint.py test/tb` 25 文件 0 issues。
   - **约束**：`git diff d750dc20 -- src/builtin_plugins/GLT_setup_manager.il` 为空（0 文件）；未创建 `v1.1.1` tag（当前 tag 仅为 `v1.1.0` / `v1.0.1` / `v1.0.0`）；临时 `/tmp/p029*`、本地夹具/截图与 IC618 会话已清理；`git status` 干净。本卡推送 `main` 并转 `销卡侧`，待总设计复核归档。
+
+## 5. 销卡记录（销卡侧 · 2026-12-30）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：本卡不改 Spec；`python tools/check_spec.py` 通过（52 条相对链接、27 处跨文档章节引用）。
+2. **代码洁净度（一票否决项）**：相对 `d750dc20` 的核心源码改动仅 `f_globals.il` 的版本号与 `f_window_lifecycle.il` 的 8 行列头 `sortable` 标志（13 个列头：源报表 2 + 脚本报表 4 + CMD 报表 7，全部改为 `nil`）；无补丁式分支、兼容残留或死代码；`src/builtin_plugins/GLT_setup_manager.il` diff 为空，未触碰外部提供方插件。
+3. **测试与产物**：新增的运行时表头测试验证三张核心报表列序与 `sortable=nil`，该组 17 PASS；复核当前 21 个模块日志按 `[PASS]` 行合计 **1848 PASS / 0 FAIL**，26 条 CIW 错误均为预期；`lint.py src`（24 文件）/`test/tb`（25 文件）0 告警；`release/GL_Tools.il` SHA256 `18470850…e01a` 与当前源码重编结果一致（20 core + 2 builtin，构建计数 7256 行）。
+4. **版本与文档**：主程序 `GLTv_version="V1.1.1"`，README、`report/CHANGELOG.md`（V1.1.1 章节）与用户手册已同步；活跃文档相对链接检查 23 条、0 失效；插件指南与内置/外部插件版本常量保持 `V1.1.0`（本卡未涉及插件行为）；当前 tag 仅 `v1.0.0` / `v1.0.1` / `v1.1.0`，未创建 `v1.1.1`。
+5. **归档**：按主测试 IC618 复验记录，真实列头点击前后行序与选中索引不变、应用层错误为 0，临时夹具已清理；卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
