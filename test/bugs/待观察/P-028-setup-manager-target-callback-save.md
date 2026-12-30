@@ -52,3 +52,7 @@ Manage 中手动修改 Target `vbgl.il` 路径后，按 Tab、Enter 或点击同
 - [ ] 非法/不存在 Target 不会覆盖旧 `vbgl_path`，并显示校验错误。
 - [ ] 只改 Target 后关闭并重开窗口、或重启 CIW，路径保持。
 - [ ] 回归测试与文档同步结论已注明。
+
+## 流转记录
+
+- 2026-12-30（总指挥 / C017）：归属插件提供方 `virtuoso-bridge-GL` 维护，等待上游给出新版 `GLT_setup_manager.il` 后直接替换并重编；本卡移入 `待观察/`，不阻塞 GL_Tools 核心发版。
