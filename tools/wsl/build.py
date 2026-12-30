@@ -97,7 +97,6 @@ def assemble():
         f.write(result)
 
     lines = result.count("\n") + 1
-    files = len(ORDER) + len(builtin_paths)
     print(f"[assemble] {len(ORDER)} core + {len(builtin_paths)} builtin files -> {RELEASE_FILE} ({lines} lines)")
     return RELEASE_FILE
 
