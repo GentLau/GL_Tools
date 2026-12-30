@@ -152,6 +152,7 @@ procedure(TB_run_bootstrap()
   TB_test_defaultConfig()
   TB_test_GLT_init_normal()
   TB_test_GLT_init_repeatedConfigWarn()
+  TB_test_GLT_init_builtinPlugins()
   TB_test_GLT_init_empty()
   TB_test_GLT_init_bad()
   TB_test_GLT_init_zeroArg()
@@ -297,6 +298,59 @@ procedure(TB_test_GLT_init_repeatedConfigWarn()
     when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
   )
   TB_report("GLT_init(repeat config WARN)")
+)
+
+TB_bootBuiltinEnabled = 0
+procedure(TB_bootBuiltinEnable()
+  TB_bootBuiltinEnabled = TB_bootBuiltinEnabled + 1
+  nil
+)
+
+procedure(TB_test_GLT_init_builtinPlugins()
+  printf("--- GLT_init builtinPlugins default/off/on ---\n")
+  TB_reset()
+  TB_boot_setup_log_env()
+  GLTv_bootstrap = nil
+  GLTv_builtinPlugins = list(list(
+    list('key 'tbBoot)
+    list('label "TB Boot")
+    list('enableFn 'TB_bootBuiltinEnable)
+    list('disableFn nil)))
+  GLTv_builtinActive = nil
+  TB_bootBuiltinEnabled = 0
+  let((p normLogPath)
+    normLogPath = strcat(GLT_tb_envRoot "/temp/tb_boot_builtin_log.txt")
+    when(isFile(normLogPath) deleteFile(normLogPath))
+    p = outfile(GLT_tb_cfgPath "w")
+    when(p
+      fprintf(p "(logConfig ((logFilePath \"%s\") (logToFile t) (logToCIW nil) (maxLogLines 0) (GLT_debug t)))\n" normLogPath)
+      close(p)
+    )
+    TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "init without builtinPlugins returns t")
+    TB_assert(equal(TB_bootBuiltinEnabled 0) "default builtins all off")
+    TB_assert(eq(GLTv_builtinActive nil) "no active builtin by default")
+
+    GLTv_bootstrap = nil
+    GLTv_builtinActive = nil
+    when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
+    p = outfile(GLT_tb_cfgPath "w")
+    when(p
+      fprintf(p "(logConfig ((logFilePath \"%s\") (logToFile t) (logToCIW nil) (maxLogLines 0) (GLT_debug t)))\n" normLogPath)
+      fprintf(p "(builtinPlugins ((tbBoot t)))\n")
+      close(p)
+    )
+    TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "init with builtin enabled returns t")
+    TB_assert(equal(TB_bootBuiltinEnabled 1) "configured builtin enableFn called once")
+    TB_assert(equal(GLTv_builtinActive list(list('tbBoot nil)))
+      "configured builtin recorded active")
+    TB_assert(eq(GLT_init(GLT_tb_cfgPath) t) "repeat init returns t")
+    TB_assert(equal(TB_bootBuiltinEnabled 1) "repeat init does not call enableFn again")
+    when(isFile(normLogPath) deleteFile(normLogPath))
+    when(isFile(GLT_tb_cfgPath) deleteFile(GLT_tb_cfgPath))
+  )
+  GLTv_builtinPlugins = nil
+  GLTv_builtinActive = nil
+  TB_report("GLT_init(builtinPlugins)")
 )
 
 ;; ── 配置缺失：默认值 debug=t → 日志写到 ./GLT.log ──

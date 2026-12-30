@@ -733,7 +733,7 @@ procedure(TB_test_builtinConfigWindowFlow()
     TB_assert(equal(TB_winBuiltinEnB 1) "Apply enableFn called for winB")
     TB_assert(eq(GLTv_builtinActive list(list('winB list("GLT_Menu_ext_TB_WIN_B"))))
       "Apply swaps active builtin")
-    TB_assert(eq(GLTv_builtinActive nil) "no stale active entry")
+    TB_assert(eq(assoc('winA GLTv_builtinActive) nil) "no stale active entry")
     when(isFile(cfgPath) deleteFile(cfgPath))
   )
   GLTv_builtinPlugins = nil
