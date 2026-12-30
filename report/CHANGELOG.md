@@ -1,7 +1,14 @@
 # GL_Tools 全版本 CHANGELOG
 
-> V0.1 ~ V1.1.0，累计 100+ 次提交。
+> V0.1 ~ V1.1.1，累计 100+ 次提交。
 > 提交信息整理自 git log，按版本归类。
+
+---
+
+## V1.1.1 (2026-12-30)
+
+- 修复核心三张报表列头排序导致的行索引与配置列表顺序错位：`sourceDirsReportField`、`skillReportField`、`cmdPresetsReportField` 全部列头 `sortable` 统一改为 `nil`，避免双击、移除、启停切换与待删队列操作到错误条目
+- 主程序版本升至 `V1.1.1`；`src/builtin_plugins/GLT_setup_manager.il` 保持外部提供方源码不变
 
 ---
 
