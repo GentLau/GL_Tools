@@ -1,7 +1,7 @@
 ;; ===================================================================
 ;; f_builtin_plugins_tb.il — 声明式内置插件登记/调度测试
 ;; 覆盖：登记校验、重复 key 幂等、零自启、差量同步/错误隔离、
-;;       四个内置插件启停闭环、Page 1 动态字段与配置读写。
+;;       两个内置插件启停闭环、Page 1 动态字段与配置读写。
 ;; ===================================================================
 
 GLT_tb_envRoot = "/share/jtliu/GLT_env"
@@ -271,39 +271,34 @@ procedure(TB_test_builtinSyncDiff()
 )
 
 ;; ===================================================================
-;; 首批 4 个内置插件闭环
+;; 首批 2 个内置插件闭环
 ;; ===================================================================
 
-procedure(TB_test_fourBuiltinsLifecycle()
-  printf("--- TB_test_fourBuiltinsLifecycle ---\n")
+procedure(TB_test_twoBuiltinsLifecycle()
+  printf("--- TB_test_twoBuiltinsLifecycle ---\n")
   TB_bplEnvSetup()
   loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_debug_tools.il"))
-  loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_extract_connectivity.il"))
-  loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_lib_swap.il"))
   loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_setup_manager.il"))
-  TB_assert(eq(length(GLTv_builtinPlugins) 4) "four builtin plugins registered")
+  TB_assert(eq(length(GLTv_builtinPlugins) 2) "two builtin plugins registered")
+  TB_assert(GLTi_strEqual(GLT_debugTools_version "V1.1.0") "debug tools version loaded")
   TB_assert(GLTi_strEqual(GLT_setupMgr_version "V1.1.0") "setup manager version loaded")
-  TB_assert(eq(length(TB_bplNodes()) 0) "loading four builtins creates zero menus")
+  TB_assert(eq(length(TB_bplNodes()) 0) "loading two builtins creates zero menus")
   TB_assert(not(boundp('VBGLStatusHook)) "VBGLStatusHook untouched before enable")
-  TB_assert(equal(length(GLTf_builtinPluginsPageFields()) 5)
-    "four builtins render Built-in Plugins frame plus four checkboxes")
+  TB_assert(equal(length(GLTf_builtinPluginsPageFields()) 3)
+    "two builtins render Built-in Plugins frame plus two checkboxes")
 
   let((cfg nodes active)
     cfg = list(
       list('cacheDir strcat(GLT_tb_envRoot "/temp/tb_builtin_cache/"))
       list('builtinPlugins list(
         list('debugTools t)
-        list('extractConn t)
-        list('libSwap t)
         list('setupManager t)
       ))
     )
     GLTf_syncBuiltinPlugins(cfg)
-    TB_assert(eq(length(GLTv_builtinActive) 4) "four builtin plugins active")
+    TB_assert(eq(length(GLTv_builtinActive) 2) "two builtin plugins active")
     nodes = TB_bplNodes()
     TB_assert(eq(TB_bplCountLabel(nodes "debug panel") 1) "debug panel menu enabled")
-    TB_assert(eq(TB_bplCountLabel(nodes "connectivity") 1) "connectivity menu enabled")
-    TB_assert(eq(TB_bplCountLabel(nodes "Lib Swap A->B") 1) "lib swap menu enabled")
     TB_assert(eq(TB_bplCountLabel(nodes "Setup Manager") 1) "setup manager menu enabled")
     TB_assert(equal(VBGLStatusHook 'GLT_setupMgr_refresh)
       "setup manager hook installed on enable")
@@ -319,16 +314,14 @@ procedure(TB_test_fourBuiltinsLifecycle()
       "repeat sync keeps setup manager menu single")
     ; disable all
     GLTf_syncBuiltinPlugins(list(list('builtinPlugins nil)))
-    TB_assert(eq(GLTv_builtinActive nil) "all four builtins inactive")
+    TB_assert(eq(GLTv_builtinActive nil) "both builtins inactive")
     nodes = TB_bplNodes()
     TB_assert(eq(TB_bplCountLabel(nodes "debug panel") 0) "debug menu removed")
-    TB_assert(eq(TB_bplCountLabel(nodes "connectivity") 0) "connectivity menu removed")
-    TB_assert(eq(TB_bplCountLabel(nodes "Lib Swap A->B") 0) "lib swap menu removed")
     TB_assert(eq(TB_bplCountLabel(nodes "Setup Manager") 0) "setup manager menu removed")
     TB_assert(not(boundp('VBGLStatusHook) && VBGLStatusHook)
       "setup manager hook cleared on disable")
   )
-  TB_report("four builtin plugin lifecycle")
+  TB_report("two builtin plugin lifecycle")
 )
 
 ;; ===================================================================
@@ -370,7 +363,7 @@ procedure(TB_run_builtin_plugins()
   printf("\n########## f_builtin_plugins tests ##########\n")
   TB_test_builtinRegisterAndZeroStart()
   TB_test_builtinSyncDiff()
-  TB_test_fourBuiltinsLifecycle()
+  TB_test_twoBuiltinsLifecycle()
   TB_test_builtinDynamicUiFields()
   when(isFile(GLT_tb_bplLog) deleteFile(GLT_tb_bplLog))
   printf("\n")

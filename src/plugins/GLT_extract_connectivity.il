@@ -1,7 +1,7 @@
 ;; GLT_extract_connectivity.il — GL_Tools 插件：原理图连接关系提取
 ;;
-;; 类型: 声明式内置插件；加载只登记元数据，不自动挂菜单
-;; 启用: Basic Config → Built-in Plugins → Extract Connectivity
+;; 类型: 独立外部示例插件（位于 src/plugins/，不打包进单文件）
+;; 用法: load "GLT_extract_connectivity.il"（加载后自行注册 Extract > connectivity）
 ;; 功能: 弹出配置窗口 → 选择 Schematic → 提取连接关系 → 输出紧凑文本文件
 ;; 依赖: GL_Tools 已加载 (提供公开菜单与缓存 API)
 ;;
@@ -474,12 +474,13 @@ procedure(GLT_extConn_strInListNoCase(str lst)
   )
 )
 
-;; 声明式内置插件：仅在用户启用时注册菜单
-procedure(GLT_extConn_enable()
-  let((ret)
-    ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
-    if(car(ret) then list(caddr(ret)) else nil)
+;; 独立加载时自注册菜单 (Extract > connectivity)
+let((ret)
+  ret = GLT_addMenuItem("connectivity" ?callback 'GLT_extConn_openForm ?parent "/Extract/")
+  if(car(ret) then
+    printf("Loaded: GLT_extract_connectivity.il  (%s)\n" GLT_extConn_version)
+    printf("  Menu: Extract > connectivity  (id: %s)\n" caddr(ret))
+  else
+    printf("WARN: GLT_extract_connectivity menu registration failed: %s\n" cadr(ret))
   )
 )
-
-GLT_registerBuiltinPlugin('extractConn "Extract Connectivity" 'GLT_extConn_enable)
