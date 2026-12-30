@@ -1,8 +1,8 @@
 # P-026：V1.1.0 首批内置插件精简为 2 个（Debug Panel + Setup Manager）
 
 - **编号**：P-026
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **目标版本**：`V1.1.0`
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-29-r11`（本卡不改 Spec）
@@ -39,3 +39,15 @@
 3. `python3 tools/check_spec.py`、`python3 tools/ftp/lint.py src`、`python3 tools/ftp/lint.py test/tb` 全绿 0 告警；
 4. **IC618** 全量 21 TB 模块 100% PASS + 发布态冒烟确认 2 个内置插件启停闭环；
 5. 推送 `main` 并归档本卡，**暂不打 `v1.1.0` tag**，等待总设计复核。
+
+---
+
+## 3. 流转记录
+
+- **2026-12-30（总指挥 / Spec 设计）**：建卡指派 `主设计`，要求仅通过目录文件增删与 `build.py` 重编把首批内置插件精简为 2 个，核心代码与 `build.py` 零改动。
+- **2026-12-30（主设计）**：完成精简并交 `主测试`（仅 IC618，未自行打 `v1.1.0` tag）：
+  - `src/builtin_plugins/` 仅保留 `GLT_debug_tools.il`、`GLT_setup_manager.il`；`GLT_extract_connectivity.il`、`GLT_lib_swap.il` 迁回 `src/plugins/`，恢复末尾 `GLT_addMenuItem` / `GLT_litePlugin` 独立自注册；保留 P-024 的 extract 零 `GLTi_*` 清理。
+  - 核心代码与 `tools/wsl/build.py` 零改动：与 `bea1559b` 对照 `git diff --name-only -- src/frontend src/backend src/utils tools/wsl/build.py` 为空；`release/GL_Tools.il` 重编为 **20 core + 2 builtin**、7256 行并同步。
+  - 更新 `plugins_tb`（2 个内置零自启/启停 + 2 个外部示例独立自注册与业务回归）、`f_builtin_plugins_tb`（2 个内置启停闭环、Page 1 动态三字段）、`test/docs/tb_dependency_matrix.md` 及 README/CHANGELOG/三份正式手册的插件列表与 `src/plugins/` 说明。
+  - 验证（仅 IC618）：21 个 TB 模块 **1831 PASS / 0 FAIL**（26 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src`（24 files）/ `test/tb`（25 files）均 0 issues；README/手册/测试文档相对链接 0 断链；`TBS` 21 = 矩阵 21。
+  - Release 单文件冒烟：`GLT_init()` 后元数据 2 项（`debugTools`、`setupManager`）、插件菜单 0 项、`VBGLStatusHook` 未绑定、Page 1 动态字段 3 个；启用两者后 active=2 且钩子安装，关闭后 active=nil、钩子清理；随后加载两个外部示例插件均独立自注册成功。
