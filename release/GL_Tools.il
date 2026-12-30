@@ -2266,15 +2266,6 @@ procedure(GLTf_builtinConfigMap(config)
   )
 )
 
-;; 查询单个内置插件的目标开关
-procedure(GLTf_builtinPluginTarget(config key)
-  let((entry map)
-    map = GLTf_builtinConfigMap(config)
-    entry = assoc(key map)
-    if(entry then equal(cadr(entry) t) else nil)
-  )
-)
-
 ;; enableFn 返回值规范化：单个 id 字符串 -> 单元素列表；列表过滤出字符串
 procedure(GLTf_builtinNormalizeIds(value)
   let((result)
@@ -2294,15 +2285,17 @@ procedure(GLTf_builtinNormalizeIds(value)
 ;; 按声明顺序与配置目标做差量同步；单个插件错误隔离
 procedure(GLTf_syncBuiltinPlugins(config)
   let((newActive activeEntry target label key enableFn disableFn
-       ran result)
+       configMap configEntry ran result)
     newActive = nil
+    configMap = GLTf_builtinConfigMap(config)
     foreach(p GLTv_builtinPlugins
       when(listp(p)
         key = GLTi_assocGet('key p)
         label = GLTi_assocGet('label p)
         enableFn = GLTi_assocGet('enableFn p)
         disableFn = GLTi_assocGet('disableFn p)
-        target = GLTf_builtinPluginTarget(config key)
+        configEntry = assoc(key configMap)
+        target = if(configEntry then equal(cadr(configEntry) t) else nil)
         activeEntry = assoc(key GLTv_builtinActive)
         cond(
           (target && !activeEntry
@@ -2418,13 +2411,15 @@ procedure(GLTf_builtinPluginsPageFields()
 
 ;; 回填内置插件勾选框：缺省未列出的一律 nil
 procedure(GLTf_fillBuiltinPluginFields(config)
-  when(listp(GLTv_builtinPlugins)
+  let((configMap configEntry target)
+    configMap = GLTf_builtinConfigMap(config)
     foreach(p GLTv_builtinPlugins
       when(listp(p)
-        let((key sym target)
+        let((key sym)
           key = GLTi_assocGet('key p)
           sym = GLTf_builtinPluginFieldSym(key)
-          target = GLTf_builtinPluginTarget(config key)
+          configEntry = assoc(key configMap)
+          target = if(configEntry then equal(cadr(configEntry) t) else nil)
           GLTf_fieldSet('tabPage_Basic_Config sym if(target then t else nil))
         )
       )
