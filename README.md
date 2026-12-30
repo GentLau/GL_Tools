@@ -64,7 +64,7 @@ GLT_litePlugin(
 
 ### 4. 声明式内置插件（随单文件分发，默认全关）
 
-`src/builtin_plugins/*.il` 会自动打包进单文件 `release/GL_Tools.il`，加载时**只登记元数据、不自动挂菜单**。用户在 **Basic Config → Built-in Plugins** 中按需勾选，窗口级 `OK`/`Apply` 才按差量调用插件的 `enableFn`/`disableFn` 并同步 CIW 菜单；`Cancel` 完整回滚、`Defaults` 全关。首批内置项为 Debug Panel、Extract Connectivity、Lib Swap A->B 与 Setup Manager。新增或更新内置插件只需放入该目录并重编，核心代码零硬编码。
+`src/builtin_plugins/*.il` 会自动打包进单文件 `release/GL_Tools.il`，加载时**只登记元数据、不自动挂菜单**。用户在 **Basic Config → Built-in Plugins** 中按需勾选，窗口级 `OK`/`Apply` 才按差量调用插件的 `enableFn`/`disableFn` 并同步 CIW 菜单；`Cancel` 完整回滚、`Defaults` 全关。首批内置项为 **Debug Panel** 与 **Setup Manager**。新增或更新内置插件只需放入该目录并重编，核心代码零硬编码；`src/plugins/` 下的 Extract Connectivity、Lib Swap A->B 为独立外部示例插件，不打包进单文件、加载后自行注册。
 
 ![Page 1 — Basic Config](spec/design-concepts/assets/page1-basic-config.png)
 
@@ -98,7 +98,8 @@ GL_Tools/
 │   ├── frontend/             # 启动、三页配置窗、CIW 菜单、插件扩展与存储接口
 │   ├── backend/              # 文件 I/O、通用 KV 持久化、脚本/CMD 执行、双通道日志
 │   ├── utils/                # 字符串、路径、关联表纯工具原语
-│   └── builtin_plugins/      # 声明式内置插件（默认关闭，自动打包）
+│   ├── builtin_plugins/      # 声明式内置插件（Debug Panel、Setup Manager，默认关闭，自动打包）
+│   └── plugins/              # 独立外部示例插件（Extract Connectivity、Lib Swap，不打包）
 ├── spec/design-concepts/     # 4 份 Normative 设计规范与实机视觉基线截图
 ├── report/                   # 用户手册、插件开发指南与 CHANGELOG
 ├── test/                     # 21 个 SKILL 单元测试模块（IC618 全量回归）与问题卡归档

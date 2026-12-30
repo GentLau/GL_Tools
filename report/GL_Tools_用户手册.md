@@ -131,8 +131,7 @@ GLT_init()
 │ Max Log Lines: [500                    ]      │
 └────────────────────────────────────────────────┘
 ┌─ Built-in Plugins ────────────────────────────┐
-│ [ ] Debug Panel      [ ] Extract Connectivity │
-│ [ ] Lib Swap A->B    [ ] Setup Manager        │
+│ [ ] Debug Panel      [ ] Setup Manager        │
 └────────────────────────────────────────────────┘
 ```
 
@@ -159,7 +158,7 @@ GLT_init()
 
 **Built-in Plugins（内置插件）**
 
-- 勾选框组由当前装配体内的内置插件声明元数据动态生成，不硬编码具体插件名称；首批为 Debug Panel、Extract Connectivity、Lib Swap A->B、Setup Manager。
+- 勾选框组由当前装配体内的内置插件声明元数据动态生成，不硬编码具体插件名称；首批为 Debug Panel、Setup Manager。
 - 所有内置插件**默认关闭**；勾选/取消只是窗口草稿。点击 **Defaults** 会将全部内置插件置为未勾选（不改内存与磁盘，Submit 后生效）；**Cancel** 完整回滚，不改变当前生效插件与菜单。
 - 窗口级 **OK/Apply** 才按 `(key, bool)` 采集 `builtinPlugins` 配置并执行差量同步：新启用项调用 `enableFn` 并同步菜单，取消勾选项自动移除其全部菜单并调用可选 `disableFn`；已启用且未变化的插件不会重复初始化。
 
@@ -406,6 +405,8 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 第三方工具注册的菜单项出现在 GL_Tools 菜单的 `config` 分隔线之后，可组织为多级子菜单。如果你使用团队分发的插件脚本，只需把它们放进源目录扫描加载即可；也可以在 CIW 中直接 `load` 插件文件。
 
 随单文件装配体分发、默认关闭并在 Basic Config 中启停的内置插件位于 `src/builtin_plugins/*.il`。文件末尾只调用 `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` 登记元数据；加载阶段不挂菜单、不读配置、不安装运行期钩子。启用后由框架以 `errset` 隔离调用回调并自动同步菜单。
+
+`src/plugins/` 下的 Extract Connectivity、Lib Swap A->B 是独立外部示例插件，不打包进单文件；需要时用 `load` 或 Skill Management 加载，文件自身调用 `GLT_addMenuItem` / `GLT_litePlugin` 完成自注册。
 
 > 会话中途 `load` 的插件会在当前批处理结束后自动合并刷新到 CIW 菜单；初始化前 `load` 的插件在首次 `GLT_init()` 时统一出现。窗口内 CMD 页的菜单草稿修改仍在底部 OK/Apply 提交后统一生效。
 
