@@ -1,8 +1,8 @@
 # P-029：核心三张报表禁用列头排序（消除排序后行索引错位缺陷）
 
 - **编号**：P-029
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **目标版本**：`V1.1.1`
 - **优先级**：P1
 - **关联卡**：`P-027`（同类根因排查；`P-027`/`P-028` 归上游插件提供方维护，本卡仅处理 GL_Tools 核心代码）
@@ -47,3 +47,9 @@
   - 主程序版本升至 `V1.1.1`；README、CHANGELOG、用户手册同步版本号；新增 `f_window_lifecycle_tb` 运行时表单列头检查，验证三张报表全部列头 `sortable=nil`，并同步 `tb_util` 版本常量。
   - `git diff d750dc20 -- src/builtin_plugins/GLT_setup_manager.il` 为空（外部提供方插件源码未触碰）；`release/GL_Tools.il` 重编并同步（20 core + 2 builtin，7256 行）。
   - 验证（仅 IC618）：21 个 TB 模块 **1848 PASS / 0 FAIL**（26 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src`（24 files）/ `test/tb`（25 files）均 0 issues。发布态冒烟确认 `GLTv_version="V1.1.1"` 且三张表单报表 headers 的所有列 `sortable` 均为 `nil`；人工点击列头的 IC618 E2E 待主测试复核。
+- **2026-12-30（主测试复验，IC618）**：基于最终 `release/GL_Tools.il` 独立复验通过，本卡转 `销卡侧`。
+  - **最终产物**：`release/GL_Tools.il` 由 20 core + 2 builtin 自动装配（仅 `GLT_debug_tools.il`、`GLT_setup_manager.il`），共 7256 行，SHA256 `1847085058cbe4ee748a3d90ca70a264f86415abd2d61eae7db0d14dd353e01a`；`build.py` 重编前后字节一致，远端测试环境哈希一致，`GLTv_version="V1.1.1"`。
+  - **列头静态核对**：`src/frontend/f_window_lifecycle.il` 的 `sourceDirsReportField` 2 列、`skillReportField` 4 列、`cmdPresetsReportField` 7 列，共 13 个列头 `sortable` 全部为 `nil`；相对 `d750dc20` 的源码改动仅 `f_globals.il` 版本号与 `f_window_lifecycle.il` 的 8 行 `sortable` 标志，无补丁式分支、兼容残留或死代码。`test/tb/f_window_lifecycle_tb.il` 新增运行时表单测试，直接读取三张表单报表 `headers` 并断言列数与 `sortable=nil`，`tb_util` 版本常量同步 `V1.1.1`。
+  - **IC618 列头点击 E2E**：在真实配置窗夹具中准备三组乱序数据（源目录 `zdir/`、`adir/`、`mdir/`；脚本 `z_skill.il`、`a_skill.il`、`m_skill.il`；CMD 预设 `zCmd`、`aCmd`、`mCmd`），对源目录 `Source Dir`、脚本 `Name`、CMD `Name` 三张报表列头逐一点击核对：点击前后 `sourceChoices` / `skillChoices` / `cmdChoices` 行序与内容完全不变；未选中时点击列头仍为无选中；先选中第 2 行（索引 1）再点击列头，三张表选中索引均保持 `(1)`，行数据与底层配置一一对应。E2E 会话日志应用层 `*Error*`/`Submit blocked` 为 0 条。
+  - **回归与静态检查**：IC618 全量 21 个 TB 模块 **1848 PASS / 0 FAIL**（其中 `f_win` 161 PASS，较 P-026 增加 17 条列头测试；26 个预期 CIW 错误）；`python tools/check_spec.py` PASS；`tools/ftp/lint.py src` 24 文件 0 issues，`tools/ftp/lint.py test/tb` 25 文件 0 issues。
+  - **约束**：`git diff d750dc20 -- src/builtin_plugins/GLT_setup_manager.il` 为空（0 文件）；未创建 `v1.1.1` tag（当前 tag 仅为 `v1.1.0` / `v1.0.1` / `v1.0.0`）；临时 `/tmp/p029*`、本地夹具/截图与 IC618 会话已清理；`git status` 干净。本卡推送 `main` 并转 `销卡侧`，待总设计复核归档。
