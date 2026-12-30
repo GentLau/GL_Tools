@@ -1,7 +1,17 @@
 # GL_Tools 全版本 CHANGELOG
 
-> V0.1 ~ V1.0.1，累计 100+ 次提交。
+> V0.1 ~ V1.1.0，累计 100+ 次提交。
 > 提交信息整理自 git log，按版本归类。
+
+---
+
+## V1.1.0 (2026-12-30)
+
+- 对齐 `SPEC-2026-12-29-r11`：引入声明式内置插件机制；`src/builtin_plugins/*.il` 自动打包进单文件装配体，加载只登记元数据、默认全部关闭
+- 新增 `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` 与 `f_builtin_plugins` 差量调度：`errset` 隔离回调、按配置同步菜单、已启用且未变化不重复初始化
+- Basic Config 新增动态 `Built-in Plugins` 勾选组，支持回填、`Defaults` 全关、`Cancel` 回滚与窗口级 `OK`/`Apply` 落盘同步；`builtinPlugins` 复用通用 KV 引擎
+- 首批 4 个内置插件收口至 `src/builtin_plugins/`：Debug Panel、Extract Connectivity、Lib Swap A->B、Setup Manager；迁移后默认零菜单、零钩子、零加载刷屏
+- 主程序与内置插件版本标识升至 `V1.1.0`；IC618 全量 21 个 TB 模块回归通过（不自行打 `v1.1.0` Tag）
 
 ---
 

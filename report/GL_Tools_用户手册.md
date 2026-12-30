@@ -1,9 +1,9 @@
 # GL_Tools 用户手册
 
-> **版本**：V1.0.1
-> **日期**：2026-12-18
+> **版本**：V1.1.0
+> **日期**：2026-12-30
 > **面向读者**：Cadence Virtuoso EDA 用户、SKILL 脚本开发者
-> **规范基线**：`SPEC-2026-12-18-r10`
+> **规范基线**：`SPEC-2026-12-29-r11`
 
 ---
 
@@ -38,6 +38,7 @@
 - **创建可复用的命令预设**：将常用的文件路径或 SKILL 表达式封装为命名 CMD，支持单文件、批量文件、命令表达式三种模式
 - **从 CIW 菜单快速执行**：启用的 CMD 预设自动出现在菜单栏中，一键执行，并跟踪执行计数和文件修改时间
 - **接入第三方工具**：其他 SKILL 工具可通过插件接口把自己的菜单挂到 GL_Tools 菜单下（见[插件与扩展](#六插件与扩展)）
+- **声明式内置插件**：打包内置插件默认全关，在 Basic Config 中动态勾选启停，Submit 时自动同步菜单
 - **完整的日志系统**：支持同时输出到 CIW 和文件，自动轮转避免日志无限增长
 - **持久化配置**：所有设置为 S-expression 格式的配置文件，可维护多套配置在不同项目间切换
 
@@ -84,7 +85,7 @@ GLT_init()
 | `logToFile` | `true` |
 | `logToCIW` | `true` |
 | `maxLogLines` | `500` |
-| `skillSourceDirs` / `skillScripts` / `cmdPresets` | 空 |
+| `skillSourceDirs` / `skillScripts` / `cmdPresets` / `builtinPlugins` | 空（内置插件全部关闭） |
 
 > 默认路径与所有用户路径统一交由 CIW / 操作系统原生解析，支持相对路径、`./`、`../`、`~/`、环境变量与绝对路径；配置持久化保留用户输入路径原串。
 >
@@ -129,6 +130,10 @@ GLT_init()
 │ [v] Log To File         [v] Log To CIW        │
 │ Max Log Lines: [500                    ]      │
 └────────────────────────────────────────────────┘
+┌─ Built-in Plugins ────────────────────────────┐
+│ [ ] Debug Panel      [ ] Extract Connectivity │
+│ [ ] Lib Swap A->B    [ ] Setup Manager        │
+└────────────────────────────────────────────────┘
 ```
 
 这一页设置文件路径和日志参数。
@@ -151,6 +156,12 @@ GLT_init()
 - **Max Log Lines**：日志文件最大行数。设为 `0` 表示不限制。超过上限时当前日志自动重命名为 `.bak`，新日志从头开始写入。
 
 **路径格式规则**：路径统一交由 CIW 原生解析，支持普通相对路径、`./`、`../`、`~/`、环境变量与绝对路径。最小形态守卫仅要求目录类路径非空并自动补尾随 `/`，文件类路径非空且不得以 `/` 结尾；为空或文件以 `/` 结尾时，点击底部 OK/Apply 会弹窗指明字段并中止提交。
+
+**Built-in Plugins（内置插件）**
+
+- 勾选框组由当前装配体内的内置插件声明元数据动态生成，不硬编码具体插件名称；首批为 Debug Panel、Extract Connectivity、Lib Swap A->B、Setup Manager。
+- 所有内置插件**默认关闭**；勾选/取消只是窗口草稿。点击 **Defaults** 会将全部内置插件置为未勾选（不改内存与磁盘，Submit 后生效）；**Cancel** 完整回滚，不改变当前生效插件与菜单。
+- 窗口级 **OK/Apply** 才按 `(key, bool)` 采集 `builtinPlugins` 配置并执行差量同步：新启用项调用 `enableFn` 并同步菜单，取消勾选项自动移除其全部菜单并调用可选 `disableFn`；已启用且未变化的插件不会重复初始化。
 
 ### 3.3 Skill Management — 脚本管理
 
@@ -378,6 +389,7 @@ GLT_init("/home/user/project_b/GLT_config.dat")
 > - 同一会话内无法用 `GLT_init` 切换配置（重复调用只会刷新菜单；显式传入不同非空路径会输出 WARN 并沿用原配置），切换配置需要重启 Virtuoso。
 > - 主配置是通用 S-expression KV 表（每行 `(key value)`）。持久化层不绑定业务键，未知顶层键与 `logConfig` 未知子键在窗口保存时原样保留；各控件模块自行处理缺失键和非法类型的默认值回退。
 > - `cmdPresets` 的 `executionCount` / `lastModifiedTime` 为运行期字段，不落盘；重载时按 `(name, path)` 保留内存态，新条目从 0 与文件当前 `mtime` 初始化。
+> - `builtinPlugins` 保存内置插件启停开关表 `((key bool) ...)`；缺失的 key 一律视作关闭，未声明的未知 key 原样保留。
 > - 插件轻量键值独立保存在同目录的 `GLT_registry.dat`，通过 `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` 即时代存，不会污染主配置。
 
 ---
@@ -393,6 +405,8 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 
 第三方工具注册的菜单项出现在 GL_Tools 菜单的 `config` 分隔线之后，可组织为多级子菜单。如果你使用团队分发的插件脚本，只需把它们放进源目录扫描加载即可；也可以在 CIW 中直接 `load` 插件文件。
 
+随单文件装配体分发、默认关闭并在 Basic Config 中启停的内置插件位于 `src/builtin_plugins/*.il`。文件末尾只调用 `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` 登记元数据；加载阶段不挂菜单、不读配置、不安装运行期钩子。启用后由框架以 `errset` 隔离调用回调并自动同步菜单。
+
 > 会话中途 `load` 的插件会在当前批处理结束后自动合并刷新到 CIW 菜单；初始化前 `load` 的插件在首次 `GLT_init()` 时统一出现。窗口内 CMD 页的菜单草稿修改仍在底部 OK/Apply 提交后统一生效。
 
 插件数据与缓存接口：
@@ -401,6 +415,7 @@ GL_Tools 提供两套面向第三方工具/脚本的接入方式，都通过 CIW
 |------|------|
 | `GLT_getCacheDir()` | 返回已绝对化且带尾随 `/` 的插件共享缓存目录（不存在时自动创建） |
 | `GLT_regGet` / `GLT_regSet` / `GLT_regRemove` / `GLT_regKeys` | 读写配置文件同目录的 `GLT_registry.dat` 中的扁平键值（即时落盘） |
+| `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` | 登记声明式内置插件元数据，返回 `(ok info)`；只登记、不启动 |
 
 ---
 
@@ -443,8 +458,9 @@ A: 不会。达到 `maxLogLines` 上限后自动轮转为 `.bak` 重新开始。
 | **V0.9Beta** | 2026-06-30 | 首个发布版本 |
 | **V0.94Beta** | 2026-08 | 插件接口（`GLT_addMenuItem` 关键字参数）、轻量化插件（`GLT_litePlugin`）、层级子菜单等 |
 | **V1.0.0** | 2026-12-18 | 原生 CIW 路径解析、r8 体验收口、菜单自动合并刷新与死代码清理 |
-| **V1.0.1** | 2026-12-18 | 当前版本：正式文档常青命名与 CHANGELOG 补全；r10 清除私人路径、`cmdPresets` 运行态不落盘、公开 API 返回值收口 |
+| **V1.0.1** | 2026-12-18 | 正式文档常青命名与 CHANGELOG 补全；r10 清除私人路径、`cmdPresets` 运行态不落盘、公开 API 返回值收口 |
+| **V1.1.0** | 2026-12-30 | 当前版本：声明式内置插件机制（默认全关、Page 1 动态启停、自动装配 `src/builtin_plugins/`） |
 
 ---
 
-> **GL_Tools V1.0.1** — 让 SKILL 脚本管理变得简单。
+> **GL_Tools V1.1.0** — 让 SKILL 脚本管理变得简单。
