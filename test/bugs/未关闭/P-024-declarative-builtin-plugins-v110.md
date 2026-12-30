@@ -1,8 +1,8 @@
 # P-024：声明式内置插件机制与首批 4 个内置插件整合（V1.1.0）
 
 - **编号**：P-024
-- **状态**：待复验
-- **当前责任人**：主测试
+- **状态**：待销卡
+- **当前责任人**：销卡侧
 - **目标版本**：`V1.1.0`
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-29-r11`
@@ -98,3 +98,14 @@
   - 版本升级 `V1.1.0`（主程序 + 4 个内置插件常量），README、CHANGELOG、用户手册、第三方插件开发指南、轻量化插件开发指南同步 `SPEC-2026-12-29-r11` 与 `src/builtin_plugins/`/`Built-in Plugins` 说明。
   - 新增 `test/tb/f_builtin_plugins_tb.il` 并扩展 `plugins_tb`、`f_window_lifecycle_tb`、`f_bootstrap_tb`；测试运行脚本加入第 21 个模块。验证（仅 IC618）：**1828 PASS / 0 FAIL**（26 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src`（24 files）/ `test/tb`（25 files）均 0 issues；`release/GL_Tools.il` 自动装配 20 core + 4 builtin 共 7792 行并同步。
   - Release 单文件冒烟：`GLT_init()` 后 `GLTv_builtinPlugins` 长度 4、`plugins` 菜单 0 项、`VBGLStatusHook` 未绑定、Page 1 动态字段 5 个；启用 Setup Manager + Debug Panel 后 active=2 且 `VBGLStatusHook='GLT_setupMgr_refresh`；关闭后 active=nil 且钩子清理。人工点击 E2E 场景待主测试在 IC618 上复核。
+
+## 5. 主测试复验记录（2026-12-30，IC618）
+
+- **最终产物**：`release/GL_Tools.il` 由 20 core + 4 `src/builtin_plugins/*.il` 自动装配，共 7792 行，SHA256 `d4c2e4c11ce1b010725ba1202e09c34dcc04bfdea0d27ec5cc4987751fa50796`；与源码重编一致，远端测试环境哈希一致。
+- **静态/洁净度审查**：`src/` 核心层无 4 个内置插件的 key/label 硬编码；旧 `src/plugins/` 目录已删除，仅保留 `src/builtin_plugins/` 下 4 个插件；`build.py` 自动按文件名升序打包，无插件名硬编码；`GLT_extract_connectivity` 插件默认输出路径不再依赖 `GLTi_*`；内置插件顶层仅 `GLT_registerBuiltinPlugin`，未发现补丁式兼容分支/死代码。活跃测试文档中仍存在 20 模块与旧 `src/plugins/*.il` 引用，已按洁净度要求另报 **P-025**，不影响本卡生产代码与 E2E 结论。
+- **零自启**：最终 release 零参 `GLT_init()` 后 `GLTv_builtinPlugins` 元数据为 4 项（Debug Panel / Extract Connectivity / Lib Swap A->B / Setup Manager），`GLTv_builtinActive=nil`、`GLTv_registry.menuItems.plugins=nil`、`VBGLStatusHook` 未绑定；Page 1 的 4 个动态勾选框默认全部 `nil`。
+- **Cancel 回滚**：人工勾选 `Debug Panel` + `Setup Manager` 后点击 Cancel，菜单与 hook 无新增；重新打开配置窗 4 个勾选框仍全部未勾选。
+- **启用与表单打开**：人工勾选全部 4 项并点击 OK 后，`GLTv_builtinActive` 记录 4 个插件及其菜单 id，CIW 菜单立即出现 Debug Panel / Extract / Tools 项；真实点击 Debug Panel、Extract Connectivity、Lib Swap A->B、Setup Manager 均成功打开对应表单（Setup Manager 启用后 `VBGLStatusHook=GLT_setupMgr_refresh`）。
+- **关闭清理**：取消勾选全部 4 项并点击 OK 后 `GLTv_builtinActive=nil`、`VBGLStatusHook=nil`，实际渲染的 CIW 菜单仅剩 `config`（内部空父节点不渲染）；磁盘配置 `builtinPlugins` 四项均为 `nil`。
+- **回归**：`tools/check_spec.py` PASS（`SPEC-2026-12-29-r11`）；`tools/ftp/lint.py src` 24 文件 0 issues，`test/tb` 25 文件 0 issues；IC618 全量 **21 个 TB 模块 1828 PASS / 0 FAIL**（26 个预期 CIW 错误）。
+- **版本/发布约束**：主程序与 4 个内置插件版本常量均为 `V1.1.0`，README / CHANGELOG / 三份正式手册已更新；未创建 `v1.1.0` tag（当前 tag 仅 `v1.0.0` / `v1.0.1`）。临时 `/tmp/p024*` 与 IC618 会话已清理；`git status` 干净。本卡转 `销卡侧`，待总设计独立复核后发 tag。
