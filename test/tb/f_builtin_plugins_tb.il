@@ -80,7 +80,7 @@ procedure(TB_bplDisableA()
 )
 procedure(TB_bplEnableB()
   TB_bplEnB = TB_bplEnB + 1
-  list("GLT_Menu_ext_TB_B1" "GLT_Menu_ext_TB_B2" 42 "bad")
+  list("GLT_Menu_ext_TB_B1" "GLT_Menu_ext_TB_B2" 42 'bad)
 )
 procedure(TB_bplDisableB()
   TB_bplDisB = TB_bplDisB + 1
