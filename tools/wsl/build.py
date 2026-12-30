@@ -17,6 +17,7 @@ build.py — GL_Tools 唯一装配源（一键构建 + 部署到 WSL）
 import os
 import sys
 import shutil
+import glob
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(BASE, "src")
@@ -43,11 +44,12 @@ ORDER = [
     ("backend/b_persistence.il", None),
     ("backend/b_cmd.il", None),
     ("frontend/f_widget_wrappers.il", None),
+    ("frontend/f_ext_interface.il", None),
+    ("frontend/f_builtin_plugins.il", None),
     ("frontend/f_basic_config.il", None),
     ("frontend/f_skill_management.il", None),
     ("frontend/f_cmd_management.il", None),
     ("frontend/f_menu.il", None),
-    ("frontend/f_ext_interface.il", None),
     ("frontend/f_lite_plugin.il", None),
     ("frontend/f_plugin_storage.il", None),
     ("frontend/f_window_lifecycle.il", None),
@@ -77,6 +79,15 @@ def assemble():
         parts.append(content)
         parts.append("\n")
 
+    builtin_paths = sorted(glob.glob(os.path.join(SRC, "builtin_plugins", "*.il")))
+    for path in builtin_paths:
+        rel_path = os.path.relpath(path, SRC).replace(os.sep, "/")
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read().rstrip("\n")
+        parts.append(f"\n;; ========== {rel_path} ==========\n")
+        parts.append(content)
+        parts.append("\n")
+
     result = "".join(parts).lstrip("\n")
     result = result.replace("\r\n", "\n").replace("\r", "\n")
     result += INIT_BLOCK
@@ -86,8 +97,8 @@ def assemble():
         f.write(result)
 
     lines = result.count("\n") + 1
-    files = len(ORDER)
-    print(f"[assemble] {files} files -> {RELEASE_FILE} ({lines} lines)")
+    files = len(ORDER) + len(builtin_paths)
+    print(f"[assemble] {len(ORDER)} core + {len(builtin_paths)} builtin files -> {RELEASE_FILE} ({lines} lines)")
     return RELEASE_FILE
 
 

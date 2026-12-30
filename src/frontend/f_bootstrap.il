@@ -2,7 +2,8 @@
 ;;
 ;; 职责：零参/可选路径初始化、加载通用配置、启动脚本与菜单
 ;; 依赖：b_persistence.il（GLTi_loadConfig）、b_script.il（GLTi_loadScripts）、
-;;       u_path.il（GLTi_pathSame）、f_cmd_management.il（GLTf_initCmdPresetsRuntime）
+;;       u_path.il（GLTi_pathSame）、f_cmd_management.il（GLTf_initCmdPresetsRuntime）、
+;;       f_builtin_plugins.il（GLTf_syncBuiltinPlugins）
 ;;       f_menu.il（GLTf_initSystemItems, GLTf_refreshCmdItems, GLTf_rebuildMenu）
 ;; 持有变量：GLTv_bootstrap
 
@@ -72,6 +73,7 @@ procedure(GLT_init(@optional configFilePath loaderFilePath)
     )
     GLTf_initSystemItems()
     GLTf_refreshCmdItems()
+    GLTf_syncBuiltinPlugins(GLTv_config)
     let((loadResult2 scripts)
       loadResult2 = GLTi_loadScripts(GLTi_assocGet('skillScripts GLTv_config) nil
         GLTi_assocGet('loadedPaths GLTv_registry))

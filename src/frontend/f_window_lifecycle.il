@@ -142,6 +142,7 @@ procedure(GLTf_createConfigForm()
         ?editable t ?enabled t
         ?modifyCallback 'GLTf_maxLogLinesFieldChangedCB) 30:275 320:30 120)
     )
+    page1Fields = append(page1Fields GLTf_builtinPluginsPageFields())
 
     ; === Page2: Skill Management ===
     page2Fields = list(
@@ -288,6 +289,7 @@ procedure(GLTf_fillConfigForm()
     GLTf_fieldSet('tabPage_Basic_Config 'maxLogLinesField
       sprintf(nil "%d" GLTi_assocGet('maxLogLines logSub)))
   )
+  GLTf_fillBuiltinPluginFields(GLTv_config)
   GLTf_sourceDirsReportFieldRefresh()
   GLTf_skillReportFieldRefresh()
   GLTf_fieldSet('tabPage_Skill_Management 'skillStatusLabel "")
@@ -322,6 +324,7 @@ procedure(GLTf_collectConfigData()
     config = GLTi_assocSet('skillSourceDirs if(listp(sources) then sources else nil) config)
     config = GLTi_assocSet('skillScripts if(listp(scripts) then scripts else nil) config)
     config = GLTi_assocSet('cmdPresets if(listp(presets) then presets else nil) config)
+    config = GLTi_assocSet('builtinPlugins GLTf_collectBuiltinPluginSettings() config)
     config
   )
 )
@@ -469,6 +472,7 @@ procedure(GLTf_submitCB(form)
 
         GLTf_skillReportFieldRefresh()
         GLTf_refreshCmdItems()
+        GLTf_syncBuiltinPlugins(GLTv_config)
         GLTf_rebuildMenu()
         GLTi_writeLog('INFO "Submit completed")
         when(hiIsForm(form) hiSetCallbackStatus(form t))
@@ -511,6 +515,7 @@ procedure(GLTf_defaultsCB(form)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdNameField "")
     GLTf_fieldSet('tabPage_CMD_Management 'cmdReminderCheck nil)
     GLTf_fieldSet('tabPage_CMD_Management 'cmdCommandField "")
+    GLTf_defaultsBuiltinPluginFields()
 
     GLTf_pathHintRefresh('tabPage_Basic_Config 'cacheDirHintLabel
       GLTf_fieldRead('tabPage_Basic_Config 'cacheDirField)
