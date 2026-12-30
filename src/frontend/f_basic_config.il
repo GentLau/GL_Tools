@@ -66,7 +66,7 @@ procedure(GLTf_builtinPluginsPageFields()
 
 ;; 回填内置插件勾选框：缺省未列出的一律 nil
 procedure(GLTf_fillBuiltinPluginFields(config)
-  let((configMap configEntry target))
+  let((configMap configEntry target)
     configMap = GLTf_builtinConfigMap(config)
     foreach(p GLTv_builtinPlugins
       when(listp(p)

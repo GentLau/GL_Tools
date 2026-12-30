@@ -285,6 +285,8 @@ procedure(TB_test_fourBuiltinsLifecycle()
   TB_assert(GLTi_strEqual(GLT_setupMgr_version "V1.1.0") "setup manager version loaded")
   TB_assert(eq(length(TB_bplNodes()) 0) "loading four builtins creates zero menus")
   TB_assert(not(boundp('VBGLStatusHook)) "VBGLStatusHook untouched before enable")
+  TB_assert(equal(length(GLTf_builtinPluginsPageFields()) 5)
+    "four builtins render Built-in Plugins frame plus four checkboxes")
 
   let((cfg nodes active)
     cfg = list(
