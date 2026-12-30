@@ -1,7 +1,7 @@
 # P-026：V1.1.0 首批内置插件精简为 2 个（Debug Panel + Setup Manager）
 
 - **编号**：P-026
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **目标版本**：`V1.1.0`
 - **优先级**：P1
@@ -60,3 +60,13 @@
 - **回归**：`python tools/check_spec.py` PASS；`tools/ftp/lint.py src` 24 文件 0 issues，`test/tb` 25 文件 0 issues；IC618 全量 **21 个 TB 模块 1831 PASS / 0 FAIL**（26 个预期 CIW 错误）；`TBS` 21 = 依赖矩阵 21。
 - **发布态冒烟**：`GLT_init()` 后 `GLTv_builtinPlugins` 元数据恰好为 2 项（`debugTools` / `setupManager`），`GLTv_builtinActive=nil`、插件菜单 0 项、`VBGLStatusHook` 未绑定、Page 1 动态字段 3 个；启用两者后 active=2、菜单注册与 `VBGLStatusHook=GLT_setupMgr_refresh` 正常，关闭后 active=nil、hook=nil；独立加载两个 `src/plugins/` 外部示例均自注册成功（Extract > connectivity、Tools > Lib Swap A->B）。
 - **文档/约束**：README 与三份正式手册明确 2 个内置插件与 `src/plugins/` 外部示例；README、手册、test/README、test/docs 相对链接共 23 条、0 失效；活跃文档无旧 4 插件或旧内置路径引用。未创建 `v1.1.0` tag（当前 tag 仅 `v1.0.0` / `v1.0.1`）；临时 `/tmp/p026*` 已清理；`git status` 干净。本卡转 `销卡侧`，推送 `main` 待总设计复核。
+
+## 5. 销卡记录（销卡侧 · 2026-12-30）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **核心零改动**：`git diff --name-only bea1559b -- src/frontend src/backend src/utils tools/wsl/build.py` 为空，核心代码与装配脚本未改；内置插件数量调整仅通过 `src/builtin_plugins/` 与 `src/plugins/` 文件迁移及重编完成。
+2. **目录与代码洁净度（一票否决项）**：`src/builtin_plugins/` 仅含 `GLT_debug_tools.il`、`GLT_setup_manager.il`；`src/plugins/` 仅含 `GLT_extract_connectivity.il`、`GLT_lib_swap.il`。两个外部示例已恢复文件末尾独立 `GLT_addMenuItem` / `GLT_litePlugin` 自注册，无 `GLT_registerBuiltinPlugin`、`enable`/`disable` 内置残留；两个内置插件顶层仅调用 `GLT_registerBuiltinPlugin`；extract 仍无 `GLTi_*` 依赖。未发现补丁式兼容分支或旧内置路径残留。
+3. **产物与回归**：`release/GL_Tools.il` 自动装配为 20 个核心文件 + 2 个内置插件，当前按源码重算与产物一致（构建计数 7256 行，SHA256 `017d522d…ffaa`）；复核 21 个模块日志按 `[PASS]` 行合计 **1831 PASS / 0 FAIL**，26 条 CIW 错误均为预期；`lint.py src`（24 文件）/ `test/tb`（25 文件）0 告警；`python tools/check_spec.py` PASS（52 条相对链接、27 处跨文档引用）。
+4. **文档与约束**：README、`report/CHANGELOG.md`（V1.1.0 章节）、用户手册、两份插件指南及 `test/README.md`、`test/docs/tb_dependency_matrix.md` 已同步 2 个内置插件与 `src/plugins/` 外部示例说明；`TBS` 21 项与依赖矩阵 21 行一致，活跃文档相对链接 23 条、0 失效；版本保持 `V1.1.0`，未创建 `v1.1.0` tag（当前仅 `v1.0.0` / `v1.0.1`）。发布态冒烟按主测试 IC618 复验记录通过（2 个内置插件默认关闭/启停闭环、2 个外部示例独立自注册）。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
