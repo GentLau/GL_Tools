@@ -156,7 +156,7 @@ procedure(GLTf_createConfigForm()
       list(hiCreateButton(?name 'removeSourceButton ?buttonText "Remove Source"
         ?callback 'GLTf_removeSourceButtonCB) 140:75 120:30)
       list(hiCreateReportField(?name 'sourceDirsReportField
-        ?headers '(("Scan" 40 left string t) ("Source Dir" 480 left string t))
+        ?headers '(("Scan" 40 left string nil) ("Source Dir" 480 left string nil))
         ?selectMode 'extended
         ?callback 'GLTf_sourceDirsReportFieldSelectionCB
         ?doubleClickCB 'GLTf_sourceDirsReportFieldDoubleClickCB) 30:110 610:110)
@@ -173,7 +173,7 @@ procedure(GLTf_createConfigForm()
       list(hiCreateButton(?name 'removeScriptButton ?buttonText "Remove Script"
         ?callback 'GLTf_removeScriptButtonCB) 140:355 120:30)
       list(hiCreateReportField(?name 'skillReportField
-        ?headers '(("Use" 40 left string t) ("Name" 140 left string t) ("Status" 80 left string t) ("Path" 280 left string t))
+        ?headers '(("Use" 40 left string nil) ("Name" 140 left string nil) ("Status" 80 left string nil) ("Path" 280 left string nil))
         ?selectMode 'extended
         ?callback 'GLTf_skillReportFieldSelectionCB
         ?doubleClickCB 'GLTf_skillReportFieldDoubleClickCB) 30:390 610:180)
@@ -223,8 +223,8 @@ procedure(GLTf_createConfigForm()
       list(hiCreateButton(?name 'cmdTransferButton ?buttonText "Move to Skill"
         ?callback 'GLTf_cmdTransferButtonCB) 540:610 120:30)
       list(hiCreateReportField(?name 'cmdPresetsReportField
-        ?headers '(("Menu" 55 left string t) ("Src" 45 left string t) ("Name" 130 left string t)
-                   ("Path" 225 left string t) ("Cnt" 45 left int t) ("Modified" 115 left string t) ("Rem" 35 left string t))
+        ?headers '(("Menu" 55 left string nil) ("Src" 45 left string nil) ("Name" 130 left string nil)
+                   ("Path" 225 left string nil) ("Cnt" 45 left int nil) ("Modified" 115 left string nil) ("Rem" 35 left string nil))
         ?selectMode 'extended
         ?callback 'GLTf_cmdPresetsReportFieldSelectionCB
         ?doubleClickCB 'GLTf_cmdPresetsReportFieldDoubleClickCB) 30:440 680:155)

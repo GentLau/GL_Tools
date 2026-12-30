@@ -741,6 +741,36 @@ procedure(TB_test_builtinConfigWindowFlow()
   TB_report("f_window_lifecycle(builtin plugins)")
 )
 
+procedure(TB_assertReportHeadersNotSortable(headers label expectedColumns)
+  TB_assert(equal(length(headers) expectedColumns)
+    sprintf(nil "%s header column count" label))
+  foreach(h headers
+    TB_assert(eq(nth(4 h) nil)
+      sprintf(nil "%s column sortable=nil: %L" label car(h)))
+  )
+)
+
+procedure(TB_test_reportHeadersNotSortable()
+  printf("\n=== Core report headers non-sortable ===\n")
+  TB_reset()
+  GLTv_builtinPlugins = nil
+  GLTv_builtinActive = nil
+  GLTv_windowForm = nil
+  GLTf_createConfigForm()
+  TB_assert(neq(GLTv_windowForm nil) "config form created for header inspection")
+  TB_assertReportHeadersNotSortable(
+    GLTv_windowForm->configTab->tabPage_Skill_Management->sourceDirsReportField->headers
+    "sourceDirsReportField" 2)
+  TB_assertReportHeadersNotSortable(
+    GLTv_windowForm->configTab->tabPage_Skill_Management->skillReportField->headers
+    "skillReportField" 4)
+  TB_assertReportHeadersNotSortable(
+    GLTv_windowForm->configTab->tabPage_CMD_Management->cmdPresetsReportField->headers
+    "cmdPresetsReportField" 7)
+  GLTv_windowForm = nil
+  TB_report("f_window_lifecycle(report headers non-sortable)")
+)
+
 procedure(TB_run_window_lifecycle()
   printf("\n########## f_window_lifecycle tests ##########\n")
   TB_test_mergeCmdPresets()
@@ -756,6 +786,7 @@ procedure(TB_run_window_lifecycle()
   TB_test_cancelPreservesRuntimeState()
   TB_test_removeReaddPreservesFile()
   TB_test_builtinConfigWindowFlow()
+  TB_test_reportHeadersNotSortable()
   TB_report("f_window_lifecycle")
 )
 
