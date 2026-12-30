@@ -1,8 +1,8 @@
 # P-025：P-024 后活跃测试文档仍写 20 模块并残留旧 `src/plugins/` 引用
 
 - **编号**：P-025
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **优先级**：P2
 - **关联 Spec**：`SPEC-2026-12-29-r11`（`P-024` 文档/测试同步范围）
 - **开发铁律**：活跃文档必须与当前代码、测试清单和目录结构一致；迁移后不得残留旧路径或旧模块数。
@@ -36,3 +36,7 @@
 ## 4. 流转记录
 
 - **2026-12-30（主测试 / P-024 复验）**：在 P-024 的代码洁净度审查中发现，已报卡；功能/21 模块 TB/IC618 E2E 均通过，此问题仅影响活跃测试文档准确性，待主设计修复后由销卡侧归档。
+- **2026-12-30（主设计）**：活跃测试文档已同步并交 `主测试` 复核：
+  - `test/README.md`：模块数 20 → 21；移除不存在的 `tb/plugins/` 目录描述。
+  - `test/docs/tb_dependency_matrix.md`：顶部模块数 20 → 21；Frontend 分组 11 → 12，新增 `f_builtin_plugins_tb` 行并列出其 `f_builtin_plugins` / `f_basic_config` / 4 个 `src/builtin_plugins/*.il` 等实际依赖；`plugins_tb` 的旧 `src/plugins/*.il` 改为实际加载的 3 个 `src/builtin_plugins/` 文件并补齐 `b_persistence`、`f_plugin_storage`、`f_builtin_plugins` 等依赖；同步修正 `f_window_lifecycle_tb`、`f_bootstrap_tb` 依赖，更新“内置插件由 plugins_tb 单独覆盖”的过时说明。
+  - 校验：`tools/wsl/_run20_ssh.sh` 的 `TBS` 21 个模块与矩阵 21 行完全一致（无缺失/多余）；`test/README.md` 与 `test/docs/` 无“当前 20 个模块”“当前主测试模块 20 个”或 `src/plugins` 残留；相关相对链接 0 断链；本次仅文档变更，不涉及源码与 TB，故沿用 P-024 的 IC618 21 模块全量通过结果。
