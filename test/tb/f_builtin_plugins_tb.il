@@ -280,6 +280,7 @@ procedure(TB_test_fourBuiltinsLifecycle()
   loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_lib_swap.il"))
   loadi(strcat(GLT_tb_envRoot "/src/builtin_plugins/GLT_setup_manager.il"))
   TB_assert(eq(length(GLTv_builtinPlugins) 4) "four builtin plugins registered")
+  TB_assert(GLTi_strEqual(GLT_setupMgr_version "V1.1.0") "setup manager version loaded")
   TB_assert(eq(length(TB_bplNodes()) 0) "loading four builtins creates zero menus")
   TB_assert(not(boundp('VBGLStatusHook)) "VBGLStatusHook untouched before enable")
 

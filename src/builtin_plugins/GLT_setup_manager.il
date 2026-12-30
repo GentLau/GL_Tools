@@ -65,6 +65,7 @@
 ;; ==============================================================================
 
 GLT_setupMgr_form = nil
+GLT_setupMgr_version = "V1.1.0"
 GLT_setupMgr_identityLabel = nil
 GLT_setupMgr_stateLabel = nil
 GLT_setupMgr_factsLabel = nil
@@ -1677,4 +1678,3 @@ GLT_registerBuiltinPlugin(
   'GLT_setupMgr_enable
   'GLT_setupMgr_disable
 )
-
