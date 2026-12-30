@@ -4,15 +4,9 @@
 ;; 依赖：u_string.il、u_list_assoc.il、b_log.il、f_ext_interface.il（GLT_removeMenuItem）
 ;; 持有数据：GLTv_builtinPlugins、GLTv_builtinActive（由 f_globals 声明）
 
-;; 生成 Page 1 动态勾选框的稳定字段符号
-procedure(GLTf_builtinPluginFieldSym(key)
-  stringToSymbol(sprintf(nil "builtinPlugin_%s" key))
-)
-
 ;; 公开 API：登记内置插件元数据；只登记，绝不启动、改菜单或写盘
 procedure(GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)
   prog((entry result existing)
-    unless(boundp('GLTv_builtinPlugins) GLTv_builtinPlugins = nil)
     unless(key && symbolp(key)
       return(list(nil "key must be a non-empty symbol"))
     )
@@ -94,7 +88,6 @@ procedure(GLTf_syncBuiltinPlugins(config)
   let((newActive activeEntry target label key enableFn disableFn
        ran result)
     newActive = nil
-    unless(boundp('GLTv_builtinActive) GLTv_builtinActive = nil)
     foreach(p GLTv_builtinPlugins
       when(listp(p)
         key = GLTi_assocGet('key p)

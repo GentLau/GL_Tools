@@ -1,9 +1,9 @@
 ;; GLT_extract_connectivity.il — GL_Tools 插件：原理图连接关系提取
 ;;
-;; 菜单路径: Extract > connectivity
+;; 类型: 声明式内置插件；加载只登记元数据，不自动挂菜单
+;; 启用: Basic Config → Built-in Plugins → Extract Connectivity
 ;; 功能: 弹出配置窗口 → 选择 Schematic → 提取连接关系 → 输出紧凑文本文件
-;; 依赖: GL_Tools 已加载 (提供 GLT_addMenuItem)
-;; 用法: load "GLT_extract_connectivity.il"
+;; 依赖: GL_Tools 已加载 (提供公开菜单与缓存 API)
 ;;
 ;; 输出格式 (OCR友好):
 ;;   M <moduleName>

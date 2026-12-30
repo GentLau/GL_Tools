@@ -1,6 +1,6 @@
 ;; f_basic_config.il — Page1 Basic Config 控件回调与校验
 ;;
-;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il、f_widget_wrappers.il
+;; 依赖：u_string.il、u_path.il、b_file_io.il、b_log.il、f_widget_wrappers.il、f_builtin_plugins.il
 ;; 持有数据：GLTv_config.cacheDir、GLTv_config.logConfig
 
 procedure(GLTf_cacheDirDefault()
@@ -20,6 +20,11 @@ procedure(GLTf_logFilePathEffective()
     normalized = GLTi_pathNormalizeFile(value)
     if(normalized then normalized else "./GLT.log")
   )
+)
+
+;; 生成 Page 1 动态勾选框的稳定字段符号（仅供 UI 层使用）
+procedure(GLTf_builtinPluginFieldSym(key)
+  stringToSymbol(sprintf(nil "builtinPlugin_%s" key))
 )
 
 ;; Page 1 底部动态 Built-in Plugins 字段（完全由 GLTv_builtinPlugins 元数据生成）

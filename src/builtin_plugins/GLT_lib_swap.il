@@ -1,10 +1,10 @@
 ;; GLT_lib_swap.il — GL_Tools 插件：原理图器件库替换 (Lib A -> Lib B)
 ;;
-;; 菜单路径: Tools > Lib Swap A->B
+;; 类型: 声明式内置插件；加载只登记元数据，不自动挂菜单
+;; 菜单路径: Tools > Lib Swap A->B（启用后）
 ;; 功能: 将所选 cellView 中所有引用库 A 的 instance 直接替换 master
 ;;       为库 B 中同名同视图的 cell，并保存。
 ;; 依赖: GL_Tools 已加载 (提供 GLT_litePlugin)
-;; 用法: load "GLT_lib_swap.il"
 
 GLT_libSwap_version = "V1.1.0"
 

@@ -4,7 +4,8 @@
 ;; 依赖：u_string.il（GLTi_strEqual）, u_path.il（路径规范化）, u_list_assoc.il（深拷贝）
 ;;       b_persistence.il（GLTi_loadConfig, GLTi_saveConfig）, b_file_io.il（GLTi_deleteCmdFile）
 ;;       b_script.il（GLTi_loadScripts）
-;;       f_basic_config.il, f_skill_management.il, f_cmd_management.il, f_menu.il
+;;       f_basic_config.il, f_skill_management.il, f_cmd_management.il, f_menu.il,
+;;       f_builtin_plugins.il（GLTf_syncBuiltinPlugins）
 ;; 持有变量：GLTv_windowForm, GLTv_doneInProgress
 
 ;; 按 (name, path) 键用旧 cmdPresets 的运行期字段覆盖新列表

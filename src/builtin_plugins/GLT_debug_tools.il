@@ -1,8 +1,7 @@
 ;; GLT_debug_tools.il — GL_Tools 插件：全局变量查看器 + Debug开关
 ;;
-;; 菜单路径: debug panel
-;; 依赖: GL_Tools 已加载
-;; 用法: load "GLT_debug_tools.il"
+;; 类型: 声明式内置插件；加载只登记元数据，不自动挂菜单
+;; 启用: Basic Config → Built-in Plugins → Debug Panel
 
 GLT_debugTools_form = nil
 GLT_debugTools_version = "V1.1.0"
