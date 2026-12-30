@@ -1,7 +1,7 @@
 # GL_Tools
 
 > 面向 Cadence Virtuoso IC6.1.8 的单文件 SKILL 工具箱与插件底座  
-> 当前版本：**V1.0.1** | 规范基线：`SPEC-2026-12-18-r10`
+> 当前版本：**V1.1.0** | 规范基线：`SPEC-2026-12-29-r11`
 
 模拟与版图工程师的 `.cdsinit` 往往越积越乱：几十个 `.il` 脚本靠手敲 `load()`，常用命令靠翻历史记录复制粘贴，想给自己的小脚本挂个菜单还得啃几百行 Cadence HI 表单代码。
 
@@ -62,6 +62,10 @@ GLT_litePlugin(
 
 需要更复杂的自定义界面时，框架同样提供完整的菜单树注册 API（`GLT_addMenuItem` / `GLT_removeMenuItem`）、临时缓存目录（`GLT_getCacheDir`）以及独立落盘的轻量键值注册表（`GLT_regGet` / `GLT_regSet`）。
 
+### 4. 声明式内置插件（随单文件分发，默认全关）
+
+`src/builtin_plugins/*.il` 会自动打包进单文件 `release/GL_Tools.il`，加载时**只登记元数据、不自动挂菜单**。用户在 **Basic Config → Built-in Plugins** 中按需勾选，窗口级 `OK`/`Apply` 才按差量调用插件的 `enableFn`/`disableFn` 并同步 CIW 菜单；`Cancel` 完整回滚、`Defaults` 全关。首批内置项为 Debug Panel、Extract Connectivity、Lib Swap A->B 与 Setup Manager。新增或更新内置插件只需放入该目录并重编，核心代码零硬编码。
+
 ![Page 1 — Basic Config](spec/design-concepts/assets/page1-basic-config.png)
 
 ## 工程克制与设计原则
@@ -94,10 +98,10 @@ GL_Tools/
 │   ├── frontend/             # 启动、三页配置窗、CIW 菜单、插件扩展与存储接口
 │   ├── backend/              # 文件 I/O、通用 KV 持久化、脚本/CMD 执行、双通道日志
 │   ├── utils/                # 字符串、路径、关联表纯工具原语
-│   └── plugins/              # 内置示例插件（connectivity 提取、诊断面板、库替换）
+│   └── builtin_plugins/      # 声明式内置插件（默认关闭，自动打包）
 ├── spec/design-concepts/     # 4 份 Normative 设计规范与实机视觉基线截图
 ├── report/                   # 用户手册、插件开发指南与 CHANGELOG
-├── test/                     # 20 个 SKILL 单元测试模块（IC618 全量回归）与问题卡归档
+├── test/                     # 21 个 SKILL 单元测试模块（IC618 全量回归）与问题卡归档
 └── tools/                    # 单文件构建、静态 lint 与 Spec 校验脚本
 ```
 
