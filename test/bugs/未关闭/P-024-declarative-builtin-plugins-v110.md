@@ -1,8 +1,8 @@
 # P-024：声明式内置插件机制与首批 4 个内置插件整合（V1.1.0）
 
 - **编号**：P-024
-- **状态**：待处理
-- **当前责任人**：主设计
+- **状态**：待复验
+- **当前责任人**：主测试
 - **目标版本**：`V1.1.0`
 - **优先级**：P1
 - **关联 Spec**：`SPEC-2026-12-29-r11`
@@ -85,3 +85,16 @@
    - 勾选 `Debug Panel` + `Setup Manager` 等后点 `OK`，CIW 菜单立即出现对应项且点击可正常打开表单；
    - 取消勾选后点 `OK`，对应菜单项从 CIW 菜单干净消失；
 5. 推送 `main` 并归档本卡，**暂不自行打 `v1.1.0` tag**，等待总设计独立复核。
+
+---
+
+## 4. 流转记录
+
+- **2026-12-30（总指挥 / Spec 设计）**：随 `SPEC-2026-12-29-r11` 建卡指派 `主设计`；完成声明式内置插件与发布物同步后交 `主测试`。
+- **2026-12-30（主设计）**：r11 改造完成并交 `主测试`（仅 IC618，未自行打 `v1.1.0` tag）：
+  - 新增 `f_builtin_plugins.il`：公开 `GLT_registerBuiltinPlugin`、配置映射、`errset` 隔离的声明式差量同步；`f_globals` 声明 `GLTv_builtinPlugins` / `GLTv_builtinActive`；`GLT_init` 与窗口 Submit 均在 `GLTf_rebuildMenu` 前同步内置插件。
+  - Basic Config 页新增完全由元数据驱动的 `Built-in Plugins` 两列紧凑勾选组：填表回填、Defaults 全关、Cancel 回滚、Submit 采集 `builtinPlugins` 并差量同步菜单；核心 UI 无任何内置插件硬编码。
+  - `tools/wsl/build.py` 自动按文件名升序打包 `src/builtin_plugins/*.il`；`src/plugins/` 旧目录删除，3 个既有插件迁移至 `src/builtin_plugins/`；Debug Panel、Extract Connectivity、Lib Swap A->B、Setup Manager 均改为 `enableFn` + 结尾 `GLT_registerBuiltinPlugin` 登记，加载零菜单、零钩子、零刷屏；extract 默认输出路径去除内部 `GLTi_*` 依赖。
+  - 版本升级 `V1.1.0`（主程序 + 4 个内置插件常量），README、CHANGELOG、用户手册、第三方插件开发指南、轻量化插件开发指南同步 `SPEC-2026-12-29-r11` 与 `src/builtin_plugins/`/`Built-in Plugins` 说明。
+  - 新增 `test/tb/f_builtin_plugins_tb.il` 并扩展 `plugins_tb`、`f_window_lifecycle_tb`、`f_bootstrap_tb`；测试运行脚本加入第 21 个模块。验证（仅 IC618）：**1828 PASS / 0 FAIL**（26 个预期 CIW 错误）；`tools/check_spec.py` 通过；`tools/ftp/lint.py src`（24 files）/ `test/tb`（25 files）均 0 issues；`release/GL_Tools.il` 自动装配 20 core + 4 builtin 共 7792 行并同步。
+  - Release 单文件冒烟：`GLT_init()` 后 `GLTv_builtinPlugins` 长度 4、`plugins` 菜单 0 项、`VBGLStatusHook` 未绑定、Page 1 动态字段 5 个；启用 Setup Manager + Debug Panel 后 active=2 且 `VBGLStatusHook='GLT_setupMgr_refresh`；关闭后 active=nil 且钩子清理。人工点击 E2E 场景待主测试在 IC618 上复核。
