@@ -647,6 +647,100 @@ procedure(TB_test_removeReaddPreservesFile()
   TB_report("f_window_lifecycle(remove-readd-submit)")
 )
 
+TB_winBuiltinEnA = 0
+TB_winBuiltinDisA = 0
+TB_winBuiltinEnB = 0
+procedure(TB_winBuiltinEnableA()
+  TB_winBuiltinEnA = TB_winBuiltinEnA + 1
+  "GLT_Menu_ext_TB_WIN_A"
+)
+procedure(TB_winBuiltinDisableA()
+  TB_winBuiltinDisA = TB_winBuiltinDisA + 1
+  t
+)
+procedure(TB_winBuiltinEnableB()
+  TB_winBuiltinEnB = TB_winBuiltinEnB + 1
+  list("GLT_Menu_ext_TB_WIN_B")
+)
+
+procedure(TB_test_builtinConfigWindowFlow()
+  printf("\n=== Built-in Plugins config window flow ===\n")
+  TB_reset()
+  TB_reset_lifecycle_flags()
+  TB_winBuiltinEnA = 0
+  TB_winBuiltinDisA = 0
+  TB_winBuiltinEnB = 0
+  TB_builtinPluginFieldValues = makeTable("TB_builtinPluginFieldValues" nil)
+  GLTv_builtinPlugins = list(
+    list(list('key 'winA) list('label "Win A") list('enableFn 'TB_winBuiltinEnableA)
+      list('disableFn 'TB_winBuiltinDisableA))
+    list(list('key 'winB) list('label "Win B") list('enableFn 'TB_winBuiltinEnableB)
+      list('disableFn nil))
+  )
+  GLTv_builtinActive = nil
+  let((config fA fB cfgPath loadResult saved)
+    config = append(TB_baseConfig() list(
+      list('builtinPlugins list(list('winA t) list('winB nil)))
+    ))
+    GLTv_bootstrap = list(list('configFilePath "/cfg/test.cfg"))
+    GLTv_config = config
+    fA = GLTf_builtinPluginFieldSym('winA)
+    fB = GLTf_builtinPluginFieldSym('winB)
+    GLTf_fillConfigForm()
+    TB_assert(GLTf_fieldRead('tabPage_Basic_Config fA) "fill winA t")
+    TB_assert(not(GLTf_fieldRead('tabPage_Basic_Config fB)) "fill winB nil")
+
+    GLTf_defaultsCB(nil)
+    TB_assert(not(GLTf_fieldRead('tabPage_Basic_Config fA)) "defaults clears winA checkbox")
+    TB_assert(not(GLTf_fieldRead('tabPage_Basic_Config fB)) "defaults clears winB checkbox")
+    TB_assert(equal(GLTi_assocGet('builtinPlugins GLTv_config)
+      list(list('winA t) list('winB nil))) "defaults leaves memory config unchanged")
+    TB_assert(eq(GLTv_builtinActive nil) "defaults does not activate plugins")
+
+    ; Cancel rolls back window draft without changing active plugins
+    GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
+    GLTf_fieldSet('tabPage_Basic_Config fA nil)
+    GLTf_fieldSet('tabPage_Basic_Config fB t)
+    GLTf_cancelCB('TB_fakeForm)
+    TB_assert(equal(GLTi_assocGet('builtinPlugins GLTv_config)
+      list(list('winA t) list('winB nil))) "cancel restores builtin snapshot")
+    TB_assert(eq(GLTv_builtinActive nil) "cancel keeps active state")
+    TB_assert(equal(TB_winBuiltinEnA 0) "cancel does not call enableFn")
+
+    ; Submit/Apply: enable winA, save builtinPlugins, then switch to winB
+    cfgPath = strcat(GLT_tb_envRoot "/temp/tb_lifecycle_builtin.cfg")
+    when(isFile(cfgPath) deleteFile(cfgPath))
+    GLTv_bootstrap = list(list('configFilePath cfgPath))
+    GLTv_config = append(TB_baseConfig() list(
+      list('builtinPlugins list(list('winA t) list('winB nil)))
+    ))
+    GLTv_configSnapshot = GLTi_deepCopy(GLTv_config)
+    GLTf_fieldSet('tabPage_Basic_Config fA t)
+    GLTf_fieldSet('tabPage_Basic_Config fB nil)
+    GLTf_submitCB('TB_fakeForm)
+    TB_assert(equal(TB_winBuiltinEnA 1) "Submit enableFn called once")
+    TB_assert(eq(GLTv_builtinActive list(list('winA list("GLT_Menu_ext_TB_WIN_A"))))
+      "Submit activates winA")
+    loadResult = GLTi_loadConfig(cfgPath)
+    saved = caddr(loadResult)
+    TB_assert(equal(GLTi_assocGet('builtinPlugins saved)
+      list(list('winA t) list('winB nil))) "Submit persists builtinPlugins")
+
+    GLTf_fieldSet('tabPage_Basic_Config fA nil)
+    GLTf_fieldSet('tabPage_Basic_Config fB t)
+    GLTf_submitCB('TB_fakeForm)
+    TB_assert(equal(TB_winBuiltinDisA 1) "Apply disableFn called for winA")
+    TB_assert(equal(TB_winBuiltinEnB 1) "Apply enableFn called for winB")
+    TB_assert(eq(GLTv_builtinActive list(list('winB list("GLT_Menu_ext_TB_WIN_B"))))
+      "Apply swaps active builtin")
+    TB_assert(eq(GLTv_builtinActive nil) "no stale active entry")
+    when(isFile(cfgPath) deleteFile(cfgPath))
+  )
+  GLTv_builtinPlugins = nil
+  GLTv_builtinActive = nil
+  TB_report("f_window_lifecycle(builtin plugins)")
+)
+
 procedure(TB_run_window_lifecycle()
   printf("\n########## f_window_lifecycle tests ##########\n")
   TB_test_mergeCmdPresets()
@@ -661,6 +755,7 @@ procedure(TB_run_window_lifecycle()
   TB_test_cancelCB()
   TB_test_cancelPreservesRuntimeState()
   TB_test_removeReaddPreservesFile()
+  TB_test_builtinConfigWindowFlow()
   TB_report("f_window_lifecycle")
 )
 
