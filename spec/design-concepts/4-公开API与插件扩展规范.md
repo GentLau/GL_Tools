@@ -1,8 +1,8 @@
 # 公开 API 与插件扩展规范
 
-> 版本：v1.9
-> 日期：2026-12-18
-> Supersedes：`v1.8`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
+> 版本：v1.10
+> 日期：2026-12-29
+> Supersedes：`v1.9`；旧稿 `m_06_interface_spec.md`、`插件接口开发.md`、`轻量化注册方式设计方案.md`、`统一注册节点函数设计方案.md`
 > 状态：Normative（全部核心公开 `GLT_*` API、层次化菜单模型、冲突裁决、`GLT_litePlugin`、轻量化数据注册表与插件缓存目录接口唯一口径）
 > 范围：定义 GL_Tools 面向用户脚本与第三方插件的全部对外稳定契约，不锁死内部辅助函数与缓存变量名；整体架构与诊断例外见[整体架构 §2](1-整体架构与分层契约.md)，CIW 菜单拼装与重建触发点见[前端 §6](2-前端UI与交互契约.md)，持久化格式见[后端 §3](3-后端接口与持久化格式.md)。
 
@@ -16,6 +16,7 @@
 | `GLT_addMenuItem(label @key (callback ...) (type 'item) (parent "/") (id nil))` | `(ok info id)` | 向 `plugins` 栏注册菜单项（`'item`）或分隔线（`'separator`），返回最终节点 `id` |
 | `GLT_removeMenuItem(id)` | `(ok info)` | 按 `id` 精确删除扩展节点（删除 `submenu` 时级联清理子树，并失效关联轻量插件表单缓存）；成功返回 `(t "")`，拒绝返回 `(nil "<reason>")` |
 | `GLT_litePlugin(label funcName paramSpecs @optional parent)` | `(ok info id)` | 轻量化插件注册：按参数声明自动生成交互表单并在点击 `Run` 时调用 `funcName` |
+| `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` | `(ok info)` | 声明式内置插件登记：仅记录元数据，绝不自动启动；启停由配置开关统一调度（见 §6） |
 | `GLT_getCacheDir()` | string 或 `nil` | 获取已绝对路径化且带尾随 `/` 的插件共享临时缓存目录（不存在时自动创建，见 §5） |
 | `GLT_regGet(key @optional default)` | 值或 `default` | 轻量化数据注册表读取（见 §5） |
 | `GLT_regSet(key value)` | `(ok info)` | 轻量化数据注册表写入并即时落盘（见 §5） |
@@ -88,7 +89,7 @@
 ## 4. 插件命名空间与加载生命周期
 
 - **命名空间区分**：第三方与内置示例插件函数应使用 `GLT_<模块名>_<函数名>`（如 `GLT_libSwap_run`），严禁覆盖 §1 核心公开 API 符号。
-- **加载路径边界**：单文件核心装配体不包含可选插件目录；`GLT_init` 仅自动加载配置中已登记在 `skillScripts` 且启用的脚本，放置于源目录中的插件经 `Scan & Add` 进入清单并加载后完成自注册。
+- **加载路径边界**：`src/builtin_plugins/` 下的声明式内置插件随构建自动打包进单文件装配体，但加载时不自启，仅当用户在 `builtinPlugins` 配置中显式启用后才激活；外部第三方插件仍经 `skillScripts` 或 CIW 动态加载并自注册。
 - **权限隔离**：常规插件仅允许使用 §1 核心公开 API；系统内置诊断面板遵循[整体架构 §2](1-整体架构与分层契约.md)声明的受控只读诊断例外。
 
 ## 5. 插件数据与缓存接口契约（唯一 Owner）
@@ -114,3 +115,19 @@ GL_Tools 为插件提供两类职责正交的存储能力，均与菜单节点 `
 | `GLT_regSet(key value)` | 校验 `key` 合法且不以 `"GLT/"` 开头（框架内部调用除外）、`value` 满足[后端 §3.5](3-后端接口与持久化格式.md)可序列化白名单后，更新内存并**即时落盘**；成功返回 `(t "")`，拒绝或写盘失败返回 `(nil "<reason>")` |
 | `GLT_regRemove(key)` | 删除指定 `key` 并**即时落盘**（目标键不存在时幂等成功，返回 `(t "")`）；非法键、保留前缀或写盘失败返回 `(nil "<reason>")` |
 | `GLT_regKeys(@optional prefix)` | 返回当前全部键名列表（无条目返回 `nil`）；传入非空字符串 `prefix` 时仅返回以该前缀开头的键名列表 |
+
+## 6. 声明式内置插件契约（`GLT_registerBuiltinPlugin`）
+
+面向随单文件装配体一并分发、由用户在配置窗按需开关的内置插件，遵循**“目录即打包、声明即注册、默认全关闭、核心零硬编码”**原则：
+
+1. **目录与自动装配**：内置插件存放于 `src/builtin_plugins/*.il`，由构建脚本按文件名顺序自动拼入单文件装配体尾部；新增、更新或移除内置插件**无需修改核心源码或 UI 代码**。
+2. **零自启红线**：内置插件文件顶层**严禁**直接调用 `GLT_addMenuItem`、`GLT_litePlugin`、读取磁盘配置或挂载运行期钩子；文件末尾仅允许调用一次 `GLT_registerBuiltinPlugin(key label enableFn @optional disableFn)` 登记元数据。
+3. **参数与回调契约**：
+   - `key`：非空 `symbol`（如 `'debugTools`、`'setupManager`），作为 `builtinPlugins` 持久化配置中的唯一键；重复登记同 `key` 时原位覆盖元数据（幂等）；
+   - `label`：非空字符串，作为 `Basic Config → Built-in Plugins` 勾选框显示标签；
+   - `enableFn`：零参可调用函数符号，在插件从关闭切为开启（或 `GLT_init` 读到配置为 `t`）时调用；负责注册菜单及初始化，并返回所注册的菜单 `id`（单个字符串或 `id` 列表，无菜单可返回 `nil`）；
+   - `disableFn`（可选）：零参可调用函数符号，在插件从开启切为关闭时调用，用于清理额外运行期钩子或状态；无论是否提供 `disableFn`，框架都会自动对 `enableFn` 返回的全部菜单 `id` 调用 `GLT_removeMenuItem` 完成菜单卸载。
+4. **差量同步与错误隔离**：
+   - 全部内置插件默认关闭（`nil`）；
+   - 启用/停用回调均须在 `errset` 保护下执行，单个内置插件启停异常时记录 `ERROR` 日志，不得阻断 `GLT_init` 或窗口 Submit 主流程；
+   - 状态未变化的已启用插件在重复 Submit 时不得重复调用 `enableFn`。

@@ -1,8 +1,8 @@
 # GL_Tools Spec
 
-- **Release ID**：`SPEC-2026-12-18-r10`
-- **日期**：2026-12-18
-- **Normative 内容哈希**：`578e3b457ce44dc6e43f04e7a6195e615cbfad43e04d2ace39a0df6c08bd5b05`
+- **Release ID**：`SPEC-2026-12-29-r11`
+- **日期**：2026-12-29
+- **Normative 内容哈希**：`b859f0f4ec72cf1da55d224a3e1ea65b328a782687b12918a63b0df33604eef2`
 
 > 状态：Normative 导航索引（已收敛为 4 份纯设计概念基线，不含测试规范）
 > 结构：`design-concepts/`（现行规范基线）与 `research/`（调研背景，不作现行规范）；测试文档与问题卡归 [`../test/`](../test/README.md)。
