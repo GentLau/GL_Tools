@@ -1,7 +1,7 @@
 # P-024：声明式内置插件机制与首批 4 个内置插件整合（V1.1.0）
 
 - **编号**：P-024
-- **状态**：待销卡
+- **状态**：已关闭
 - **当前责任人**：销卡侧
 - **目标版本**：`V1.1.0`
 - **优先级**：P1
@@ -109,3 +109,13 @@
 - **关闭清理**：取消勾选全部 4 项并点击 OK 后 `GLTv_builtinActive=nil`、`VBGLStatusHook=nil`，实际渲染的 CIW 菜单仅剩 `config`（内部空父节点不渲染）；磁盘配置 `builtinPlugins` 四项均为 `nil`。
 - **回归**：`tools/check_spec.py` PASS（`SPEC-2026-12-29-r11`）；`tools/ftp/lint.py src` 24 文件 0 issues，`test/tb` 25 文件 0 issues；IC618 全量 **21 个 TB 模块 1828 PASS / 0 FAIL**（26 个预期 CIW 错误）。
 - **版本/发布约束**：主程序与 4 个内置插件版本常量均为 `V1.1.0`，README / CHANGELOG / 三份正式手册已更新；未创建 `v1.1.0` tag（当前 tag 仅 `v1.0.0` / `v1.0.1`）。临时 `/tmp/p024*` 与 IC618 会话已清理；`git status` 干净。本卡转 `销卡侧`，待总设计独立复核后发 tag。
+
+## 6. 销卡记录（销卡侧 · 2026-12-30）
+
+**复核结论：通过，准予销卡归档。**
+
+1. **规范**：实现与 `SPEC-2026-12-29-r11` 一致；`python tools/check_spec.py` 通过（52 条相对链接、27 处跨文档章节引用）。
+2. **代码洁净度（一票否决项）**：`f_builtin_plugins.il` 为声明式登记与差量调度，`f_basic_config.il` / `f_window_lifecycle.il` 的动态字段与 `tools/wsl/build.py` 按目录排序自动发现 `src/builtin_plugins/*.il` 均无具体插件 key/label 硬编码；4 个内置插件顶层均仅调用 `GLT_registerBuiltinPlugin` 登记，无自动菜单、配置读取或运行期钩子；旧 `src/plugins/` 目录已删除且无重复副本；extract 插件无 `GLTi_*` 依赖。未发现补丁式兼容分支或死别名。
+3. **产物与回归**：`release/GL_Tools.il` 由 20 个核心文件 + 4 个内置插件自动装配，当前按源码重算结果与产物完全一致（构建计数 7792 行，SHA256 `d4c2e4c1…0796`）；复核 21 个模块日志按 `[PASS]` 行合计 **1828 PASS / 0 FAIL**，26 条 CIW 错误均为预期；`lint.py src`（24 文件）/`test/tb`（25 文件）0 告警。零参 `GLT_init()` 默认零菜单/零钩子、Page 1 动态勾选框、Cancel 回滚、OK 启用/关闭清理与 4 个内置插件表单按主测试 IC618 复验记录通过。
+4. **版本与文档**：主程序与 4 个内置插件版本常量均为 `V1.1.0`；README、`report/CHANGELOG.md`（V1.1.0 章节）、用户手册与两份插件指南已对齐 r11 与 `src/builtin_plugins/`；当前 tag 仅 `v1.0.0` / `v1.0.1`，未创建 `v1.1.0`。
+5. **归档**：卡片移入 `test/bugs/已关闭/`，`test/bugs/README.md` 当前卡索引已同步。
